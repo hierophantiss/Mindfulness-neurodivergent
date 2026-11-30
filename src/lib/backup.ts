@@ -96,6 +96,8 @@ const PREFIXES: [RegExp, Check][] = [
   [/^journal_v2_\d{4}-\d{2}-\d{2}$/, journalDay],
   [/^journal_papyrus_\d{4}-\d{2}-\d{2}$/, (v) => v.length <= 200_000],   // the older journal
   [/^binaural_pref_[a-z0-9-]{1,60}$/, like(/^[a-z-]{1,20}$/)],
+  // The rhythm chosen for a breath that has more than one (cyclic sighing: 3-1-6 or 4-2-8).
+  [/^breath_rhythm_[a-z0-9-]{1,60}$/, like(/^[0-9-]{1,20}$/)],
 ];
 const MAX_VALUE = 5_000_000;   // characters, for one key (the record can grow)
 const MAX_FILE = 30_000_000;

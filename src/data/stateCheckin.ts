@@ -6,7 +6,7 @@
 import type { Axis } from './types';
 import { deviceStorage } from '../lib/storage';
 import { CHECKIN_LABEL } from '../lib/checkinLook';
-import { pickWithUsage, forTag, type CatalogItem, type PracticeKind, type UsageCounts } from './practiceCatalog';
+import { PRACTICE_CATALOG, pickWithUsage, forTag, type CatalogItem, type PracticeKind, type UsageCounts } from './practiceCatalog';
 
 export type CheckinState = 'hyper' | 'hypo' | 'balanced';
 export type CheckinChoice = CheckinState | 'unsure';
@@ -22,6 +22,9 @@ export interface CheckinOption {
   desc: T;         // response text — an observation, never a diagnosis
   axes: Axis[];
   kinds: PracticeKind[];       // one practice of each kind, changing daily
+  /** One more practice after those (never the first suggestion), by its id in the practice catalogue;
+   *  in "a few seconds", its short version. */
+  extra?: { minutes: string; seconds: string };
   pinned: CheckinAction[];     // always shown after them
 }
 
@@ -77,6 +80,8 @@ export const CHECKIN_OPTIONS: CheckinOption[] = [
     // inwards or an open gaze into the distance, which can deepen disconnection.
     axes: ['body', 'attention'],
     kinds: ['movement', 'voice', 'dose'],
+    // Cyclic sighing, after the bodily suggestions (the author, 30/11).
+    extra: { minutes: 'cyclic-sigh', seconds: 'cyclic-sigh-short' },
     pinned: [],
   },
   {
@@ -129,7 +134,15 @@ export function getCheckinActions(id: CheckinChoice, counts: UsageCounts = {}, t
     kinds = opt.kinds.map(k => (k === 'dose' ? 'guided' : k));
     keep = i => i.kind !== 'dose';
   }
-  return [...pickWithUsage(id, kinds, counts, pinnedPaths, undefined, keep).map(asAction), ...opt.pinned];
+  const extraId = opt.extra && (time === 'seconds' ? opt.extra.seconds : opt.extra.minutes);
+  const extraItem = extraId ? PRACTICE_CATALOG.find(i => i.id === extraId) : undefined;
+  const extra = extraItem ? [asAction(extraItem)] : [];
+  const extraPaths = extra.map(e => e.path);
+  return [
+    ...pickWithUsage(id, kinds, counts, [...pinnedPaths, ...extraPaths], undefined, keep).map(asAction),
+    ...extra,
+    ...opt.pinned,
+  ];
 }
 
 // Every practice that suits this choice, for "see all".

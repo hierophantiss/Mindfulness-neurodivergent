@@ -57,6 +57,38 @@ test('a breath starts without sound and counts', async ({ page }) => {
   await expect(page.getByText(/Εκπνοή 6/)).toBeVisible();
 });
 
+test('cyclic sighing: an inhale, a second short inhale, then the long exhale', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/cyclic-sigh', { waitUntil: 'networkidle' });
+  // Before the start, the whole cycle: the second inhale under its own name.
+  const cycle = page.getByTestId('breath-cycle');
+  await expect(cycle).toContainText('Εισπνοή 3');
+  await expect(cycle).toContainText('Ξανά εισπνοή 1');
+  await expect(cycle).toContainText('Εκπνοή 6');
+  await expect(page.getByText('Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.')).toBeVisible();
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  const word = page.getByTestId('breath-phase-word');
+  await expect(word).toHaveText('Εισπνοή');
+  await page.clock.runFor(3_300);
+  await expect(word).toHaveText('Ξανά εισπνοή');
+  await page.clock.runFor(1_000);
+  await expect(word).toHaveText('Εκπνοή');
+});
+
+test('cyclic sighing: the slower 4-2-8 is a choice on the page, and it is remembered', async ({ page }) => {
+  await page.goto('/el/practice/breath/cyclic-sigh', { waitUntil: 'networkidle' });
+  const rhythms = page.getByTestId('breath-rhythms');
+  await expect(rhythms.getByRole('button', { name: '3-1-6' })).toHaveAttribute('aria-pressed', 'true');
+  await rhythms.getByRole('button', { name: '4-2-8' }).click();
+  const cycle = page.getByTestId('breath-cycle');
+  await expect(cycle).toContainText('Εισπνοή 4');
+  await expect(cycle).toContainText('Ξανά εισπνοή 2');
+  await expect(cycle).toContainText('Εκπνοή 8');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.getByTestId('breath-rhythms').getByRole('button', { name: '4-2-8' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('breath-cycle')).toContainText('Εκπνοή 8');
+});
+
 test('SOS starts at once, with no window in between, and the sound stays one tap away', async ({ page }) => {
   await page.goto('/el/practice/breath/sos-breath', { waitUntil: 'networkidle' });
   // What will happen, before starting: the cycle and the steps.

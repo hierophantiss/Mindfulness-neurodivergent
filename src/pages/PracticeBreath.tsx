@@ -24,6 +24,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { vibrate } from '../lib/sound';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
+import { continuesPrevious, phaseKind } from '../lib/breathPhase';
 
 /** Before any breathing: the axis of gravity (Chapter 10, stage 1), then the breath. */
 const GRAVITY_FIRST = {
@@ -42,6 +43,9 @@ const BELLY_CHANT = {
   el: 'Προς το τέλος του ψαλσίματος, όταν ο αέρας λιγοστεύει, άσε την κοιλιά να μαζευτεί ήπια προς τα μέσα· τον ήχο τον κρατά η κοιλιά, όχι το σφίξιμο του στήθους. Στήθος και ώμοι μένουν μαλακοί. Χωρίς πίεση.',
   en: 'Towards the end of the chant, as the air runs low, let the belly draw gently inwards; the belly carries the sound, not a squeezed chest. Chest and shoulders stay soft. No force.',
 };
+
+/** A practice whose own description already says what to do if you feel dizzy. */
+const OWN_DIZZY_LINE = /ζαλιστείς|feel dizzy/i;
 
 /** "How it is done", in view before starting (as in the other practices):
  *  for breathing practices it starts from the axis of gravity. */
@@ -95,8 +99,8 @@ function HowTo({ text, language, gravityFirst = false, longExhale = false, chant
           )}
         </ol>
       )}
-      {/* Safety, where it is read: in the practice itself. */}
-      {!steps && (
+      {/* Safety, where it is read: in the practice itself (unless the practice's own words already say it). */}
+      {!steps && !OWN_DIZZY_LINE.test(text) && (
         <p className="mt-4 pt-3 border-t border-white/[0.08] text-[13px] leading-relaxed text-ink/70">
           {el ? 'Αν ζαλιστείς ή νιώσεις πίεση, σταμάτα και γύρνα στη φυσική σου ανάσα.' : 'If you feel dizzy or pressured, stop and return to your natural breath.'}
         </p>
@@ -123,7 +127,25 @@ export default function PracticeBreath() {
   
   const [rhythmOverride, setRhythmOverride] = useState<'default' | '5-5' | '4-6' | '4-2-7'>('default');
 
+  // A breath with a choice of rhythms (cyclic sighing: 3-1-6 or 4-2-8): the one
+  // chosen before is kept for this practice, as its sound is.
+  const rhythmKey = `breath_rhythm_${basePattern.id}`;
+  const [rhythmId, setRhythmId] = useState<string | null>(null);
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(rhythmKey); } catch { /* not stored */ }
+    setRhythmId(basePattern.rhythms?.some(r => r.id === saved) ? saved : null);
+  }, [rhythmKey, basePattern.rhythms]);
+  const chooseRhythm = (rid: string) => {
+    setRhythmId(rid);
+    try { localStorage.setItem(rhythmKey, rid); } catch { /* not stored */ }
+  };
+  const chosenRhythm = basePattern.rhythms?.find(r => r.id === rhythmId) ?? basePattern.rhythms?.[0];
+
   const pattern = React.useMemo(() => {
+    if (chosenRhythm) {
+      return { ...basePattern, totalCycleDurationMs: chosenRhythm.totalCycleDurationMs, phases: chosenRhythm.phases, labels: chosenRhythm.labels };
+    }
     if (basePattern.category !== 'movement' || basePattern.ownRhythmOnly || rhythmOverride === 'default') return basePattern;
     
     let dur = 0;
@@ -171,7 +193,7 @@ export default function PracticeBreath() {
        phases: newPhases,
        labels: newLabels
     };
-  }, [basePattern, rhythmOverride]);
+  }, [basePattern, rhythmOverride, chosenRhythm]);
 
   const cycleSeconds = Math.round(pattern.totalCycleDurationMs / 1000);
 
@@ -492,6 +514,10 @@ export default function PracticeBreath() {
     Escape: () => { setShowWarning(false); setShowSleepTimer(false); },
   });
 
+  // The phases, for the vibration below (the callback itself stays the same).
+  const phasesRef = useRef(pattern.phases);
+  phasesRef.current = pattern.phases;
+
   const handlePhaseChange = useCallback((p: PhaseLabel, idx: number) => {
     setPhase(p);
     setPhaseIdx(idx);
@@ -511,6 +537,8 @@ export default function PracticeBreath() {
       const isExhale = labelEn.toLowerCase() === 'exhale' || labelEl === 'Εκπνοή';
       if (isInhale) vibrate(55);
       else if (isExhale) vibrate([40, 60, 40]);
+      // The second, short inhale of a cyclic sigh: a lighter touch.
+      else if (continuesPrevious(phasesRef.current, idx) && phaseKind(phasesRef.current[idx]) === 'inhale') vibrate(25);
     }
   }, []);
 
@@ -534,8 +562,12 @@ export default function PracticeBreath() {
   const totalTimeSeconds = cycles * cycleSeconds;
   const phaseLabelEn = pattern.labels[phaseIdx].label.en;
   const isPause = phaseLabelEn === 'Pause' || phaseLabelEn === 'Hold' || phaseLabelEn === 'Wait';
-  const isInhale = phaseLabelEn === 'Inhale';
-  const isExhale = phaseLabelEn === 'Exhale';
+  // A phase that goes on from the one before (the second inhale of a cyclic sigh)
+  // has its own name, but it is still an inhale for the figure and its colour.
+  const nowPhase = pattern.phases[phaseIdx] ?? pattern.phases[0];
+  const goesOn = continuesPrevious(pattern.phases, phaseIdx);
+  const isInhale = phaseLabelEn === 'Inhale' || (goesOn && phaseKind(nowPhase) === 'inhale');
+  const isExhale = phaseLabelEn === 'Exhale' || (goesOn && phaseKind(nowPhase) === 'exhale');
 
   const sleepOverlayOpacity = sleepMinutes > 0
     ? (sleepSecondsLeft <= 30 && sleepSecondsLeft > 0 
@@ -562,8 +594,11 @@ export default function PracticeBreath() {
   // The whole cycle, step by step. Every pause is «Παύση» / "Pause", the same word as the label above the figure.
   const cycleSteps = pattern.phases.map((ph, i) => {
     // Read the phase from what the breath does (fuller, emptier, or held), not from its label.
-    const kind = ph.armTo > ph.armFrom ? 'inhale' : ph.armTo < ph.armFrom ? 'exhale' : 'hold';
-    const name = kind === 'inhale' ? (language === 'el' ? 'Εισπνοή' : 'Inhale')
+    const kind = phaseKind(ph);
+    // A phase that goes on from the one before keeps its own name («Ξανά εισπνοή»).
+    const ownName = continuesPrevious(pattern.phases, i) ? pattern.labels[i]?.label : undefined;
+    const name = ownName ? (language === 'el' ? ownName.el : ownName.en)
+      : kind === 'inhale' ? (language === 'el' ? 'Εισπνοή' : 'Inhale')
       : kind === 'exhale' ? (language === 'el' ? 'Εκπνοή' : 'Exhale')
       : (language === 'el' ? 'Παύση' : 'Pause');
     return { name, seconds: Math.round(ph.dur / 1000), color: PHASE_COLORS[kind] };
@@ -745,6 +780,32 @@ export default function PracticeBreath() {
              ))}
            </div>
            {watchSlowly}
+        </div>
+      )}
+
+      {/* A breath with a choice of rhythms (cyclic sighing: 3-1-6 or the slower 4-2-8) */}
+      {!running && basePattern.rhythms && chosenRhythm && (
+        <div className="z-20 w-full mb-4 md:px-0 relative px-4 flex flex-col items-center" data-testid="breath-rhythms">
+          <span id="breath-rhythm-label" className="text-[13px] font-medium text-zinc-400 mb-2">
+            {el ? 'Ρυθμός αναπνοής' : 'Breathing Rhythm'}
+          </span>
+          <div className="flex flex-wrap justify-center gap-2 max-w-sm" role="group" aria-labelledby="breath-rhythm-label">
+            {basePattern.rhythms.map(r => (
+              <button
+                key={r.id}
+                onClick={(e) => { e.stopPropagation(); chooseRhythm(r.id); }}
+                aria-pressed={r.id === chosenRhythm.id}
+                className={cn(
+                  "px-4 min-h-11 rounded-full text-xs font-semibold tracking-wide transition-all",
+                  r.id === chosenRhythm.id
+                    ? "bg-teal-500/20 text-teal-300 border border-teal-500/50"
+                    : "bg-zinc-800/50 text-zinc-400 border border-zinc-700/50 hover:bg-zinc-700/50"
+                )}
+              >
+                {el ? r.name.el : r.name.en}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

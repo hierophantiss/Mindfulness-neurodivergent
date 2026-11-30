@@ -101,6 +101,18 @@ test('from the home check-in: «Πριν: Ένταση → Τώρα: Ηρεμί�
   expect(kept).toEqual([]);
 });
 
+test('after cyclic sighing, as after any breath: in tension, the body next, then SOS', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/cyclic-sigh', { waitUntil: 'networkidle' });
+  await finishPractice(page);
+  await page.getByRole('button', { name: 'Ένταση', exact: true }).click();
+  const answer = page.getByTestId('after-answer');
+  await expect(answer.getByRole('link', { name: /Παράδοση στη Βαρύτητα/ })).toHaveAttribute('href', '/el/practice/body/gravity-surrender');
+  await expect(answer.getByRole('link', { name: 'SOS', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Ηρεμία', exact: true }).click();
+  await expect(answer.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2/ })).toHaveAttribute('href', '/el/chapters/2?s=3');
+});
+
 test('without the check-in there is no "before"', async ({ page }) => {
   await page.clock.install();
   await page.goto('/el/practice/breath/breath-4-6', { waitUntil: 'networkidle' });

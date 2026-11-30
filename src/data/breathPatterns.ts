@@ -31,7 +31,39 @@ export interface BreathPattern {
   /** Practices shown as one card, chosen inside (e.g. where the vibration is felt). */
   family?: string;
   familyOrder?: number;
+  /** A breath with more than one rhythm, chosen on its own page (cyclic sighing: 3-1-6 or the slower
+   *  4-2-8). The first is the pattern's own; the choice is remembered (breath_rhythm_<id>). */
+  rhythms?: BreathRhythm[];
 }
+
+/** One rhythm of a breath that has a choice of rhythms. */
+export interface BreathRhythm {
+  id: string;
+  name: { el: string; en: string };
+  totalCycleDurationMs: number;
+  phases: PhaseDef[];
+  labels: BreathPattern['labels'];
+}
+
+/** The two rhythms of cyclic sighing: first inhale, second short inhale, long exhale; no holds.
+ *  The first inhale fills most of the way; the second adds the last part on top. */
+const sighRhythm = (id: string, inhale: number, again: number, exhale: number): BreathRhythm => ({
+  id,
+  name: { el: id, en: id },
+  totalCycleDurationMs: (inhale + again + exhale) * 1000,
+  phases: [
+    { dur: inhale * 1000, armFrom: 0, armTo: 0.75 },
+    { dur: again * 1000, armFrom: 0.75, armTo: 1 },
+    { dur: exhale * 1000, armFrom: 1, armTo: 0 },
+  ],
+  labels: [
+    { label: { el: "Εισπνοή", en: "Inhale" }, sub: { el: `από τη μύτη (${inhale}s)`, en: `through the nose (${inhale}s)` } },
+    { label: { el: "Ξανά εισπνοή", en: "Inhale again" }, sub: { el: `λίγο ακόμα, ως πάνω (${again}s)`, en: `a little more, to the top (${again}s)` } },
+    { label: { el: "Εκπνοή", en: "Exhale" }, sub: { el: `αργή εκπνοή από το στόμα (${exhale}s)`, en: `slow exhale through the mouth (${exhale}s)` } },
+  ],
+});
+export const SIGH_3_1_6 = sighRhythm('3-1-6', 3, 1, 6);
+export const SIGH_4_2_8 = sighRhythm('4-2-8', 4, 2, 8);
 
 /** A breath's one name, the same in the lists, the suggestions and on its own page:
  *  what it does first, then the rhythm ("At the Peak · 4-6"). */
@@ -577,6 +609,33 @@ export const BREATH_PATTERNS: BreathPattern[] = [
         sub: { el: "αργή εκπνοή από το στόμα (6s)", en: "slow exhale through the mouth (6s)" },
       },
     ],
+  },
+  {
+    // Cyclic sighing (approved by the author, 30/11): two inhales in a row, the
+    // second a short top-up, then a long exhale; no holds. The second inhale
+    // goes on from where the first stopped (lib/breathPhase: continuesPrevious).
+    id: "cyclic-sigh",
+    axis: 'breath',
+    category: "breath",
+    hasBinaural: true,
+    title: { el: "Κυκλικός Αναστεναγμός", en: "Cyclic Sighing" },
+    subtitle: { el: "Διπλή Εισπνοή", en: "Double Inhale" },
+    desc: {
+      el: "Εισπνοή από τη μύτη 3, ξανά εισπνοή 1, εκπνοή από το στόμα 6, χωρίς κράτημα. Με την πρώτη εισπνοή γεμίζει πρώτα η κοιλιά με αέρα και μετά η αναπνοή ανεβαίνει προς τα πάνω, στο στήθος· η δεύτερη, μικρή εισπνοή το γεμίζει ως πάνω, απαλά, χωρίς να πιέζεις τους πνεύμονες. Η εκπνοή βγαίνει αργά, ως το τέλος. Το 4-2-8 είναι ο πιο αργός ρυθμός. Μελετήθηκε στο Stanford το 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), πέντε λεπτά τη μέρα. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.",
+      en: "Inhale through the nose 3, inhale again 1, exhale through the mouth 6, no holding. With the first inhale the belly fills with air first, and then the breath rises upwards, into the chest; the second, small inhale fills it to the top, softly, without forcing the lungs. The exhale leaves slowly, all the way out. 4-2-8 is the slower rhythm. It was studied at Stanford in 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), five minutes a day. If you feel dizzy, return to your natural breath.",
+    },
+    totalCycleDurationMs: SIGH_3_1_6.totalCycleDurationMs,
+    audioConfig: {
+      base: 200,
+      beat: 6,
+      pulse: 0,
+      ambientLayers: ['ocean', 'wind'],
+    },
+    skipIntro: true,
+    // 3-1-6 is its own rhythm; 4-2-8, the slower one, is chosen on its page.
+    phases: SIGH_3_1_6.phases,
+    labels: SIGH_3_1_6.labels,
+    rhythms: [SIGH_3_1_6, SIGH_4_2_8],
   },
   {
     id: "taichi-fourfold",

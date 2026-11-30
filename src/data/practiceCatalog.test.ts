@@ -143,11 +143,47 @@ describe('numbness starts with gentle activation', () => {
   });
 });
 
+describe('in numbness, cyclic sighing comes after the bodily suggestions', () => {
+  it('is the last suggestion, never the first, whatever the person has done before', () => {
+    const histories: Record<string, number>[] = [{}, { 'cyclic-sigh': 40, 'cyclic-sigh-short': 40 }, { 'tai-chi-tree': 3 }];
+    for (const counts of histories) {
+      const picks = getCheckinActions('hypo', counts);
+      expect(picks.map(a => a.path).slice(-1)).toEqual(['/practice/breath/cyclic-sigh']);
+      expect(picks[0].path).not.toMatch(/cyclic-sigh/);
+      expect(picks.length).toBeGreaterThan(1);
+    }
+    expect(getCheckinActions('hypo', {}, 'seconds').slice(-1).map(a => a.path)).toEqual(['/practice/breath/cyclic-sigh-short']);
+    expect(getCheckinActions('hypo', {}, 'minutes').slice(-1).map(a => a.path)).toEqual(['/practice/breath/cyclic-sigh']);
+    // It is not in numbness's daily rotation, so it can never come first from there.
+    expect(CHECKIN_TAGS['cyclic-sigh']).not.toContain('hypo');
+  });
+});
+
 describe('in tension, no held breath', () => {
-  it('the breath offered for tension is 4-6, without a hold', () => {
+  it('the breaths offered for tension are 4-6 and cyclic sighing, without a hold', () => {
     const breaths = forTag('hyper').filter(i => i.kind === 'breath' && i.id !== 'sos-breath').map(i => i.id);
-    expect(breaths).toEqual(['breath-4-6']);
-    // SOS is offered on its own (pinned); the suggestion beside it is 4-6.
-    expect(getCheckinActions('hyper')[0].path).toMatch(/breath-4-6$/);
+    expect(breaths).toEqual(['breath-4-6', 'cyclic-sigh']);
+    for (const id of breaths) {
+      const p = BREATH_PATTERNS.find(b => b.id === id)!;
+      expect(p.phases.some(ph => ph.armFrom === ph.armTo), id).toBe(false);
+    }
+    // SOS is offered on its own (pinned); the suggestion beside it is one of the two, day by day.
+    expect(getCheckinActions('hyper')[0].path).toMatch(/\/(breath-4-6|cyclic-sigh)$/);
+    const days = new Set(Array.from({ length: 4 }, (_, d) => pickForTag('hyper', ['breath'], ['/practice/breath/sos-breath'], d)[0].id));
+    expect([...days].sort()).toEqual(['breath-4-6', 'cyclic-sigh']);
+  });
+
+  it('cyclic sighing is offered for tension, in full and as a small dose of about 30 seconds', () => {
+    expect(CHECKIN_TAGS['cyclic-sigh']).toEqual(['hyper']);
+    expect(CHECKIN_TAGS['cyclic-sigh-short']).toEqual(['hyper']);
+    const dose = PRACTICE_CATALOG.find(i => i.id === 'cyclic-sigh-short')!;
+    expect(dose.kind).toBe('dose');
+    expect(dose.path).toBe('/practice/breath/cyclic-sigh-short');
+    // The card says what the page runs.
+    expect(dose.seconds).toBe(30);
+    expect(dose.dur).toEqual({ el: '30 δευτ.', en: '30 sec' });
+    expect(GUIDED_EXERCISES['cyclic-sigh-short'].duration).toBe(30);
+    // "A few seconds" can offer it.
+    expect(forTag('hyper').filter(i => i.kind === 'dose' && i.seconds <= 60).map(i => i.id)).toContain('cyclic-sigh-short');
   });
 });

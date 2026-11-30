@@ -399,7 +399,7 @@ const axisInfo = {
 
   if (activeCategory === 'breath') {
     // The book's three rhythms first (Chapter 2), then the others.
-    const BREATH_ORDER = ['breath-5-5', 'breath-4-6', '4-2-7-1', '4-2-6-1', '4-7-8', 'box-breathing', 'sos-breath'];
+    const BREATH_ORDER = ['breath-5-5', 'breath-4-6', '4-2-7-1', '4-2-6-1', 'cyclic-sigh', '4-7-8', 'box-breathing', 'sos-breath'];
     const filteredBreaths = [...breathExercises].sort((a, b) => {
       const ia = BREATH_ORDER.indexOf(a.id), ib = BREATH_ORDER.indexOf(b.id);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);

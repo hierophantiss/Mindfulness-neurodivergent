@@ -44,6 +44,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   'rhythm-5-5': [B, L], 'nostril-touch': [B], 'stealth-breath': [H, B], 'breath-path': [B],
   // breath-4-2-7 holds the breath: not offered in tension (12/11).
   'humming-vibration': [H], 'breath-4-2-7': [B], 'ocean-breath': [H],
+  // The cyclic sigh, two or three times (no hold): for tension (30/11).
+  'cyclic-sigh-short': [H],
   // microdoses — attention
   'anchor-7-sec': [B], 'triple-anchor': [L, H], 'alternate-focus': [B], 'gentle-return': [B],
   'eye-horizon': [L], 'one-sound': [L], 'sensory-54321': [L, U],
@@ -56,6 +58,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   // In tension the breath is 4-6, without a hold, as in the book (ch. 8, Protocol 1):
   // holding the breath can raise the tension (12/11). 4-2-6-1 and 4-2-7-1 suit calm.
   'breath-5-5': [B], 'breath-4-6': [H], '4-2-6-1': [B], '4-2-7-1': [B], '4-7-8': [], 'box-breathing': [L, B], 'sos-breath': [H],
+  // Cyclic sighing: two inhales and a long exhale, no hold, so it is offered for tension beside 4-6 (30/11).
+  'cyclic-sigh': [H],
   // movement
   // lotus-bloom-5-5: removed (17/10); its link opens lotus-resonant.
   '5-5': [B, L], 'deep-bow-5-5': [L, B], 'lotus-bloom-5-5': [], 'be-like-a-flower-5-5': [L, B],

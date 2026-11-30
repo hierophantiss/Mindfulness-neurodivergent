@@ -299,6 +299,18 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     evidence: null,
     seconds: 45,
   },
+  // The cyclic sigh as a small dose (approved 30/11): the page runs 30 seconds, as its card says.
+  'cyclic-sigh-short': {
+    card: { el: 'Εισπνοή, μια μικρή δεύτερη εισπνοή από πάνω, και αργή εκπνοή από το στόμα. Δύο-τρεις φορές.', en: 'An inhale, a small second inhale on top, and a slow exhale through the mouth. Two or three times.' },
+    title: { el: 'Δύο-Τρεις Αναστεναγμοί', en: 'Two or Three Sighs' },
+    sub: { el: 'Ο κυκλικός αναστεναγμός, σε λίγες ανάσες.', en: 'Cyclic sighing, in a few breaths.' },
+    steps: {
+      el: ['Εισπνοή από τη μύτη: γεμίζει πρώτα η κοιλιά, μετά το στήθος. Στην κορυφή μια δεύτερη, μικρή εισπνοή, απαλά, ως πάνω, χωρίς πίεση.', 'Αργή εκπνοή από το στόμα, ως το τέλος· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Άλλη μία ή δύο φορές, χωρίς κράτημα. Μετά άφησε την αναπνοή στον δικό της ρυθμό. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.'],
+      en: ['Inhale through the nose: the belly fills first, then the chest. At the top, a second, small inhale, softly, to the top, without forcing.', 'A slow exhale through the mouth, all the way out; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Once or twice more, without holding. Then let the breath find its own rhythm. If you feel dizzy, return to your natural breath.'],
+    },
+    evidence: null,
+    seconds: 30,
+  },
   'belly-breathing': {
     title: { el: 'Αναπνοή Διαφράγματος', en: 'Diaphragmatic Breathing' },
     sub: { el: 'Αργή αναπνοή με την κοιλιά, χωρίς πίεση.', en: 'Slow breathing with the belly, without strain.' },

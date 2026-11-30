@@ -199,6 +199,18 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     iconName: 'Zap',
     link: '/practice/breath/ocean-breath'
   },
+  {
+    // The cyclic sigh (breathPatterns: cyclic-sigh), two or three times: about 30 seconds.
+    id: 'cyclic-sigh-short',
+    axis: 'breath',
+    title: { el: 'Δύο-Τρεις Αναστεναγμοί', en: 'Two or Three Sighs' },
+    type: 'breath',
+    dur: { el: '30 δευτ.', en: '30 sec' },
+    maxSeconds: 30,
+    desc: { el: 'Εισπνοή, μια μικρή δεύτερη εισπνοή από πάνω, και αργή εκπνοή από το στόμα. Δύο-τρεις φορές.', en: 'An inhale, a small second inhale on top, and a slow exhale through the mouth. Two or three times.' },
+    iconName: 'Zap',
+    link: '/practice/breath/cyclic-sigh-short'
+  },
 
   // Focus (Axis 3)
   {

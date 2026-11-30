@@ -169,10 +169,11 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
                       <span className="flex flex-col min-w-0">
                         {/* The suggestion's axis, in its colour: in time you see which axis helps you when. */}
                         <span className="text-[12px] text-ink/70 whitespace-nowrap">{lang === 'el' ? 'Πρόταση για τώρα' : 'For right now'}</span>
-                        {/* "Deep relaxation · 4-2-7": the words, then the rhythm, never cut in two. */}
+                        {/* "Deep relaxation · 4-2-7": the words, then the rhythm, never cut in two.
+                            A longer second part (a name, "Cyclic Sighing") may wrap, so it never runs under the time. */}
                         <span className="text-[15px] leading-snug">
                           {main.title[lang].split(' · ').map((part, i) =>
-                            i === 0 ? part : <span key={i} className="whitespace-nowrap text-ink/70"> · {part}</span>
+                            i === 0 ? part : <span key={i} className={cn(part.length <= 12 && "whitespace-nowrap", "text-ink/70")}> · {part}</span>
                           )}
                         </span>
                       </span>

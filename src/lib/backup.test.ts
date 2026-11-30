@@ -74,6 +74,8 @@ describe('backup and restore', () => {
     expect(acceptable('n_mindfulness_reminder_time', '09:00')).toBe(true);
     expect(acceptable('n_mindfulness_reminder_time', '9 o’clock')).toBe(false);
     expect(acceptable('binaural_pref_tai-chi-cloud-hands', 'on')).toBe(true);
+    expect(acceptable('breath_rhythm_cyclic-sigh', '4-2-8')).toBe(true);
+    expect(acceptable('breath_rhythm_cyclic-sigh', '<b>')).toBe(false);
     expect(acceptable('toString', 'x')).toBe(false);
     expect(acceptable('__proto__', '{}')).toBe(false);
   });
