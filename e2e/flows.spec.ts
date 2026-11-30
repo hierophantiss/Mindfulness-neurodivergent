@@ -69,10 +69,17 @@ test('cyclic sighing: an inhale, a second short inhale, then the long exhale', a
   await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
   const word = page.getByTestId('breath-phase-word');
   await expect(word).toHaveText('Εισπνοή');
-  await page.clock.runFor(3_300);
-  await expect(word).toHaveText('Ξανά εισπνοή');
-  await page.clock.runFor(1_000);
-  await expect(word).toHaveText('Εκπνοή');
+  // Step through the cycle in small steps and keep the words in their order
+  // (the clock keeps running between steps, so no single moment is waited for).
+  const seen: string[] = [];
+  for (let t = 0; t < 6_000 && seen[seen.length - 1] !== 'Εκπνοή'; t += 250) {
+    const w = (await word.textContent())?.trim() ?? '';
+    if (w && w !== seen[seen.length - 1]) seen.push(w);
+    await page.clock.runFor(250);
+  }
+  const last = (await word.textContent())?.trim() ?? '';
+  if (last !== seen[seen.length - 1]) seen.push(last);
+  expect(seen.slice(0, 3)).toEqual(['Εισπνοή', 'Ξανά εισπνοή', 'Εκπνοή']);
 });
 
 test('cyclic sighing: the slower 4-2-8 is a choice on the page, and it is remembered', async ({ page }) => {

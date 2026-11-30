@@ -6,7 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { BREATH_PATTERNS, BreathPattern } from '../data/breathPatterns';
 import { MICRODOSES_EXERCISES } from '../data/microdoses';
 import { cn } from '../lib/utils';
-import { Check } from 'lucide-react';
+import { ArrowDown, Check } from 'lucide-react';
 import { ConceptInfoIcon, ConceptText } from '../components/ConceptInfoOverlay';
 import HomeCheckin from '../components/HomeCheckin';
 import { MeditatorFigure } from '../components/MeditatorFigure';
@@ -14,8 +14,13 @@ import TaiChiHero from '../components/TaiChiHero';
 import { QuietAxisHint } from '../components/QuietAxisHint';
 import { useAccessibility } from '../hooks/useAccessibility';
 
-/** A long list's names as a row at its top: a tap goes straight to that practice. */
-function JumpChips({ items, language }: { items: { id: string; label: string }[]; language: 'en' | 'el' }) {
+/** A long list's names at its top, as buttons in an even grid: a tap goes
+ *  straight to that practice further down. Each button is filled and edged in
+ *  the colour of its axis, with a small arrow down, so it reads as a button. */
+function JumpChips({ items, language, axis = 'body' }: {
+  items: { id: string; label: string }[]; language: 'en' | 'el';
+  axis?: 'body' | 'breath' | 'attention' | 'space';
+}) {
   const { reduceMotion } = useAccessibility();
   const go = (id: string) => {
     const el = document.getElementById(`pattern-${id}`);
@@ -23,17 +28,32 @@ function JumpChips({ items, language }: { items: { id: string; label: string }[]
     el.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
     el.focus({ preventScroll: true });
   };
+  // A rhythm in brackets is shown on the card below; the button keeps the
+  // name alone, unless two buttons would then read the same.
+  const short = (label: string) => label.replace(/\s*\([^)]*\)\s*$/, '');
+  // A rhythm such as 5-5 never breaks over two lines.
+  const keep = (label: string) => label.replace(/(\d)-(?=\d)/g, '$1\u2011');
+  const counts = new Map<string, number>();
+  items.forEach(it => counts.set(short(it.label), (counts.get(short(it.label)) ?? 0) + 1));
+  const ink = `var(--axis-${axis}-ink)`;
   return (
     <nav aria-label={language === 'el' ? 'Πήγαινε σε άσκηση' : 'Go to a practice'} className="max-w-4xl desk:max-w-none mx-auto w-full">
-      <ul className="flex flex-wrap gap-2">
-        {items.map(it => (
-          <li key={it.id}>
-            <button type="button" onClick={() => go(it.id)}
-              className="h-11 px-4 rounded-full border border-white/10 bg-white/[0.03] text-[14px] text-ink/85 hover:border-white/20 hover:text-ink transition-colors">
-              {it.label}
-            </button>
-          </li>
-        ))}
+      <ul className="grid grid-cols-2 desk:grid-cols-4 gap-2">
+        {items.map(it => {
+          const s = short(it.label);
+          const label = (counts.get(s) ?? 0) > 1 ? it.label : s;
+          return (
+            <li key={it.id} className="flex">
+              <button type="button" onClick={() => go(it.id)}
+                aria-label={it.label}
+                style={{ borderColor: `color-mix(in srgb, ${ink} 40%, transparent)` }}
+                className="w-full min-h-12 px-3.5 py-2 rounded-xl border bg-[var(--color-surface)] text-left text-[14px] leading-snug text-ink/90 flex items-center justify-between gap-2 hover:bg-white/[0.06] hover:text-ink transition-colors">
+                <span>{keep(label)}</span>
+                <ArrowDown size={15} strokeWidth={1.75} aria-hidden="true" className="shrink-0" style={{ color: ink }} />
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -277,7 +297,7 @@ const axisInfo = {
           lead={language === 'en' ? info.desc.en : info.desc.el}
         />
 
-        {axisBreaths.length > 3 && <JumpChips language={language} items={axisBreaths.map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />}
+        {axisBreaths.length > 3 && <JumpChips language={language} axis={activeAxis} items={axisBreaths.map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />}
 
         <div className="max-w-4xl desk:max-w-none mx-auto w-full pb-12 space-y-12">
           {axisBreaths.length > 0 && (
@@ -445,7 +465,7 @@ const axisInfo = {
           </div>
         </div>
 
-        <JumpChips language={language} items={filteredBreaths.map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />
+        <JumpChips language={language} axis="breath" items={filteredBreaths.map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />
 
         <div className="max-w-4xl desk:max-w-none mx-auto w-full pb-12">
           {filteredBreaths.length === 0 ? (
@@ -531,7 +551,7 @@ const axisInfo = {
           </p>
         </PageHeader>
 
-        <JumpChips language={language} items={[...filteredMovements, swayingCard, ...filteredGrounding].map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />
+        <JumpChips language={language} axis="body" items={[...filteredMovements, swayingCard, ...filteredGrounding].map(p => ({ id: p.id, label: language === 'en' ? p.title.en : p.title.el }))} />
 
         <div className="card-relief max-w-4xl desk:max-w-none mx-auto w-full mb-8 font-sans text-ink/80 rounded-2xl p-6 md:p-8 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-700">
           <div>
