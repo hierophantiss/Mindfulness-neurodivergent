@@ -13,6 +13,8 @@ import { MeditatorFigure } from '../components/MeditatorFigure';
 import TaiChiHero from '../components/TaiChiHero';
 import { QuietAxisHint } from '../components/QuietAxisHint';
 import { useAccessibility } from '../hooks/useAccessibility';
+import { CardFoot, MicrodoseCard, axisInk } from '../components/PracticeCard';
+import type { Axis } from '../data/types';
 
 /** A long list's names at its top, as buttons in an even grid: a tap goes
  *  straight to that practice further down. Each button is filled and edged in
@@ -81,68 +83,58 @@ function CategoryCard({ id, onOpen, figure, conceptId, title, desc, glow, shape 
 }
 
 
-function PatternCard({ p, colorScheme, icon: Icon, to, language, hideCycle = false }: { 
-  p: BreathPattern, 
-  colorScheme: 'indigo' | 'orange', 
-  icon: any, 
+/** A practice in a list. The whole card is one link; at its foot, a quiet
+ *  line of what it is like and «Ξεκίνα ▶» in the colour of its axis. */
+function PatternCard({ p, axis, icon: Icon, to, language, hideCycle = false }: {
+  p: BreathPattern,
+  /** Whose colour the card wears: the axis of the list it is in. */
+  axis: Axis,
+  icon: React.ComponentType<{ size?: number; className?: string; style?: React.CSSProperties }>,
   /** Where the card leads: a real link, so every practice has one. */
   to: string,
   language: 'en' | 'el',
   hideCycle?: boolean
 }) {
-  const isIndigo = colorScheme === 'indigo';
-  
+  const el = language === 'el';
+  const ink = axisInk(axis);
+  const ids = `pattern-${p.id}`;
+  const info: React.ReactNode[] = [
+    p.fromBook && <span style={{ color: ink }}>{el ? 'Από το βιβλίο, Κεφ.\u00a02' : 'From the book, Ch.\u00a02'}</span>,
+    p.stance && (p.stance === 'standing'
+      ? (el ? 'Όρθια' : 'Standing')
+      : (el ? 'Όρθια ή καθιστή' : 'Standing or seated')),
+    // A no-break space: "12″ κύκλος" never splits over two lines.
+    !hideCycle && `${Math.round(p.totalCycleDurationMs / 1000)}″\u00a0${el ? 'κύκλος' : 'cycle'}`,
+    p.hasBinaural && 'Binaural',
+  ];
+
   return (
     <Link
       to={to}
       id={`pattern-${p.id}`}
       className={cn(
-        "w-full group relative border p-6 text-left transition-all duration-300 overflow-hidden flex flex-col active:scale-[0.98] hover:-translate-y-0.5 scroll-mt-4",
-        "glass-card hover:border-white/10",
-        p.id ? `shape-cloud-${(p.id.length % 5) + 1}` : "shape-cloud-1"
+        "practice-card w-full group border p-6 text-left overflow-hidden flex flex-col scroll-mt-4",
+        "glass-card",
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/[0.02] to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%]"></div>
-      
-      <div className="absolute -top-4 -right-4 p-6 opacity-5 group-hover:opacity-10 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 pointer-events-none">
-        <Icon size={96} className={isIndigo ? "text-indigo-300" : "text-teal-300"} />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/[0.02] to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%]"></div>
+
+      <div aria-hidden="true" className="absolute -top-4 -right-4 p-6 opacity-[0.04] group-hover:opacity-[0.08] motion-safe:group-hover:rotate-12 transition-all duration-500 pointer-events-none">
+        <Icon size={96} style={{ color: ink }} />
       </div>
 
       <div className="relative z-10 flex flex-col h-full mt-1">
-        <h2 className="text-[22px] md:text-2xl font-light text-ink/90 drop-shadow-sm leading-tight mb-1">
-          {language === 'en' ? p.title.en : p.title.el}
+        <h2 className="text-[22px] font-light text-ink/90 drop-shadow-sm leading-tight mb-1">
+          {el ? p.title.el : p.title.en}
         </h2>
-        <div className={cn("text-[13px] font-medium mb-3 drop-shadow-sm", isIndigo ? "text-indigo-300" : "text-teal-300")}>
-          {language === 'en' ? p.subtitle.en : p.subtitle.el}
+        <div className="text-[13px] font-medium mb-3 drop-shadow-sm" style={{ color: ink }}>
+          {el ? p.subtitle.el : p.subtitle.en}
         </div>
         <p className="text-[14px] text-ink/70 leading-relaxed max-w-[85%] font-sans">
-          {language === 'en' ? p.desc.en : p.desc.el}
+          {el ? p.desc.el : p.desc.en}
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {p.hasBinaural && (
-            <span className="px-3 py-1.5 border rounded-full text-[12px] font-medium bg-white/5 border-white/10 text-ink/70">
-              Binaural
-            </span>
-          )}
-          {!hideCycle && (
-          <span className="px-3 py-1.5 border rounded-full text-[12px] font-medium bg-white/5 border-white/10 text-ink/70">
-            {Math.round(p.totalCycleDurationMs / 1000)}s {language === 'el' ? 'Κύκλος' : 'Cycle'}
-          </span>
-          )}
-          {p.fromBook && (
-            <span className="px-3 py-1.5 border rounded-full text-[12px] font-medium bg-teal-500/10 border-teal-500/30 text-teal-200/90">
-              {language === 'el' ? 'Από το βιβλίο · Κεφ. 2' : 'From the book · Ch. 2'}
-            </span>
-          )}
-          {p.stance && (
-            <span className="px-3 py-1.5 border rounded-full text-[12px] font-medium bg-white/5 border-white/10 text-ink/70">
-              {p.stance === 'standing'
-                ? (language === 'el' ? 'Όρθια' : 'Standing')
-                : (language === 'el' ? 'Όρθια ή καθιστή' : 'Standing or seated')}
-            </span>
-          )}
-        </div>
+        <CardFoot infoId={`${ids}-info`} className="mt-auto pt-5" axis={axis} language={language} items={info} />
       </div>
     </Link>
   );
@@ -310,7 +302,7 @@ const axisInfo = {
                   <PatternCard
                     key={p.id}
                     p={p}
-                    colorScheme={activeAxis === 'body' ? 'orange' : 'indigo'}
+                    axis={activeAxis}
                     icon={Compass}
                     to={`/practice/breath/${p.id}`}
                     language={language}
@@ -326,33 +318,8 @@ const axisInfo = {
                 {language === 'el' ? 'Μικροδόσεις' : 'Small doses'}
               </h2>
               <div className="grid grid-cols-1 desk:grid-cols-3 gap-4">
-                {axisMicrodoses.map((ex, idx) => (
-                  <Link
-                    to={ex.link}
-                    key={ex.id}
-                    className={cn(
-                      "group relative flex gap-4 glass-card hover:border-white/10 p-4 transition-all duration-300 active:scale-[0.98] border overflow-hidden items-start",
-                      "border-white/5",
-                      `shape-cloud-${(idx % 5) + 1}`
-                    )}
-                  >
-                    <div className="flex-1 min-w-0 pr-1 space-y-1">
-                      <div className="flex justify-between items-center gap-2">
-                        <span className={cn("text-[13px] font-medium", info.color)}>
-                          {language === 'en' ? ex.type.charAt(0).toUpperCase() + ex.type.slice(1) : ex.type === 'body' ? 'Σώμα' : ex.type === 'breath' ? 'Αναπνοή' : ex.type === 'focus' ? 'Προσοχή' : 'Χώρος'}
-                        </span>
-                        <span className="text-[13px] text-ink/65 font-semibold shrink-0">
-                          {language === 'en' ? ex.dur.en : ex.dur.el}
-                        </span>
-                      </div>
-                      <h2 className="text-base font-light text-ink/95 leading-tight group-hover:text-ink transition-colors truncate">
-                        {language === 'en' ? ex.title.en : ex.title.el}
-                      </h2>
-                      <p className="text-[12px] text-ink/70 leading-normal font-sans group-hover:text-ink/60 transition-colors line-clamp-2">
-                        {language === 'en' ? ex.desc.en : ex.desc.el}
-                      </p>
-                    </div>
-                  </Link>
+                {axisMicrodoses.map(ex => (
+                  <MicrodoseCard key={ex.id} ex={ex} language={language} />
                 ))}
               </div>
             </div>
@@ -404,7 +371,7 @@ const axisInfo = {
                 <PatternCard
                   key={p.id}
                   p={p}
-                  colorScheme="indigo"
+                  axis="space"
                   icon={Volume2}
                   to={`/practice/breath/${p.id}`}
                   language={language}
@@ -480,7 +447,7 @@ const axisInfo = {
                 <PatternCard
                   key={p.id}
                   p={p}
-                  colorScheme="orange"
+                  axis="breath"
                   icon={Wind}
                   to={`/practice/breath/${p.id}`}
                   language={language}
@@ -617,7 +584,7 @@ const axisInfo = {
                       <PatternCard
                         key={p.id}
                         p={p}
-                        colorScheme="indigo"
+                        axis="body"
                         icon={Activity}
                         to={`/practice/breath/${p.id}`}
                         language={language}
@@ -625,7 +592,7 @@ const axisInfo = {
                     ))}
                     <PatternCard
                       p={swayingCard}
-                      colorScheme="indigo"
+                      axis="body"
                       icon={Activity}
                       to="/practice/swaying"
                       language={language}
@@ -655,7 +622,7 @@ const axisInfo = {
                       <PatternCard
                         key={p.id}
                         p={p}
-                        colorScheme="indigo"
+                        axis="body"
                         icon={Compass}
                         to={`/practice/breath/${p.id}`}
                         language={language}

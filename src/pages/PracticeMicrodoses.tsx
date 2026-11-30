@@ -1,11 +1,12 @@
 import { PageHeader } from '../components/PageHeader';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Zap, Focus, Anchor, Box, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useLanguage } from '../hooks/useLanguage';
 import { MICRODOSES_EXERCISES } from '../data/microdoses';
 import { useProgress } from '../contexts/ProgressContext';
+import { MicrodoseCard } from '../components/PracticeCard';
 
 export default function PracticeMicrodoses() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -316,73 +317,16 @@ export default function PracticeMicrodoses() {
 
       {/* Grid */}
       <div className="grid grid-cols-1 desk:grid-cols-3 gap-4" id="microdoses-grid">
-        {filteredExercises.map((ex, idx) => {
-          const color = getTypeColor(ex.type);
-          const isSuggested = ex.id === suggestedExercise.id;
-
-          return (
-            <Link
-              to={ex.link}
-              key={ex.id}
-              id={`microdose-card-${ex.id}`}
-              className={cn(
-                "group relative flex gap-4 glass-card hover:border-white/10 p-4 transition-all duration-300 active:scale-[0.98] border overflow-hidden items-start",
-                isSuggested 
-                  ? "ring-1 ring-teal-500/30 border-teal-500/40 shadow-[0_0_15px_rgba(95,143,214,0.15)] bg-teal-500/[0.01]" 
-                  : "border-white/5",
-                `shape-cloud-${(idx % 5) + 1}`
-              )}
-            >
-              {/* Colored Side Accent Line for super quick visual sorting */}
-              <div 
-                className={cn(
-                  "absolute left-0 top-0 bottom-0 w-1 transition-all duration-300", 
-                  `bg-${color}-500/30 group-hover:bg-${color}-500`
-                )} 
-              />
-
-              <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-[0.12] transition-opacity duration-700 pointer-events-none"
-                style={{ background: `radial-gradient(circle at 80% 20%, var(--tw-color-${color}-500), transparent 70%)` }}
-              />
-              
-              {/* Snug Icon Left Block */}
-              <div className={cn(
-                "w-11 h-11 rounded-lg shrink-0 flex items-center justify-center border transition-all duration-500 group-hover:scale-105",
-                `bg-${color}-400/10 text-${color}-300 border-${color}-400/15`
-              )}>
-                {React.cloneElement(ex.icon as React.ReactElement<any>, { size: 20, strokeWidth: 1.5 })}
-              </div>
-              
-              {/* Snug Text Right Block */}
-              <div className="flex-1 min-w-0 pr-1 space-y-1">
-                <div className="flex justify-between items-center gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className={cn("text-[13px] font-medium", `text-${color}-300`)}>
-                      {language === 'en' ? ex.type.charAt(0).toUpperCase() + ex.type.slice(1) : ex.type === 'body' ? 'Σώμα' : ex.type === 'breath' ? 'Αναπνοή' : ex.type === 'focus' ? 'Προσοχή' : 'Χώρος'}
-                    </span>
-                    {isSuggested && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[12px] font-medium bg-teal-400/10 text-teal-300 border border-teal-400/20 gap-1">
-                        <Sparkles size={12} aria-hidden="true" /> {language === 'el' ? 'Πρόταση' : 'Suggested'}
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-[13px] text-ink/65 font-semibold shrink-0">
-                    {language === 'en' ? ex.dur.en : ex.dur.el}
-                  </span>
-                </div>
-                
-                <h2 className="text-base font-light text-ink/95 leading-tight group-hover:text-ink transition-colors truncate flex items-center gap-1.5">
-                  <span className="truncate">{language === 'en' ? ex.title.en : ex.title.el}</span>
-                </h2>
-                
-                <p className="text-[12px] text-ink/70 leading-normal font-sans group-hover:text-ink/60 transition-colors line-clamp-2">
-                  {language === 'en' ? ex.desc.en : ex.desc.el}
-                </p>
-              </div>
-            </Link>
-          );
-        })}
+        {filteredExercises.map(ex => (
+          <MicrodoseCard
+            key={ex.id}
+            id={`microdose-card-${ex.id}`}
+            ex={ex}
+            icon={ex.icon}
+            suggested={ex.id === suggestedExercise.id}
+            language={language}
+          />
+        ))}
 
         {filteredExercises.length === 0 && (
           <div className="col-span-full text-center py-12 border border-dashed border-white/5 rounded-2xl bg-white/[0.01]">
