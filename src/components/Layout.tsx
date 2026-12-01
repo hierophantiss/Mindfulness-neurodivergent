@@ -48,11 +48,13 @@ export default function Layout() {
 
 
 
-  useEffect(() => {
-    if (mainRef.current) {
-      mainRef.current.scrollTo(0, 0);
-    }
-  }, [location.pathname]);
+  // A new page opens at its top. At once, not with the smooth scroll the
+  // page has for its own links: a smooth scroll cut short by the page change
+  // could carry on into the new page and leave it half way down its text.
+  const toTop = React.useCallback(() => {
+    mainRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+  useEffect(() => { toTop(); }, [location.pathname, toTop]);
 
   // Back on the home page is a calm moment to load a new version, if one waits.
   useEffect(() => {
@@ -95,7 +97,7 @@ export default function Layout() {
             <StorageNote />
             <RestoredNote />
             {/* initial={false}: the first page of a visit is there at once; the fade is only between pages. */}
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait" initial={false} onExitComplete={toTop}>
               <motion.div
                 key={location.pathname}
                 initial={{ opacity: 0, y: 8 }}

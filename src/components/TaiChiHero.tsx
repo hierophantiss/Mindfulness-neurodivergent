@@ -4,7 +4,6 @@
  */
 
 import { memo, useEffect, useMemo, useRef } from "react";
-import { motion } from "motion/react";
 import {
   type Pt, type PoseMemo, type TreeLeg, type TreeLegs, taiChiPose,
   SHOULDER_Y, HEART_Y, HEM_Y, KNEE_Y, SEAT_PIVOT,
@@ -18,9 +17,10 @@ const HEAD_SCALE = 0.52;
 // The neck: the head sits this much above the shoulders, so a little neck
 // shows between them (without it the head looked sunk into the body).
 const NECK_LIFT = 6;
-// The hand from the wrist (0,0) to the fingertips (0, ~10.8): the palm widest
-// near the knuckles, the fingers narrowing to a rounded tip.
-const HAND_PATH = 'M -2.2 -0.6 L 2.2 -0.6 C 2.8 1.8 2.9 4.6 2.5 6.8 C 2.1 9 1.2 10.8 0 10.8 C -1.2 10.8 -2.1 9 -2.5 6.8 C -2.9 4.6 -2.8 1.8 -2.2 -0.6 Z';
+// The hand from the wrist (0,0) to the fingertips (0, ~10.4), with a little
+// curve for the thumb; the left hand is its mirror, so both thumbs face in.
+const HAND_PATH =
+  'M -2.2 -0.5 L 2.2 -0.5 C 2.9 1.2 3.3 3.0 3.6 4.4 C 3.8 5.2 3.1 5.6 2.6 5.0 C 2.5 7.4 1.7 10.2 0.2 10.4 C -1.3 10.5 -2.3 8.8 -2.6 6.4 C -2.9 4.0 -2.8 1.6 -2.2 -0.5 Z';
 
 
 // The body is drawn from one half and its mirror, so the two sides are always
@@ -109,8 +109,11 @@ function jointLegPath(hip: Pt, knee: Pt, ankle: Pt): string {
 // A bare foot seen from the front (the right; the left is its mirror): from
 // the ankle in the cuff, widening to the toes, which turn a little outward.
 const FOOT_X = 6.5;
-const FOOT_PATH = 'M -2.7 -1 L 2.7 -1 C 2.9 1.4 3.3 3 4.4 4.3 C 5.3 5.3 5.6 6.1 5.2 6.7 C 4.8 7.2 3.8 7.3 2.8 7.3 L -2.2 7.3 C -3.4 7.3 -4 6.8 -3.9 5.9 C -3.8 4.9 -3.1 3.4 -2.7 -1 Z';
-const TOES: [number, number, number][] = [[-2.6, 6.5, 1.3], [-0.4, 6.8, 1.05], [1.4, 6.8, 0.95], [3.0, 6.6, 0.85], [4.3, 6.2, 0.75]];
+const FOOT_PATH =
+  'M -2.7 -1 L 2.7 -1 C 2.9 1.4 3.4 3.1 4.6 4.5 C 5.5 5.6 5.4 6.8 4.4 7.2 C 3.2 7.6 1.2 7.7 -1.2 7.6 C -3.0 7.5 -4.0 6.9 -3.9 5.8 C -3.8 4.6 -3.1 3.2 -2.7 -1 Z';
+// The toes as soft creases rather than separate circles.
+const TOE_CREASES =
+  'M -1.8 5.8 L -1.9 7.4 M -0.2 6.0 L -0.2 7.5 M 1.4 5.9 L 1.5 7.4 M 3.0 5.5 L 3.3 7.0';
 
 // Seated cross-legged (the metronome, the swaying): the floor, and the point
 // at the hips the body turns about when it sways.
@@ -159,7 +162,7 @@ function Foot({ at, side, rot = 0 }: { at: Pt; side: 1 | -1; rot?: number }) {
     <g transform={`translate(${f2(at.x)}, ${f2(at.y)}) rotate(${f2(rot)}) translate(0, 2) scale(${side}, 1)`}>
       <path d={FOOT_PATH} fill="#e5bda3" />
       <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="#d9b197" />
-      {TOES.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#d9b197" />)}
+      <path d={TOE_CREASES} stroke="#c89e84" strokeWidth="0.55" strokeLinecap="round" fill="none" />
     </g>
   );
 }
@@ -330,6 +333,11 @@ export default function TaiChiHero({
   const sceneTf = bare
     ? `translate(200, 320) scale(1.8) translate(-200, -${floorY})`
     : `translate(200, 336) scale(2.3) translate(-200, -${floorY})`;
+
+  // The collar and the pocket follow the torso as it bends (drawstrings, pocket).
+  const collarTopY = SHOULDER_Y + torsoBendY + leanBackY;
+  const torsoScale = Math.max(0.12, (HEM_Y - collarTopY) / (HEM_Y - SHOULDER_Y));
+  const pocketTopY = HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35;
 
   // Drawn once and kept (see the layers below).
   const staticSky = useMemo(() => (
@@ -606,7 +614,7 @@ export default function TaiChiHero({
             <g key={side} id={side < 0 ? 'tc-left-foot' : 'tc-right-foot'} transform={`translate(${200 + side * FOOT_X}, 283) scale(${side}, 1)`}>
               <path d={FOOT_PATH} fill="#e5bda3" />
               <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="#d9b197" />
-              {TOES.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#d9b197" />)}
+              <path d={TOE_CREASES} stroke="#c89e84" strokeWidth="0.55" strokeLinecap="round" fill="none" />
             </g>
           ))}
 
@@ -629,17 +637,32 @@ export default function TaiChiHero({
           {/* TORSO / HOODIE */}
           <g id="tc-torso" fill="url(#tc-hoodie-shade)" transform={bodyShift ? `translate(${bodyShift}, 0)` : undefined}>
             {/* The shoulders slope up to the neck, the waist comes in a little; a light edge from behind */}
-            <path stroke="#a7f3d0" strokeOpacity={bare ? 0 : 0.22} strokeWidth={0.7} strokeLinejoin="round" d={hoodiePath(200, SHOULDER_Y + torsoBendY + leanBackY, HEM_Y)} />
+            <path stroke="#a7f3d0" strokeOpacity={bare ? 0 : 0.22} strokeWidth={0.7} strokeLinejoin="round" d={hoodiePath(200, collarTopY, HEM_Y)} />
+            {/* Hoodie Drawstrings hanging softly from collar */}
+            <path
+              d={`M 197.6 ${f2(collarTopY + 1.2)} Q 197.1 ${f2(collarTopY + 6.5 * torsoScale)} 197.8 ${f2(collarTopY + 11.5 * torsoScale)} M 202.4 ${f2(collarTopY + 1.2)} Q 202.9 ${f2(collarTopY + 6.5 * torsoScale)} 202.2 ${f2(collarTopY + 11.5 * torsoScale)}`}
+              fill="none"
+              stroke="#222d25"
+              strokeWidth="0.75"
+              strokeLinecap="round"
+            />
             {/* The ribbed band at the hem */}
             <path d={`M 188.4 ${HEM_Y - 2.6} L 211.6 ${HEM_Y - 2.6} L 211.5 ${HEM_Y} L 188.5 ${HEM_Y} Z`} fill="#2a372d" opacity={0.85} />
-            {/* Kangaroo Pocket */}
+            {/* Kangaroo Pocket with softened curves */}
             <path
-              d={`M 191 ${HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35} L 209 ${HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35} L 210.5 ${HEM_Y - 3} L 189.5 ${HEM_Y - 3} Z`}
+              d={`M 191.5 ${f2(pocketTopY)} Q 200 ${f2(pocketTopY + 0.8)} 208.5 ${f2(pocketTopY)} L 210.4 ${HEM_Y - 3} L 189.6 ${HEM_Y - 3} Z`}
               fill="#2e3c31"
               stroke="#1b241d"
-              strokeWidth="0.8"
+              strokeWidth="0.7"
+              strokeLinejoin="round"
             />
-            <path d={`M 191 ${HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35} L 194.5 ${HEM_Y - 8} M 209 ${HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35} L 205.5 ${HEM_Y - 8}`} stroke="#1b241d" strokeWidth="0.5" />
+            <path
+              d={`M 191.5 ${f2(pocketTopY)} Q 193.8 ${f2((pocketTopY + HEM_Y - 3) / 2)} 194.6 ${HEM_Y - 7.5} M 208.5 ${f2(pocketTopY)} Q 206.2 ${f2((pocketTopY + HEM_Y - 3) / 2)} 205.4 ${HEM_Y - 7.5}`}
+              fill="none"
+              stroke="#1b241d"
+              strokeWidth="0.5"
+              strokeLinecap="round"
+            />
           </g>
 
           {/* NECK: from under the hood down into the hoodie's collar, a little narrower at the top */}
@@ -672,13 +695,33 @@ export default function TaiChiHero({
               <circle cx="210" cy="186" r="1.8" fill="#f87171" opacity="0.35" />
             </g>
 
-            {/* HOOD (Black/Charcoal outer frame surrounding face) */}
+            {/* HOOD (Curved base draping naturally onto the collar) */}
             <g id="tc-hood" fill="#36463a" stroke="#1b241d" strokeWidth="0.5">
-              {/* Outer Hood Circle */}
-              {!bare && <path d="M 181 206 C 176 195 178 174 188 166 C 194 161 206 161 212 166 C 222 174 224 195 219 206" fill="none" stroke="#a7f3d0" strokeOpacity={0.3} strokeWidth={2.2} />}
-              <path d="M 181 206 C 176 195 178 174 188 166 C 194 161 206 161 212 166 C 222 174 224 195 219 206 Z" fill="#3c4e40" />
+              {!bare && (
+                <path
+                  d="M 180 205 C 175 193 177 172 188 164 C 194 159 206 159 212 164 C 223 172 225 193 220 205"
+                  fill="none"
+                  stroke="#a7f3d0"
+                  strokeOpacity={0.28}
+                  strokeWidth={2.0}
+                />
+              )}
+              <path
+                d="M 180 205 C 175 193 177 172 188 164 C 194 159 206 159 212 164 C 223 172 225 193 220 205 C 213 210 187 210 180 205 Z"
+                fill="#3c4e40"
+              />
               {/* Inner Hood Cutout (Face shadow contrast) */}
-              <path d="M 185 204 C 182 195 184 179 191 173 C 196 169 204 169 209 173 C 216 179 218 195 215 204 Z" fill="#222d25" />
+              <path
+                d="M 185 203 C 182 194 184 178 191 172 C 196 168 204 168 209 172 C 216 178 218 194 215 203 C 209 207 191 207 185 203 Z"
+                fill="#222d25"
+              />
+              {/* Subtle hood seam */}
+              <path
+                d="M 183 204 C 179 193 181 175 190 168 C 195 164 205 164 210 168 C 219 175 221 193 217 204"
+                fill="none"
+                stroke="#2a372d"
+                strokeWidth="0.7"
+              />
             </g>
           </g>
 
@@ -725,16 +768,16 @@ export default function TaiChiHero({
           {[[eLf, hLf], [eR, hR]].map(([e, h], k) => {
             const d = Math.max(0.1, Math.hypot(e.x - h.x, e.y - h.y));
             const c = Math.min(2.4, d * 0.4) / d;
-            return <line key={k} x1={h.x} y1={h.y} x2={h.x + (e.x - h.x) * c} y2={h.y + (e.y - h.y) * c} stroke="#2a372d" strokeWidth={SLEEVE_R.wrist * 2} />;
+            return <line key={k} x1={h.x} y1={h.y} x2={h.x + (e.x - h.x) * c} y2={h.y + (e.y - h.y) * c} stroke="#2a372d" strokeWidth={SLEEVE_R.wrist * 2} strokeLinecap="round" />;
           })}
 
-          {/* LEFT HAND (Simplified Abstract Oval) */}
-          <g transform={`translate(${hLf.x}, ${hLf.y}) rotate(${leftRot}) `}>
+          {/* LEFT HAND (mirrored, so the thumb faces in like the right one) */}
+          <g transform={`translate(${hLf.x}, ${hLf.y}) rotate(${leftRot}) scale(-1, 1)`}>
             <path d={HAND_PATH} fill="#e5bda3" />
             {palmVis > 0.01 && <path d={HAND_PATH} transform="translate(0 1.2) scale(0.72)" fill="var(--color-ink)" opacity={0.38 * palmVis} />}
           </g>
 
-          {/* RIGHT HAND (Simplified Abstract Oval) */}
+          {/* RIGHT HAND */}
           <g transform={`translate(${hR.x}, ${hR.y}) rotate(${rightHandRotation}) `}>
             <path d={HAND_PATH} fill="#e5bda3" />
             {palmVis > 0.01 && <path d={HAND_PATH} transform="translate(0 1.2) scale(0.72)" fill="var(--color-ink)" opacity={0.38 * palmVis} />}

@@ -77,3 +77,19 @@ test('with "Reduce motion" a pressed card does not move', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('n_mindfulness_reduce_motion', 'true'));
   expect(await pressedTransform(page)).toBe('none');
 });
+
+// A practice opens at its top, even from far down a long list (the smooth
+// scroll of the list, cut short by the page change, once left the new page
+// half way down its text).
+test('a practice opened from far down the list opens at its top', async ({ page }) => {
+  await page.goto('/el/practice?category=movement', { waitUntil: 'networkidle' });
+  const card = page.locator('#pattern-tai-chi-tree');
+  await card.scrollIntoViewIfNeeded();
+  const main = page.locator('#main-content');
+  expect(await main.evaluate(m => m.scrollTop)).toBeGreaterThan(500);
+  await card.click();
+  await expect(page).toHaveURL(/\/practice\/breath\/tai-chi-tree/);
+  await expect(page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first()).toBeVisible();
+  await page.waitForTimeout(1200);
+  expect(await main.evaluate(m => m.scrollTop)).toBe(0);
+});
