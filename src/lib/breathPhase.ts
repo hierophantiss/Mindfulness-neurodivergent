@@ -49,3 +49,10 @@ export function armPosAt(phases: Pick<PhaseDef, 'dur' | 'armFrom' | 'armTo'>[], 
   const pos = (2 * x3 - 3 * x2 + 1) * ph.armFrom + (x3 - 2 * x2 + x) * m0 + (-2 * x3 + 3 * x2) * ph.armTo + (x3 - x2) * m1;
   return Math.max(Math.min(ph.armFrom, ph.armTo), Math.min(Math.max(ph.armFrom, ph.armTo), pos));
 }
+
+/** The second of the phase that is running now (1, 2, 3…), as the counter shows it: never past the phase's own length. */
+export function phaseSecond(progress: number, durMs: number): number {
+  const max = Math.max(1, Math.round(durMs / 1000));
+  const p = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0;
+  return Math.max(1, Math.min(max, Math.floor((p * durMs) / 1000) + 1));
+}

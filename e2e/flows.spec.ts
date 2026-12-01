@@ -114,6 +114,36 @@ test('the breath fills the glass with the inhale and empties it with the exhale 
   expect(prev, 'the end of the exhale: nearly empty').toBeLessThan(0.1);
 });
 
+test('the second of the phase stands in the glass; a pause keeps the water, and «Συνέχισε» goes on from there', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/breath-5-5', { waitUntil: 'networkidle' });
+  const glass = page.getByTestId('breath-glass');
+  const level = async () => Number(await glass.getAttribute('data-level'));
+  const count = page.getByTestId('breath-count');
+  await expect(count).toHaveCount(0);
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  await page.clock.runFor(300);
+  await expect(count).toHaveText('1');
+  await page.clock.runFor(2_200);
+  await expect(count).toHaveText('3');
+  const before = await level();
+  expect(before).toBeGreaterThan(0.3);
+  await page.getByRole('button', { name: 'Παύση', exact: true }).click();
+  await page.clock.runFor(3_000);
+  // Paused: the water stays, no number.
+  expect(await level()).toBeCloseTo(before, 1);
+  await expect(count).toHaveCount(0);
+  await page.getByRole('button', { name: 'Συνέχισε', exact: true }).first().click();
+  await page.clock.runFor(100);
+  // Going on from the same place in the inhale, not from an empty glass.
+  expect(await level()).toBeGreaterThan(before - 0.05);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('Εισπνοή');
+  await expect(count).toHaveText('3');
+  await page.clock.runFor(2_300);
+  expect(await level(), 'the rest of the inhale fills it').toBeGreaterThan(0.9);
+});
+
 test('cyclic sighing: the slower 4-2-8 is a choice on the page, and it is remembered', async ({ page }) => {
   await page.goto('/el/practice/breath/cyclic-sigh', { waitUntil: 'networkidle' });
   const rhythms = page.getByTestId('breath-rhythms');

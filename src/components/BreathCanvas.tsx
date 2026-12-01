@@ -27,6 +27,9 @@ interface BreathCanvasProps {
   onPhaseChange: (phase: PhaseLabel, index: number) => void;
   /** armPos 0..1 (how full the breath is), progress 0..1 within the current phase. */
   onTick?: (armPos: number, progress: number) => void;
+  /** A new session starts the breath at its first phase; within one session,
+   *  a pause and «Συνέχισε» go on from where the breath stopped. */
+  session?: number;
 }
 
 /**
@@ -40,18 +43,36 @@ export default function BreathCanvas({
   cycles,
   onCycleComplete,
   onPhaseChange,
-  onTick
+  onTick,
+  session = 0,
 }: BreathCanvasProps) {
   const state = useRef({
     phaseIdx: 0,
     phaseStartTime: performance.now(),
     cycles: 0,
+    /** How far the current phase had gone when the breath was paused (ms). */
+    pausedElapsed: 0,
+    wasRunning: false,
   });
 
+  // A new session or a new rhythm: from the first phase.
   useEffect(() => {
-    state.current.phaseStartTime = performance.now();
     state.current.phaseIdx = 0;
-  }, [running, phases]);
+    state.current.pausedElapsed = 0;
+  }, [phases, session]);
+
+  // Paused: remember where in the phase the breath was. Running again: go on from there.
+  useEffect(() => {
+    const s = state.current;
+    const now = performance.now();
+    if (running) {
+      s.phaseStartTime = now - s.pausedElapsed;
+    } else if (s.wasRunning) {
+      const dur = phases[s.phaseIdx]?.dur ?? 0;
+      s.pausedElapsed = Math.max(0, Math.min(now - s.phaseStartTime, dur));
+    }
+    s.wasRunning = running;
+  }, [running, phases, session]);
 
   useEffect(() => {
     state.current.cycles = cycles;
@@ -87,7 +108,7 @@ export default function BreathCanvas({
     };
 
     animId = requestAnimationFrame(tick);
-    onPhaseChange(phaseLabels[0], 0);
+    onPhaseChange(phaseLabels[state.current.phaseIdx], state.current.phaseIdx);
 
     return () => cancelAnimationFrame(animId);
   }, [running, onCycleComplete, onPhaseChange]);

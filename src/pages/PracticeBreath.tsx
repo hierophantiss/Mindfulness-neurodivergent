@@ -24,7 +24,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { vibrate } from '../lib/sound';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
-import { continuesPrevious, phaseKind } from '../lib/breathPhase';
+import { continuesPrevious, phaseKind, phaseSecond } from '../lib/breathPhase';
 
 /** Before any breathing: the axis of gravity (Chapter 10, stage 1), then the breath. */
 const GRAVITY_FIRST = {
@@ -214,10 +214,9 @@ export default function PracticeBreath() {
   // The breath's position each frame goes to the figure only (lib/breathTick).
   const tick = useMemo(() => createTickStore(), []);
 
-  // Counter State
-  const [phaseSeconds, setPhaseSeconds] = useState(1);
-  const phaseStartRef = useRef<number>(Date.now());
-  
+  /** One session of the breath, from «Ξεκίνα» to «Τέλος»: a pause and «Συνέχισε» stay in it. */
+  const [session, setSession] = useState(0);
+
   // Activity Tracking
   const sessionStartTimeRef = useRef<number | null>(null);
   const currentCyclesRef = useRef(cycles);
@@ -374,6 +373,7 @@ export default function PracticeBreath() {
   const beginRun = (withAudio: boolean, mode: 'binaural' | 'nature') => {
     setAudioEnabled(withAudio);
     setFinished(false);
+    if (!started) setSession(n => n + 1);
     setStarted(true);
     setRunning(true);
     if (withAudio) {
@@ -521,8 +521,6 @@ export default function PracticeBreath() {
   const handlePhaseChange = useCallback((p: PhaseLabel, idx: number) => {
     setPhase(p);
     setPhaseIdx(idx);
-    setPhaseSeconds(1);
-    phaseStartRef.current = Date.now();
 
     if (updatePhase) {
       updatePhase(idx, p.label?.en || p.text || '');
@@ -541,23 +539,6 @@ export default function PracticeBreath() {
       else if (continuesPrevious(phasesRef.current, idx) && phaseKind(phasesRef.current[idx]) === 'inhale') vibrate(25);
     }
   }, []);
-
-  // Update seconds counter during phase
-  useEffect(() => {
-    if (!running) return;
-    
-    // Reset start when running turns on exactly
-    phaseStartRef.current = Date.now();
-    setPhaseSeconds(1);
-    
-    const interval = setInterval(() => {
-       const elapsedSec = Math.floor((Date.now() - phaseStartRef.current) / 1000) + 1;
-       const maxSec = Math.round(pattern.phases[phaseIdx].dur / 1000);
-       setPhaseSeconds(Math.min(elapsedSec, maxSec));
-    }, 100);
-    
-    return () => clearInterval(interval);
-  }, [running, phaseIdx, pattern]);
 
   const totalTimeSeconds = cycles * cycleSeconds;
   const phaseLabelEn = pattern.labels[phaseIdx].label.en;
@@ -891,6 +872,7 @@ export default function PracticeBreath() {
             cycles={cycles}
             onCycleComplete={setCycles}
             onPhaseChange={handlePhaseChange}
+            session={session}
             onTick={(pos, prog) => {
               if (updateArmPos) updateArmPos(pos);
               tick.set(pos, prog);
@@ -957,16 +939,17 @@ export default function PracticeBreath() {
                   ) : (
                     <BreathingHero
                       phaseIdx={running ? phaseIdx : -1}
-                      isInhale={running ? isInhale : true}
-                      isExhale={running ? isExhale : false}
-                      isHold={running ? (!isInhale && !isExhale) : false}
+                      isInhale={running || started ? isInhale : true}
+                      isExhale={running || started ? isExhale : false}
+                      isHold={running || started ? (!isInhale && !isExhale) : false}
                       durationMs={running ? (pattern.phases[phaseIdx]?.dur || 2000) : 4000}
                       className="w-full h-full"
                       isHumming={pattern.category === 'vocal'}
-                      armPos={running ? pos : 0.35}
+                      armPos={running || started ? pos : 0}
                       progress={running ? prog : 0}
                       color={phaseColor}
                       patternId={pattern.id}
+                      paused={!running && started}
                     />
                   )}</LiveTick>
                 </motion.div>
@@ -977,10 +960,13 @@ export default function PracticeBreath() {
           {/* Where you are: seconds of this phase, and the whole cycle with the current
               phase lit. Before the start, the cycle itself: what will happen. */}
           <div className="mt-3 flex flex-col items-center gap-2">
-            {running && pattern.category !== 'vocal' && (
-              <p className="text-2xl desk:text-3xl tracking-[0.2em] font-mono font-light text-center drop-shadow-md transition-colors duration-500" style={{ color: phaseColor }}>
-                {phaseSeconds} <span className="text-lg opacity-50 relative -top-0.5">/ {maxSeconds}</span>
-              </p>
+            {/* The breaths show the second inside the glass; the movements keep it here. */}
+            {running && isTaiChi && pattern.category !== 'vocal' && (
+              <LiveTick store={tick}>{({ prog }) => (
+                <p className="text-2xl desk:text-3xl tracking-[0.2em] font-mono font-light text-center drop-shadow-md transition-colors duration-500" style={{ color: phaseColor }}>
+                  {phaseSecond(prog, pattern.phases[phaseIdx]?.dur || 4000)} <span className="text-lg opacity-50 relative -top-0.5">/ {maxSeconds}</span>
+                </p>
+              )}</LiveTick>
             )}
             {(running ? pattern.category !== 'vocal' : !prep && !demo) && (
               <div className="flex items-center justify-center flex-wrap gap-x-2.5 gap-y-1 px-2" data-testid="breath-cycle">

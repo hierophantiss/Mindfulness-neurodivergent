@@ -1,8 +1,8 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, glassLevel, glassSurfaceY } from './BreathingHero';
-import { armPosAt } from '../lib/breathPhase';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY } from './BreathingHero';
+import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS } from '../data/breathPatterns';
 
 const fiveFive = BREATH_PATTERNS.find(p => p.id === 'breath-5-5')!.phases;
@@ -22,6 +22,7 @@ const glassAt = (phases: typeof fiveFive, i: number, progress: number) => {
         durationMs={phases[i].dur}
         armPos={armPosAt(phases, i, progress)}
         progress={progress}
+        color={PHASE_COLORS[kind]}
       />
     </AccessibilityProvider>,
   );
@@ -76,5 +77,49 @@ describe('the breathing guide: a glass of water', () => {
     expect(glassLevel(-1, 0.8)).toBe(0);
     expect(glassLevel(0, 1.4)).toBe(1);
     expect(glassLevel(0, Number.NaN)).toBe(0);
+  });
+
+  it('the second of the phase stands large inside the glass: counting the hold too; no ring round it', () => {
+    glassAt(fiveFive, 0, 0.05);
+    expect(screen.getByTestId('breath-count').textContent).toBe('1');
+    glassAt(fiveFive, 0, 0.5);
+    expect(screen.getByTestId('breath-count').textContent).toBe('3');
+    glassAt(fiveFive, 1, 0.99);
+    expect(screen.getByTestId('breath-count').textContent).toBe('5');
+    glassAt(box, 1, 0.6);
+    expect(screen.getByTestId('breath-count').textContent).toBe('3');
+    // Only the glass itself is a circle now: no ring of the phase round it.
+    const svg = screen.getByTestId('breath-glass').closest('svg')!;
+    expect(svg.querySelectorAll(':scope > circle').length).toBe(0);
+    expect(Array.from(svg.querySelectorAll('circle')).filter(c => !c.closest('defs')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
+  });
+
+  it('a hold keeps the water of the inhale; the amber is not the water\'s', () => {
+    glassAt(box, 1, 0.5);
+    const stops = Array.from(document.querySelectorAll('#breath-water stop')) as SVGStopElement[];
+    expect(stops.map(st => st.style.stopColor)).toEqual(stops.map(() => expect.stringMatching(/7dd3fc|125, 211, 252/i)));
+  });
+
+  it('paused, the water stays where it was, with no number; before the start no number either', () => {
+    render(
+      <AccessibilityProvider>
+        <BreathingHero phaseIdx={-1} paused isInhale isExhale={false} isHold={false} durationMs={5000} armPos={0.62} progress={0} />
+      </AccessibilityProvider>,
+    );
+    expect(screen.getByTestId('breath-glass').getAttribute('data-level')).toBe('0.620');
+    expect(screen.queryByTestId('breath-count')).toBeNull();
+    cleanup();
+    render(
+      <AccessibilityProvider>
+        <BreathingHero phaseIdx={-1} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={0} />
+      </AccessibilityProvider>,
+    );
+    expect(screen.queryByTestId('breath-count')).toBeNull();
+  });
+
+  it('the count: 1, 2, 3… and never past the phase', () => {
+    expect([0, 0.19, 0.2, 0.99, 1].map(p => phaseSecond(p, 5000))).toEqual([1, 1, 2, 5, 5]);
+    expect(phaseSecond(1, 4500)).toBe(5);
+    expect(phaseSecond(Number.NaN, 4000)).toBe(1);
   });
 });

@@ -1,5 +1,6 @@
 import React from 'react';
 import { MeditatorFigure } from './MeditatorFigure';
+import { phaseSecond } from '../lib/breathPhase';
 
 interface BreathingHeroProps {
   /** -1 before the start. */
@@ -17,6 +18,8 @@ interface BreathingHeroProps {
   patternId?: string;
   /** Colour of the current phase (inhale / hold / exhale). */
   color?: string;
+  /** Paused during a practice: the water stays where the breath was, quietly. */
+  paused?: boolean;
 }
 
 export const PHASE_COLORS = {
@@ -27,11 +30,11 @@ export const PHASE_COLORS = {
 
 const C = 160;          // centre of the 320 × 320 stage
 const R_GLASS = 144;    // the glass: always the same size
-const R_RING = 155;     // the ring that fills during each phase
+const COUNT_BASELINE = 130; // the second of the phase, large, in the upper part of the glass
 
-/** How full the glass is, 0..1: empty before the start, otherwise the breath itself. */
-export function glassLevel(phaseIdx: number, armPos: number): number {
-  if (phaseIdx === -1 || !Number.isFinite(armPos)) return 0;
+/** How full the glass is, 0..1: empty before the start, otherwise the breath itself (also while paused). */
+export function glassLevel(phaseIdx: number, armPos: number, paused = false): number {
+  if ((phaseIdx === -1 && !paused) || !Number.isFinite(armPos)) return 0;
   return Math.max(0, Math.min(1, armPos));
 }
 
@@ -42,26 +45,36 @@ export function glassSurfaceY(level: number): number {
 
 /**
  * The breathing guide: a glass of water. The circle keeps its size; the inhale
- * fills it from the bottom up (past the lap and the belly first, then the chest),
- * the exhale empties it again, and a hold keeps it full or empty. A thin ring
- * round it fills during every phase, so a hold is visible too. The figure sits
- * still, in front of the water.
+ * fills it from the bottom up (the figure sits on its floor, so the water passes
+ * the lap and the belly first, then the chest, then the head), the exhale empties
+ * it again, and a hold keeps it full or empty. The second of the phase stands
+ * large and faint in the upper part of the glass, behind the water and the figure.
+ * Paused, the water stays where it was.
  */
 export function BreathingHero({
   phaseIdx,
   isInhale,
   isExhale,
+  isHold,
   durationMs,
   className,
   armPos = 0,
   progress = 0,
+  isHumming,
   color: colorProp,
+  paused = false,
 }: BreathingHeroProps) {
-  const idle = phaseIdx === -1;
-  const level = glassLevel(phaseIdx, armPos);
+  const idle = phaseIdx === -1 && !paused;
+  const quiet = idle || paused;
+  const level = glassLevel(phaseIdx, armPos, paused);
   const color = colorProp || (isInhale ? PHASE_COLORS.inhale : isExhale ? PHASE_COLORS.exhale : PHASE_COLORS.hold);
-  const breathPhase = idle ? 'idle' : isInhale ? 'inhale' : isExhale ? 'exhale' : level > 0.5 ? 'hold' : 'rest';
+  // A hold keeps the water of the breath that filled it; the amber is the word's (and the number's) alone.
+  const water = isHold && !isInhale && !isExhale ? PHASE_COLORS.inhale : color;
+  const breathPhase = quiet ? 'idle' : isInhale ? 'inhale' : isExhale ? 'exhale' : level > 0.5 ? 'hold' : 'rest';
   const surface = glassSurfaceY(level);
+  // The second of the phase, in the ink (it reads the same over the empty and the full glass,
+  // and no amber muddies the water in a hold); not while humming, where the old counter was not shown either.
+  const second = !quiet && !isHumming ? phaseSecond(progress, durationMs) : null;
   // The colour changes softly from one phase to the next; the level itself follows the clock.
   const tint: React.CSSProperties = { transition: 'fill 700ms ease, stroke 700ms ease, stop-color 700ms ease' };
 
@@ -76,8 +89,8 @@ export function BreathingHero({
           </radialGradient>
           {/* The water: a little lighter just under the surface, deeper below. */}
           <linearGradient id="breath-water" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" style={{ ...tint, stopColor: color }} stopOpacity="0.24" />
-            <stop offset="100%" style={{ ...tint, stopColor: color }} stopOpacity="0.11" />
+            <stop offset="0%" style={{ ...tint, stopColor: water }} stopOpacity="0.24" />
+            <stop offset="100%" style={{ ...tint, stopColor: water }} stopOpacity="0.11" />
           </linearGradient>
           {/* The empty part of the glass: above the surface */}
           <clipPath id="breath-air">
@@ -93,44 +106,38 @@ export function BreathingHero({
         </defs>
 
         {/* The glass, and the breath in it */}
-        <g opacity={idle ? 0.7 : 1} data-testid="breath-glass" data-level={level.toFixed(3)}>
+        <g opacity={quiet ? 0.7 : 1} data-testid="breath-glass" data-level={level.toFixed(3)}>
           <circle cx={C} cy={C} r={R_GLASS} fill="url(#breath-disc)" clipPath="url(#breath-air)" />
           {level > 0.001 && (
             <g clipPath="url(#breath-glass)">
               <rect x={C - R_GLASS} y={surface} width={2 * R_GLASS} height={C + R_GLASS - surface} fill="url(#breath-water)" />
               {/* The surface: a still, level line, a little brighter than the water */}
-              <line x1={C - R_GLASS} x2={C + R_GLASS} y1={surface} y2={surface} style={{ ...tint, stroke: color }} strokeOpacity="0.85" strokeWidth="1.5" />
+              <line x1={C - R_GLASS} x2={C + R_GLASS} y1={surface} y2={surface} style={{ ...tint, stroke: water }} strokeOpacity="0.85" strokeWidth="1.5" />
             </g>
+          )}
+          {second !== null && (
+            <text
+              data-testid="breath-count"
+              x={C}
+              y={COUNT_BASELINE}
+              textAnchor="middle"
+              fontSize="140"
+              style={{ fill: 'var(--color-ink)', fontFamily: 'var(--font-sans)', fontWeight: 400, fontVariantNumeric: 'tabular-nums' }}
+              fillOpacity="0.2"
+            >
+              {second}
+            </text>
           )}
           <circle cx={C} cy={C} r={R_GLASS} fill="none" stroke="#7ca7d6" strokeWidth="2.5" opacity="0.6" filter="url(#breath-glow)" />
         </g>
-
-        {/* Where you are in this phase */}
-        {!idle && (
-          <>
-            <circle cx={C} cy={C} r={R_RING} fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="2" />
-            <circle
-              cx={C} cy={C} r={R_RING}
-              fill="none"
-              stroke={color}
-              strokeOpacity="0.85"
-              strokeWidth="3"
-              strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray="1 1"
-              strokeDashoffset={1 - Math.max(0.001, Math.min(1, progress))}
-              transform={`rotate(-90 ${C} ${C})`}
-            />
-          </>
-        )}
       </svg>
 
-      {/* The figure, in the proportions of the home page, still, in front of the water */}
-      <div className="absolute" style={{ left: '21%', top: '9%', width: '58%' }}>
+      {/* The figure, still, sitting on the floor of the glass, in front of the water */}
+      <div className="absolute" style={{ left: '17%', top: '14.2%', width: '66%' }}>
         <MeditatorFigure
           showAxisSymbols="breath-focus"
           animationMode="breathing-exercise"
-          dimmed={idle}
+          dimmed={quiet}
           withEarth={false}
           breathPhase={breathPhase}
           durationMs={durationMs}
