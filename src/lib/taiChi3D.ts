@@ -275,12 +275,29 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     new THREE.Vector2(0.104, 0.654),
     new THREE.Vector2(0.005, 0.660)
   ]);
+  const torsoPts = torsoProfile.getPoints(24);
+  const TORSO_Z = 0.67; // the torso's depth, against its width
   const torsoMesh = new THREE.Mesh(
-    new THREE.LatheGeometry(torsoProfile.getPoints(24), 22),
+    new THREE.LatheGeometry(torsoPts, 22),
     hoodieMat
   );
+  // The torso's radius at a height above the hem (its own profile), for the
+  // details that lie on it: the pocket and the drawstrings.
+  function torsoR(y: number) {
+    for (let i = 1; i < torsoPts.length; i++) {
+      const a = torsoPts[i - 1], b = torsoPts[i];
+      if (y <= b.y) return a.x + (b.x - a.x) * THREE.MathUtils.clamp((y - a.y) / Math.max(1e-6, b.y - a.y), 0, 1);
+    }
+    return torsoPts[torsoPts.length - 1].x;
+  }
+  /** A point `lift` out from the torso's surface, at a height above the hem and `x` across. */
+  function onTorso(x: number, y: number, lift: number, out: THREE.Vector3) {
+    const r = torsoR(y);
+    const th = Math.asin(THREE.MathUtils.clamp(x / r, -1, 1));
+    return out.set((r + lift) * Math.sin(th), torsoBaseY + y, (r + lift) * Math.cos(th) * TORSO_Z);
+  }
   torsoMesh.position.set(0, torsoBaseY, 0);
-  torsoMesh.scale.set(1.0, 1.0, 0.67);
+  torsoMesh.scale.set(1.0, 1.0, TORSO_Z);
   upperGroup.add(torsoMesh);
 
   // Soft ribbed hoodie hem band hugging the lower torso
@@ -292,14 +309,75 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   hemBand.scale.set(1.0, 1.0, 0.675);
   upperGroup.add(hemBand);
 
-  // Subtle contoured kangaroo pocket
-  const pocket = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.182, 0.186, 0.145, 16, 1, false, -Math.PI * 0.26, Math.PI * 0.52),
-    hoodiePocketMat
-  );
-  pocket.position.set(0, torsoBaseY + 0.122, 0.008);
-  pocket.scale.set(1.0, 1.0, 0.685);
+  // Subtle contoured kangaroo pocket, as in the 2D figure: a little wider at
+  // the bottom, its top edge gently curved, softly padded, its edges sewn
+  // down into the hoodie; two soft curves for the hand openings.
+  const POCKET_BOT = 0.05, POCKET_TOP = 0.1945, POCKET_SAG = 0.006;
+  const POCKET_W_TOP = 0.12, POCKET_W_BOT = 0.138;
+  /** u: -1…1 across, v: 0 (bottom) … 1 (top). */
+  function pocketPt(u: number, v: number, extraLift: number, out: THREE.Vector3) {
+    const top = POCKET_TOP - POCKET_SAG * (1 - u * u);
+    const y = POCKET_BOT + (top - POCKET_BOT) * v;
+    const x = u * (POCKET_W_BOT + (POCKET_W_TOP - POCKET_W_BOT) * v);
+    const pad = smc((1 - Math.abs(u)) / 0.22) * smc((1 - v) / 0.3) * smc(v / 0.18);
+    return onTorso(x, y, 0.0035 + 0.0055 * pad + extraLift, out);
+  }
+  const pocketGeo = (() => {
+    const NU = 16, NV = 7;
+    const pos: number[] = [];
+    const idx: number[] = [];
+    const p = new THREE.Vector3();
+    for (let j = 0; j <= NV; j++) {
+      for (let i = 0; i <= NU; i++) {
+        pocketPt((i / NU) * 2 - 1, j / NV, 0, p);
+        pos.push(p.x, p.y, p.z);
+      }
+    }
+    for (let j = 0; j < NV; j++) {
+      for (let i = 0; i < NU; i++) {
+        const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1;
+        idx.push(a, b, c, b, d, c);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  })();
+  const pocket = new THREE.Mesh(pocketGeo, hoodiePocketMat);
   upperGroup.add(pocket);
+  // The hand openings: from each top corner, curving down and in.
+  for (const s of [-1, 1]) {
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8, o = 1 - t;
+      const u = s * (o * o * 0.96 + 2 * o * t * 0.74 + t * t * 0.64);
+      const v = o * o * 0.97 + 2 * o * t * 0.5 + t * t * 0.4;
+      pts.push(pocketPt(u, v, 0.0012, new THREE.Vector3()));
+    }
+    upperGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.0024, 5), hoodInnerMat));
+  }
+
+  // The hood's drawstrings: two thin cords from the collar, a little apart,
+  // hanging gently curved down the chest (above the infinity); they bend and
+  // bow with the torso.
+  {
+    const CORD_R = 0.0036;
+    const tipGeo = new THREE.SphereGeometry(CORD_R * 1.45, 8, 6);
+    for (const s of [-1, 1]) {
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 8; i++) {
+        const t = i / 8, o = 1 - t;
+        const x = s * (o * o * 0.038 + 2 * o * t * 0.049 + t * t * 0.04);
+        pts.push(onTorso(x, 0.646 - 0.166 * t, CORD_R * 1.4, new THREE.Vector3()));
+      }
+      upperGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 18, CORD_R, 6), hoodInnerMat));
+      const tip = new THREE.Mesh(tipGeo, hoodInnerMat);
+      tip.position.copy(pts[pts.length - 1]);
+      upperGroup.add(tip);
+    }
+  }
 
   // Rainbow Infinity Symbol on Heart (from TaiChiHero.tsx)
   const infinityGroup = new THREE.Group();
@@ -407,6 +485,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   hoodRimOuter.rotation.x = 0.10;
   hoodRimOuter.scale.set(0.95, 1.12, 1.05);
   headGroup.add(hoodRimOuter);
+
+  // A subtle seam along the rolled edge, following the hood's curve around
+  // the face, open under the chin.
+  {
+    const R = 0.114, r = 0.024 + 0.0014, phi = 1.15, arc = Math.PI * 1.5;
+    const hoodSeam = new THREE.Mesh(new THREE.TorusGeometry(R + r * Math.cos(phi), 0.0024, 4, 40, arc), hoodInnerMat);
+    hoodSeam.position.z = r * Math.sin(phi);
+    hoodSeam.rotation.z = -Math.PI / 2 + (Math.PI * 2 - arc) / 2;
+    hoodRimOuter.add(hoodSeam);
+  }
 
   // Dark inner hood shadow band above the forehead & along the inner rim
   const hoodRimInner = new THREE.Mesh(
@@ -640,9 +728,23 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     else armRadii[i] = 0.068 * (1 - t) + 0.045 * t;
   }
 
+  // The wrist's ribbed cuff, its edges rounded (along +y, towards the hand).
+  const cuffProfile = (() => {
+    const pts = [new THREE.Vector2(0.022, 0.0185)];
+    for (let i = 0; i <= 5; i++) {
+      const a = (Math.PI / 2) * (1 - i / 5);
+      pts.push(new THREE.Vector2(0.040 + 0.0095 * Math.cos(a), 0.009 + 0.0095 * Math.sin(a)));
+    }
+    for (let i = 0; i <= 4; i++) {
+      const a = -(Math.PI / 2) * (i / 4);
+      pts.push(new THREE.Vector2(0.0395 + 0.0090 * Math.cos(a), -0.0095 + 0.0090 * Math.sin(a)));
+    }
+    return pts.reverse(); // from the elbow's side, so the faces look out
+  })();
+
   function createArmObjects(side: number) {
     const armLimb = createSweptLimbMesh(ARM_RINGS, 12, armRadii, hoodieMat);
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.045, 0.036, 14), pantsMat);
+    const cuff = new THREE.Mesh(new THREE.LatheGeometry(cuffProfile, 16), pantsMat);
 
     const handGroup = new THREE.Group();
     const wristBridge = new THREE.Mesh(
@@ -668,10 +770,11 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     fingersTip.position.set(0, 0.106, 0);
     handGroup.add(fingersTip);
 
-    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.009, 0.030, 4, 8), skinMat);
+    // A small, rounded thumb on the inner side (mirrored on the left hand).
+    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0105, 0.020, 4, 10), skinMat);
     thumb.scale.set(0.95, 1.0, 0.80);
-    thumb.position.set(-side * 0.026, 0.046, 0.007);
-    thumb.rotation.z = side * 0.46;
+    thumb.position.set(-side * 0.0235, 0.043, 0.006);
+    thumb.rotation.z = side * 0.42;
     handGroup.add(thumb);
 
     figureGroup.add(cuff, handGroup);
