@@ -300,13 +300,22 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   torsoMesh.scale.set(1.0, 1.0, TORSO_Z);
   upperGroup.add(torsoMesh);
 
-  // Soft ribbed hoodie hem band hugging the lower torso
-  const hemBand = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.183, 0.177, 0.044, 20),
-    pantsMat
+  // Soft ribbed hoodie hem band hugging the lower torso. It follows the
+  // torso's own profile a few millimetres out, with the same number of sides,
+  // so the two surfaces never cross (a plain cylinder here let the torso's
+  // facets show through its top edge as a flickering sawtooth).
+  const HEM_LIFT = 0.0035, HEM_TOP = 0.046;
+  const hemProfile = [new THREE.Vector2(0.172, 0.002)];
+  for (const p of torsoPts) {
+    if (p.y > 0.008 && p.y < HEM_TOP) hemProfile.push(new THREE.Vector2(p.x + HEM_LIFT, p.y));
+  }
+  hemProfile.push(
+    new THREE.Vector2(torsoR(HEM_TOP) + HEM_LIFT, HEM_TOP),
+    new THREE.Vector2(torsoR(HEM_TOP + 0.0025) + 0.0008, HEM_TOP + 0.0025),
   );
-  hemBand.position.set(0, torsoBaseY + 0.024, 0);
-  hemBand.scale.set(1.0, 1.0, 0.675);
+  const hemBand = new THREE.Mesh(new THREE.LatheGeometry(hemProfile, 22), pantsMat);
+  hemBand.position.set(0, torsoBaseY, 0);
+  hemBand.scale.set(1.0, 1.0, TORSO_Z);
   upperGroup.add(hemBand);
 
   // Subtle contoured kangaroo pocket, as in the 2D figure: a little wider at
