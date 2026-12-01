@@ -333,19 +333,25 @@ export default function Dashboard() {
               {/* The spine between the two pages. */}
               <span aria-hidden="true" className="home-book-spine absolute left-1/2 top-0 bottom-2 w-0.5 -ml-px" />
             </Link>
-            {/* Below the book: the last practice to take up again (this device only), and what you have read. */}
+            {/* Below the book: the last practice to take up again (this device only), and what you have read.
+                The practice's name is never cut to a few letters: it flows on (two lines at most), and when
+                the two do not fit side by side, «What you have read» moves to its own line, on the right. */}
             {(lastPractice || hasRead) && (
-              <div className="mt-3 flex items-center justify-between gap-3 text-[13.5px] desk:mt-4 desk:text-[14.5px]">
-                {lastPractice ? (
-                  <Link to={lastPractice.path} className="flex items-center gap-1.5 min-w-0 min-h-[44px] text-ink/80 hover:text-ink transition-colors">
-                    <span className="shrink-0 text-ink/65">{el ? 'Συνέχισε:' : 'Continue:'}</span>
-                    <span className="truncate">{lastPractice.title}</span>
-                    <span className="shrink-0 text-ink/65 max-[359px]:hidden">· {lastPractice.when}</span>
-                    <ArrowRight size={14} aria-hidden="true" className="shrink-0 opacity-70" />
+              <div data-testid="home-under-book" className="mt-3 flex flex-wrap items-center justify-between gap-x-4 text-[13.5px] desk:mt-4 desk:text-[14.5px]">
+                {lastPractice && (
+                  <Link to={lastPractice.path} className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
+                    <span className="min-w-0 leading-snug line-clamp-2">
+                      <span className="text-ink/65">{el ? 'Συνέχισε:' : 'Continue:'}</span>{' '}
+                      <span data-testid="home-last-practice-title">{lastPractice.title}</span>
+                      <span className="whitespace-nowrap text-ink/65">
+                        <span className="max-[359px]:hidden"> · {lastPractice.when}</span>
+                        <ArrowRight size={14} aria-hidden="true" className="inline-block align-[-2px] ml-1.5 opacity-70" />
+                      </span>
+                    </span>
                   </Link>
-                ) : <span />}
+                )}
                 {hasRead && (
-                  <button type="button" onClick={() => setSheetVisible(true)} className="shrink-0 min-h-[44px] text-ink/70 hover:text-ink transition-colors underline decoration-white/20 underline-offset-4">
+                  <button type="button" onClick={() => setSheetVisible(true)} className="ml-auto shrink-0 min-h-[44px] text-ink/70 hover:text-ink transition-colors underline decoration-white/20 underline-offset-4">
                     {el ? 'Τι έχεις διαβάσει' : 'What you have read'}
                   </button>
                 )}
