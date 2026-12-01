@@ -94,6 +94,16 @@ describe('the breathing guide: a glass of water', () => {
     expect(Array.from(svg.querySelectorAll('circle')).filter(c => !c.closest('defs')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
   });
 
+  it('the humming practices count too: without the ring the number is their cue of time', () => {
+    render(
+      <AccessibilityProvider>
+        <BreathingHero phaseIdx={1} isInhale={false} isExhale isHold={false} durationMs={8000}
+          armPos={0.5} progress={0.5} isHumming color={PHASE_COLORS.exhale} />
+      </AccessibilityProvider>,
+    );
+    expect(screen.getByTestId('breath-count').textContent).toBe('5');
+  });
+
   it('a hold keeps the water of the inhale; the amber is not the water\'s', () => {
     glassAt(box, 1, 0.5);
     const stops = Array.from(document.querySelectorAll('#breath-water stop')) as SVGStopElement[];

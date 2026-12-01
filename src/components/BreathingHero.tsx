@@ -73,8 +73,9 @@ export function BreathingHero({
   const breathPhase = quiet ? 'idle' : isInhale ? 'inhale' : isExhale ? 'exhale' : level > 0.5 ? 'hold' : 'rest';
   const surface = glassSurfaceY(level);
   // The second of the phase, in the ink (it reads the same over the empty and the full glass,
-  // and no amber muddies the water in a hold); not while humming, where the old counter was not shown either.
-  const second = !quiet && !isHumming ? phaseSecond(progress, durationMs) : null;
+  // and no amber muddies the water in a hold). The humming practices count too: without
+  // the ring, the number is their one cue of time.
+  const second = !quiet ? phaseSecond(progress, durationMs) : null;
   // The colour changes softly from one phase to the next; the level itself follows the clock.
   const tint: React.CSSProperties = { transition: 'fill 700ms ease, stroke 700ms ease, stop-color 700ms ease' };
 
