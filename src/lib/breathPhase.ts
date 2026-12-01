@@ -20,3 +20,32 @@ export function continuesPrevious(phases: Pick<PhaseDef, 'armFrom' | 'armTo'>[],
   const kind = phaseKind(phases[i]);
   return kind !== 'hold' && kind === phaseKind(phases[i - 1]) && phases[i].armFrom === phases[i - 1].armTo;
 }
+
+/** Slow at both ends, as a breath turns. */
+export function easeInOutSine(x: number): number {
+  return -(Math.cos(Math.PI * x) - 1) / 2;
+}
+
+/**
+ * How full the breath is (0..1) when phase `i` has gone `progress` (0..1) of its
+ * time: the breathing clock (components/BreathCanvas) and everything it drives.
+ * Each phase starts and ends softly. Where a phase goes on from the one before
+ * (the second inhale of a cyclic sigh), the breath does not stop at the join:
+ * it passes it at the same speed, the two phases' rise over their time together,
+ * so the two inhales read as one rise.
+ */
+export function armPosAt(phases: Pick<PhaseDef, 'dur' | 'armFrom' | 'armTo'>[], i: number, progress: number): number {
+  const ph = phases[i];
+  const x = Math.max(0, Math.min(1, progress));
+  const span = ph.armTo - ph.armFrom;
+  const joinsBefore = continuesPrevious(phases, i);
+  const joinsAfter = continuesPrevious(phases, i + 1);
+  if (!joinsBefore && !joinsAfter) return ph.armFrom + span * easeInOutSine(x);
+  const joinSpeed = (a: typeof ph, b: typeof ph) => (b.armTo - a.armFrom) / (a.dur + b.dur);
+  // Hermite: from armFrom to armTo, with the speed at each end (0 where the breath turns).
+  const m0 = joinsBefore ? joinSpeed(phases[i - 1], ph) * ph.dur : 0;
+  const m1 = joinsAfter ? joinSpeed(ph, phases[i + 1]) * ph.dur : 0;
+  const x2 = x * x, x3 = x2 * x;
+  const pos = (2 * x3 - 3 * x2 + 1) * ph.armFrom + (x3 - 2 * x2 + x) * m0 + (-2 * x3 + 3 * x2) * ph.armTo + (x3 - x2) * m1;
+  return Math.max(Math.min(ph.armFrom, ph.armTo), Math.min(Math.max(ph.armFrom, ph.armTo), pos));
+}

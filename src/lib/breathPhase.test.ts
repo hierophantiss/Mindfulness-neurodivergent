@@ -1,18 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { continuesPrevious, phaseKind } from './breathPhase';
+import { armPosAt, continuesPrevious, easeInOutSine, phaseKind } from './breathPhase';
 import { BREATH_PATTERNS } from '../data/breathPatterns';
 
 const sigh = BREATH_PATTERNS.find(p => p.id === 'cyclic-sigh')!;
 
-/** How full the breath is at time t (ms) into the cycle, as the breathing clock
- *  (components/BreathCanvas) works it out: each phase eased in and out. */
+/** How full the breath is at time t (ms) into the cycle, from the breathing
+ *  clock's own sum (components/BreathCanvas). */
 function levelAt(phases: typeof sigh.phases, t: number): number {
-  for (const ph of phases) {
-    if (t <= ph.dur) {
-      const p = t / ph.dur;
-      return ph.armFrom + (ph.armTo - ph.armFrom) * (-(Math.cos(Math.PI * p) - 1) / 2);
-    }
-    t -= ph.dur;
+  for (let i = 0; i < phases.length; i++) {
+    if (t <= phases[i].dur) return armPosAt(phases, i, t / phases[i].dur);
+    t -= phases[i].dur;
   }
   return phases[phases.length - 1].armTo;
 }
@@ -74,6 +71,30 @@ describe('cyclic sighing', () => {
     expect(levelAt(sigh.phases, 3500)).toBeGreaterThan(levelAt(sigh.phases, 3000));
   });
 
+  it('the two inhales are one rise: the breath does not stop where the second one begins', () => {
+    for (const r of sigh.rhythms!) {
+      const [first, second] = r.phases;
+      const join = first.dur;
+      // At the join the breath is where the first inhale left it…
+      expect(levelAt(r.phases, join)).toBeCloseTo(first.armTo, 6);
+      // …and around it, it rises at nearly the inhales' average speed (no pause, no jump).
+      const average = (second.armTo - first.armFrom) / (first.dur + second.dur);
+      const rise = levelAt(r.phases, join + 100) - levelAt(r.phases, join - 100);
+      expect(rise / 200, r.id).toBeGreaterThan(0.8 * average);
+      expect(rise / 200, r.id).toBeLessThan(1.5 * average);
+      // Empty at the start, full at the end of the second inhale, frame by frame without a jump.
+      expect(levelAt(r.phases, 0)).toBe(0);
+      expect(levelAt(r.phases, first.dur + second.dur)).toBeCloseTo(1, 6);
+      let prev = 0;
+      for (let t = 16; t <= first.dur + second.dur; t += 16) {
+        const now = levelAt(r.phases, t);
+        expect(now, `${r.id} at ${t} ms`).toBeGreaterThanOrEqual(prev - 1e-9);
+        expect(now - prev, `${r.id} at ${t} ms`).toBeLessThan(0.02);
+        prev = now;
+      }
+    }
+  });
+
   it('3-1-6 is its own rhythm; 4-2-8 is the slower one, with the same shape', () => {
     expect(sigh.rhythms!.map(r => r.id)).toEqual(['3-1-6', '4-2-8']);
     expect(sigh.rhythms![0].phases).toEqual(sigh.phases);
@@ -94,5 +115,29 @@ describe('cyclic sighing', () => {
   it('the exhale is the longest phase', () => {
     const exhale = sigh.phases[2].dur;
     expect(exhale).toBeGreaterThan(sigh.phases[0].dur + sigh.phases[1].dur);
+  });
+});
+
+describe('the breathing clock', () => {
+  it('every other breath eases in and out of each phase, as before', () => {
+    for (const p of BREATH_PATTERNS.filter(b => b.id !== 'cyclic-sigh')) {
+      p.phases.forEach((ph, i) => {
+        for (const x of [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]) {
+          expect(armPosAt(p.phases, i, x), `${p.id} phase ${i} at ${x}`).toBeCloseTo(ph.armFrom + (ph.armTo - ph.armFrom) * easeInOutSine(x), 9);
+        }
+      });
+    }
+  });
+
+  it('starts each phase where the one before ended: empty or full at the right moments', () => {
+    for (const p of BREATH_PATTERNS) {
+      const phases = p.rhythms?.flatMap(r => [r.phases]) ?? [p.phases];
+      for (const ph of phases) {
+        ph.forEach((step, i) => {
+          expect(armPosAt(ph, i, 0), `${p.id} phase ${i} start`).toBeCloseTo(step.armFrom, 9);
+          expect(armPosAt(ph, i, 1), `${p.id} phase ${i} end`).toBeCloseTo(step.armTo, 9);
+        });
+      }
+    }
   });
 });

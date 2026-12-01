@@ -82,6 +82,38 @@ test('cyclic sighing: an inhale, a second short inhale, then the long exhale', a
   expect(seen.slice(0, 3)).toEqual(['Εισπνοή', 'Ξανά εισπνοή', 'Εκπνοή']);
 });
 
+test('the breath fills the glass with the inhale and empties it with the exhale (5-5)', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/breath-5-5', { waitUntil: 'networkidle' });
+  const glass = page.getByTestId('breath-glass');
+  const level = async () => Number(await glass.getAttribute('data-level'));
+  // Before the start the glass is empty.
+  expect(await level()).toBe(0);
+  // The page's clock stands still, so the breath starts exactly where the steps below count from.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  await page.clock.runFor(150);
+  expect(await level(), 'the start of the inhale: nearly empty').toBeLessThan(0.1);
+  await page.clock.runFor(2_350);
+  const mid = await level();
+  expect(mid, 'half way through the inhale').toBeGreaterThan(0.3);
+  expect(mid).toBeLessThan(0.7);
+  await page.clock.runFor(2_250);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('Εισπνοή');
+  expect(await level(), 'the end of the inhale: nearly full').toBeGreaterThan(0.9);
+  // The exhale empties it, step by step, to nearly empty at its end.
+  await page.clock.runFor(500);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('Εκπνοή');
+  let prev = await level();
+  for (let i = 0; i < 4; i++) {
+    await page.clock.runFor(1_000);
+    const now = await level();
+    expect(now, `exhale, after ${i + 1} s more`).toBeLessThan(prev);
+    prev = now;
+  }
+  expect(prev, 'the end of the exhale: nearly empty').toBeLessThan(0.1);
+});
+
 test('cyclic sighing: the slower 4-2-8 is a choice on the page, and it is remembered', async ({ page }) => {
   await page.goto('/el/practice/breath/cyclic-sigh', { waitUntil: 'networkidle' });
   const rhythms = page.getByTestId('breath-rhythms');

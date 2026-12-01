@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import { PhaseDef, PhaseLabel } from '../data/types-breath';
+import { armPosAt } from '../lib/breathPhase';
 export type { PhaseDef, PhaseLabel };
 
 const DEFAULT_PHASES: PhaseDef[] = [
@@ -16,10 +17,6 @@ const DEFAULT_LABELS: PhaseLabel[] = [
   { text: 'Exhale', label: { el: "Εκπνοή", en: "Exhale" }, sub: { el: "κατέβασε αργά", en: "lower slowly" } },
   { text: 'Hold', label: { el: "Παύση", en: "Pause" }, sub: { el: "νιώσε το βάρος", en: "feel the weight" } }
 ];
-
-function easeInOutSine(x: number) {
-  return -(Math.cos(Math.PI * x) - 1) / 2;
-}
 
 interface BreathCanvasProps {
   running: boolean;
@@ -68,8 +65,7 @@ export default function BreathCanvas({
         const elapsed = now - state.current.phaseStartTime;
         const phase = phases[state.current.phaseIdx];
         const progress = Math.min(elapsed / phase.dur, 1);
-        const ep = easeInOutSine(progress);
-        const armPos = phase.armFrom + (phase.armTo - phase.armFrom) * ep;
+        const armPos = armPosAt(phases, state.current.phaseIdx, progress);
 
         if (onTick) onTick(armPos, progress);
 
