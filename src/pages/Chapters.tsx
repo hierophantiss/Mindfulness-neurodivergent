@@ -1,7 +1,7 @@
 import { PageHeader } from '../components/PageHeader';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, ChevronRight, Layers } from 'lucide-react';
 import { MeditatorFigure } from '../components/MeditatorFigure';
 import { axisOfChapter } from '../lib/axisOfChapter';
 import { ChapterIcon } from '../components/ChapterIcon';
@@ -10,24 +10,60 @@ import { BOOK_NAME } from '../seo/head';
 import { useLanguage } from '../hooks/useLanguage';
 import { useProgress } from '../contexts/ProgressContext';
 import { Skeleton } from '../components/ui/Skeleton';
-import { cn } from '../lib/utils';
 import { Check } from 'lucide-react';
 import { OfflineAudioCard } from '../components/OfflineAudioCard';
+import { CardFoot, ReadCue, axisInk } from '../components/PracticeCard';
 import { useCompanion } from '../hooks/useCompanion';
 import { chapterPages } from '../lib/chapterPages';
 import { savedPage } from '../lib/readingSpot';
 import type { Chapter } from '../data/types';
+
+/** A chapter of Parts 2 and 3: one row, the whole row a link, a quiet › at its
+ *  end in the chapter's colour. Pressed it lights and sinks like a practice card. */
+function ChapterRow({ chapter, done, where }: { chapter: Chapter; done: boolean; where: string | null }) {
+  return (
+    <Link
+      to={`/chapters/${chapter.num}`}
+      className="practice-card group flex items-center gap-5 p-4 glass-card"
+    >
+      <div
+        className="relative z-10 w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 backdrop-blur-sm"
+        style={{ backgroundColor: `${chapter.hex}25`, color: chapter.hex }}
+      >
+        <ChapterIcon num={chapter.num} color={chapter.hex} />
+        {done && (
+          <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-teal-500 flex items-center justify-center text-ink border border-[#12141c]">
+            <Check size={10} strokeWidth={3} />
+          </div>
+        )}
+      </div>
+      <div className="relative z-10 flex-1 min-w-0">
+        <h2 className="text-lg font-light text-ink/90 leading-tight group-hover:text-ink transition-colors">{chapter.title}</h2>
+        <p className="text-[13px] text-ink/65 mt-1">{chapter.sub}</p>
+        {where && <p className="text-[12.5px] text-sign-gold mt-1">{where}</p>}
+      </div>
+      {/* Where the row leads: a picture only, the row is the one link. Lighter
+          than the chapter's own colour, so the darker ones still show. */}
+      <ChevronRight aria-hidden="true" size={18} strokeWidth={1.75} className="relative z-10 shrink-0 -ml-4 -mr-2"
+        style={{ color: `color-mix(in srgb, ${chapter.hex} 70%, var(--color-ink))` }} />
+    </Link>
+  );
+}
 
 export default function Chapters() {
   const { language } = useLanguage();
   const { isChapterComplete } = useProgress();
   const { companionData } = useCompanion();
   // A chapter you are in the middle of says where (it opens there).
-  const whereYouAre = (c: Chapter) => {
+  const pageYouAreOn = (c: Chapter) => {
     if (isChapterComplete(c.num)) return null;
     const n = chapterPages(c).length;
     const pg = savedPage(companionData.chapterProgress?.[c.num], n);
-    return pg > 0 ? (language === 'el' ? `Συνέχισε · σελ. ${pg + 1} από ${n}` : `Continue · p. ${pg + 1} of ${n}`) : null;
+    return pg > 0 ? (language === 'el' ? `σελ. ${pg + 1} από ${n}` : `p. ${pg + 1} of ${n}`) : null;
+  };
+  const whereYouAre = (c: Chapter) => {
+    const at = pageYouAreOn(c);
+    return at && `${language === 'el' ? 'Συνέχισε' : 'Continue'} · ${at}`;
   };
   const [loading, setLoading] = useState(true);
 
@@ -92,26 +128,29 @@ export default function Chapters() {
                     <Skeleton className="h-8 w-3/4 rounded-lg" />
                     <Skeleton className="h-4 w-1/2 rounded" />
                   </div>
-                  <Skeleton className="h-6 w-20 rounded-full" />
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-4 w-20 rounded" />
+                    <Skeleton className="h-11 w-28 rounded-full" />
+                  </div>
                 </div>
               ))
             ) : (
-              basisChapters.map(chapter => (
-              <Link 
+              basisChapters.map(chapter => {
+                const axis = axisOfChapter(chapter.num)!;
+                const at = pageYouAreOn(chapter);
+                return (
+              <Link
                 to={`/chapters/${chapter.num}`}
-                key={chapter.num} 
-                className={cn(
-"group relative flex flex-col justify-end min-h-[300px] glass-card p-8 transition-all duration-300 active:scale-[0.98] hover:border-white/10 ",
-                  `shape-cloud-${(chapter.num % 5) + 1}`
-                )}
+                key={chapter.num}
+                className="practice-card group flex flex-col justify-end min-h-[300px] glass-card p-8"
               >
-                <div 
+                <div
                   className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700"
                   style={{ background: `radial-gradient(circle at 70% 30%, ${chapter.hex}, transparent 80%)` }}
                 />
-                
+
                 <div className="relative z-10 space-y-4">
-                   <div 
+                   <div
                     className="w-12 h-12 rounded-2xl flex items-center justify-center font-display text-[26px] leading-none backdrop-blur-md border border-white/10 relative"
                     style={{ backgroundColor: `${chapter.hex}25`, color: chapter.hex }}
                   >
@@ -125,26 +164,29 @@ export default function Chapters() {
                   <div>
                     <h2 className="font-display text-3xl text-ink/90 group-hover:text-ink transition-colors">{chapter.title}</h2>
                     <p className="text-sm text-ink/65 font-sans mt-2 line-clamp-2">{chapter.sub}</p>
-                    {whereYouAre(chapter) && <p className="text-[13px] text-sign-gold mt-1.5">{whereYouAre(chapter)}</p>}
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span 
-                      className="text-[12px] font-medium px-3 py-1 rounded-full border"
-                      style={{ borderColor: `${chapter.hex}40`, color: chapter.hex, backgroundColor: `${chapter.hex}10` }}
-                    >
-                      {chapter.tag}
-                    </span>
-                  </div>
+                  {/* Its word («Εδώ», «Ενέργεια») as text in the axis' colour, not a
+                      pill; where you are, if you are in it; and «Διάβασε →» or
+                      «Συνέχισε →», a picture of the link. */}
+                  <CardFoot
+                    axis={axis}
+                    language={currentLang}
+                    infoWidth="flex-[1_1_7.5rem]"
+                    items={[
+                      chapter.tag && <span className="font-medium" style={{ color: axisInk(axis) }}>{chapter.tag}</span>,
+                      at && <><span className="sr-only">{language === 'el' ? 'Συνέχισε · ' : 'Continue · '}</span>{at}</>,
+                    ]}
+                    cue={<ReadCue axis={axis} language={currentLang} resume={!!at} className="ml-auto" />}
+                  />
                 </div>
 
                 {/* The meditator with this chapter's axis lit, as on the home page. */}
-                {axisOfChapter(chapter.num) && (
-                  <span aria-hidden="true" className="absolute top-4 right-4 w-[118px] desk:w-[136px] opacity-90 group-hover:opacity-100 transition-opacity duration-700" style={{ background: `radial-gradient(closest-side, ${chapter.hex}4d, transparent)` }}>
-                    <MeditatorFigure focus={axisOfChapter(chapter.num)!} bare small />
-                  </span>
-                )}
+                <span aria-hidden="true" className="absolute top-4 right-4 w-[118px] desk:w-[136px] opacity-90 group-hover:opacity-100 transition-opacity duration-700" style={{ background: `radial-gradient(closest-side, ${chapter.hex}4d, transparent)` }}>
+                  <MeditatorFigure focus={axis} bare small />
+                </span>
               </Link>
-            )))}
+                );
+              }))}
           </div>
         </div>
 
@@ -171,29 +213,8 @@ export default function Chapters() {
                 ))
               ) : (
                 applicationChapters.map((chapter) => (
-                <Link 
-                  to={`/chapters/${chapter.num}`}
-                  key={chapter.num} 
- className="group flex items-center gap-6 p-4 shape-cloud-6 glass-card active:scale-[0.98] transition-all duration-300"
-                >
-                  <div 
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 backdrop-blur-sm transition-transform group-hover:scale-110 relative"
-                    style={{ backgroundColor: `${chapter.hex}25`, color: chapter.hex }}
-                  >
-                    <ChapterIcon num={chapter.num} color={chapter.hex} />
-                    {isChapterComplete(chapter.num) && (
-                      <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-teal-500 flex items-center justify-center text-ink border border-[#12141c]">
-                        <Check size={10} strokeWidth={3} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-lg font-light text-ink/90 leading-tight group-hover:translate-x-1 transition-transform">{chapter.title}</h2>
-                    <p className="text-[13px] text-ink/65 mt-1">{chapter.sub}</p>
-                    {whereYouAre(chapter) && <p className="text-[12.5px] text-sign-gold mt-1">{whereYouAre(chapter)}</p>}
-                  </div>
-                </Link>
-              )))}
+                  <ChapterRow key={chapter.num} chapter={chapter} done={isChapterComplete(chapter.num)} where={whereYouAre(chapter)} />
+                )))}
             </div>
           </div>
 
@@ -219,52 +240,10 @@ export default function Chapters() {
                 ))
               ) : (
                 depthChapters.map((chapter) => (
-                <Link 
-                  to={`/chapters/${chapter.num}`}
-                  key={chapter.num} 
- className="group flex items-center gap-6 p-4 shape-cloud-6 glass-card active:scale-[0.98] transition-all duration-300"
-                >
-                  <div 
-                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 backdrop-blur-sm transition-transform group-hover:scale-110 relative"
-                    style={{ backgroundColor: `${chapter.hex}25`, color: chapter.hex }}
-                  >
-                    <ChapterIcon num={chapter.num} color={chapter.hex} />
-                    {isChapterComplete(chapter.num) && (
-                      <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-teal-500 flex items-center justify-center text-ink border border-[#12141c]">
-                        <Check size={10} strokeWidth={3} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-lg font-light text-ink/90 leading-tight group-hover:translate-x-1 transition-transform">{chapter.title}</h2>
-                    <p className="text-[13px] text-ink/65 mt-1">{chapter.sub}</p>
-                    {whereYouAre(chapter) && <p className="text-[12.5px] text-sign-gold mt-1">{whereYouAre(chapter)}</p>}
-                  </div>
-                </Link>
-              )))}
+                  <ChapterRow key={chapter.num} chapter={chapter} done={isChapterComplete(chapter.num)} where={whereYouAre(chapter)} />
+                )))}
             </div>
           </div>
-        </div>
-
-        {/* Section 4: 8 Week Program - Epic Style */}
-        <div id="program" className="relative group">
-          <div className="absolute inset-0 bg-teal-500/10 shape-cloud-3 blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-1000"></div>
-          <Link
-            to="/program"
- className="relative flex flex-col items-center justify-center text-center p-12 md:p-20 shape-cloud-3 glass-card border-teal-500/20 active:scale-[0.98] hover:border-teal-400/40 transition-all duration-500"
-          >
-            <div className="w-16 h-16 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-8 border border-teal-500/20 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(95,143,214,0.3)] transition-all duration-700">
-               <BookOpen size={28} strokeWidth={1.5} />
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl text-ink/90 mb-5 leading-tight">
-              {language === 'el' ? 'Πρόγραμμα 8 Εβδομάδων' : '8 Weeks Program'}
-            </h2>
-            <p className="text-lg text-ink/70 font-sans max-w-md leading-relaxed">
-              {language === 'el' 
-                ? 'Μια δομημένη πρακτική πορεία για την ενσωμάτωση της επίγνωσης στην καθημερινότητα.' 
-                : 'A structured practical path to integrate awareness into daily life.'}
-            </p>
-          </Link>
         </div>
 
         {/* For listening without a connection: after the chapters, not before them. */}

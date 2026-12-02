@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, Sparkles } from 'lucide-react';
 import type { Axis } from '../data/types';
 import type { MicrodoseExercise } from '../data/microdoses';
 import { cn } from '../lib/utils';
@@ -27,6 +27,19 @@ export function StartCue({ axis, language, className }: { axis: Axis; language: 
   );
 }
 
+/** «Διάβασε →» / «Συνέχισε →» at the foot of a chapter card on the Book page,
+ *  filled in the colour of its axis like «Ξεκίνα». Only a picture of the action:
+ *  the card around it is the one link. */
+export function ReadCue({ axis, language, resume = false, className }: { axis: Axis; language: 'en' | 'el'; resume?: boolean; className?: string }) {
+  const el = language === 'el';
+  return (
+    <span aria-hidden="true" className={cn('card-start shrink-0', className)} style={{ '--start': AXIS_FILL[axis] } as React.CSSProperties}>
+      {resume ? (el ? 'Συνέχισε' : 'Continue') : (el ? 'Διάβασε' : 'Read')}
+      <ArrowRight size={16} strokeWidth={2} className="-mr-0.5" />
+    </span>
+  );
+}
+
 /** What a practice is like (standing, its cycle, binaural), as one quiet line
  *  of text: information, never something to tap. */
 export function InfoLine({ id, items, className }: { id?: string; items: React.ReactNode[]; className?: string }) {
@@ -48,15 +61,17 @@ export function InfoLine({ id, items, className }: { id?: string; items: React.R
 /** The foot of a practice card: the information on the left, «Ξεκίνα ▶» on the right, on one row.
  *  Only where the card is too narrow for both (three columns on a small computer) does
  *  «Ξεκίνα» go under the line, still on the right. */
-export function CardFoot({ infoId, items, axis, language, className, infoWidth = 'flex-[1_1_10.5rem]' }: {
+export function CardFoot({ infoId, items, axis, language, className, infoWidth = 'flex-[1_1_10.5rem]', cue }: {
   infoId?: string; items: React.ReactNode[]; axis: Axis; language: 'en' | 'el'; className?: string;
   /** The least room the line keeps beside «Ξεκίνα» before it goes under (a flex utility). */
   infoWidth?: string;
+  /** Another cue in place of «Ξεκίνα» (a chapter's «Διάβασε →»). */
+  cue?: React.ReactNode;
 }) {
   return (
     <div className={cn('flex flex-wrap items-center justify-between gap-x-3 gap-y-2', className)}>
       <InfoLine id={infoId} items={items} className={infoWidth} />
-      <StartCue axis={axis} language={language} className="ml-auto" />
+      {cue ?? <StartCue axis={axis} language={language} className="ml-auto" />}
     </div>
   );
 }
