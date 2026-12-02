@@ -286,7 +286,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 70); do
-            r=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=50" -q '[.workflow_runs[] | select(.name == "Check")][0] | [.status, .conclusion] | join(" ")')
+            # The Check workflow's own latest runs, picked by this commit, not with
+            # ?head_sha= or ?branch=: those filters can lag behind a new commit for
+            # half an hour and more (2/12: no update reached the phones).
+            r=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?per_page=30" -q '[.workflow_runs[] | select(.head_sha == "${{ github.sha }}")][0] | [.status, .conclusion] | join(" ")')
             echo "Check: ${r:-not started yet}"
             case "$r" in
               "completed success") exit 0 ;;
