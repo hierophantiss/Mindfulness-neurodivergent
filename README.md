@@ -24,7 +24,7 @@
 
 ```
 src/          κώδικας εφαρμογής (pages, components, data, hooks, contexts)
-src/data/     περιεχόμενο: κεφάλαια, έννοιες, μαθήματα (EL/EN), videos
+src/data/     περιεχόμενο: κεφάλαια, έννοιες, μαθήματα (EL/EN)
 book/         τα master του εργασιακού βιβλίου (markdown + εικόνες)
 tools/        παραγωγή PDF και EPUB από το markdown του βιβλίου
 scripts/      generate-sitemap.ts, prerender.ts
