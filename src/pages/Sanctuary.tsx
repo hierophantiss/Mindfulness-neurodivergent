@@ -1,7 +1,8 @@
 import { useAccessibility } from '../hooks/useAccessibility';
 import { AudioEnabler } from '../components/AudioEnabler';
+import { DarkVeil } from '../components/DarkVeil';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { Waves, Wind, CloudRain, CloudLightning, Flame, Droplets, MoonStar, Cat, SlidersHorizontal, Pencil, Moon, ChevronLeft, Volume2, Info, Play, ChevronRight, Headphones, AudioLines, AudioWaveform, Leaf, Feather, Sunrise, Focus, Timer } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
@@ -117,6 +118,13 @@ export default function Sanctuary() {
   const [under, setUnder] = useState<Under>(readUnder);
   const [showInfo, setShowInfo] = useState(false);
   const [isDimmed, setIsDimmed] = useState(false);
+  // When the light comes back, the keyboard is where it was: on «Σκοτάδι».
+  const darkButtonRef = useRef<HTMLButtonElement>(null);
+  const wasDimmedRef = useRef(false);
+  useEffect(() => {
+    if (wasDimmedRef.current && !isDimmed) darkButtonRef.current?.focus({ preventScroll: true });
+    wasDimmedRef.current = isDimmed;
+  }, [isDimmed]);
   // The sleep timer runs in the sound engine, so it goes on outside the
   // Sanctuary; here it shows its time to the second.
   const timer = sleepTimer?.minutes ?? null;
@@ -246,12 +254,14 @@ export default function Sanctuary() {
   }, []);
 
   // ── Timer: counts down here; the engine fades the last half minute out ──
+  // In the dark the page is hidden under the veil: it stops counting (the
+  // veil shows the minutes, once a minute) and catches up when the light comes back.
   useEffect(() => {
-    if (!sleepTimer) return;
+    if (!sleepTimer || isDimmed) return;
     setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [sleepTimer]);
+  }, [sleepTimer, isDimmed]);
   // At its end, with nothing playing (started again during the fade: it keeps
   // playing, only the timer ends), the sound is no longer the chosen one.
   const lastTimerRef = useRef(sleepTimer);
@@ -356,23 +366,19 @@ export default function Sanctuary() {
       <AudioEnabler />
       <div className="relative min-h-screen w-full bg-transparent overflow-y-auto flex flex-col pt-16 custom-scrollbar pb-32">
 
-      <AnimatePresence>
-        {isDimmed && (
-          <motion.button
-            type="button"
-            autoFocus
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsDimmed(false)}
-            onKeyDown={(e) => { if (e.key === 'Escape') setIsDimmed(false); }}
-            aria-label={language === 'el' ? 'Πάτα για να φωτίσει η οθόνη' : 'Tap to brighten the screen'}
-            className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm cursor-default focus:outline-none"
-          />
-        )}
-      </AnimatePresence>
+      {/* Dark: over the whole screen (the bottom bar and the cat too), with a faint hint and what plays. */}
+      {isDimmed && (
+        <DarkVeil
+          el={language !== 'en'}
+          reduceMotion={reduceMotion}
+          playing={isPlaying ? (nowPlaying ? L(nowPlaying.name) : activeTrackDef ? L(activeTrackDef.label) : null) : null}
+          endsAt={sleepTimer?.endsAt ?? null}
+          onWake={() => setIsDimmed(false)}
+        />
+      )}
 
-      <div className={cn("relative z-10 w-full max-w-2xl mx-auto px-5 py-6 flex-1 flex flex-col", !isDimmed && "desk:max-w-[1040px]")}>
+      {/* In the dark the page itself is not shown (only the veil's own faint words): nothing lit, nothing out of date. */}
+      <div className={cn("relative z-10 w-full max-w-2xl mx-auto px-5 py-6 flex-1 flex flex-col", isDimmed ? "invisible" : "desk:max-w-[1040px]")}>
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <button
@@ -394,6 +400,7 @@ export default function Sanctuary() {
             </p>
           </div>
           <button
+            ref={darkButtonRef}
             onClick={() => setIsDimmed(!isDimmed)}
             aria-label={language === 'el' ? 'Σκοτάδι: σκοτείνιασμα οθόνης' : 'Dark: dim the screen'}
             aria-pressed={isDimmed}
@@ -401,7 +408,9 @@ export default function Sanctuary() {
           >
             <span className={cn(
               "w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-300",
-              isDimmed ? "bg-teal-500/20 border-teal-500/50 text-teal-400" : "bg-white/5 border-white/10 text-ink/70"
+              isDimmed
+                ? "bg-[var(--tint-lav-bg)] border-[var(--tint-lav-line)] text-[var(--tint-lav-ink)]"
+                : "bg-ink/5 border-ink/10 text-ink/70"
             )}>
               <Moon size={20} aria-hidden="true" />
             </span>
