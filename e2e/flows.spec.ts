@@ -69,16 +69,20 @@ test('cyclic sighing: an inhale, a second short inhale, then the long exhale', a
   await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
   const word = page.getByTestId('breath-phase-word');
   await expect(word).toHaveText('Εισπνοή');
-  // Step through the cycle in small steps and keep the words in their order
-  // (the clock keeps running between steps, so no single moment is waited for).
-  const seen: string[] = [];
-  for (let t = 0; t < 6_000 && seen[seen.length - 1] !== 'Εκπνοή'; t += 250) {
-    const w = (await word.textContent())?.trim() ?? '';
-    if (w && w !== seen[seen.length - 1]) seen.push(w);
-    await page.clock.runFor(250);
-  }
-  const last = (await word.textContent())?.trim() ?? '';
-  if (last !== seen[seen.length - 1]) seen.push(last);
+  // Every word the page shows is kept, in order, by the page itself (a busy
+  // test machine can be slow to look, but not to record): then the clock runs
+  // through the cycle in small steps.
+  await page.evaluate(() => {
+    const el = document.querySelector('[data-testid="breath-phase-word"]')!;
+    const w = window as unknown as { __words: string[] };
+    w.__words = [el.textContent?.trim() ?? ''];
+    new MutationObserver(() => {
+      const t = el.textContent?.trim() ?? '';
+      if (t && t !== w.__words[w.__words.length - 1]) w.__words.push(t);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  for (let t = 0; t < 6_000; t += 250) await page.clock.runFor(250);
+  const seen = await page.evaluate(() => (window as unknown as { __words: string[] }).__words);
   expect(seen.slice(0, 3)).toEqual(['Εισπνοή', 'Ξανά εισπνοή', 'Εκπνοή']);
 });
 
