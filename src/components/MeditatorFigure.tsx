@@ -1,11 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { useAccessibility } from '../hooks/useAccessibility';
-import { ChestInfinity } from './ChestInfinity';
-import { infinityPath, MEDITATOR_SIGN } from '../lib/infinitySign';
-
-// The neurodiversity sign on the chest: about the middle third of the chest's width.
-const { halfW: INF_HALF_W, halfH: INF_HALF_H } = MEDITATOR_SIGN;
 
 export interface MeditatorFigureProps {
   showAxisSymbols?: 'all' | 'breath-focus' | 'none';
@@ -120,6 +115,14 @@ export const MeditatorFigure: React.FC<MeditatorFigureProps> = ({
             <stop offset="55%" stopColor="#ef4444" stopOpacity="1" />
             <stop offset="70%" stopColor="#fef08a" stopOpacity="0.8" />
             <stop offset="100%" stopColor="#fef08a" stopOpacity="0.4" />
+          </linearGradient>
+          <linearGradient id="rainbow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ef4444" />
+            <stop offset="20%" stopColor="#f97316" />
+            <stop offset="40%" stopColor="#22c55e" />
+            <stop offset="60%" stopColor="#14b8a6" />
+            <stop offset="80%" stopColor="#3b82f6" />
+            <stop offset="100%" stopColor="#8b5cf6" />
           </linearGradient>
           <linearGradient id="attention-grad" x1="50%" y1="0%" x2="50%" y2="100%">
             <stop offset="0%" stopColor={tokens.attention} stopOpacity="1" />
@@ -354,16 +357,20 @@ export const MeditatorFigure: React.FC<MeditatorFigureProps> = ({
               <g style={{ transformOrigin: '170px 205px', opacity: focus ? (focus === 'space' ? 1 : small ? 0 : 0.18) : 1 }}>
                 {/* Dark outline, as on the cover */}
                 <path
-                  d={infinityPath(170, 205, INF_HALF_W, INF_HALF_H)}
-                  fill="none" stroke="#141a15" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity="0.85"
+                  d="M144,205 C144,189 162,189 170,205 C178,221 196,221 196,205 C196,189 178,189 170,205 C162,221 144,221 144,205 Z"
+                  fill="none" stroke="#141a15" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.85"
                 />
-                {/* The sign itself, in the app's soft rainbow; in a breath it brightens with the inhale */}
-                <motion.g
+                <motion.path 
+                  d="M144,205 C144,189 162,189 170,205 C178,221 196,221 196,205 C196,189 178,189 170,205 C162,221 144,221 144,205 Z" 
+                  fill="none" 
+                  stroke="url(#rainbow-grad)" 
+                  strokeWidth="5" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  filter={glow}
                   animate={isExercise ? { opacity: 0.3 + targetChestGlow * 0.7 } : { opacity: 1 }}
                   transition={isExercise ? transitionConfig : { duration: 0.5 }}
-                >
-                  <ChestInfinity cx={170} cy={205} halfW={INF_HALF_W} halfH={INF_HALF_H} strokeWidth={4.2} glow={small ? 0 : 0.45} plain={small} />
-                </motion.g>
+                />
               </g>
 
             </g>

@@ -121,8 +121,9 @@ test('the breath fills the glass with the inhale and empties it with the exhale 
 test('the air in the glass: in from above to the nose, out from the mouth in 4-6; the sign on the chest', async ({ page }) => {
   await page.clock.install();
   await page.goto('/el/practice/breath/breath-4-6', { waitUntil: 'networkidle' });
-  // The figure wears the neurodiversity sign; no air before the start.
-  await expect(page.getByTestId('chest-infinity')).toHaveCount(1);
+  // The figure wears the neurodiversity sign (its dark edge and its rainbow); no air before the start.
+  const hero = page.getByTestId('breath-glass').locator('xpath=ancestor::div[1]');
+  await expect(hero.locator('path[d^="M144,205 C144,189"]')).toHaveCount(2);
   await expect(page.getByTestId('breath-air')).toHaveCount(0);
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
   await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
@@ -149,9 +150,9 @@ test('the air in 5-5 leaves through the nose', async ({ page }) => {
 
 test('the Tai Chi figure wears the sign on its chest, standing and seated', async ({ page }) => {
   await page.goto('/el/practice/breath/taichi-fourfold', { waitUntil: 'networkidle' });
-  await expect(page.locator('#tc-infinity-symbol [data-testid="chest-infinity"]')).toHaveCount(1);
+  await expect(page.locator('#tc-infinity-symbol path')).toHaveCount(2);
   await page.goto('/el/practice/swaying', { waitUntil: 'networkidle' });
-  await expect(page.locator('#tc-infinity-symbol [data-testid="chest-infinity"]')).toHaveCount(1);
+  await expect(page.locator('#tc-infinity-symbol path')).toHaveCount(2);
 });
 
 test('the second of the phase stands in the glass; a pause keeps the water, and «Συνέχισε» goes on from there', async ({ page }) => {

@@ -8,7 +8,6 @@ import {
   type Pt, type PoseMemo, type TreeLeg, type TreeLegs, taiChiPose,
   SHOULDER_Y, HEART_Y, HEM_Y, KNEE_Y, SEAT_PIVOT,
 } from "../lib/taiChiPose";
-import { ChestInfinity } from "./ChestInfinity";
 
 // The head (with its hood), smaller than first drawn: it read too big for the
 // body. Now about 1/6 of the height, crown to chin under the hood (a real head
@@ -362,6 +361,15 @@ export default function TaiChiHero({
             </feMerge>
           </filter>
 
+          {/* Hand Aura Glow */}
+          <filter id="tc-aura-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
           {/* Earth Atmosphere Outer Glow */}
           <filter id="tc-earth-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="15" result="blur" />
@@ -370,6 +378,15 @@ export default function TaiChiHero({
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+
+          {/* Rainbow Infinity Symbol Gradient */}
+          <linearGradient id="tc-rainbow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#ec4899" /> {/* Pink */}
+            <stop offset="25%" stopColor="#8b5cf6" /> {/* Violet */}
+            <stop offset="50%" stopColor="#3b82f6" /> {/* Blue */}
+            <stop offset="75%" stopColor="#10b981" /> {/* Green */}
+            <stop offset="100%" stopColor="#f59e0b" /> {/* Amber */}
+          </linearGradient>
 
           {/* Earth Oceans Gradient */}
           <radialGradient id="tc-ocean-grad" cx="50%" cy="10%" r="90%">
@@ -727,8 +744,24 @@ export default function TaiChiHero({
           {/* RAINBOW INFINITY SYMBOL ON CHEST: drawn over the sleeves, as a light on the
               heart, so arms crossing the chest never cut it; the hands stay in front. */}
           <g id="tc-infinity-symbol" transform={`translate(${200 + bodyShift}, ${HEART_Y + torsoBendY * 0.6 + leanBackY * 0.6})`}>
-            {/* The neurodiversity sign, the same as on the meditator: soft, a little brighter with the inhale */}
-            <ChestInfinity cx={0} cy={0} halfW={5.2} halfH={2.9} strokeWidth={1.45} glow={0.3 + breathForce * 0.45} />
+            {/* Outer glow around symbol when breathing in */}
+            <path
+              d="M -6.5 0 C -6.5 -3.5 -2.5 -3.5 0 0 C 2.5 3.5 6.5 3.5 6.5 0 C 6.5 -3.5 2.5 -3.5 0 0 C -2.5 3.5 -6.5 3.5 -6.5 0 Z"
+              fill="none"
+              stroke={selectedColor.primary}
+              strokeWidth={1.5 + breathForce * 2.5}
+              opacity={0.15 + breathForce * 0.55}
+              filter="url(#tc-aura-glow)"
+            />
+            {/* Real infinity symbol */}
+            <path
+              d="M -6.5 0 C -6.5 -3.5 -2.5 -3.5 0 0 C 2.5 3.5 6.5 3.5 6.5 0 C 6.5 -3.5 2.5 -3.5 0 0 C -2.5 3.5 -6.5 3.5 -6.5 0 Z"
+              fill="none"
+              stroke="url(#tc-rainbow-grad)"
+              strokeWidth="2.0"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </g>
 
           {/* Cuffs at the wrists */}

@@ -2,7 +2,6 @@ import React from 'react';
 import { MeditatorFigure } from './MeditatorFigure';
 import { phaseSecond } from '../lib/breathPhase';
 import { useAccessibility } from '../hooks/useAccessibility';
-import { infinityPath, MEDITATOR_SIGN as SIGN } from '../lib/infinitySign';
 
 interface BreathingHeroProps {
   /** -1 before the start. */
@@ -48,9 +47,15 @@ const AIR_SPLIT = COUNT_BASELINE + 4;
 const AIR_TOP = 24;      // where the threads come in, just inside the top of the glass
 const AIR_FLOOR = 292;   // where the exhale's threads fade, at the floor of the glass
 const NOSTRIL = 1.7;     // from the middle of the nose to each nostril, on the stage
-/** The sign on the figure's chest (lib/infinitySign: MEDITATOR_SIGN, 52 lower in the figure), on the stage. */
-export const AIR_SIGN = { x: FIG_X + SIGN.cx * FIG_S, y: FIG_Y + (SIGN.cy + 52) * FIG_S, halfW: SIGN.halfW * FIG_S, halfH: SIGN.halfH * FIG_S };
-/** Where the sign is drawn, in the figure's own units placed on the stage (for the mask the air passes behind). */
+/** The sign on the meditator's chest, exactly as MeditatorFigure draws it (in its own units, before
+ *  its 52-unit drop; a test keeps the two the same). The air passes behind it. */
+export const MEDITATOR_SIGN_PATH = 'M144,205 C144,189 162,189 170,205 C178,221 196,221 196,205 C196,189 178,189 170,205 C162,221 144,221 144,205 Z';
+const SIGN_EDGE = 8; // its dark outline, the widest of its strokes
+/** The sign's box on the stage: its loops (170 ± 26, 205 ± 12) and half its dark outline. */
+export const AIR_SIGN = {
+  x: FIG_X + 170 * FIG_S, y: FIG_Y + (205 + 52) * FIG_S,
+  halfW: (26 + SIGN_EDGE / 2) * FIG_S, halfH: (12 + SIGN_EDGE / 2) * FIG_S,
+};
 const SIGN_TRANSFORM = `translate(${FIG_X.toFixed(3)} ${(FIG_Y + 52 * FIG_S).toFixed(3)}) scale(${FIG_S.toFixed(5)})`;
 
 type P = { x: number; y: number };
@@ -114,8 +119,8 @@ export function exhaleThreads(via: 'mouth' | 'nose'): Thread[] {
       { x: o.x, y: o.y + 1.5 }, { x: o.x, y: 210 }, { x: o.x, y: 250 }, { x: o.x, y: AIR_FLOOR },
     ] }];
   }
-  const o = AIR_NOSE, side = AIR_SIGN.halfW + 4.5; // clear of the sign and its dark edge
-  const top = AIR_SIGN.y - AIR_SIGN.halfH - 4;           // beside the sign from here down
+  const o = AIR_NOSE, side = AIR_SIGN.halfW + 3.5; // clear of the sign, its dark edge and its glow
+  const top = AIR_SIGN.y - AIR_SIGN.halfH - 3;           // beside the sign from here down
   return ([-1, 1] as const).map(s => ({ grad: 'out', width: 1.1, pts: [
     // a soft S from the nostril out to the side of the sign, then straight down
     { x: o.x + s * NOSTRIL, y: o.y + 1.5 }, { x: o.x + s * 2.5, y: o.y + 13 }, { x: o.x + s * side, y: top - 16 }, { x: o.x + s * side, y: top },
@@ -374,7 +379,7 @@ export function BreathingHero({
             {/* The sign on the chest stays on top: the air passes behind its strokes */}
             <mask id="breath-airflow-sign" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
               <rect x="0" y="0" width="320" height="320" fill="white" />
-              <path d={infinityPath(SIGN.cx, SIGN.cy, SIGN.halfW, SIGN.halfH)} transform={SIGN_TRANSFORM} fill="none" stroke="black" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={MEDITATOR_SIGN_PATH} transform={SIGN_TRANSFORM} fill="none" stroke="black" strokeWidth={SIGN_EDGE + 1} strokeLinecap="round" strokeLinejoin="round" />
             </mask>
           </defs>
           <g opacity={quiet ? 0.7 : 1} clipPath="url(#breath-airflow-front)">

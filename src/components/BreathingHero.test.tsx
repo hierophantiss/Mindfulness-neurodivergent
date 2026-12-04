@@ -1,8 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, AIR_SIGN, INHALE_THREADS, exhaleThreads, threadPoint, airLights, type Thread } from './BreathingHero';
-import { infinityPath, MEDITATOR_SIGN } from '../lib/infinitySign';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, AIR_SIGN, MEDITATOR_SIGN_PATH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, type Thread } from './BreathingHero';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
@@ -212,7 +211,10 @@ describe('the breathing guide: a glass of water', () => {
     // In front of the figure, the air is masked where the sign's strokes are: the sign stays on top.
     const front = screen.getByTestId('breath-air-front');
     expect(front.getAttribute('mask')).toBe('url(#breath-airflow-sign)');
-    expect(document.querySelector('#breath-airflow-sign path')!.getAttribute('d')).toBe(infinityPath(MEDITATOR_SIGN.cx, MEDITATOR_SIGN.cy, MEDITATOR_SIGN.halfW, MEDITATOR_SIGN.halfH));
+    expect(document.querySelector('#breath-airflow-sign path')!.getAttribute('d')).toBe(MEDITATOR_SIGN_PATH);
+    // ... and it is the very sign the figure draws (its dark edge and its rainbow).
+    const drawn = Array.from(document.querySelectorAll('path')).filter(el => el.getAttribute('d')?.trim() === MEDITATOR_SIGN_PATH && !el.closest('mask'));
+    expect(drawn.length).toBe(2);
     const counts = Array.from(front.querySelectorAll('[data-air-threads]')).map(g => g.getAttribute('data-air-threads'));
     expect(counts).toEqual(['2', '1']); // in: two nostrils; out: the mouth's one
   });
