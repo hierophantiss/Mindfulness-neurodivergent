@@ -34,6 +34,14 @@ export interface BreathPattern {
   /** A breath with more than one rhythm, chosen on its own page (cyclic sighing: 3-1-6 or the slower
    *  4-2-8). The first is the pattern's own; the choice is remembered (breath_rhythm_<id>). */
   rhythms?: BreathRhythm[];
+  /** Where the exhale leaves (the air drawn in the practice's glass): through the mouth only where
+   *  the practice's own text says so (4-6 «At the Peak», SOS, cyclic sighing); otherwise the nose. */
+  exhaleVia?: 'mouth' | 'nose';
+}
+
+/** Where a breath's exhale leaves: its own `exhaleVia`, else the nose. */
+export function exhaleViaOf(p: Pick<BreathPattern, 'exhaleVia'>): 'mouth' | 'nose' {
+  return p.exhaleVia ?? 'nose';
 }
 
 /** One rhythm of a breath that has a choice of rhythms. */
@@ -110,6 +118,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
   },
   {
     id: "breath-4-6",
+    exhaleVia: 'mouth',
     evidence: { en: 'In a 4-week study, breathing with a long exhale improved mood more than meditation', el: 'Σε μελέτη 4 εβδομάδων, η αναπνοή με μακριά εκπνοή βελτίωσε τη διάθεση περισσότερο από τον διαλογισμό', ref: 'study-balban' },
     axis: 'breath',
     category: "breath",
@@ -577,6 +586,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
   },
   {
     id: "sos-breath",
+    exhaleVia: 'mouth',
     evidence: { en: 'In a 4-week study, breathing with a long exhale improved mood more than meditation', el: 'Σε μελέτη 4 εβδομάδων, η αναπνοή με μακριά εκπνοή βελτίωσε τη διάθεση περισσότερο από τον διαλογισμό', ref: 'study-balban' },
     axis: 'breath',
     category: "breath",
@@ -615,6 +625,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     // second a short top-up, then a long exhale; no holds. The second inhale
     // goes on from where the first stopped (lib/breathPhase: continuesPrevious).
     id: "cyclic-sigh",
+    exhaleVia: 'mouth',
     axis: 'breath',
     category: "breath",
     hasBinaural: true,

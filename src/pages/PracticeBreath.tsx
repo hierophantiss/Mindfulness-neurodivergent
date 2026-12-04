@@ -7,7 +7,7 @@ import BreathCanvas, { PhaseLabel } from '../components/BreathCanvas';
 import { ArrowLeft, Play, Pause, Headphones, Check, Timer, Volume1, RotateCcw, Vibrate, VibrateOff } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useBinauralAudio } from '../hooks/useBinauralAudio';
-import { BREATH_PATTERNS, breathName } from '../data/breathPatterns';
+import { BREATH_PATTERNS, breathName, exhaleViaOf } from '../data/breathPatterns';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { motion, AnimatePresence } from 'motion/react';
@@ -950,6 +950,7 @@ export default function PracticeBreath() {
                       color={phaseColor}
                       patternId={pattern.id}
                       paused={!running && started}
+                      exhaleVia={exhaleViaOf(pattern)}
                     />
                   )}</LiveTick>
                 </motion.div>

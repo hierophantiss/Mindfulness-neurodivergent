@@ -15,6 +15,7 @@ import {
   type TreeLeg,
   FIGURE_H, UPPER_ARM, FOREARM, SHOULDER_Y, SHOULDER_HALF, HEART_Y, HEM_Y, KNEE_Y, ANKLE_Y, TREE,
 } from './taiChiPose';
+import { signRainbowColors } from './infinitySign';
 
 export interface TaiChi3DState {
   bf: number;
@@ -388,14 +389,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     }
   }
 
-  // Rainbow Infinity Symbol on Heart (from TaiChiHero.tsx)
+  // The neurodiversity sign on the heart, as on the 2D figure (components/ChestInfinity):
+  // a small infinity in the app's soft rainbow, read from its CSS variables (lib/infinitySign).
   const infinityGroup = new THREE.Group();
   infinityGroup.position.set(0, to3DY(HEART_Y), 0.132);
   upperGroup.add(infinityGroup);
 
+  const INF_HALF_W = 0.063; // about the middle third of the chest
   const infinityCurve = (() => {
     const pts: THREE.Vector3[] = [];
-    const s = 0.056;
+    const s = INF_HALF_W / Math.SQRT2;
     for (let i = 0; i <= 40; i++) {
       const u = (i / 40) * Math.PI * 2;
       const sn = Math.sin(u), cs = Math.cos(u);
@@ -405,40 +408,36 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     return new THREE.CatmullRomCurve3(pts, true);
   })();
 
-  const infinityGeo = new THREE.TubeGeometry(infinityCurve, 36, 0.0065, 6, true);
-  // Apply rainbow vertex colors matching #ec4899 -> #8b5cf6 -> #3b82f6 -> #10b981 -> #f59e0b
-  (function colorInfinity() {
-    const pos = infinityGeo.attributes.position;
+  const rainbow = signRainbowColors().map(c => new THREE.Color(c));
+  /** The rainbow along the sign, left to right, as vertex colours. */
+  const colorAcross = (geo: THREE.BufferGeometry) => {
+    const pos = geo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
-    const stops = [
-      new THREE.Color(0xec4899),
-      new THREE.Color(0x8b5cf6),
-      new THREE.Color(0x3b82f6),
-      new THREE.Color(0x10b981),
-      new THREE.Color(0xf59e0b)
-    ];
     const tmp = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
-      const t = THREE.MathUtils.clamp((pos.getX(i) + 0.08) / 0.16, 0, 1) * (stops.length - 1);
+      const t = THREE.MathUtils.clamp((pos.getX(i) + INF_HALF_W) / (2 * INF_HALF_W), 0, 1) * (rainbow.length - 1);
       const idx = Math.floor(t);
-      const next = Math.min(stops.length - 1, idx + 1);
-      tmp.copy(stops[idx]).lerp(stops[next], t - idx);
+      const next = Math.min(rainbow.length - 1, idx + 1);
+      tmp.copy(rainbow[idx]).lerp(rainbow[next], t - idx);
       colors[i * 3] = tmp.r;
       colors[i * 3 + 1] = tmp.g;
       colors[i * 3 + 2] = tmp.b;
     }
-    infinityGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  })();
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    return geo;
+  };
 
   const infinityMesh = new THREE.Mesh(
-    infinityGeo,
-    new THREE.MeshBasicMaterial({ vertexColors: true })
+    colorAcross(new THREE.TubeGeometry(infinityCurve, 40, 0.0055, 6, true)),
+    // Not tone-mapped: the same colours as the 2D sign (the film curve washes pastels out to white).
+    new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
   );
   infinityGroup.add(infinityMesh);
 
+  // A soft light around it, a little brighter with the inhale.
   const infinityAura = new THREE.Mesh(
-    new THREE.TubeGeometry(infinityCurve, 28, 0.013, 6, true),
-    new THREE.MeshBasicMaterial({ color: 0xf0d397, transparent: true, opacity: 0.25 })
+    colorAcross(new THREE.TubeGeometry(infinityCurve, 28, 0.0105, 6, true)),
+    new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.18, depthWrite: false, toneMapped: false })
   );
   infinityGroup.add(infinityAura);
 
@@ -989,7 +988,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       camYaw += (yawTarget - camYaw) * Math.min(1, dtSec * 2.5);
       placeCamera();
     }
-    infinityAura.material.opacity = 0.18 + 0.35 * bf;
+    infinityAura.material.opacity = 0.14 + 0.22 * bf;
     cosmosTex.offset.x = tSec * 0.004;
     cosmosMat.color.setScalar(0.8 + 0.25 * bf);
 

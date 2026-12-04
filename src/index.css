@@ -94,6 +94,11 @@
     --color-axis-focus: #c8922a;      --axis-attention-ink: #e6c27e;
     --color-axis-space: #b5a7d0;      --axis-space-ink: #c9bdf0;
 
+    /* The air in the breaths' glass: in, the Breath's blue; out, the colour of
+       the exhale's word and water (BreathingHero's PHASE_COLORS.exhale). */
+    --breath-air-in: var(--axis-breath-ink);
+    --breath-air-out: #5eead4;
+
     /* The relief material of the cards (see .card-relief below): a solid
        surface lit from above. */
     --relief-top: #232838;  --relief-mid: #191c29;  --relief-bottom: #151823;

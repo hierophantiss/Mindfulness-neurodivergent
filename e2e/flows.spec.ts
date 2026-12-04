@@ -118,6 +118,42 @@ test('the breath fills the glass with the inhale and empties it with the exhale 
   expect(prev, 'the end of the exhale: nearly empty').toBeLessThan(0.1);
 });
 
+test('the air in the glass: in from above to the nose, out from the mouth in 4-6; the sign on the chest', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/breath-4-6', { waitUntil: 'networkidle' });
+  // The figure wears the neurodiversity sign; no air before the start.
+  await expect(page.getByTestId('chest-infinity')).toHaveCount(1);
+  await expect(page.getByTestId('breath-air')).toHaveCount(0);
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  await page.clock.runFor(1_500);
+  const air = page.getByTestId('breath-air');
+  await expect(air).toHaveAttribute('data-way', 'in');
+  await expect(air).toHaveAttribute('data-moving', 'true');
+  expect(await air.locator('path').count()).toBeGreaterThan(0);
+  await page.clock.runFor(3_500);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('Εκπνοή');
+  await expect(air).toHaveAttribute('data-way', 'out');
+  await expect(air).toHaveAttribute('data-via', 'mouth');
+});
+
+test('the air in 5-5 leaves through the nose', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/breath-5-5', { waitUntil: 'networkidle' });
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  await page.clock.runFor(6_000);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('Εκπνοή');
+  await expect(page.getByTestId('breath-air')).toHaveAttribute('data-via', 'nose');
+});
+
+test('the Tai Chi figure wears the sign on its chest, standing and seated', async ({ page }) => {
+  await page.goto('/el/practice/breath/taichi-fourfold', { waitUntil: 'networkidle' });
+  await expect(page.locator('#tc-infinity-symbol [data-testid="chest-infinity"]')).toHaveCount(1);
+  await page.goto('/el/practice/swaying', { waitUntil: 'networkidle' });
+  await expect(page.locator('#tc-infinity-symbol [data-testid="chest-infinity"]')).toHaveCount(1);
+});
+
 test('the second of the phase stands in the glass; a pause keeps the water, and «Συνέχισε» goes on from there', async ({ page }) => {
   await page.clock.install();
   await page.goto('/el/practice/breath/breath-5-5', { waitUntil: 'networkidle' });

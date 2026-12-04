@@ -1,9 +1,9 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY } from './BreathingHero';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights } from './BreathingHero';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
-import { BREATH_PATTERNS } from '../data/breathPatterns';
+import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
 const fiveFive = BREATH_PATTERNS.find(p => p.id === 'breath-5-5')!.phases;
 const box = BREATH_PATTERNS.find(p => p.id === 'box-breathing')!.phases;
@@ -91,7 +91,7 @@ describe('the breathing guide: a glass of water', () => {
     // Only the glass itself is a circle now: no ring of the phase round it.
     const svg = screen.getByTestId('breath-glass').closest('svg')!;
     expect(svg.querySelectorAll(':scope > circle').length).toBe(0);
-    expect(Array.from(svg.querySelectorAll('circle')).filter(c => !c.closest('defs')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
+    expect(Array.from(svg.querySelectorAll('circle')).filter(c => !c.closest('defs') && !c.closest('[data-testid="breath-air"]')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
   });
 
   it('the humming practices count too: without the ring the number is their cue of time', () => {
@@ -131,5 +131,94 @@ describe('the breathing guide: a glass of water', () => {
     expect([0, 0.19, 0.2, 0.99, 1].map(p => phaseSecond(p, 5000))).toEqual([1, 1, 2, 5, 5]);
     expect(phaseSecond(1, 4500)).toBe(5);
     expect(phaseSecond(Number.NaN, 4000)).toBe(1);
+  });
+
+  // ── The air
+  /** The hero at phase `i` of `phases`, `progress` of the way, for the air. */
+  const airAt = (phases: typeof fiveFive, i: number, progress: number, extra: { paused?: boolean; exhaleVia?: 'mouth' | 'nose' } = {}) => {
+    cleanup();
+    const kind = phases[i].armTo > phases[i].armFrom ? 'inhale' : phases[i].armTo < phases[i].armFrom ? 'exhale' : 'hold';
+    render(
+      <AccessibilityProvider>
+        <BreathingHero phaseIdx={extra.paused ? -1 : i} isInhale={kind === 'inhale'} isExhale={kind === 'exhale'} isHold={kind === 'hold'}
+          durationMs={phases[i].dur} armPos={armPosAt(phases, i, progress)} progress={progress} paused={extra.paused} exhaleVia={extra.exhaleVia} />
+      </AccessibilityProvider>,
+    );
+    return screen.queryByTestId('breath-air');
+  };
+  const lightsOf = () => Array.from(document.querySelectorAll('svg circle[r="1.3"]')).map(c => `${c.getAttribute('cx')},${c.getAttribute('cy')}`);
+
+  it('the air comes in from above into the nose, and goes out downwards; none before the start', () => {
+    expect(airAt(fiveFive, 0, 0.5)!.getAttribute('data-way')).toBe('in');
+    expect(lightsOf().length).toBeGreaterThan(0);
+    expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-way')).toBe('out');
+    expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-via')).toBe('nose');
+    // In: the threads start high in the glass, keep almost straight down, and end at the nose.
+    for (const th of INHALE_THREADS) {
+      expect(th[0].y).toBeLessThan(40);
+      expect(Math.abs(th[0].x - th[3].x)).toBeLessThan(14);
+      const end = threadPoint(th, 1);
+      expect(Math.hypot(end.x - AIR_NOSE.x, end.y - AIR_NOSE.y)).toBeLessThan(1.5);
+    }
+    // Out: from the nose or the mouth, always down, never up or out to the sides.
+    for (const via of ['nose', 'mouth'] as const) {
+      const from = via === 'mouth' ? AIR_MOUTH : AIR_NOSE;
+      for (const th of exhaleThreads(via)) {
+        expect(Math.hypot(th[0].x - from.x, th[0].y - from.y)).toBeLessThan(4);
+        expect(th[3].y - th[0].y).toBeGreaterThan(3 * Math.abs(th[3].x - th[0].x));
+        for (let t = 0.1; t <= 1; t += 0.1) expect(threadPoint(th, t).y).toBeGreaterThan(threadPoint(th, t - 0.1).y);
+      }
+    }
+    expect(AIR_MOUTH.y).toBeGreaterThan(AIR_NOSE.y);
+    cleanup();
+    render(<AccessibilityProvider><BreathingHero phaseIdx={-1} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={0} /></AccessibilityProvider>);
+    expect(screen.queryByTestId('breath-air')).toBeNull();
+  });
+
+  it('the exhale leaves from the mouth where the practice says so', () => {
+    expect(airAt(BREATH_PATTERNS.find(p => p.id === 'breath-4-6')!.phases, 1, 0.4, { exhaleVia: 'mouth' })!.getAttribute('data-via')).toBe('mouth');
+  });
+
+  it('the lights move down the threads with the breath, and fade as it turns', () => {
+    const mid = INHALE_THREADS[1];
+    const a = airLights([mid], 0.3), b = airLights([mid], 0.35);
+    expect(a[0].y).toBeLessThan(b[0].y);
+    expect(airLights(INHALE_THREADS, 0)).toEqual([]);
+    expect(airLights(INHALE_THREADS, 1)).toEqual([]);
+    expect(airLights(INHALE_THREADS, 0.5).every(l => l.o >= 0 && l.o <= 1)).toBe(true);
+  });
+
+  it('a hold keeps the threads faint and still, without lights; the second inhale of a sigh goes on from above', () => {
+    expect(airAt(box, 1, 0.5)!.getAttribute('data-moving')).toBe('false');
+    expect(lightsOf()).toEqual([]);
+    expect(airAt(box, 3, 0.5)!.getAttribute('data-way')).toBe('out');
+    const again = airAt(SIGH_3_1_6.phases, 1, 0.5)!;
+    expect(again.getAttribute('data-way')).toBe('in');
+    expect(again.getAttribute('data-moving')).toBe('true');
+    expect(lightsOf().length).toBeGreaterThan(0);
+  });
+
+  it('paused, the lights stay where they were', () => {
+    airAt(fiveFive, 0, 0.4);
+    const running = lightsOf();
+    airAt(fiveFive, 0, 0.4, { paused: true });
+    expect(lightsOf()).toEqual(running);
+  });
+
+  it('with less motion, only the still paths: no moving lights', () => {
+    localStorage.setItem('n_mindfulness_reduce_motion', 'true');
+    expect(airAt(fiveFive, 0, 0.5)!.querySelectorAll('path').length).toBeGreaterThan(0);
+    expect(lightsOf()).toEqual([]);
+  });
+
+  it('the exhale: from the mouth in 4-6, SOS and cyclic sighing; from the nose elsewhere', () => {
+    const via = (id: string) => exhaleViaOf(BREATH_PATTERNS.find(p => p.id === id)!);
+    expect(['breath-4-6', 'sos-breath', 'cyclic-sigh'].map(via)).toEqual(['mouth', 'mouth', 'mouth']);
+    expect(['breath-5-5', '4-2-7-1', '4-2-6-1', '4-7-8', 'box-breathing', 'bhramari-humming'].map(via)).toEqual(Array(6).fill('nose'));
+    // Every practice whose own text sends the exhale through the mouth says so here too.
+    for (const p of BREATH_PATTERNS) {
+      const says = /στόμα/.test(p.desc.el + p.labels.map(l => l.sub.el).join(' ')) || /mouth/i.test(p.desc.en + p.labels.map(l => l.sub.en).join(' '));
+      expect(exhaleViaOf(p), p.id).toBe(says ? 'mouth' : 'nose');
+    }
   });
 });
