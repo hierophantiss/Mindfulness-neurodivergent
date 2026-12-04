@@ -45,41 +45,82 @@ export const AIR_MOUTH = { x: FIG_X + 170 * FIG_S, y: FIG_Y + 204 * FIG_S };
  *  below it, over the hood, in front of the figure, down to the nose. */
 const AIR_SPLIT = COUNT_BASELINE + 4;
 const AIR_TOP = 24;      // where the threads come in, just inside the top of the glass
-const AIR_FLOOR = 282;   // where the exhale's threads fade, at the figure's floor
+const AIR_HOOD = 140;    // the side threads of the inhale fade out here, on the hood, above the face
+const AIR_FLOOR = 285;   // where the exhale's threads fade, at the floor of the glass
 
 type P = { x: number; y: number };
-type Thread = [P, P, P, P];
+/** A thread: a smooth curve of one or more cubic pieces (start, then three points per piece),
+ *  drawn with one of the air's gradients. */
+export interface Thread { pts: P[]; grad: 'in' | 'in-short' | 'out' }
 
-/** A point on a thread (a cubic curve), `t` of the way along it. */
-export function threadPoint([a, b, c, d]: Thread, t: number): P {
+const cubic = (a: P, b: P, c: P, d: P, t: number): P => {
   const u = 1 - t;
   return {
     x: u * u * u * a.x + 3 * u * u * t * b.x + 3 * u * t * t * c.x + t * t * t * d.x,
     y: u * u * u * a.y + 3 * u * u * t * b.y + 3 * u * t * t * c.y + t * t * t * d.y,
   };
+};
+/** The thread as many short steps, with the length so far at each, so a light moves along it evenly. */
+const samples = new WeakMap<Thread, { p: P; len: number }[]>();
+function sampled(th: Thread): { p: P; len: number }[] {
+  let out = samples.get(th);
+  if (out) return out;
+  out = [{ p: th.pts[0], len: 0 }];
+  for (let i = 0; i + 3 < th.pts.length; i += 3) {
+    for (let k = 1; k <= 24; k++) {
+      const p = cubic(th.pts[i], th.pts[i + 1], th.pts[i + 2], th.pts[i + 3], k / 24);
+      const last = out[out.length - 1];
+      out.push({ p, len: last.len + Math.hypot(p.x - last.p.x, p.y - last.p.y) });
+    }
+  }
+  samples.set(th, out);
+  return out;
 }
 
-/** The inhale's threads: from above, straight down, gathering into the nose. */
-export const INHALE_THREADS: Thread[] = [-11, 0, 11].map(dx => [
-  { x: AIR_NOSE.x + dx, y: AIR_TOP },
-  { x: AIR_NOSE.x + dx, y: 84 },
-  { x: AIR_NOSE.x + dx * 0.4, y: 136 },
-  { x: AIR_NOSE.x + dx * 0.08, y: AIR_NOSE.y - 0.5 },
-]);
+/** A point on a thread, `t` (0..1) of its length along it. */
+export function threadPoint(th: Thread, t: number): P {
+  const s = sampled(th);
+  const at = Math.max(0, Math.min(1, t)) * s[s.length - 1].len;
+  let i = 1;
+  while (i < s.length - 1 && s[i].len < at) i++;
+  const a = s[i - 1], b = s[i];
+  const k = b.len > a.len ? (at - a.len) / (b.len - a.len) : 0;
+  return { x: a.p.x + (b.p.x - a.p.x) * k, y: a.p.y + (b.p.y - a.p.y) * k };
+}
 
-/** The exhale's threads: from the nose or the mouth, down towards the earth. */
+/** The inhale's threads: from above, straight down. The middle one reaches the nose; the two
+ *  beside it gather towards it and fade on the hood, above the face. */
+export const INHALE_THREADS: Thread[] = [-11, 0, 11].map(dx => dx === 0
+  ? { grad: 'in', pts: [{ x: AIR_NOSE.x, y: AIR_TOP }, { x: AIR_NOSE.x, y: 84 }, { x: AIR_NOSE.x, y: 136 }, { x: AIR_NOSE.x, y: AIR_NOSE.y - 0.5 }] }
+  : { grad: 'in-short', pts: [{ x: AIR_NOSE.x + dx, y: AIR_TOP }, { x: AIR_NOSE.x + dx, y: 84 }, { x: AIR_NOSE.x + dx * 0.45, y: 124 }, { x: AIR_NOSE.x + dx * 0.3, y: AIR_HOOD }] });
+
+/**
+ * The exhale's threads: from the mouth or the nose, a short curve out from the
+ * face, then down in front of the water past the shoulders and the arms, to
+ * the floor of the glass a little wider than the knees: the breath settling on
+ * the earth round the figure, never over the body or the sign on the chest.
+ */
 export function exhaleThreads(via: 'mouth' | 'nose'): Thread[] {
   const o = via === 'mouth' ? AIR_MOUTH : AIR_NOSE;
   const lips = via === 'mouth' ? 2.4 : 1.2;
-  return [-1, 0, 1].map(k => [
-    { x: o.x + k * lips, y: o.y + 1.5 },
-    { x: o.x + k * 3.5, y: o.y + 38 },
-    { x: o.x + k * 13, y: o.y + 80 },
-    { x: o.x + k * 21, y: AIR_FLOOR },
+  return ([-1, 1] as const).flatMap(s => [
+    { grad: 'out' as const, pts: [
+      { x: o.x + s * lips, y: o.y + 1.5 }, { x: o.x + s * 14, y: o.y + 5 }, { x: C + s * 34, y: 180 }, { x: C + s * 44, y: 192 },
+      { x: C + s * 54, y: 204 }, { x: C + s * 64, y: 245 }, { x: C + s * 65, y: AIR_FLOOR },
+    ] },
+    { grad: 'out' as const, pts: [
+      { x: o.x + s * lips, y: o.y + 1.5 }, { x: o.x + s * 16, y: o.y + 4 }, { x: C + s * 40, y: 178 }, { x: C + s * 50, y: 189 },
+      { x: C + s * 62, y: 200 }, { x: C + s * 75, y: 232 }, { x: C + s * 77, y: 266 },
+    ] },
   ]);
 }
 
-const pathOf = ([a, b, c, d]: Thread) => `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} C ${b.x.toFixed(2)} ${b.y.toFixed(2)} ${c.x.toFixed(2)} ${c.y.toFixed(2)} ${d.x.toFixed(2)} ${d.y.toFixed(2)}`;
+const pathOf = (th: Thread) => {
+  const f = (p: P) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
+  let d = `M ${f(th.pts[0])}`;
+  for (let i = 1; i + 2 < th.pts.length; i += 3) d += ` C ${f(th.pts[i])} ${f(th.pts[i + 1])} ${f(th.pts[i + 2])}`;
+  return d;
+};
 
 /**
  * The little lights on the threads, where they are now: `travel` is how far the
@@ -123,11 +164,17 @@ function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
         <stop offset="30%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.75" />
         <stop offset="100%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
       </linearGradient>
-      {/* Out: it leaves softly (barely over the face), then fades towards the earth */}
+      <linearGradient id="breath-airflow-in-short" gradientUnits="userSpaceOnUse" x1="0" y1={AIR_TOP} x2="0" y2={AIR_HOOD}>
+        <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0" />
+        <stop offset="30%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.75" />
+        <stop offset="72%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.8" />
+        <stop offset="100%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0" />
+      </linearGradient>
+      {/* Out: it leaves softly (barely over the face), then fades as it reaches the earth */}
       <linearGradient id="breath-airflow-out" gradientUnits="userSpaceOnUse" x1="0" y1={o.y} x2="0" y2={AIR_FLOOR}>
-        <stop offset="0%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.15" />
-        <stop offset="14%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.8" />
-        <stop offset="55%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.45" />
+        <stop offset="0%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.2" />
+        <stop offset="14%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.9" />
+        <stop offset="60%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.65" />
         <stop offset="100%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0" />
       </linearGradient>
       {/* Where the air goes in or comes out: a small soft light at the nose or the mouth */}
@@ -152,14 +199,16 @@ interface AirProps {
 }
 
 /** The threads of one way, and the lights on them while the breath moves. */
-function AirWay({ threads, spot, on, moving, travel, still, ink, grad }: {
-  threads: Thread[]; spot: P; on: boolean; moving: boolean; travel: number; still: boolean; ink: string; grad: string;
+function AirWay({ threads, spot, on, moving, travel, still, ink, line }: {
+  threads: Thread[]; spot: P; on: boolean; moving: boolean; travel: number; still: boolean; ink: string;
+  /** The threads' width and strength (the exhale's read a little more, against the water). */
+  line: { width: number; opacity: number };
 }) {
   const opacity = !on ? 0 : !moving ? 0.4 : still ? 0.7 : 1;
   return (
     <g style={{ opacity, transition: still ? undefined : 'opacity 700ms ease' }}>
-      <g stroke={`url(#${grad})`} strokeWidth="0.85" strokeOpacity="0.28" fill="none" strokeLinecap="round">
-        {threads.map((th, i) => <path key={i} d={pathOf(th)} />)}
+      <g strokeWidth={line.width} strokeOpacity={line.opacity} fill="none" strokeLinecap="round">
+        {threads.map((th, i) => <path key={i} d={pathOf(th)} stroke={`url(#breath-airflow-${th.grad})`} />)}
       </g>
       <circle cx={spot.x} cy={spot.y} r="4.5" fill="url(#breath-airflow-spot)" style={{ color: ink }} opacity={moving ? 0.9 : 0.5} />
       {on && moving && !still && (
@@ -176,12 +225,12 @@ function AirWay({ threads, spot, on, moving, travel, still, ink, grad }: {
   );
 }
 
-/** The air of the breath: in from above, into the nose; out, down towards the earth. */
+/** The air of the breath: in from above, into the nose; out, round the body, down to the earth. */
 function Air({ way, moving, travel, via, still }: AirProps) {
   return (
     <>
-      <AirWay threads={INHALE_THREADS} spot={AIR_NOSE} on={way === 'in'} moving={moving} travel={travel} still={still} ink="var(--breath-air-in)" grad="breath-airflow-in" />
-      <AirWay threads={exhaleThreads(via)} spot={via === 'mouth' ? AIR_MOUTH : AIR_NOSE} on={way === 'out'} moving={moving} travel={travel} still={still} ink="var(--breath-air-out)" grad="breath-airflow-out" />
+      <AirWay threads={INHALE_THREADS} spot={AIR_NOSE} on={way === 'in'} moving={moving} travel={travel} still={still} ink="var(--breath-air-in)" line={{ width: 0.85, opacity: 0.28 }} />
+      <AirWay threads={exhaleThreads(via)} spot={via === 'mouth' ? AIR_MOUTH : AIR_NOSE} on={way === 'out'} moving={moving} travel={travel} still={still} ink="var(--breath-air-out)" line={{ width: 1, opacity: 0.46 }} />
     </>
   );
 }

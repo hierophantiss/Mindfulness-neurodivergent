@@ -153,20 +153,36 @@ describe('the breathing guide: a glass of water', () => {
     expect(lightsOf().length).toBeGreaterThan(0);
     expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-way')).toBe('out');
     expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-via')).toBe('nose');
-    // In: the threads start high in the glass, keep almost straight down, and end at the nose.
+    // In: the threads start high in the glass and keep almost straight down; the middle one ends
+    // at the nose, the two beside it fade on the hood, above the face (never across the eyes).
     for (const th of INHALE_THREADS) {
-      expect(th[0].y).toBeLessThan(40);
-      expect(Math.abs(th[0].x - th[3].x)).toBeLessThan(14);
-      const end = threadPoint(th, 1);
-      expect(Math.hypot(end.x - AIR_NOSE.x, end.y - AIR_NOSE.y)).toBeLessThan(1.5);
+      const start = th.pts[0], end = threadPoint(th, 1);
+      expect(start.y).toBeLessThan(40);
+      expect(Math.abs(start.x - end.x)).toBeLessThan(14);
+      if (th.grad === 'in') expect(Math.hypot(end.x - AIR_NOSE.x, end.y - AIR_NOSE.y)).toBeLessThan(1.5);
+      else expect(end.y).toBeLessThan(AIR_NOSE.y - 20);
     }
-    // Out: from the nose or the mouth, always down, never up or out to the sides.
+    expect(INHALE_THREADS.filter(th => th.grad === 'in')).toHaveLength(1);
+    // Out: from the nose or the mouth, out from the face, then always down, round the body
+    // (never over the shoulders, the chest and its sign, the arms or the lap), to near the floor
+    // a little wider than the knees, inside the glass.
+    const body = (y: number) => y < 184 ? 0 : y < 200 ? 33 : y < 248 ? 41 : 61; // half its width, on the stage
     for (const via of ['nose', 'mouth'] as const) {
       const from = via === 'mouth' ? AIR_MOUTH : AIR_NOSE;
-      for (const th of exhaleThreads(via)) {
-        expect(Math.hypot(th[0].x - from.x, th[0].y - from.y)).toBeLessThan(4);
-        expect(th[3].y - th[0].y).toBeGreaterThan(3 * Math.abs(th[3].x - th[0].x));
-        for (let t = 0.1; t <= 1; t += 0.1) expect(threadPoint(th, t).y).toBeGreaterThan(threadPoint(th, t - 0.1).y);
+      const threads = exhaleThreads(via);
+      expect(threads.filter(th => th.pts[0].x < from.x).length).toBe(threads.length / 2);
+      for (const th of threads) {
+        expect(Math.hypot(th.pts[0].x - from.x, th.pts[0].y - from.y)).toBeLessThan(4);
+        let prev = threadPoint(th, 0);
+        for (let t = 0.02; t <= 1.001; t += 0.02) {
+          const p = threadPoint(th, t);
+          expect(p.y, `${via} at ${t.toFixed(2)}`).toBeGreaterThan(prev.y);
+          expect(Math.abs(p.x - 160), `${via} clear of the body at y ${p.y.toFixed(0)}`).toBeGreaterThan(body(p.y));
+          expect(Math.hypot(p.x - 160, p.y - 160)).toBeLessThan(142);
+          prev = p;
+        }
+        expect(prev.y).toBeGreaterThan(260);
+        expect(Math.abs(prev.x - 160)).toBeGreaterThan(60);
       }
     }
     expect(AIR_MOUTH.y).toBeGreaterThan(AIR_NOSE.y);
