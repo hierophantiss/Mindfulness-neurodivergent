@@ -2,11 +2,10 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { ChestInfinity } from './ChestInfinity';
-import { infinityPath } from '../lib/infinitySign';
+import { infinityPath, MEDITATOR_SIGN } from '../lib/infinitySign';
 
 // The neurodiversity sign on the chest: about the middle third of the chest's width.
-const INF_HALF_W = 21;
-const INF_HALF_H = 13;
+const { halfW: INF_HALF_W, halfH: INF_HALF_H } = MEDITATOR_SIGN;
 
 export interface MeditatorFigureProps {
   showAxisSymbols?: 'all' | 'breath-focus' | 'none';

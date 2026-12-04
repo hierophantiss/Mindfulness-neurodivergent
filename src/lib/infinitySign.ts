@@ -34,3 +34,7 @@ export function infinityPath(cx: number, cy: number, halfW: number, halfH: numbe
   // over its top back to the crossing, under the left loop home.
   return `M ${x(-1)} ${y(0)} C ${x(-1)} ${y(-1)} ${x(-0.38)} ${y(-1)} ${x(0)} ${y(0)} C ${x(0.38)} ${y(1)} ${x(1)} ${y(1)} ${x(1)} ${y(0)} C ${x(1)} ${y(-1)} ${x(0.38)} ${y(-1)} ${x(0)} ${y(0)} C ${x(-0.38)} ${y(1)} ${x(-1)} ${y(1)} ${x(-1)} ${y(0)} Z`;
 }
+
+/** The sign on the meditator (components/MeditatorFigure), in its picture's units (before its
+ *  52-unit drop): about the middle third of the chest. The breaths' air passes behind it. */
+export const MEDITATOR_SIGN = { cx: 170, cy: 205, halfW: 21, halfH: 13 } as const;

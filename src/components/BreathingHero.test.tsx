@@ -1,7 +1,8 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights } from './BreathingHero';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, AIR_SIGN, INHALE_THREADS, exhaleThreads, threadPoint, airLights, type Thread } from './BreathingHero';
+import { infinityPath, MEDITATOR_SIGN } from '../lib/infinitySign';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
@@ -153,46 +154,67 @@ describe('the breathing guide: a glass of water', () => {
     expect(lightsOf().length).toBeGreaterThan(0);
     expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-way')).toBe('out');
     expect(airAt(fiveFive, 1, 0.5)!.getAttribute('data-via')).toBe('nose');
-    // In: the threads start high in the glass and keep almost straight down; the middle one ends
-    // at the nose, the two beside it fade on the hood, above the face (never across the eyes).
+    // In: two threads from the top of the glass, nearly upright, one to each nostril; at the
+    // eyes' height they are still between the eyes.
+    expect(INHALE_THREADS).toHaveLength(2);
+    const ends = INHALE_THREADS.map(th => threadPoint(th, 1));
+    expect(ends[0].x).toBeLessThan(AIR_NOSE.x);
+    expect(ends[1].x).toBeGreaterThan(AIR_NOSE.x);
     for (const th of INHALE_THREADS) {
       const start = th.pts[0], end = threadPoint(th, 1);
       expect(start.y).toBeLessThan(40);
-      expect(Math.abs(start.x - end.x)).toBeLessThan(14);
-      if (th.grad === 'in') expect(Math.hypot(end.x - AIR_NOSE.x, end.y - AIR_NOSE.y)).toBeLessThan(1.5);
-      else expect(end.y).toBeLessThan(AIR_NOSE.y - 20);
-    }
-    expect(INHALE_THREADS.filter(th => th.grad === 'in')).toHaveLength(1);
-    // Out: from the nose or the mouth, out from the face, then always down, round the body
-    // (never over the shoulders, the chest and its sign, the arms or the lap), to near the floor
-    // a little wider than the knees, inside the glass.
-    const body = (y: number) => y < 184 ? 0 : y < 200 ? 33 : y < 248 ? 41 : 61; // half its width, on the stage
-    for (const via of ['nose', 'mouth'] as const) {
-      const from = via === 'mouth' ? AIR_MOUTH : AIR_NOSE;
-      const threads = exhaleThreads(via);
-      expect(threads.filter(th => th.pts[0].x < from.x).length).toBe(threads.length / 2);
-      for (const th of threads) {
-        expect(Math.hypot(th.pts[0].x - from.x, th.pts[0].y - from.y)).toBeLessThan(4);
-        let prev = threadPoint(th, 0);
-        for (let t = 0.02; t <= 1.001; t += 0.02) {
-          const p = threadPoint(th, t);
-          expect(p.y, `${via} at ${t.toFixed(2)}`).toBeGreaterThan(prev.y);
-          expect(Math.abs(p.x - 160), `${via} clear of the body at y ${p.y.toFixed(0)}`).toBeGreaterThan(body(p.y));
-          expect(Math.hypot(p.x - 160, p.y - 160)).toBeLessThan(142);
-          prev = p;
-        }
-        expect(prev.y).toBeGreaterThan(260);
-        expect(Math.abs(prev.x - 160)).toBeGreaterThan(60);
+      expect(Math.abs(start.x - end.x)).toBeLessThan(6);
+      expect(Math.hypot(end.x - AIR_NOSE.x, end.y - AIR_NOSE.y)).toBeLessThan(2.5);
+      for (let t = 0; t <= 1.001; t += 0.02) {
+        const p = threadPoint(th, t);
+        if (p.y > AIR_NOSE.y - 12) expect(Math.abs(p.x - AIR_NOSE.x), 'between the eyes').toBeLessThan(3);
       }
     }
+    // Out: straight down to near the floor, inside the glass. Every thread goes down all the way.
+    const downAndIn = (th: Thread) => {
+      let prev = threadPoint(th, 0);
+      for (let t = 0.02; t <= 1.001; t += 0.02) {
+        const p = threadPoint(th, t);
+        expect(p.y).toBeGreaterThan(prev.y - 1e-9);
+        expect(Math.hypot(p.x - 160, p.y - 160)).toBeLessThan(142);
+        prev = p;
+      }
+      expect(prev.y).toBeGreaterThan(280);
+      return prev;
+    };
+    // Through the nose: two thin threads from the nostrils, either side of the sign, never over it.
+    const nose = exhaleThreads('nose');
+    expect(nose).toHaveLength(2);
+    for (const th of nose) {
+      expect(Math.hypot(th.pts[0].x - AIR_NOSE.x, th.pts[0].y - AIR_NOSE.y)).toBeLessThan(3);
+      const end = downAndIn(th);
+      expect(Math.abs(end.x - AIR_NOSE.x)).toBeLessThan(30);
+      for (let t = 0; t <= 1.001; t += 0.01) {
+        const p = threadPoint(th, t);
+        if (Math.abs(p.y - AIR_SIGN.y) < AIR_SIGN.halfH + 3) expect(Math.abs(p.x - AIR_SIGN.x), `clear of the sign at y ${p.y.toFixed(1)}`).toBeGreaterThan(AIR_SIGN.halfW + 2);
+      }
+    }
+    // Through the mouth: one thicker thread straight down the middle (behind the sign).
+    const mouth = exhaleThreads('mouth');
+    expect(mouth).toHaveLength(1);
+    expect(mouth[0].width ?? 1).toBeGreaterThan(nose[0].width ?? 1);
+    expect(Math.hypot(mouth[0].pts[0].x - AIR_MOUTH.x, mouth[0].pts[0].y - AIR_MOUTH.y)).toBeLessThan(2);
+    downAndIn(mouth[0]);
+    for (let t = 0; t <= 1.001; t += 0.05) expect(Math.abs(threadPoint(mouth[0], t).x - AIR_SIGN.x)).toBeLessThan(0.5);
     expect(AIR_MOUTH.y).toBeGreaterThan(AIR_NOSE.y);
     cleanup();
     render(<AccessibilityProvider><BreathingHero phaseIdx={-1} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={0} /></AccessibilityProvider>);
     expect(screen.queryByTestId('breath-air')).toBeNull();
   });
 
-  it('the exhale leaves from the mouth where the practice says so', () => {
+  it('the exhale leaves from the mouth where the practice says so, as one thread behind the sign on the chest', () => {
     expect(airAt(BREATH_PATTERNS.find(p => p.id === 'breath-4-6')!.phases, 1, 0.4, { exhaleVia: 'mouth' })!.getAttribute('data-via')).toBe('mouth');
+    // In front of the figure, the air is masked where the sign's strokes are: the sign stays on top.
+    const front = screen.getByTestId('breath-air-front');
+    expect(front.getAttribute('mask')).toBe('url(#breath-airflow-sign)');
+    expect(document.querySelector('#breath-airflow-sign path')!.getAttribute('d')).toBe(infinityPath(MEDITATOR_SIGN.cx, MEDITATOR_SIGN.cy, MEDITATOR_SIGN.halfW, MEDITATOR_SIGN.halfH));
+    const counts = Array.from(front.querySelectorAll('[data-air-threads]')).map(g => g.getAttribute('data-air-threads'));
+    expect(counts).toEqual(['2', '1']); // in: two nostrils; out: the mouth's one
   });
 
   it('the lights move down the threads with the breath, and fade as it turns', () => {
