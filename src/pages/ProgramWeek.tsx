@@ -16,6 +16,7 @@ import { ConceptText } from '../components/ConceptInfoOverlay';
 import { DriftNote } from '../components/DriftNote';
 import { ReflectInJournal } from '../components/ReflectInJournal';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
+import NotFound from './NotFound';
 import type { Axis } from '../data/types';
 import { noteDayDone, weekWasQuick } from '../lib/programPace';
 
@@ -74,9 +75,8 @@ export default function ProgramWeek() {
   }, [activeDay]);
 
   if (!week) {
-    return <div className="p-8 text-center text-ink/70">
-      {language === 'en' ? 'Week not found.' : 'Εβδομάδα δεν βρέθηκε.'}
-    </div>;
+    // An unknown week is an unknown page: the app's own "not found".
+    return <NotFound />;
   }
 
   const currentDayContent = week.days[activeDay];

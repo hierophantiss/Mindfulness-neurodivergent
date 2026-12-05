@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import BreathCanvas, { PhaseLabel } from '../components/BreathCanvas';
 import { ArrowLeft, Play, Pause, Headphones, Check, Timer, Volume1, RotateCcw, Vibrate, VibrateOff } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import { useBinauralAudio } from '../hooks/useBinauralAudio';
 import { BREATH_PATTERNS, breathName, exhaleViaOf } from '../data/breathPatterns';
 import { useLanguage } from '../hooks/useLanguage';
@@ -664,7 +665,7 @@ export default function PracticeBreath() {
         </button>
         <div className="flex-1 min-w-0 flex justify-center items-center pt-2">
           <h1 className="text-zinc-300 text-[13px] leading-tight font-semibold tracking-wide font-sans text-center text-balance">
-            {shownName}
+            {keepRhythm(shownName)}
           </h1>
           <ConceptInfoIcon conceptId={pattern.category === 'breath' ? 'vagus_nerve' : 'proprioception'} className="w-6 h-6 ml-1.5 shrink-0 opacity-80 hover:opacity-100 bg-transparent text-zinc-400 border border-zinc-400/20" />
         </div>
@@ -783,7 +784,7 @@ export default function PracticeBreath() {
                     : "bg-zinc-800/50 text-zinc-400 border border-zinc-700/50 hover:bg-zinc-700/50"
                 )}
               >
-                {el ? r.name.el : r.name.en}
+                {keepRhythm(el ? r.name.el : r.name.en)}
               </button>
             ))}
           </div>

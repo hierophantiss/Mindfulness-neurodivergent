@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Zap, Focus, Anchor, Box, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import { useLanguage } from '../hooks/useLanguage';
 import { MICRODOSES_EXERCISES } from '../data/microdoses';
 import { useProgress } from '../contexts/ProgressContext';
@@ -148,7 +149,7 @@ export default function PracticeMicrodoses() {
           </div>
           
           <h2 className="text-2xl md:text-3xl font-light text-ink/90 drop-shadow-sm leading-tight">
-            {language === 'el' ? suggestedExercise.title.el : suggestedExercise.title.en}
+            {keepRhythm(language === 'el' ? suggestedExercise.title.el : suggestedExercise.title.en)}
           </h2>
           
           <p className="text-sm text-ink/70 leading-relaxed font-sans max-w-2xl">

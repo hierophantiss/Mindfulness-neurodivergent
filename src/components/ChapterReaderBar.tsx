@@ -8,7 +8,7 @@ import type { ReaderSettings, ReaderStatus } from '../hooks/useSpeechReader';
 
 const T = {
   el: {
-    listen: 'Ακρόαση',
+    listen: 'Άκου',
     continue: 'Συνέχεια ακρόασης',
     fromHere: 'Από εδώ',
     pause: 'Παύση',

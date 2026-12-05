@@ -90,8 +90,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "5-5", en: "5-5" },
     subtitle: { el: "Καθημερινά", en: "Every day" },
     desc: {
-      el: "Εισπνοή 5, εκπνοή 5, χωρίς κράτημα. Για κάθε μέρα, σε ουδέτερη κατάσταση: ισορροπία και σταθεροποίηση, ο άστατος αέρας γίνεται ρεύμα. Όταν κοπάσει λίγο ο άνεμος μετά από ένταση, εδώ επιστρέφεις.",
-      en: "Inhale 5, exhale 5, no holding. For every day, in a neutral state: balance and steadiness, the restless air becomes a current. When the wind calms a little after tension, this is where you return.",
+      el: "Εισπνοή 5, εκπνοή 5, χωρίς παύση. Για κάθε μέρα, σε ουδέτερη κατάσταση: ισορροπία και σταθεροποίηση, ο άστατος αέρας γίνεται ρεύμα. Όταν κοπάσει λίγο ο άνεμος μετά από ένταση, εδώ επιστρέφεις.",
+      en: "Inhale 5, exhale 5, no pause. For every day, in a neutral state: balance and steadiness, the restless air becomes a current. When the wind calms a little after tension, this is where you return.",
     },
     totalCycleDurationMs: 10000,
     audioConfig: {
@@ -127,8 +127,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "4-6", en: "4-6" },
     subtitle: { el: "Στην Κορύφωση", en: "At the Peak" },
     desc: {
-      el: "Εισπνοή 4, εκπνοή 6, χωρίς κράτημα. Όταν ο άνεμος δυναμώνει (θυμός που ανεβαίνει ή άγχος που ξεφεύγει), η μακρύτερη εκπνοή λέει στο νευρικό σύστημα «είμαστε ασφαλείς». Άφησε την εκπνοή να βγαίνει από το στόμα.",
-      en: "Inhale 4, exhale 6, no holding. When the wind picks up (anger rising or anxiety running away), the longer exhale tells the nervous system “we are safe”. Let the exhale leave through the mouth.",
+      el: "Εισπνοή 4, εκπνοή 6, χωρίς παύση. Όταν ο άνεμος δυναμώνει (θυμός που ανεβαίνει ή άγχος που ξεφεύγει), η μακρύτερη εκπνοή λέει στο νευρικό σύστημα «είμαστε ασφαλείς». Άφησε την εκπνοή να βγαίνει από το στόμα.",
+      en: "Inhale 4, exhale 6, no pause. When the wind picks up (anger rising or anxiety running away), the longer exhale tells the nervous system “we are safe”. Let the exhale leave through the mouth.",
     },
     totalCycleDurationMs: 10000,
     audioConfig: {
@@ -162,8 +162,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "4-2-6-1", en: "4-2-6-1" },
     subtitle: { el: "Τετραπλός Άξονας", en: "Fourfold Axis" },
     desc: {
-      el: "Ο ρυθμός του Τετραπλού Άξονα: εισπνοή 4, κράτημα 2, εκπνοή 6, παύση 1. Η εκπνοή είναι η μεγαλύτερη φάση· στην παύση νιώσε το βάρος του σώματος. Αν το κράτημα σε σφίγγει, προτίμησε το 4-6.",
-      en: "The Fourfold Axis rhythm: inhale 4, hold 2, exhale 6, pause 1. The exhale is the longest phase; in the pause, feel the weight of your body. If holding makes you tense, choose 4-6 instead.",
+      el: "Ο ρυθμός του Τετραπλού Άξονα: εισπνοή 4, παύση 2, εκπνοή 6, παύση 1. Η εκπνοή είναι η μεγαλύτερη φάση· στην τελευταία παύση νιώσε το βάρος του σώματος. Αν οι παύσεις σε σφίγγουν, προτίμησε το 4-6.",
+      en: "The Fourfold Axis rhythm: inhale 4, pause 2, exhale 6, pause 1. The exhale is the longest phase; in the last pause, feel the weight of your body. If the pauses make you tense, choose 4-6 instead.",
     },
     totalCycleDurationMs: 13000,
     audioConfig: {
@@ -208,8 +208,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "4-2-7", en: "4-2-7" },
     subtitle: { el: "Βαθιά Χαλάρωση", en: "Deep Relaxation" },
     desc: {
-      el: "Εισπνοή 4, κράτημα 2, εκπνοή 7. Σε ήσυχη στιγμή, για βαθιά χαλάρωση: παύση και πολύ μακριά εκπνοή, η πιο βαθιά από τις τρεις, στην εμπειρία. Δεν χρειάζεται να πιέσεις τον αέρα μέσα· το εργαλείο είναι η εκπνοή.",
-      en: "Inhale 4, hold 2, exhale 7. In a quiet moment, for deep relaxation: a pause and a very long exhale, the deepest of the three, in experience. You never need to force the air in; the exhale is the tool.",
+      el: "Εισπνοή 4, παύση 2, εκπνοή 7. Σε ήσυχη στιγμή, για βαθιά χαλάρωση: παύση και πολύ μακριά εκπνοή, η πιο βαθιά από τις τρεις, στην εμπειρία. Δεν χρειάζεται να πιέσεις τον αέρα μέσα· το εργαλείο είναι η εκπνοή.",
+      en: "Inhale 4, pause 2, exhale 7. In a quiet moment, for deep relaxation: a pause and a very long exhale, the deepest of the three, in experience. You never need to force the air in; the exhale is the tool.",
     },
     totalCycleDurationMs: 13000,
     audioConfig: {
@@ -248,8 +248,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "4-7-8", en: "4-7-8" },
     subtitle: { el: "Παραλλαγή του 4-2-7", en: "A Variant of 4-2-7" },
     desc: {
-      el: "Εισπνοή 4, κράτημα 7, εκπνοή 8. Δουλεύει με την ίδια αρχή όπως το 4-2-7, μακριά εκπνοή μετά από παύση, με μεγαλύτερο κράτημα. Πολλοί τη χρησιμοποιούν πριν τον ύπνο. Αν το κράτημα των 7 δευτερολέπτων σε σφίγγει, γύρνα στο 4-2-7.",
-      en: "Inhale 4, hold 7, exhale 8. It works on the same principle as 4-2-7, a long exhale after a pause, with a longer hold. Many people use it before sleep. If the 7-second hold makes you tense, go back to 4-2-7.",
+      el: "Εισπνοή 4, παύση 7, εκπνοή 8. Δουλεύει με την ίδια αρχή όπως το 4-2-7, μακριά εκπνοή μετά από παύση· εδώ η παύση είναι μεγαλύτερη. Πολλοί τη χρησιμοποιούν πριν τον ύπνο. Αν η παύση των 7 δευτερολέπτων σε σφίγγει, γύρνα στο 4-2-7.",
+      en: "Inhale 4, pause 7, exhale 8. It works on the same principle as 4-2-7, a long exhale after a pause; here the pause is longer. Many people use it before sleep. If the 7-second pause makes you tense, go back to 4-2-7.",
     },
     totalCycleDurationMs: 19000,
     audioConfig: {
@@ -548,8 +548,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
       en: "Focus (4-4-4-4)",
     },
     desc: {
-      el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, κράτημα, εκπνοή, κράτημα. Ένας σταθερός ρυθμός που δίνει στο μυαλό κάτι απλό να μετρά. Αν το κράτημα σε σφίγγει, προτίμησε το 5-5.",
-      en: "Four equal parts of 4 seconds: inhale, hold, exhale, hold. A steady rhythm that gives the mind something simple to count. If holding makes you tense, choose 5-5 instead.",
+      el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, παύση, εκπνοή, παύση. Ένας σταθερός ρυθμός που δίνει στο μυαλό κάτι απλό να μετρά. Αν οι παύσεις σε σφίγγουν, προτίμησε το 5-5.",
+      en: "Four equal parts of 4 seconds: inhale, pause, exhale, pause. A steady rhythm that gives the mind something simple to count. If the pauses make you tense, choose 5-5 instead.",
     },
     totalCycleDurationMs: 16000,
     audioConfig: {
@@ -594,8 +594,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "SOS", en: "SOS" },
     subtitle: { el: "Όταν Ανεβαίνει το Κύμα", en: "When the Wave Rises" },
     desc: {
-      el: "Εισπνοή 4, εκπνοή 6, χωρίς κράτημα: ο ρυθμός του βιβλίου για την κορύφωση. Άφησε την εκπνοή να βγαίνει από το στόμα, σαν να φυσάς απαλά μια φλόγα, και νιώσε τα πόδια σου στο πάτωμα. Αν η μέτρηση σε αγχώνει, μη μετράς· απλώς βγάλε τον αέρα πιο αργά απ' ό,τι μπήκε.",
-      en: "Inhale 4, exhale 6, no holding: the book's rhythm for the peak. Let the exhale leave through the mouth, as if gently blowing on a flame, and feel your feet on the floor. If counting stresses you, do not count; just let the air out more slowly than it came in.",
+      el: "Εισπνοή 4, εκπνοή 6, χωρίς παύση: ο ρυθμός του βιβλίου για την κορύφωση. Άφησε την εκπνοή να βγαίνει από το στόμα, σαν να φυσάς απαλά μια φλόγα, και νιώσε τα πόδια σου στο πάτωμα. Αν η μέτρηση σε αγχώνει, μη μετράς· απλώς βγάλε τον αέρα πιο αργά απ' ό,τι μπήκε.",
+      en: "Inhale 4, exhale 6, no pause: the book's rhythm for the peak. Let the exhale leave through the mouth, as if gently blowing on a flame, and feel your feet on the floor. If counting stresses you, do not count; just let the air out more slowly than it came in.",
     },
     totalCycleDurationMs: 10000,
     audioConfig: {
@@ -632,8 +632,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "Κυκλικός Αναστεναγμός", en: "Cyclic Sighing" },
     subtitle: { el: "Διπλή Εισπνοή", en: "Double Inhale" },
     desc: {
-      el: "Εισπνοή από τη μύτη 3, ξανά εισπνοή 1, εκπνοή από το στόμα 6, χωρίς κράτημα. Με την πρώτη εισπνοή γεμίζει πρώτα η κοιλιά με αέρα και μετά η αναπνοή ανεβαίνει προς τα πάνω, στο στήθος· η δεύτερη, μικρή εισπνοή το γεμίζει ως πάνω, απαλά, χωρίς να πιέζεις τους πνεύμονες. Η εκπνοή βγαίνει αργά, ως το τέλος. Το 4-2-8 είναι ο πιο αργός ρυθμός. Μελετήθηκε στο Stanford το 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), πέντε λεπτά τη μέρα. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.",
-      en: "Inhale through the nose 3, inhale again 1, exhale through the mouth 6, no holding. With the first inhale the belly fills with air first, and then the breath rises upwards, into the chest; the second, small inhale fills it to the top, softly, without forcing the lungs. The exhale leaves slowly, all the way out. 4-2-8 is the slower rhythm. It was studied at Stanford in 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), five minutes a day. If you feel dizzy, return to your natural breath.",
+      el: "Εισπνοή από τη μύτη 3, ξανά εισπνοή 1, εκπνοή από το στόμα 6, χωρίς παύση. Με την πρώτη εισπνοή γεμίζει πρώτα η κοιλιά με αέρα και μετά η αναπνοή ανεβαίνει προς τα πάνω, στο στήθος· η δεύτερη, μικρή εισπνοή το γεμίζει ως πάνω, απαλά, χωρίς να πιέζεις τους πνεύμονες. Η εκπνοή βγαίνει αργά, ως το τέλος. Το 4-2-8 είναι ο πιο αργός ρυθμός. Μελετήθηκε στο Stanford το 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), πέντε λεπτά τη μέρα. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.",
+      en: "Inhale through the nose 3, inhale again 1, exhale through the mouth 6, no pause. With the first inhale the belly fills with air first, and then the breath rises upwards, into the chest; the second, small inhale fills it to the top, softly, without forcing the lungs. The exhale leaves slowly, all the way out. 4-2-8 is the slower rhythm. It was studied at Stanford in 2023 (Balban, Spiegel, Huberman, Cell Reports Medicine), five minutes a day. If you feel dizzy, return to your natural breath.",
     },
     totalCycleDurationMs: SIGH_3_1_6.totalCycleDurationMs,
     audioConfig: {
@@ -671,7 +671,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "Ροή: Τετράγωνη Αναπνοή", en: "Flow: Box Breathing" },
     subtitle: { el: "Εστίαση & Ηρεμία", en: "Focus & Calm" },
     rhythmName: { el: "Τετράγωνη 4-4-4-4", en: "Box 4-4-4-4" },
-    desc: { el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, κράτημα, εκπνοή, κράτημα. Ένας σταθερός ρυθμός για εστίαση. Αν το κράτημα σε σφίγγει, διάλεξε άλλον ρυθμό.", en: "Four equal parts of 4 seconds: inhale, hold, exhale, hold. A steady rhythm for focus. If holding the breath makes you tense, choose another rhythm." },
+    desc: { el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, παύση, εκπνοή, παύση. Ένας σταθερός ρυθμός για εστίαση. Αν οι παύσεις σε σφίγγουν, διάλεξε άλλον ρυθμό.", en: "Four equal parts of 4 seconds: inhale, pause, exhale, pause. A steady rhythm for focus. If the pauses make you tense, choose another rhythm." },
     totalCycleDurationMs: 16000, audioConfig: { base: 200, beat: 10, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4000, armFrom: 0, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 0 }, { dur: 4000, armFrom: 0, armTo: 0 } ],
     labels: [
@@ -701,7 +701,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "Ροή: Τονωτική", en: "Flow: Activating" },
     subtitle: { el: "Ενέργεια & Εγρήγορση", en: "Energy & Alertness" },
     rhythmName: { el: "Τονωτική", en: "Activating" },
-    desc: { el: "Εισπνοή 4, κράτημα 4, σύντομη εκπνοή 2, παύση 2. Για όταν το σώμα είναι βαρύ και θέλεις λίγη ζωντάνια· όχι όταν η ένταση είναι ήδη ψηλά.", en: "Inhale 4, hold 4, short exhale 2, pause 2. For when the body feels heavy and you want a little liveliness; not when tension is already high." },
+    desc: { el: "Εισπνοή 4, παύση 4, σύντομη εκπνοή 2, παύση 2. Για όταν το σώμα είναι βαρύ και θέλεις λίγη ζωντάνια· όχι όταν η ένταση είναι ήδη ψηλά.", en: "Inhale 4, pause 4, short exhale 2, pause 2. For when the body feels heavy and you want a little liveliness; not when tension is already high." },
     totalCycleDurationMs: 12000, audioConfig: { base: 200, beat: 14, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4000, armFrom: 0, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 1 }, { dur: 2000, armFrom: 1, armTo: 0 }, { dur: 2000, armFrom: 0, armTo: 0 } ],
     labels: [
@@ -733,7 +733,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "Λωτός: Τετράγωνη Αναπνοή", en: "Lotus: Box Breathing" },
     subtitle: { el: "Εστίαση & Ηρεμία", en: "Focus & Calm" },
     rhythmName: { el: "Τετράγωνη 4-4-4-4", en: "Box 4-4-4-4" },
-    desc: { el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, κράτημα, εκπνοή, κράτημα. Αν το κράτημα σε σφίγγει, διάλεξε άλλον ρυθμό.", en: "Four equal parts of 4 seconds: inhale, hold, exhale, hold. If holding the breath makes you tense, choose another rhythm." },
+    desc: { el: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων: εισπνοή, παύση, εκπνοή, παύση. Αν οι παύσεις σε σφίγγουν, διάλεξε άλλον ρυθμό.", en: "Four equal parts of 4 seconds: inhale, pause, exhale, pause. If the pauses make you tense, choose another rhythm." },
     totalCycleDurationMs: 16000, audioConfig: { base: 200, beat: 10, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4000, armFrom: 0, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 0 }, { dur: 4000, armFrom: 0, armTo: 0 } ],
     labels: [
@@ -763,7 +763,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "Λωτός: Τονωτική", en: "Lotus: Activating" },
     subtitle: { el: "Ενέργεια & Εγρήγορση", en: "Energy & Alertness" },
     rhythmName: { el: "Τονωτική", en: "Activating" },
-    desc: { el: "Εισπνοή 4, κράτημα 4, σύντομη εκπνοή 2, παύση 2. Για όταν το σώμα είναι βαρύ· όχι όταν η ένταση είναι ήδη ψηλά.", en: "Inhale 4, hold 4, short exhale 2, pause 2. For when the body feels heavy; not when tension is already high." },
+    desc: { el: "Εισπνοή 4, παύση 4, σύντομη εκπνοή 2, παύση 2. Για όταν το σώμα είναι βαρύ· όχι όταν η ένταση είναι ήδη ψηλά.", en: "Inhale 4, pause 4, short exhale 2, pause 2. For when the body feels heavy; not when tension is already high." },
     totalCycleDurationMs: 12000, audioConfig: { base: 200, beat: 14, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4000, armFrom: 0, armTo: 1 }, { dur: 4000, armFrom: 1, armTo: 1 }, { dur: 2000, armFrom: 1, armTo: 0 }, { dur: 2000, armFrom: 0, armTo: 0 } ],
     labels: [

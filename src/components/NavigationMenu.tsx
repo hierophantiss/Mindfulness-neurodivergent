@@ -14,6 +14,7 @@ import { useAccessibility } from '../hooks/useAccessibility';
 import { QuillIcon, SpiralIcon, SproutIcon, WavesIcon } from './placeIcons';
 import NowPlaying from './NowPlaying';
 import { useAudioMixer } from '../contexts/AudioContext';
+import { usePageMissing } from '../lib/notFound';
 
 export default function NavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -83,7 +84,9 @@ export default function NavigationMenu() {
   const { hour } = useTime();
   // On a phone a chapter is read without the bottom bar (zen reading);
   // on a computer the side bar stays, it takes nothing from the text.
-  const zenReading = /^\/chapters\/\d+/.test(location.pathname);
+  // (An unknown chapter shows the "not found" page, with the bar.)
+  const missing = usePageMissing();
+  const zenReading = !missing && /^\/chapters\/\d+/.test(location.pathname);
 
   const mainNavItems = [
     { path: '/dashboard', icon: <Home size={18} />, labelEn: 'Home', labelEl: 'Αρχική' },

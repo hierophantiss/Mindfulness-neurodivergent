@@ -75,7 +75,7 @@ export const AXIS_CHAPTER: Record<Axis, { read: SectionLink; animation: SectionL
 // The practices, by the names their pages show. In tension only body and
 // breath, and a breath without a hold (4-6, as in Chapter 8; decision 12/11).
 export const PRACTICES = {
-  longExhale: { to: '/practice/breath/breath-4-6', title: { el: 'Στην Κορύφωση · 4-6', en: 'At the Peak · 4-6' }, dur: { el: 'χωρίς κράτημα', en: 'no hold' }, axis: 'breath' },
+  longExhale: { to: '/practice/breath/breath-4-6', title: { el: 'Στην Κορύφωση · 4-6', en: 'At the Peak · 4-6' }, dur: { el: 'χωρίς παύση', en: 'no pause' }, axis: 'breath' },
   gravity: { to: '/practice/body/gravity-surrender', title: { el: 'Παράδοση στη Βαρύτητα', en: 'Surrender to Gravity' }, dur: { el: '3 λεπτά', en: '3 min' }, axis: 'body' },
   contact: { to: '/practice/body/contact-observe', title: { el: 'Παρατήρηση Επαφής (Γείωση)', en: 'Contact Observation (Grounding)' }, dur: { el: '2 λεπτά', en: '2 min' }, axis: 'body' },
   bodyGrounding: { to: '/practice/body/body-scan', title: { el: 'Μικρο-Γείωση Σώματος', en: 'Micro Body Grounding' }, dur: { el: '3 λεπτά', en: '3 min' }, axis: 'body' },

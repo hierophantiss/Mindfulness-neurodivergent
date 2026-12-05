@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Play, Pause, RotateCcw } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import { useLanguage } from '../hooks/useLanguage';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
@@ -14,6 +15,7 @@ import { DriftNote } from '../components/DriftNote';
 import { MICRODOSES_EXERCISES, type MicrodoseExercise } from '../data/microdoses';
 import { GUIDED_EXERCISES as EXERCISES, type GuidedExercise } from '../data/guidedExercises';
 import type { Bilingual } from '../data/types-breath';
+import NotFound from './NotFound';
 
 // What this page shows: a guided exercise, or a microdose shown as one (no
 // description of its own; how long it takes, in words).
@@ -57,7 +59,22 @@ const durationLabel = (s: number, el: boolean) =>
 
 const RENAMED: Record<string, string> = { 'metta-expansion': 'chest-space' };
 
+/** The places a practice's address names (see practiceCatalog's AXIS_SEGMENT). */
+const CATEGORIES = new Set(['body', 'breath', 'focus', 'space']);
+
+/** A microdose card links here by its own path (or its id, if there is no guided version of it). */
+const microdoseFor = (id: string) =>
+  MICRODOSES_EXERCISES.find(m => m.link.split('/').pop() === id) ?? (!EXERCISES[id] ? MICRODOSES_EXERCISES.find(m => m.id === id) : undefined);
+
+/** An address that names no exercise (/practice/breath/xxx, /practice/foo/bar) is an unknown page. */
 export default function GenericExercise() {
+  const { category, id: rawId } = useParams();
+  const id = rawId ? RENAMED[rawId] ?? rawId : rawId;
+  const known = !!id && (category === undefined || CATEGORIES.has(category)) && (!!EXERCISES[id] || !!microdoseFor(id));
+  return known ? <Exercise /> : <NotFound />;
+}
+
+function Exercise() {
   // A page that was renamed still opens from an old link inside the app
   // (on the site, public/_redirects sends the old address on).
   const { id: rawId } = useParams();
@@ -72,20 +89,10 @@ export default function GenericExercise() {
   // A microdose card links here by its own path; if there is no guided
   // version of it, the microdose itself becomes the exercise.
   // (It is logged under the microdose's own id, as the check-in counts it.)
-  const microdose = id
-    ? MICRODOSES_EXERCISES.find(m => m.link.split('/').pop() === id) ?? (!EXERCISES[id] ? MICRODOSES_EXERCISES.find(m => m.id === id) : undefined)
-    : undefined;
+  const microdose = id ? microdoseFor(id) : undefined;
 
-  const exercise: ShownExercise = id && EXERCISES[id] ? EXERCISES[id] : microdose ? microdoseAsExercise(microdose) : {
-    axis: 'breath',
-    title: { el: 'Ελεύθερη Πρακτική', en: 'Free Practice' },
-    desc: { el: 'Λίγος χρόνος για σένα.', en: 'A little time for yourself.' },
-    duration: 300,
-    instructions: {
-      el: ['Κάθισε αναπαυτικά.', 'Παρατήρησε την αναπνοή σου χωρίς να προσπαθείς να την αλλάξεις.'],
-      en: ['Sit comfortably.', 'Observe your breath without trying to change it.'],
-    },
-  };
+  // (The wrapper above shows this only for an id that names one of the two.)
+  const exercise: ShownExercise = id && EXERCISES[id] ? EXERCISES[id] : microdoseAsExercise(microdose as MicrodoseExercise);
 
   const theme = AXIS_THEME[exercise.axis] || AXIS_THEME.breath;
   const steps: string[] = exercise.instructions?.[lang] || [];
@@ -171,7 +178,7 @@ export default function GenericExercise() {
       </div>
 
       <div className="flex flex-col items-center w-full max-w-md mx-auto text-center">
-        <h1 className="font-display text-[26px] short:text-[22px] text-ink/95 leading-tight px-2">{exercise.title[lang]}</h1>
+        <h1 className="font-display text-[26px] short:text-[22px] text-ink/95 leading-tight px-2">{keepRhythm(exercise.title[lang])}</h1>
         <p className="mt-1.5 text-[14px] text-ink/70">
           {exercise.dur ? exercise.dur[lang] : durationLabel(total, el)}
           {exercise.desc && <> · {exercise.desc[lang]}</>}

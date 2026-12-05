@@ -4,6 +4,7 @@ import { ArrowRight, Play, Sparkles } from 'lucide-react';
 import type { Axis } from '../data/types';
 import type { MicrodoseExercise } from '../data/microdoses';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 
 /** The filled colour of each axis, for the "Start" of its cards. */
 const AXIS_FILL: Record<Axis, string> = {
@@ -115,7 +116,7 @@ export function MicrodoseCard({ ex, language, icon, suggested = false, id, class
           )}
         </div>
         <h2 className="text-base font-light text-ink/95 leading-tight">
-          {language === 'en' ? ex.title.en : ex.title.el}
+          {keepRhythm(language === 'en' ? ex.title.en : ex.title.el)}
         </h2>
         <p className="text-[12px] text-ink/70 leading-normal font-sans line-clamp-2">
           {language === 'en' ? ex.desc.en : ex.desc.el}

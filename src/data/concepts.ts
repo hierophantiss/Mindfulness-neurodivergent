@@ -202,13 +202,13 @@ export const KNOWLEDGE_CONCEPTS: Record<string, Concept> = {
     el: {
       title: 'Μοτίβο 4-2-6-1',
       short: 'Μια παραλλαγή με μακριά εκπνοή και μικρή παύση.',
-      full: '4 δευτερόλεπτα εισπνοή → 2 δευτερόλεπτα κράτηση → 6 δευτερόλεπτα εκπνοή → 1 δευτερόλεπτο παύση. Η εκπνοή είναι η μεγαλύτερη φάση. Οι βασικοί ρυθμοί του βιβλίου είναι το 5-5, το 4-6 και το 4-2-7· αυτός είναι συγγενικός τους.',
+      full: '4 δευτερόλεπτα εισπνοή → 2 δευτερόλεπτα παύση → 6 δευτερόλεπτα εκπνοή → 1 δευτερόλεπτο παύση. Η εκπνοή είναι η μεγαλύτερη φάση. Οι βασικοί ρυθμοί του βιβλίου είναι το 5-5, το 4-6 και το 4-2-7· αυτός είναι συγγενικός τους.',
       ndNote: 'Αν τα 6 δευτερόλεπτα εκπνοής είναι δύσκολα, ξεκίνα με 4. Ο στόχος δεν είναι τελειότητα — είναι ρυθμός.'
     },
     en: {
       title: '4-2-6-1 Pattern',
       short: 'A variation with a long exhale and a short pause.',
-      full: '4 seconds inhale → 2 seconds hold → 6 seconds exhale → 1 second pause. The exhale is the longest phase. The book\'s main rhythms are 5-5, 4-6 and 4-2-7; this one is related to them.',
+      full: '4 seconds inhale → 2 seconds pause → 6 seconds exhale → 1 second pause. The exhale is the longest phase. The book\'s main rhythms are 5-5, 4-6 and 4-2-7; this one is related to them.',
       ndNote: 'If 6-second exhale is hard, start with 4. The goal isn\'t perfection — it\'s rhythm.'
     },
     axis: 'breath',
@@ -531,13 +531,13 @@ export const KNOWLEDGE_CONCEPTS: Record<string, Concept> = {
     el: {
       title: 'SOS Mode',
       short: 'Τετρα-αισθητηριακή παρέμβαση σε κρίση.',
-      full: 'Αυτιά: ένας ήπιος ήχος binaural (με ακουστικά) ή μόνο κύματα και άνεμος.\nΜάτια: ήρεμο μπλε-τιρκουάζ φως.\nΣώμα: αναπνοή 4-6, χωρίς κράτημα.\nΑφή: ήπια δόνηση στην αρχή κάθε εισπνοής και εκπνοής.\n\nΜαζί δίνουν στις αισθήσεις πολλά ήπια, σταθερά σημεία να ακουμπήσουν.',
+      full: 'Αυτιά: ένας ήπιος ήχος binaural (με ακουστικά) ή μόνο κύματα και άνεμος.\nΜάτια: ήρεμο μπλε-τιρκουάζ φως.\nΣώμα: αναπνοή 4-6, χωρίς παύση.\nΑφή: ήπια δόνηση στην αρχή κάθε εισπνοής και εκπνοής.\n\nΜαζί δίνουν στις αισθήσεις πολλά ήπια, σταθερά σημεία να ακουμπήσουν.',
       ndNote: 'Τα binaural θέλουν ακουστικά. Αν δεν έχεις, η αναπνοή 4-6 μόνη της είναι ήδη μια καλή αρχή.'
     },
     en: {
       title: 'SOS Mode',
       short: 'Quad-sensory intervention during crisis.',
-      full: 'Ears: a gentle binaural sound (with headphones) or just waves and wind.\nEyes: a calm blue-teal light.\nBody: 4-6 breathing, no holding.\nTouch: a gentle vibration at the start of each inhale and exhale.\n\nTogether they give the senses several gentle, steady places to rest.',
+      full: 'Ears: a gentle binaural sound (with headphones) or just waves and wind.\nEyes: a calm blue-teal light.\nBody: 4-6 breathing, no pause.\nTouch: a gentle vibration at the start of each inhale and exhale.\n\nTogether they give the senses several gentle, steady places to rest.',
       ndNote: 'Binaural beats need headphones. Without them, 4-6 breathing alone is already a good start.'
     },
     axis: 'all',

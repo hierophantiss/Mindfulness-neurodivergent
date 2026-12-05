@@ -11,6 +11,7 @@ import {
 } from '../data/afterPractice';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import GuideAfterPractice from './GuideAfterPractice';
 import { DriftNote } from './DriftNote';
 import { ReflectInJournal } from './ReflectInJournal';
@@ -154,7 +155,7 @@ function MainAction({ action, now, lang }: { action: AfterAction; now: CheckinCh
       <Link to={p.to} style={style} className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl border text-ink/95 hover:brightness-110 transition-[filter,transform] active:scale-[0.98]">
         <span className="flex flex-col min-w-0">
           <span className="text-[12px] text-ink/70">{lang === 'el' ? 'Πρόταση για τώρα' : 'For right now'}</span>
-          <span className="text-[15px] leading-snug">{p.title[lang]}</span>
+          <span className="text-[15px] leading-snug">{keepRhythm(p.title[lang])}</span>
         </span>
         <span className="flex items-center gap-2 shrink-0">
           {p.dur && <span className="text-[12px] text-ink/70">{p.dur[lang]}</span>}
@@ -170,7 +171,7 @@ function MainAction({ action, now, lang }: { action: AfterAction; now: CheckinCh
       <div style={style} className="flex flex-col gap-3 px-5 py-4 rounded-2xl border text-ink/95">
         <span className="flex flex-col min-w-0">
           <span className="text-[12px] text-ink/70">{W.inGuide[lang]} · {chapterWord(link, lang)}</span>
-          <span className="text-[15px] leading-snug">{link.title[lang]}</span>
+          <span className="text-[15px] leading-snug">{keepRhythm(link.title[lang])}</span>
         </span>
         <span className="flex gap-2">
           <Link to={sectionHref(link)} aria-label={`${W.read[lang]}: ${name}`} className="btn-soft flex-1 !text-[14px]">
@@ -210,7 +211,7 @@ function SecondaryAction({ action, lang, journalLine, axis }: { action: AfterAct
           <Sparkles size={15} className="shrink-0 opacity-70" aria-hidden="true" />
           <span className="flex flex-col min-w-0">
             <span>{W.animation[lang]}</span>
-            <span className="text-[12px] text-ink/70">{chapterWord(link, lang)} · {link.title[lang]}</span>
+            <span className="text-[12px] text-ink/70">{chapterWord(link, lang)} · {keepRhythm(link.title[lang])}</span>
           </span>
         </span>
         <ArrowRight size={15} className="opacity-60 shrink-0" aria-hidden="true" />
@@ -227,7 +228,7 @@ function SecondaryAction({ action, lang, journalLine, axis }: { action: AfterAct
         <div className="flex flex-col gap-2.5 px-4 py-3 rounded-xl border text-[14px] bg-ink/[0.05] border-ink/[0.08] text-ink/80">
           <span className="flex flex-col min-w-0">
             <span className="text-[12px] text-ink/70">{label}</span>
-            <span>{link.title[lang]}</span>
+            <span>{keepRhythm(link.title[lang])}</span>
           </span>
           <span className="flex gap-2">
             <Link to={sectionHref(link, { listen: true })} aria-label={`${W.listen[lang]}: ${name}`} className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full bg-ink/[0.08] border border-ink/[0.12] text-ink/90 hover:bg-ink/[0.12]">
@@ -244,7 +245,7 @@ function SecondaryAction({ action, lang, journalLine, axis }: { action: AfterAct
       <Link to={sectionHref(link)} aria-label={`${label}: ${link.title[lang]}`} className={cn(rowClass, plainRow)}>
         <span className="flex flex-col min-w-0">
           <span className="text-[12px] text-ink/70">{label}</span>
-          <span>{link.title[lang]}</span>
+          <span>{keepRhythm(link.title[lang])}</span>
         </span>
         <ArrowRight size={15} className="opacity-60 shrink-0" aria-hidden="true" />
       </Link>
@@ -274,7 +275,7 @@ function SosAnswerPanel({ answer, lang, onAgain, helplines }: { answer: SosAnswe
       <Link to={sectionHref(link)} aria-label={`${W.later[lang]} · ${chapterWord(link, lang)}: ${link.title[lang]}`} className={cn(rowClass, plainRow)}>
         <span className="flex flex-col min-w-0">
           <span className="text-[12px] text-ink/70">{W.later[lang]} · {chapterWord(link, lang)}</span>
-          <span>{link.title[lang]}</span>
+          <span>{keepRhythm(link.title[lang])}</span>
         </span>
         <ArrowRight size={15} className="opacity-60 shrink-0" aria-hidden="true" />
       </Link>

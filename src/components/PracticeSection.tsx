@@ -20,6 +20,7 @@ import TaiChiHero from "./TaiChiHero";
 import { PlayPauseOverlay } from "./PlayPauseOverlay";
 import { useBinauralAudio } from "../hooks/useBinauralAudio";
 import { vibrate } from "../lib/sound";
+import { keepRhythm } from "../lib/keepRhythm";
 
 // Breathing presets definitions
 interface BreathingPreset {
@@ -50,8 +51,8 @@ const PRESETS: BreathingPreset[] = [
     id: "box",
     nameEl: "Τετράγωνη Αναπνοή",
     nameEn: "Box Breathing",
-    descEl: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων. Ένας σταθερός ρυθμός για εστίαση· αν το κράτημα σε σφίγγει, διάλεξε άλλον.",
-    descEn: "Four equal parts of 4 seconds. A steady rhythm for focus; if holding makes you tense, choose another.",
+    descEl: "Τέσσερα ίσα μέρη των 4 δευτερολέπτων. Ένας σταθερός ρυθμός για εστίαση· αν οι παύσεις σε σφίγγουν, διάλεξε άλλον.",
+    descEn: "Four equal parts of 4 seconds. A steady rhythm for focus; if the pauses make you tense, choose another.",
     inhale: 4.0,
     holdFull: 4.0,
     exhale: 4.0,
@@ -72,8 +73,8 @@ const PRESETS: BreathingPreset[] = [
     id: "active",
     nameEl: "Τονωτική (4-4-2-2)",
     nameEn: "Activating (4-4-2-2)",
-    descEl: "Μεγάλη εισπνοή και κράτημα, σύντομη εκπνοή. Για όταν το σώμα είναι βαρύ· όχι όταν η ένταση είναι ήδη ψηλά.",
-    descEn: "A long inhale and hold, a short exhale. For when the body feels heavy; not when tension is already high.",
+    descEl: "Μεγάλη εισπνοή και παύση, σύντομη εκπνοή. Για όταν το σώμα είναι βαρύ· όχι όταν η ένταση είναι ήδη ψηλά.",
+    descEn: "A long inhale and a pause, a short exhale. For when the body feels heavy; not when tension is already high.",
     inhale: 4.0,
     holdFull: 4.0,
     exhale: 2.0,
@@ -380,7 +381,7 @@ export default function PracticeSection() {
                 onClick={() => handleSelectRhythm(p.id)}
                 className="card-relief text-left p-5 rounded-[22px] transition-all duration-300 overflow-hidden cursor-pointer group hover:brightness-110 active:scale-[0.98]"
               >
-                <div className="font-light text-2xl text-ink/90 mb-2">{lang === "el" ? p.nameEl : p.nameEn}</div>
+                <div className="font-light text-2xl text-ink/90 mb-2">{keepRhythm(lang === "el" ? p.nameEl : p.nameEn)}</div>
                 <div className="text-[13px] font-medium mb-4" style={{ color: "var(--color-accent, #5f8fd6)" }}>
                   {lang === "el" 
                     ? `${p.inhale} - ${p.holdFull} - ${p.exhale} - ${p.holdEmpty}`
