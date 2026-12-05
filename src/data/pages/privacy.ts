@@ -59,7 +59,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
         paras: [
           'Είναι ένας οδηγός ενσυνειδητότητας και αυτορρύθμισης, για την ευεξία. Δεν είναι θεραπεία, ιατρική συμβουλή, διάγνωση ή ιατρική συσκευή, και δεν αντικαθιστά επαγγελματία υγείας.',
           'Όπου αναφέρεται έρευνα, λέει τι βρήκαν συγκεκριμένες μελέτες. Η μέθοδος του Τετραπλού Άξονα ως σύνολο δεν έχει μελετηθεί.',
-          'Σταμάτα κάθε άσκηση αν νιώσεις ζάλη, δυσφορία ή πίεση, και γύρνα στη φυσική σου αναπνοή. Αν έχεις καρδιακό ή αναπνευστικό πρόβλημα, αν είσαι έγκυος, ή αν το κράτημα της αναπνοής σε αγχώνει, ρώτα πρώτα επαγγελματία υγείας για τις ασκήσεις με κράτημα.',
+          'Σταμάτα κάθε άσκηση αν νιώσεις ζάλη, δυσφορία ή πίεση, και γύρνα στη φυσική σου αναπνοή. Αν έχεις καρδιακό ή αναπνευστικό πρόβλημα, αν είσαι έγκυος, ή αν μια παύση στην αναπνοή σε αγχώνει, ρώτα πρώτα επαγγελματία υγείας για τις ασκήσεις με παύσεις.',
           'Η εφαρμογή είναι γραμμένη για ενήλικες.',
         ],
       },
@@ -136,7 +136,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
         paras: [
           'It is a guide to mindfulness and self-regulation, for wellbeing. It is not therapy, medical advice, diagnosis or a medical device, and it does not replace a health professional.',
           'Where research is mentioned, it says what particular studies found. The Fourfold Axis method as a whole has not been studied.',
-          'Stop any practice if you feel dizzy, uncomfortable or pressured, and return to your natural breath. If you have a heart or breathing condition, if you are pregnant, or if holding the breath makes you anxious, ask a health professional first about the practices with a hold.',
+          'Stop any practice if you feel dizzy, uncomfortable or pressured, and return to your natural breath. If you have a heart or breathing condition, if you are pregnant, or if a pause in the breath makes you anxious, ask a health professional first about the practices with pauses.',
           'The app is written for adults.',
         ],
       },

@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import {
   CHECKIN_OPTIONS, AXIS_LABEL, AXIS_COLOR, SOS_PATH, getCheckinOption, getCheckinActions,
   saveCheckinState, readRecentCheckinState, type CheckinChoice,
@@ -120,7 +121,7 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
             className="glass rounded-[20px] p-4 flex flex-col gap-3.5"
           >
             <div className="flex flex-col gap-1.5">
-              <h3 className="font-display text-[19px] leading-snug text-ink">{opt.title[lang]}</h3>
+              <h3 className="font-display text-[19px] leading-snug text-ink">{keepRhythm(opt.title[lang])}</h3>
               <p className="text-[15px] leading-relaxed text-ink/75">{opt.desc[lang]}</p>
             </div>
 
@@ -173,7 +174,7 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
                             A longer second part (a name, "Cyclic Sighing") may wrap, so it never runs under the time. */}
                         <span className="text-[15px] leading-snug">
                           {main.title[lang].split(' · ').map((part, i) =>
-                            i === 0 ? part : <span key={i} className={cn(part.length <= 12 && "whitespace-nowrap", "text-ink/70")}> · {part}</span>
+                            i === 0 ? keepRhythm(part) : <span key={i} className={cn(part.length <= 12 && "whitespace-nowrap", "text-ink/70")}> · {keepRhythm(part)}</span>
                           )}
                         </span>
                       </span>
@@ -197,7 +198,7 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
                       state={beforeState(opt.id)}
                       className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-[14px] bg-[var(--tint-rose-bg)] border-[var(--tint-rose-line)] text-[var(--tint-rose-ink)] hover:bg-[var(--tint-rose-hi)] transition-colors active:scale-[0.98]"
                     >
-                      <span className="min-w-0">{sos.title[lang]}</span>
+                      <span className="min-w-0">{keepRhythm(sos.title[lang])}</span>
                       <ArrowRight size={15} className="opacity-60" />
                     </Link>
                   )}
@@ -263,7 +264,7 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
                               : "bg-white/[0.05] border-white/[0.06] text-ink/75 hover:bg-white/[0.12]"
                           )}
                         >
-                          <span className="min-w-0">{a.title[lang]}</span>
+                          <span className="min-w-0">{keepRhythm(a.title[lang])}</span>
                           <ArrowRight size={15} className="opacity-60 shrink-0" />
                         </Link>
                       ) : (
@@ -272,7 +273,7 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
                           onClick={() => setOpen(false)}
                           className="px-4 py-3 rounded-xl border border-white/[0.06] text-[14px] text-ink/70 hover:text-ink/80 transition-colors"
                         >
-                          {a.title[lang]}
+                          {keepRhythm(a.title[lang])}
                         </button>
                       ))}
                     </div>

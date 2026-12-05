@@ -6,6 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { BREATH_PATTERNS, BreathPattern } from '../data/breathPatterns';
 import { MICRODOSES_EXERCISES } from '../data/microdoses';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import { ArrowDown, Check } from 'lucide-react';
 import { ConceptInfoIcon, ConceptText } from '../components/ConceptInfoOverlay';
 import HomeCheckin from '../components/HomeCheckin';
@@ -33,8 +34,6 @@ function JumpChips({ items, language, axis = 'body' }: {
   // A rhythm in brackets is shown on the card below; the button keeps the
   // name alone, unless two buttons would then read the same.
   const short = (label: string) => label.replace(/\s*\([^)]*\)\s*$/, '');
-  // A rhythm such as 5-5 never breaks over two lines.
-  const keep = (label: string) => label.replace(/(\d)-(?=\d)/g, '$1\u2011');
   const counts = new Map<string, number>();
   items.forEach(it => counts.set(short(it.label), (counts.get(short(it.label)) ?? 0) + 1));
   const ink = `var(--axis-${axis}-ink)`;
@@ -50,7 +49,7 @@ function JumpChips({ items, language, axis = 'body' }: {
                 aria-label={it.label}
                 style={{ borderColor: `color-mix(in srgb, ${ink} 40%, transparent)` }}
                 className="w-full min-h-12 px-3.5 py-2 rounded-xl border bg-[var(--color-surface)] text-left text-[14px] leading-snug text-ink/90 flex items-center justify-between gap-2 hover:bg-white/[0.06] hover:text-ink transition-colors">
-                <span>{keep(label)}</span>
+                <span>{keepRhythm(label)}</span>
                 <ArrowDown size={15} strokeWidth={1.75} aria-hidden="true" className="shrink-0" style={{ color: ink }} />
               </button>
             </li>
@@ -125,7 +124,7 @@ function PatternCard({ p, axis, icon: Icon, to, language, hideCycle = false }: {
 
       <div className="relative z-10 flex flex-col h-full mt-1">
         <h2 className="text-[22px] font-light text-ink/90 drop-shadow-sm leading-tight mb-1">
-          {el ? p.title.el : p.title.en}
+          {keepRhythm(el ? p.title.el : p.title.en)}
         </h2>
         <div className="text-[13px] font-medium mb-3 drop-shadow-sm" style={{ color: ink }}>
           {el ? p.subtitle.el : p.subtitle.en}
@@ -414,8 +413,8 @@ const axisInfo = {
             <div className="space-y-3 text-ink/80 text-[15px] leading-relaxed">
               <p>
                 {language === 'el' 
-                  ? 'Η αναπνοή είναι εργαλείο, όχι καταναγκασμός. Ειδικά στις ασκήσεις που απαιτούν κράτημα της αναπνοής ή πολύ αργή εκπνοή, το νευρικό σύστημα κάποιων ανθρώπων μπορεί να νιώσει πίεση.' 
-                  : 'Breathing is a tool, not a compulsion. Especially in exercises that require holding your breath or a very slow exhale, some people\'s nervous systems may feel pressured.'}
+                  ? 'Η αναπνοή είναι εργαλείο, όχι καταναγκασμός. Ειδικά στις ασκήσεις με παύσεις στην αναπνοή ή με πολύ αργή εκπνοή, το νευρικό σύστημα κάποιων ανθρώπων μπορεί να νιώσει πίεση.' 
+                  : 'Breathing is a tool, not a compulsion. Especially in exercises with pauses in the breath or a very slow exhale, some people\'s nervous systems may feel pressured.'}
               </p>
               <p>
                 {language === 'el' 

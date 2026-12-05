@@ -10,6 +10,7 @@ import { CHAPTER_OUTLINE } from '../data/chapterOutline';
 import { chapterFromOutline } from '../data/chapterOutlineOf';
 import type { Chapter } from '../data/types';
 import { cn } from '../lib/utils';
+import { keepRhythm } from '../lib/keepRhythm';
 import { motion } from 'motion/react';
 import { useAccessibility } from '../hooks/useAccessibility';
 
@@ -342,7 +343,7 @@ export default function Dashboard() {
                   <Link to={lastPractice.path} className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
                     <span className="min-w-0 leading-snug line-clamp-2">
                       <span className="text-ink/65">{el ? 'Συνέχισε:' : 'Continue:'}</span>{' '}
-                      <span data-testid="home-last-practice-title">{lastPractice.title}</span>
+                      <span data-testid="home-last-practice-title">{keepRhythm(lastPractice.title)}</span>
                       <span className="whitespace-nowrap text-ink/65">
                         <span className="max-[359px]:hidden"> · {lastPractice.when}</span>
                         <ArrowRight size={14} aria-hidden="true" className="inline-block align-[-2px] ml-1.5 opacity-70" />

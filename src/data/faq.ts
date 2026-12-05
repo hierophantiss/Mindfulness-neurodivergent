@@ -255,7 +255,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Τι κάνω σε στιγμή έντονου πανικού;',
-        a: 'Σε στιγμές έντονου άγχους, αφήνουμε την εκπνοή να βγαίνει από το στόμα, λίγο πιο αργά και παρατεταμένα. Αν ο πανικός είναι πολύ έντονος, πάτα το SOS στην αρχική (ή «Ένταση» στο «Πώς νιώθεις τώρα;»): αναπνοή 4-6 χωρίς κράτημα, με ήρεμο ήχο αν θέλεις. Αν δεν είναι αρκετό, εκεί θα βρεις και τηλέφωνα για βοήθεια.',
+        a: 'Σε στιγμές έντονου άγχους, αφήνουμε την εκπνοή να βγαίνει από το στόμα, λίγο πιο αργά και παρατεταμένα. Αν ο πανικός είναι πολύ έντονος, πάτα το SOS στην αρχική (ή «Ένταση» στο «Πώς νιώθεις τώρα;»): αναπνοή 4-6 χωρίς παύση, με ήρεμο ήχο αν θέλεις. Αν δεν είναι αρκετό, εκεί θα βρεις και τηλέφωνα για βοήθεια.',
         tags: ['breath', 'panic', 'sos', 'crisis', 'practical'],
         depth: 1,
         relatedChapter: 8
@@ -297,7 +297,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'What do I do in a moment of intense panic?',
-        a: 'In moments of intense anxiety, let the exhale flow out through the mouth, a little slower and more prolonged. If panic is very intense, tap SOS on the home screen (or "Tension" in "How do you feel right now?"): 4-6 breathing with no holding, with a calm sound if you like. If that is not enough, you will also find helpline numbers there.',
+        a: 'In moments of intense anxiety, let the exhale flow out through the mouth, a little slower and more prolonged. If panic is very intense, tap SOS on the home screen (or "Tension" in "How do you feel right now?"): 4-6 breathing with no pause, with a calm sound if you like. If that is not enough, you will also find helpline numbers there.',
         tags: ['breath', 'panic', 'sos', 'crisis', 'practical'],
         depth: 1,
         relatedChapter: 8
@@ -590,7 +590,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     el: [
       {
         q: 'Τι κάνω σε κρίση άγχους;',
-        a: 'Η Κάρτα της Τσέπης (Κεφάλαιο 8) — τέσσερις λέξεις, με τη σειρά:\n1. Γείωση: πέλματα, το βάρος σου.\n2. Μακριά εκπνοή: από το στόμα, αργά (ρυθμός 4-6, χωρίς κράτημα).\n3. Ταμπέλα: ονόμασε το σενάριο («Ανησυχία», «Σενάριο»).\n4. Άνοιγμα: περιφερειακή όραση.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
+        a: 'Η Κάρτα της Τσέπης (Κεφάλαιο 8) — τέσσερις λέξεις, με τη σειρά:\n1. Γείωση: πέλματα, το βάρος σου.\n2. Μακριά εκπνοή: από το στόμα, αργά (ρυθμός 4-6, χωρίς παύση).\n3. Ταμπέλα: ονόμασε το σενάριο («Ανησυχία», «Σενάριο»).\n4. Άνοιγμα: περιφερειακή όραση.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },
@@ -610,7 +610,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     en: [
       {
         q: 'What do I do in an anxiety crisis?',
-        a: 'The Pocket Card (Chapter 8) — four words, in order:\n1. Ground: your soles, your weight.\n2. Long exhale: through the mouth, slowly (the 4-6 rhythm, no hold).\n3. Label: name the scenario ("Worry", "Scenario").\n4. Open: peripheral vision.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
+        a: 'The Pocket Card (Chapter 8) — four words, in order:\n1. Ground: your soles, your weight.\n2. Long exhale: through the mouth, slowly (the 4-6 rhythm, no pause).\n3. Label: name the scenario ("Worry", "Scenario").\n4. Open: peripheral vision.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },

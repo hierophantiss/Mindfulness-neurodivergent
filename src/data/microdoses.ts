@@ -183,7 +183,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     type: 'breath',
     dur: { el: '1 λεπτό', en: '1 minute' },
     maxSeconds: 60,
-    desc: { el: '4 εισπνοή, 2 κράτημα, 7 εκπνοή. Η μακριά εκπνοή βοηθά το σώμα να ηρεμήσει.', en: '4 in, 2 hold, 7 out. The long exhale helps the body settle.' },
+    desc: { el: '4 εισπνοή, 2 παύση, 7 εκπνοή. Η μακριά εκπνοή βοηθά το σώμα να ηρεμήσει.', en: '4 in, 2 pause, 7 out. The long exhale helps the body settle.' },
     iconName: 'Zap',
     link: '/practice/breath/breath-4-2-7'
   },

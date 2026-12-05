@@ -225,7 +225,7 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
   'rhythm-5-5': {
     card: { el: 'Πέντε δευτερόλεπτα μέσα, πέντε έξω. Ο ρυθμός της μεθόδου.', en: 'Five seconds in, five out. The method\'s rhythm.' },
     title: { el: 'Ρυθμική Αναπνοή 5-5', en: 'Rhythmic Breathing 5-5' },
-    sub: { el: 'Ίσος ρυθμός, χωρίς κράτημα.', en: 'An even rhythm, with no hold.' },
+    sub: { el: 'Ίσος ρυθμός, χωρίς παύση.', en: 'An even rhythm, with no pause.' },
     steps: {
       el: ['Χωρίς να αλλάξεις κάτι άλλο, μέτρα νοερά.', 'Εισπνοή για 5 δευτερόλεπτα.', 'Εκπνοή για 5 δευτερόλεπτα.', 'Νιώσε τον αέρα στα ρουθούνια. Επανάλαβε όσες φορές χρειάζεται.'],
       en: ['Without changing anything else, count silently.', 'Breathe in for 5 seconds.', 'Breathe out for 5 seconds.', 'Feel the air at your nostrils. Repeat as many times as you need.'],
@@ -279,12 +279,12 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     },
   },
   'breath-4-2-7': {
-    card: { el: '4 μέσα, 2 κράτημα, 7 έξω. Η μακριά εκπνοή κάνει τη δουλειά.', en: '4 in, 2 hold, 7 out. The long exhale does the work.' },
+    card: { el: '4 μέσα, 2 παύση, 7 έξω. Η μακριά εκπνοή κάνει τη δουλειά.', en: '4 in, 2 pause, 7 out. The long exhale does the work.' },
     title: { el: 'Αναπνοή 4-2-7', en: 'Breathing 4-2-7' },
     sub: { el: 'Ο ρυθμός του βιβλίου για την ένταση.', en: 'The book\'s rhythm for tension.' },
     steps: {
-      el: ['Εισπνοή από τη μύτη για 4.', 'Κράτα απαλά για 2, χωρίς να σφίγγεις.', 'Εκπνοή αργά για 7· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Επανάλαβε 3–4 φορές.'],
-      en: ['Breathe in through the nose for 4.', 'Hold gently for 2, without tightening.', 'Breathe out slowly for 7; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Repeat 3–4 times.'],
+      el: ['Εισπνοή από τη μύτη για 4.', 'Μια απαλή παύση για 2, χωρίς να σφίγγεις.', 'Εκπνοή αργά για 7· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Επανάλαβε 3–4 φορές.'],
+      en: ['Breathe in through the nose for 4.', 'A gentle pause for 2, without tightening.', 'Breathe out slowly for 7; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Repeat 3–4 times.'],
     },
     evidence: BALBAN,
   },
@@ -305,8 +305,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     title: { el: 'Δύο-Τρεις Αναστεναγμοί', en: 'Two or Three Sighs' },
     sub: { el: 'Ο κυκλικός αναστεναγμός, σε λίγες ανάσες.', en: 'Cyclic sighing, in a few breaths.' },
     steps: {
-      el: ['Εισπνοή από τη μύτη: γεμίζει πρώτα η κοιλιά, μετά το στήθος. Στην κορυφή μια δεύτερη, μικρή εισπνοή, απαλά, ως πάνω, χωρίς πίεση.', 'Αργή εκπνοή από το στόμα, ως το τέλος· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Άλλη μία ή δύο φορές, χωρίς κράτημα. Μετά άφησε την αναπνοή στον δικό της ρυθμό. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.'],
-      en: ['Inhale through the nose: the belly fills first, then the chest. At the top, a second, small inhale, softly, to the top, without forcing.', 'A slow exhale through the mouth, all the way out; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Once or twice more, without holding. Then let the breath find its own rhythm. If you feel dizzy, return to your natural breath.'],
+      el: ['Εισπνοή από τη μύτη: γεμίζει πρώτα η κοιλιά, μετά το στήθος. Στην κορυφή μια δεύτερη, μικρή εισπνοή, απαλά, ως πάνω, χωρίς πίεση.', 'Αργή εκπνοή από το στόμα, ως το τέλος· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Άλλη μία ή δύο φορές, χωρίς παύση. Μετά άφησε την αναπνοή στον δικό της ρυθμό. Αν ζαλιστείς, γύρνα στη φυσική σου ανάσα.'],
+      en: ['Inhale through the nose: the belly fills first, then the chest. At the top, a second, small inhale, softly, to the top, without forcing.', 'A slow exhale through the mouth, all the way out; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Once or twice more, without a pause. Then let the breath find its own rhythm. If you feel dizzy, return to your natural breath.'],
     },
     evidence: null,
     seconds: 30,

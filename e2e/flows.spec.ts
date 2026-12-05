@@ -411,6 +411,46 @@ test('an unknown address answers 404 with a way home', async ({ page }) => {
   await expect(page.getByRole('link', { name: /στην αρχική|home/i }).first()).toBeVisible();
 });
 
+test('an address inside a known place that names nothing is the same "not found", in the ordinary frame', async ({ page }) => {
+  for (const path of ['/el/practice/breath/xxx', '/el/practice/foo/bar', '/el/chapters/99', '/el/program/week/9', '/en/chapters/99', '/en/practice/breath/xxx']) {
+    const el = path.startsWith('/el');
+    // (The status is the server's 404 only on a first visit: then the
+    // offline worker answers with the app, which shows the same page.)
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1, name: el ? 'Αυτή η σελίδα δεν υπάρχει' : 'This page does not exist' }), path).toBeVisible();
+    await expect(page.getByText(el ? 'Ελεύθερη Πρακτική' : 'Free Practice'), path).toHaveCount(0);
+    await expect(page.getByRole('link', { name: el ? 'Στα κεφάλαια' : 'Chapters', exact: true }), path).toBeVisible();
+    // The bar (bottom on a phone, side on a computer) is there, as on any page.
+    await expect(page.locator(':is(a, button):visible', { hasText: el ? 'Βιβλίο' : 'Book' }).first(), path).toBeVisible();
+  }
+});
+
+test('a rhythm in a practice\'s name stays on one line, and reads as it is written', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const oneLine = (loc: import('@playwright/test').Locator) => loc.evaluate(n => n.getClientRects().length);
+  await page.goto('/el/practice/breath/box-breathing', { waitUntil: 'networkidle' });
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toContainText('4-4-4-4');
+  const rhythm = title.locator('.whitespace-nowrap');
+  await expect(rhythm).toHaveText('(4-4-4-4)');
+  expect(await oneLine(rhythm)).toBe(1);
+  await page.goto('/el/practice?category=breath', { waitUntil: 'networkidle' });
+  for (const r of await page.locator('#main-content h2 .whitespace-nowrap').all()) expect(await oneLine(r)).toBe(1);
+  await expect(page.locator('#main-content h2 .whitespace-nowrap').first()).toBeVisible();
+});
+
+test('the Diagnostics window takes the keyboard as the other windows do', async ({ page }) => {
+  await page.goto('/el/settings', { waitUntil: 'networkidle' });
+  const opener = page.getByRole('button', { name: /Διαγνωστικά/ });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Διαγνωστικά' });
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => dialog.evaluate(d => d.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
 test("the Journal already knows the day's \"How do you feel\"", async ({ page }) => {
   await page.goto('/el', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Ένταση' }).first().click();

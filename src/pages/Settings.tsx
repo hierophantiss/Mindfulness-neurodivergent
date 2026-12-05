@@ -6,7 +6,7 @@ import React, { useState, useEffect } from 'react';
 import BackupDialog, { type BackupMode } from '../components/BackupDialog';
 import DeleteAllDialog from '../components/DeleteAllDialog';
 import { useQuietCat } from '../hooks/useQuietCat';
-import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { lastBackupDate } from '../lib/dataSafety';
 import { readErrors, clearErrors, errorReport } from '../lib/errorLog';
 import { Languages, Activity, LetterText, Trash2, Database, FileText, Download, Bug, ShieldCheck, Accessibility, MessageCircleHeart, CalendarClock, Vibrate, Bell, Cat } from 'lucide-react';
@@ -42,7 +42,11 @@ export default function Settings() {
   const [lastBackup, setLastBackup] = useState(lastBackupDate);
   const [backupMode, setBackupMode] = useState<BackupMode | null>(null);
   // The two small dialogs below close with Escape, as with a tap outside.
-  useKeyboardShortcuts({ Escape: () => { setShowReminder(false); setShowDebug(false); } }, showReminder || showDebug);
+  // The two windows hold the keyboard's focus as the others in Settings do:
+  // it moves inside on opening, Tab stays in, Escape closes, and it returns
+  // to the button that opened the window.
+  const reminderRef = useFocusTrap(showReminder, () => setShowReminder(false));
+  const debugRef = useFocusTrap(showDebug, () => setShowDebug(false));
   const [debugLog, setDebugLog] = useState<string[]>([]);
   // Errors the app noted on this device (lib/errorLog.ts).
   const [errors, setErrors] = useState(readErrors);
@@ -393,7 +397,7 @@ export default function Settings() {
         return createPortal(
           <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/80" aria-hidden="true" onClick={() => setShowReminder(false)} />
-            <div role="dialog" aria-modal="true" aria-labelledby="reminder-title" className="relative card-relief p-6 rounded-2xl w-full max-w-md max-h-[85vh] overflow-y-auto flex flex-col gap-4">
+            <div ref={reminderRef} role="dialog" aria-modal="true" aria-labelledby="reminder-title" className="relative card-relief p-6 rounded-2xl w-full max-w-md max-h-[85vh] overflow-y-auto flex flex-col gap-4">
               <h2 id="reminder-title" className="font-display text-[24px] text-ink">{el ? 'Υπενθύμιση στην ατζέντα του κινητού' : 'Reminder in your phone’s calendar'}</h2>
               <p className="text-[14px] leading-relaxed text-ink/75">
                 {el
@@ -438,7 +442,7 @@ export default function Settings() {
         return createPortal(
           <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/80" aria-hidden="true" onClick={() => setShowDebug(false)} />
-            <div role="dialog" aria-modal="true" aria-labelledby="diag-title" className="relative card-relief p-6 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto flex flex-col gap-4">
+            <div ref={debugRef} role="dialog" aria-modal="true" aria-labelledby="diag-title" className="relative card-relief p-6 rounded-2xl w-full max-w-md max-h-[80vh] overflow-y-auto flex flex-col gap-4">
               <h2 id="diag-title" className="font-display text-[24px] text-ink">{el ? 'Διαγνωστικά' : 'Diagnostics'}</h2>
               <p className="text-[14px] leading-relaxed text-ink/75">
                 {el

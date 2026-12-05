@@ -14,6 +14,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { isUpdateWaiting, applyWaitingUpdate } from '../lib/appUpdate';
 import { lazyWithReload } from '../lib/lazyWithReload';
 import { useCompanion } from '../hooks/useCompanion';
+import { NotFoundContext } from '../lib/notFound';
 
 // Page titles and descriptions for search engines and sharing. Every page the
 // site serves already carries them (scripts/prerender.ts), so this piece loads
@@ -44,6 +45,10 @@ export default function Layout() {
   }, []);
   useEffect(() => { if (sheetVisible) setSheetWanted(true); }, [sheetVisible]);
   const mainRef = React.useRef<HTMLElement>(null);
+  // An unknown address inside a known place (/chapters/99, /practice/breath/xxx)
+  // shows the "not found" page in the ordinary frame, not the reader's or the practice's.
+  const [missing, setMissing] = React.useState(false);
+  const notFound = React.useMemo(() => ({ missing, setMissing }), [missing]);
 
 
 
@@ -65,9 +70,9 @@ export default function Layout() {
 
   const isIntroPage = ['/landing_info', '/intro'].includes(location.pathname);
   // On a computer: a practice gets a wider stage, a chapter a slightly wider reading column.
-  const isBreathPlayer = /^\/practice\/breath\//.test(location.pathname);
+  const isBreathPlayer = !missing && /^\/practice\/breath\//.test(location.pathname);
   const isWidePractice = isBreathPlayer || /^\/practice\/(swaying|grounding)/.test(location.pathname);
-  const isReading = /^\/chapters\/\d+/.test(location.pathname);
+  const isReading = !missing && /^\/chapters\/\d+/.test(location.pathname);
   const hideGlobalNavigation = location.pathname !== '/landing_info';
   // On a computer the side bar is on the left and the page fills the rest:
   // home and practice lists in a wide grid, a chapter with its contents beside
@@ -76,6 +81,7 @@ export default function Layout() {
   const isWideDesk = location.pathname === '/' || /^\/practice(\/microdoses)?\/?$/.test(location.pathname) || /^\/(sanctuary|settings)\/?$/.test(location.pathname);
 
   return (
+    <NotFoundContext.Provider value={notFound}>
     <div className="min-h-[100dvh] h-[100dvh] bg-transparent text-pine-100 font-sans selection:bg-teal-500/30 flex flex-col relative overflow-hidden">
       <React.Suspense fallback={null}><SEO /></React.Suspense>
       <div className="noise-overlay" />
@@ -129,7 +135,7 @@ export default function Layout() {
       <div className="lg:hidden">
         {/* The cat is there from the first visit, as a guide; it steps away
             while you read a chapter or do a practice. */}
-        {!isIntroPage && !isReading && !isWidePractice && !/^\/practice\/[a-z-]+\/[^/]+/.test(location.pathname) && <Companion />}
+        {!isIntroPage && !isReading && !isWidePractice && (missing || !/^\/practice\/[a-z-]+\/[^/]+/.test(location.pathname)) && <Companion />}
       </div>
 
 
@@ -144,5 +150,6 @@ export default function Layout() {
         </React.Suspense>
       )}
     </div>
+    </NotFoundContext.Provider>
   );
 }

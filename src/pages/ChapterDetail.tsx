@@ -5,6 +5,7 @@ import { CHAPTERS_DATA } from '../data/chapters';
 import { CHAPTER_TAKEAWAYS } from '../data/takeaways';
 import { tryNow } from '../data/tryNow';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
+import NotFound from './NotFound';
 import { DriftNote } from '../components/DriftNote';
 import { ReflectInJournal } from '../components/ReflectInJournal';
 import { chapterObjectives } from '../data/chapterObjectives';
@@ -457,7 +458,8 @@ export default function ChapterDetail() {
   }, []);
 
   if (!chapter) {
-    return <div className="p-8 text-center text-ink/70">{language === 'el' ? 'Κεφάλαιο δεν βρέθηκε.' : 'Chapter not found.'}</div>;
+    // An unknown chapter is an unknown page: the app's own "not found".
+    return <NotFound />;
   }
 
   const scrollToTop = () => {

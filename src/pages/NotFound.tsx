@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../hooks/useLanguage';
+import { useMarkMissing } from '../lib/notFound';
 
 /** Shown for any address the app does not know. The static dist/404.html is served with status 404. */
 export default function NotFound() {
   const { language } = useLanguage();
   const el = language === 'el';
+  useMarkMissing();
 
   return (
     <div className="flex flex-col items-center justify-center flex-1 min-h-[60vh] px-6 text-center gap-8">

@@ -318,7 +318,7 @@ export const COURSE_EN: Course = {
             "[[Grounding|grounding]] in the body (10 seconds).",
             "Feel the breath passing through your throat.",
             "Begin with a 5-5 rhythm (Inhale 5, Exhale 5).",
-            "Then try 4-2-7 (Inhale 4, Hold 2, Exhale 7).",
+            "Then try 4-2-7 (Inhale 4, Pause 2, Exhale 7).",
             "See which rhythm calms you more."
           ]
         },
@@ -432,7 +432,7 @@ export const COURSE_EN: Course = {
           "steps": [
             "[[Grounding|grounding]] in the body (10 seconds).",
             "Bring your awareness to the throat.",
-            "Inhale 4 seconds, Hold 2.",
+            "Inhale 4 seconds, Pause 2.",
             "Exhale 7 seconds, feeling the air in the throat."
           ]
         },
@@ -798,7 +798,7 @@ export const COURSE_EN: Course = {
             "We end the week with the evening routine."
           ]
         },
-        "breathing": "<strong>In the evening, before sleep</strong><p>The same long exhale, without holding. It does not need to put you to sleep; it is enough that it brings you to the body.</p>",
+        "breathing": "<strong>In the evening, before sleep</strong><p>The same long exhale, without a pause. It does not need to put you to sleep; it is enough that it brings you to the body.</p>",
         "reflection": "What was the most useful tool of these two weeks?",
         "insight": "You do not need to push your mind. It is enough to let it rest in the open space."
       }
