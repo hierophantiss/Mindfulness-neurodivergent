@@ -156,7 +156,8 @@ const CHAPTER_CONCEPTS_MAP: Record<number, { id: string; labelEn: string; labelE
   ]
 };
 
-const ConceptAnnotatedText = ({ text, plain = false }: { text: string; plain?: boolean }) => {
+// Kept (memo): the chapter page redraws often (pages, the reader), its words do not.
+const ConceptAnnotatedText = React.memo(function ConceptAnnotatedText({ text, plain = false }: { text: string; plain?: boolean }) {
   const parts = text.split(/(\{\{[^}]+\}\})/g);
   return (
     <>
@@ -192,7 +193,7 @@ const ConceptAnnotatedText = ({ text, plain = false }: { text: string; plain?: b
       })}
     </>
   );
-};
+});
 
 const ZenParagraph = ({ text, index, readKey, readState }: { text: string, index: number, readKey?: string, readState?: ReadState }) => {
     const { reduceMotion } = useAccessibility();
@@ -220,7 +221,7 @@ const ZenParagraph = ({ text, index, readKey, readState }: { text: string, index
  * whole chapter; you still read it page by page, as before. Only the words:
  * no animations, no buttons, nothing to load.
  */
-function PageText({ chapter, page, lang, isLast }: { chapter: Chapter; page: ChapterPage; lang: 'el' | 'en'; isLast: boolean }) {
+const PageText = React.memo(function PageText({ chapter, page, lang, isLast }: { chapter: Chapter; page: ChapterPage; lang: 'el' | 'en'; isLast: boolean }) {
   const el = lang === 'el';
   const objectives = isLast ? chapterObjectives(chapter.num, lang) : [];
   return (
@@ -262,7 +263,7 @@ function PageText({ chapter, page, lang, isLast }: { chapter: Chapter; page: Cha
       )}
     </>
   );
-}
+});
 
 export default function ChapterDetail() {
     const { reduceMotion } = useAccessibility();
@@ -300,7 +301,8 @@ export default function ChapterDetail() {
   const currentLang = language === 'en' && CHAPTERS_DATA['en'] ? 'en' : 'el';
   const chapter = CHAPTERS_DATA[currentLang].find(c => c.num === Number(id));
 
-  const pages: any[] = chapterPages(chapter);
+  // The same page objects on every redraw, so the hidden pages' text (PageText) is not built again.
+  const pages: any[] = useMemo(() => chapterPages(chapter), [chapter]);
   // "?p=3" opens page 3 — the cat uses it to bring you back where you stopped.
   const [searchParams] = useSearchParams();
   // Without "?p", a chapter not yet finished opens where the reader left it
