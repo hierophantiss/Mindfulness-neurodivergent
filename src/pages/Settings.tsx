@@ -9,10 +9,12 @@ import { useQuietCat } from '../hooks/useQuietCat';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { lastBackupDate } from '../lib/dataSafety';
 import { readErrors, clearErrors, errorReport } from '../lib/errorLog';
-import { Languages, Activity, LetterText, Trash2, Database, FileText, Download, Bug, ShieldCheck, Accessibility, MessageCircleHeart, CalendarClock, Vibrate, Bell, Cat } from 'lucide-react';
+import { Languages, Activity, LetterText, Trash2, Database, FileText, Download, Bug, ShieldCheck, Accessibility, MessageCircleHeart, CalendarClock, Star, Compass, HelpCircle, Vibrate, Bell, Cat } from 'lucide-react';
 import { openIcs, googleCalendarUrl } from '../lib/reminder';
 import { feedbackMailto } from '../lib/feedback';
 import { CONTACT_EMAIL } from '../lib/links';
+import { canRateOnPlay, openPlayStore, PLAY_URL } from '../lib/rate';
+import { openWelcome } from '../lib/welcome';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '../hooks/useLanguage';
@@ -165,6 +167,38 @@ export default function Settings() {
           value: null,
           action: () => { window.location.href = feedbackMailto(language === 'en' ? 'en' : 'el'); },
           color: 'text-sign-gold'
+        },
+        // Quiet, never a prompt: a link to the app's page in the Play Store.
+        ...(canRateOnPlay() ? [{
+          id: 'rate',
+          icon: Star,
+          label: { el: 'Αξιολόγησε στο Google Play', en: 'Rate on Google Play' },
+          hint: { el: 'Μια βαθμολογία ή δυο λόγια, αν θέλεις', en: 'A rating or a few words, if you like' },
+          value: null,
+          href: PLAY_URL,
+          color: 'text-sign-gold'
+        }] : []),
+      ]
+    },
+    {
+      title: { el: 'Βοήθεια', en: 'Help' },
+      items: [
+        {
+          id: 'intro',
+          icon: Compass,
+          label: { el: 'Γνώρισε την εφαρμογή', en: 'Get to know the app' },
+          hint: { el: 'Τρεις κάρτες για το τι υπάρχει εδώ', en: 'Three cards on what is here' },
+          value: null,
+          action: () => openWelcome(),
+          color: 'text-teal-400'
+        },
+        {
+          id: 'faq',
+          icon: HelpCircle,
+          label: { el: 'Συχνές Ερωτήσεις', en: 'Frequently asked questions' },
+          value: null,
+          action: () => navigate('/faq'),
+          color: 'text-sky-300'
         },
       ]
     },
@@ -339,14 +373,9 @@ export default function Settings() {
                   {language === 'el' ? section.title.el : section.title.en}
                 </h2>
                 <div className="space-y-2">
-                  {section.items.map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={item.action}
-                      role={'pressed' in item ? 'switch' : undefined}
-                      aria-checked={'pressed' in item ? item.pressed : undefined}
-                      className="card-relief w-full flex items-center justify-between p-4 rounded-2xl hover:brightness-110 transition-all group active:scale-[0.98]"
-                    >
+                  {section.items.map((item) => {
+                    const content = (
+                      <>
                       <div className="flex items-center gap-4 min-w-0 text-left">
                         <div className={cn("w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-white/5", item.color)}>
                           <item.icon size={18} />
@@ -367,8 +396,32 @@ export default function Settings() {
                            </span>
                          )}
                       </div>
-                    </button>
-                  ))}
+                      </>
+                    );
+                    const cls = "card-relief w-full flex items-center justify-between p-4 rounded-2xl hover:brightness-110 transition-all group active:scale-[0.98]";
+                    return 'href' in item && item.href ? (
+                      <a
+                        key={item.id}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => { if (openPlayStore()) e.preventDefault(); }}
+                        className={cls}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <button
+                        key={item.id}
+                        onClick={'action' in item ? item.action : undefined}
+                        role={'pressed' in item ? 'switch' : undefined}
+                        aria-checked={'pressed' in item ? item.pressed : undefined}
+                        className={cls}
+                      >
+                        {content}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))}
