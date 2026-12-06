@@ -94,10 +94,30 @@
     --color-axis-focus: #c8922a;      --axis-attention-ink: #e6c27e;
     --color-axis-space: #b5a7d0;      --axis-space-ink: #c9bdf0;
 
-    /* The air in the breaths' glass: in, the Breath's blue; out, the colour of
-       the exhale's word and water (BreathingHero's PHASE_COLORS.exhale). */
+    /* The breaths' glass (BreathingHero): the colour of each phase (its word,
+       its step in the cycle, its water), and the glass's rim and light. */
+    --breath-phase-inhale: #7dd3fc;  --breath-phase-pause: #fcd34d;  --breath-phase-exhale: #5eead4;
+    --breath-glass: #7ca7d6;
+    /* The air in the glass: in, the Breath's blue; out, the colour of the
+       exhale's word and water. */
     --breath-air-in: var(--axis-breath-ink);
-    --breath-air-out: #5eead4;
+    --breath-air-out: var(--breath-phase-exhale);
+
+    /* The seated meditator of the book's cover (MeditatorFigure): the four
+       axes; the axis of gravity (its light and the line on the chest); the
+       sign on the chest, its own rainbow, left to right, exactly as on the
+       cover; the beam and the aura; the earth; the hoodie (and the ninja's
+       dark one, with its mask); the skin; the outlines and the shadow. */
+    --med-axis-body: #d4b37f;  --med-axis-breath: #7ca7d6;  --med-axis-attention: #e89e6f;  --med-axis-space: #a78bfa;
+    --med-gravity-light: #fef08a;  --med-gravity-warm: #f97316;  --med-gravity-core: #ef4444;  --med-gravity-line: #e0473a;
+    --med-sign-1: #ef4444;  --med-sign-2: #f97316;  --med-sign-3: #22c55e;  --med-sign-4: #14b8a6;  --med-sign-5: #3b82f6;  --med-sign-6: #8b5cf6;
+    --med-gold: #f5c451;  --med-gold-deep: #e8a13a;  --med-beam-top: #ffe89a;  --med-beam: #ffe08a;
+    --med-earth: #123b45;  --med-earth-warm: #f0c14b;  --med-earth-warm-deep: #c98a2e;  --med-land: #c99a3a;
+    --med-hoodie-top: #36463a;  --med-hoodie-bottom: #2a372d;  --med-hoodie-low-top: #2e3c31;  --med-hoodie-low-bottom: #222d25;  --med-hood-inner: #1b241d;
+    --med-ninja-top: #23272e;  --med-ninja-bottom: #15181d;  --med-ninja-low-top: #1c2026;  --med-ninja-low-bottom: #111317;  --med-ninja-hood-inner: #0e1013;
+    --med-ninja-mask: #15181d;  --med-ninja-seam: #2a2f37;  --med-ninja-eye: #f5e6c8;
+    --med-skin: #dcaa7b;  --med-skin-foot: #d9a777;  --med-skin-shade: #c9966a;
+    --med-line: #141a15;  --med-shadow: #0c121e;
 
     /* The relief material of the cards (see .card-relief below): a solid
        surface lit from above. */
@@ -629,6 +649,20 @@ html.text-easy :is(.italic, em, i) {
 }
 .tc-star-dot { animation: tc-twinkle-dot 1s linear infinite; }
 .tc-star-cross { animation: tc-twinkle-cross 1s linear infinite; }
+
+/* The meditator (MeditatorFigure): its axes light and dim softly. Its own
+   breath circle, where nothing else guides the breath, keeps the method's 5-5
+   breath: five seconds out to the widest, five seconds back (still with less
+   motion: the figure leaves the class off, and the rules below hold it). */
+.axis-layer { transition: opacity 0.5s ease-in-out; }
+@keyframes pulseBreath {
+  0%, 100% { transform: scale(0.97); opacity: 0.7; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+.animate-breath {
+  animation: pulseBreath 10s ease-in-out infinite;
+  transform-origin: 170px 180px;
+}
 
 
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {

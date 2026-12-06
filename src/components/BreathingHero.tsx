@@ -15,8 +15,6 @@ interface BreathingHeroProps {
   armPos?: number;
   /** How far the current phase has gone, 0..1. */
   progress?: number;
-  isHumming?: boolean;
-  patternId?: string;
   /** Colour of the current phase (inhale / hold / exhale). */
   color?: string;
   /** Paused during a practice: the water stays where the breath was, quietly. */
@@ -25,10 +23,11 @@ interface BreathingHeroProps {
   exhaleVia?: 'mouth' | 'nose';
 }
 
+/** The colour of each phase: its word, its step in the cycle, the water (index.css). */
 export const PHASE_COLORS = {
-  inhale: '#7dd3fc',
-  hold: '#fcd34d',
-  exhale: '#5eead4',
+  inhale: 'var(--breath-phase-inhale)',
+  hold: 'var(--breath-phase-pause)',
+  exhale: 'var(--breath-phase-exhale)',
 };
 
 const C = 160;          // centre of the 320 × 320 stage
@@ -317,7 +316,6 @@ export function BreathingHero({
   className,
   armPos = 0,
   progress = 0,
-  isHumming,
   color: colorProp,
   paused = false,
   exhaleVia = 'nose',
@@ -347,9 +345,9 @@ export function BreathingHero({
       <svg viewBox="0 0 320 320" className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
         <defs>
           <radialGradient id="breath-disc" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#7ca7d6" stopOpacity="0.02" />
-            <stop offset="70%" stopColor="#7ca7d6" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#7ca7d6" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="var(--breath-glass)" stopOpacity="0.02" />
+            <stop offset="70%" stopColor="var(--breath-glass)" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="var(--breath-glass)" stopOpacity="0.18" />
           </radialGradient>
           {/* The water: a little lighter just under the surface, deeper below. */}
           <linearGradient id="breath-water" x1="0" y1="0" x2="0" y2="1">
@@ -400,7 +398,7 @@ export function BreathingHero({
               {second}
             </text>
           )}
-          <circle cx={C} cy={C} r={R_GLASS} fill="none" stroke="#7ca7d6" strokeWidth="2.5" opacity="0.6" filter="url(#breath-glow)" />
+          <circle cx={C} cy={C} r={R_GLASS} fill="none" stroke="var(--breath-glass)" strokeWidth="2.5" opacity="0.6" filter="url(#breath-glow)" />
         </g>
       </svg>
 

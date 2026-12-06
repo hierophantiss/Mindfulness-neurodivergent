@@ -944,11 +944,9 @@ export default function PracticeBreath() {
                       isHold={running || started ? (!isInhale && !isExhale) : false}
                       durationMs={running ? (pattern.phases[phaseIdx]?.dur || 2000) : 4000}
                       className="w-full h-full"
-                      isHumming={pattern.category === 'vocal'}
                       armPos={running || started ? pos : 0}
                       progress={running ? prog : 0}
                       color={phaseColor}
-                      patternId={pattern.id}
                       paused={!running && started}
                       exhaleVia={exhaleViaOf(pattern)}
                     />
