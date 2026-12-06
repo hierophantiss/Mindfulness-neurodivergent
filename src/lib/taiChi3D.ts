@@ -120,8 +120,11 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   fillLight.position.set(-2.2, 2.0, 2.2); scene.add(fillLight);
   const rimLight = new THREE.DirectionalLight(C.gold, 0.95);
   rimLight.position.set(-1.5, 2.8, -2.6); scene.add(rimLight);
-  const floorGlowLight = new THREE.PointLight(C.gold, 0.75, 3.2);
-  floorGlowLight.position.set(0, 0.14, 0.18); scene.add(floorGlowLight);
+  // The light at the feet: soft and a little in front, so it warms the earth
+  // round the feet without lighting the shins like a lamp or turning the
+  // bare feet white.
+  const floorGlowLight = new THREE.PointLight(C.gold, 0.32, 1.4);
+  floorGlowLight.position.set(0, 0.06, 0.42); scene.add(floorGlowLight);
 
   // ── Materials (Green Hoodie + Covered Hood + Soft Gold Rim & Lavender Accents) ──
   // The rim's gold, as numbers for the shader (0–1, the sRGB channels as they are).
@@ -1157,7 +1160,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     }
 
     // The light at the feet breathes.
-    floorGlowLight.intensity = 0.65 + 0.35 * bf;
+    floorGlowLight.intensity = 0.26 + 0.14 * bf;
 
     // Soft gold trails behind the palms.
     if (idle || natural) trailPoints.length = 0;

@@ -482,7 +482,16 @@ export default function TaiChiHero({
           />
 
           {/* The globe, its oceans */}
-          <circle cx="200" cy="500" r="215" fill="url(#tc-ocean-grad)" stroke="var(--globe-rim)" strokeWidth={0.8} />
+          {/* Its rim catches the light most under the figure and fades towards
+              the sides, as the home page's earth does */}
+          <linearGradient id="tc-globe-rim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--globe-rim)" stopOpacity="0.2" />
+            <stop offset="30%" stopColor="var(--globe-rim)" stopOpacity="0.5" />
+            <stop offset="50%" stopColor="var(--globe-rim)" stopOpacity="1" />
+            <stop offset="70%" stopColor="var(--globe-rim)" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="var(--globe-rim)" stopOpacity="0.2" />
+          </linearGradient>
+          <circle cx="200" cy="500" r="215" fill="url(#tc-ocean-grad)" stroke="url(#tc-globe-rim)" strokeWidth={0.8} />
 
           {/* The lands, inside the globe */}
           <g clipPath="url(#tc-earth-clip)">
@@ -573,10 +582,22 @@ export default function TaiChiHero({
           {!bare && (
             <ellipse cx={200 + bodyShift} cy={226 + sinkY} rx={42} ry={66} fill="url(#tc-backlight)" opacity={0.35 + 0.4 * bf} />
           )}
-          {/* The figure stands on the earth: a soft shadow under the feet */}
+          {/* The figure stands on the earth: a soft shadow under the feet, and
+              under each sole a small darker one where it presses (a little
+              wider as the knees soften); in the Tree the lifted foot's fades
+              as it leaves the earth. */}
           {!figureOnly && (seated
             ? <ellipse cx={200} cy={SEAT_FLOOR + 0.6} rx={36} ry={3} fill="url(#tc-foot-shadow)" />
-            : <ellipse cx={200 + (legs ? legs.shift * 0.7 : 0)} cy={289} rx={17 - (legs ? 5 * legs.lift : 0)} ry={2.6} fill="url(#tc-foot-shadow)" />)}
+            : <>
+              <ellipse cx={200 + (legs ? legs.shift * 0.7 : 0)} cy={289} rx={17 - (legs ? 5 * legs.lift : 0)} ry={2.6} fill="url(#tc-foot-shadow)" />
+              {([-1, 1] as const).map(side => {
+                const up = legs && legs.liftSide === side ? legs.lift : 0;
+                return up < 0.98 && (
+                  <ellipse key={side} cx={200 + side * (FOOT_X + 0.8)} cy={291.1} rx={(5.6 + 0.25 * sinkY) * (1 - 0.4 * up)} ry={1.8}
+                    fill="url(#tc-foot-shadow)" opacity={1 - up} />
+                );
+              })}
+            </>)}
           {!backdrop && (<>
           {seated && <SeatedLegs />}
 

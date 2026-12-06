@@ -13,6 +13,8 @@ interface SwayingHeroProps {
 /** Degrees to each side, and how much larger than its box the figure is drawn. */
 const MAX_ANGLE = 11;
 const HERO_ZOOM = 1.55;
+// The top of the earth in the picture (its rim, y 285, drawn at 320 + 1.8 × 2).
+const EARTH_TOP = 323.6;
 
 // The same person as everywhere in the app, seated; redrawn only when the lean changes.
 const Figure = memo(function Figure({ sway }: { sway: number }) {
@@ -102,12 +104,20 @@ export default function SwayingHero({ tickCount, tempo, active = true }: Swaying
             <circle cx="200" cy="500" r="215" fill="url(#earth-shading-sway)" />
           </g>
         </g>
+
+        {/* Where the figure sits: a soft shadow on the earth under the crossed legs */}
+        <radialGradient id="seat-shadow-sway">
+          <stop offset="0%" stopColor="var(--tc-shadow)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="var(--tc-shadow)" stopOpacity="0" />
+        </radialGradient>
+        <ellipse cx="200" cy={EARTH_TOP + 1} rx="80" ry="6" fill="url(#seat-shadow-sway)" />
       </svg>
 
       {/* The hero, seated cross-legged on the earth, hands on the knees: the
           upper body sways from the hips, the legs stay. (The 400 box of the
-          hero puts the floor at y 320, where the earth's rim is.) */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-20" style={{ transform: `scale(${HERO_ZOOM})`, transformOrigin: '50% 80%' }}>
+          hero puts the floor at y 320; it is lowered onto the earth's rim, at
+          EARTH_TOP, so the figure sits on it rather than just above it.) */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-20" style={{ transform: `translateY(${((EARTH_TOP - 320) / 4).toFixed(2)}%) scale(${HERO_ZOOM})`, transformOrigin: '50% 80%' }}>
         <Figure sway={sway} />
       </div>
 
