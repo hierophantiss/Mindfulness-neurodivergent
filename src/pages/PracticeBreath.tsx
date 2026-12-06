@@ -25,7 +25,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { vibrate } from '../lib/sound';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
-import { continuesPrevious, phaseKind, phaseSecond } from '../lib/breathPhase';
+import { continuesPrevious, phaseKind, phaseSecond, phaseVibration } from '../lib/breathPhase';
 
 /** Before any breathing: the axis of gravity (Chapter 10, stage 1), then the breath. */
 const GRAVITY_FIRST = {
@@ -527,29 +527,23 @@ export default function PracticeBreath() {
       updatePhase(idx, p.label?.en || p.text || '');
     }
     
-    // A short vibration as the inhale and the exhale begin, only while the
-    // breath runs and only if vibration is on (Settings, or the switch here).
+    // A short vibration as the inhale and the exhale begin (a sounded exhale too),
+    // only while the breath runs and only if vibration is on (Settings, or the
+    // switch here). What the phase is comes from the breath, not its label.
     if (runningRef.current) {
-      const labelEn = p.label?.en || p.text || '';
-      const labelEl = p.label?.el || '';
-      const isInhale = labelEn.toLowerCase() === 'inhale' || labelEl === 'Εισπνοή';
-      const isExhale = labelEn.toLowerCase() === 'exhale' || labelEl === 'Εκπνοή';
-      if (isInhale) vibrate(55);
-      else if (isExhale) vibrate([40, 60, 40]);
-      // The second, short inhale of a cyclic sigh: a lighter touch.
-      else if (continuesPrevious(phasesRef.current, idx) && phaseKind(phasesRef.current[idx]) === 'inhale') vibrate(25);
+      const buzz = phaseVibration(phasesRef.current, idx);
+      if (buzz !== null) vibrate(buzz);
     }
   }, []);
 
   const totalTimeSeconds = cycles * cycleSeconds;
-  const phaseLabelEn = pattern.labels[phaseIdx].label.en;
-  const isPause = phaseLabelEn === 'Pause' || phaseLabelEn === 'Hold' || phaseLabelEn === 'Wait';
-  // A phase that goes on from the one before (the second inhale of a cyclic sigh)
-  // has its own name, but it is still an inhale for the figure and its colour.
-  const nowPhase = pattern.phases[phaseIdx] ?? pattern.phases[0];
-  const goesOn = continuesPrevious(pattern.phases, phaseIdx);
-  const isInhale = phaseLabelEn === 'Inhale' || (goesOn && phaseKind(nowPhase) === 'inhale');
-  const isExhale = phaseLabelEn === 'Exhale' || (goesOn && phaseKind(nowPhase) === 'exhale');
+  // What the phase is, from the breath itself, not from its label: the second
+  // inhale of a cyclic sigh («Ξανά εισπνοή») is an inhale, and the sounded phase
+  // of the humming and chanting practices («μμμ…», «Ωμ»…) an exhale, through the
+  // nose (lips closed). Each keeps its own name in the word above the figure.
+  const nowKind = phaseKind(pattern.phases[phaseIdx] ?? pattern.phases[0]);
+  const isInhale = nowKind === 'inhale';
+  const isExhale = nowKind === 'exhale';
 
   const sleepOverlayOpacity = sleepMinutes > 0
     ? (sleepSecondsLeft <= 30 && sleepSecondsLeft > 0 

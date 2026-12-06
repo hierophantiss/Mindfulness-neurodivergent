@@ -5,6 +5,11 @@ import type { PhaseDef } from '../data/types-breath';
 
 export type PhaseKind = 'inhale' | 'exhale' | 'hold';
 
+/**
+ * What a phase is: inhale (the breath fills), exhale (it empties) or a pause
+ * (it is held). Read from the phase's own breath, never from its label, so a
+ * sounded exhale («μμμ…», «Ωμ», «Α», «ΟΥ», «ΧΑΜ») is an exhale like any other.
+ */
 export function phaseKind(ph: Pick<PhaseDef, 'armFrom' | 'armTo'>): PhaseKind {
   return ph.armTo > ph.armFrom ? 'inhale' : ph.armTo < ph.armFrom ? 'exhale' : 'hold';
 }
@@ -19,6 +24,20 @@ export function continuesPrevious(phases: Pick<PhaseDef, 'armFrom' | 'armTo'>[],
   if (i <= 0 || i >= phases.length) return false;
   const kind = phaseKind(phases[i]);
   return kind !== 'hold' && kind === phaseKind(phases[i - 1]) && phases[i].armFrom === phases[i - 1].armTo;
+}
+
+/**
+ * The short vibration as phase `i` begins: the inhale and the exhale (sounded or
+ * not) each have their own; the second, short inhale of a cyclic sigh a lighter
+ * touch; a pause none.
+ */
+export function phaseVibration(phases: Pick<PhaseDef, 'armFrom' | 'armTo'>[], i: number): number | number[] | null {
+  const ph = phases[i];
+  if (!ph) return null;
+  const kind = phaseKind(ph);
+  if (kind === 'inhale') return continuesPrevious(phases, i) ? 25 : 55;
+  if (kind === 'exhale') return [40, 60, 40];
+  return null;
 }
 
 /** Slow at both ends, as a breath turns. */

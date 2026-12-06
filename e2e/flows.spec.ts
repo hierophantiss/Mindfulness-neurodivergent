@@ -148,6 +148,25 @@ test('the air in 5-5 leaves through the nose', async ({ page }) => {
   await expect(page.getByTestId('breath-air')).toHaveAttribute('data-via', 'nose');
 });
 
+test('Bhramari: the hum is an exhale, the glass empties and the air leaves through the nose, with the count', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/el/practice/breath/bhramari-humming', { waitUntil: 'networkidle' });
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
+  await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
+  // Inhale 4, pause 1, then the hum (10 s): a second and a half into it.
+  await page.clock.runFor(6_500);
+  await expect(page.getByTestId('breath-phase-word')).toHaveText('«μμμ…»');
+  const air = page.getByTestId('breath-air');
+  await expect(air).toHaveAttribute('data-way', 'out');
+  await expect(air).toHaveAttribute('data-moving', 'true');
+  await expect(air).toHaveAttribute('data-via', 'nose');
+  await expect(page.getByTestId('breath-count')).toHaveText('2');
+  const glass = page.getByTestId('breath-glass');
+  const before = Number(await glass.getAttribute('data-level'));
+  await page.clock.runFor(2_000);
+  expect(Number(await glass.getAttribute('data-level'))).toBeLessThan(before);
+});
+
 test('the Tai Chi figure wears the sign on its chest, standing and seated', async ({ page }) => {
   await page.goto('/el/practice/breath/taichi-fourfold', { waitUntil: 'networkidle' });
   await expect(page.locator('#tc-infinity-symbol path')).toHaveCount(2);

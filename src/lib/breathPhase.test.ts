@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { armPosAt, continuesPrevious, easeInOutSine, phaseKind } from './breathPhase';
-import { BREATH_PATTERNS } from '../data/breathPatterns';
+import { armPosAt, continuesPrevious, easeInOutSine, phaseKind, phaseVibration } from './breathPhase';
+import { BREATH_PATTERNS, exhaleViaOf } from '../data/breathPatterns';
 
 const sigh = BREATH_PATTERNS.find(p => p.id === 'cyclic-sigh')!;
 
@@ -139,5 +139,58 @@ describe('the breathing clock', () => {
         });
       }
     }
+  });
+});
+
+describe('every phase is an inhale, an exhale or a pause, from the breath itself', () => {
+  /** Every breath and every rhythm it offers, with its phases and labels. */
+  const all = BREATH_PATTERNS.flatMap(p => [
+    { id: p.id, category: p.category, phases: p.phases, labels: p.labels, via: exhaleViaOf(p) },
+    ...(p.rhythms ?? []).map(r => ({ id: `${p.id}/${r.id}`, category: p.category, phases: r.phases, labels: r.labels, via: exhaleViaOf(p) })),
+  ]);
+  const word = (l: { label: { en: string; el: string } }) => l.label.en;
+
+  it('Bhramari\'s hum is an exhale, through the nose', () => {
+    const b = BREATH_PATTERNS.find(p => p.id === 'bhramari-humming')!;
+    const hum = b.labels.findIndex(l => l.label.el === '«μμμ…»');
+    expect(hum).toBeGreaterThan(0);
+    expect(phaseKind(b.phases[hum])).toBe('exhale');
+    expect(exhaleViaOf(b)).toBe('nose');
+  });
+
+  it('every sounded phase of the humming and chanting practices is an exhale through the nose (and the third, where the voice guide sounds)', () => {
+    const vocal = all.filter(p => p.category === 'vocal');
+    expect(vocal.length).toBeGreaterThanOrEqual(6);
+    for (const p of vocal) {
+      const sounded = p.labels.map((l, i) => ({ l, i })).filter(({ l }) => !['Inhale', 'Pause', 'Exhale'].includes(word(l)));
+      expect(sounded.length, p.id).toBeGreaterThan(0);
+      for (const { i } of sounded) expect(phaseKind(p.phases[i]), `${p.id} ${i}`).toBe('exhale');
+      // The voice guide (contexts/AudioContext) sounds in the third phase.
+      expect(phaseKind(p.phases[2]), p.id).toBe('exhale');
+      expect(p.via, p.id).toBe('nose');
+    }
+  });
+
+  it('a real pause («Παύση») stays a pause, and the inhale and exhale are what they say', () => {
+    for (const p of all) {
+      expect(p.labels.length, p.id).toBe(p.phases.length);
+      p.phases.forEach((ph, i) => {
+        const w = word(p.labels[i]);
+        if (w === 'Pause') { expect(phaseKind(ph), `${p.id} ${i}`).toBe('hold'); expect(p.labels[i].label.el).toBe('Παύση'); }
+        else if (w === 'Inhale') expect(phaseKind(ph), `${p.id} ${i}`).toBe('inhale');
+        else if (w === 'Exhale') expect(phaseKind(ph), `${p.id} ${i}`).toBe('exhale');
+        // Any other name: a second inhale that goes on from the first, or a sounded exhale.
+        else expect(continuesPrevious(p.phases, i) || (p.category === 'vocal' && phaseKind(ph) === 'exhale'), `${p.id} ${i}: ${w}`).toBe(true);
+      });
+    }
+  });
+
+  it('the vibration as a phase begins: inhale, exhale (sounded too), the sigh\'s second inhale; none in a pause', () => {
+    const b = BREATH_PATTERNS.find(p => p.id === 'bhramari-humming')!.phases;
+    expect([0, 1, 2].map(i => phaseVibration(b, i))).toEqual([55, null, [40, 60, 40]]);
+    expect(sigh.phases.map((_, i) => phaseVibration(sigh.phases, i))).toEqual([55, 25, [40, 60, 40]]);
+    const box = BREATH_PATTERNS.find(p => p.id === 'box-breathing')!.phases;
+    expect(box.map((_, i) => phaseVibration(box, i))).toEqual([55, null, [40, 60, 40], null]);
+    expect(phaseVibration(box, 9)).toBeNull();
   });
 });
