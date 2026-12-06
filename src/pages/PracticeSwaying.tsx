@@ -206,21 +206,22 @@ export default function PracticeSwaying() {
         <div className="w-[calc(100%+24px)] max-w-[min(600px,calc(100dvh-400px))] relative pointer-events-none">
           <SwayingHero tickCount={isPlaying ? tickCount : 0} tempo={tempo} active={isPlaying} />
           
-          {/* Subtle Breathing Label overlaying the hero */}
-          {isPlaying && (
-            <div 
-              className="absolute top-6 w-full flex justify-center pointer-events-none"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-               <span 
+          {/* Subtle Breathing Label overlaying the hero. The live region is
+              always there (one that appears with its words is often not read);
+              the words come and go inside it. */}
+          <div
+            className="absolute top-6 w-full flex justify-center pointer-events-none"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {isPlaying && (
+               <span
                  className={`text-[13px] transition-opacity duration-1000 ${isExhaling ? 'text-teal-300' : 'text-amber-400/80'}`}
-                 style={{ animation: 'changeOp 2s infinite alternate' }}
                >
                  {breathLabel}
                </span>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* Dynamic Instruction */}

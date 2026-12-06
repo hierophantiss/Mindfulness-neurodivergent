@@ -110,6 +110,38 @@
        which follows the hour like the sky does. */
     --earth-deep: #070b10;  --earth-mid: #101a22;  --earth-lit: #1b2a31;  --earth-lit-day: #23384a;
     --earth-rim-night: #b8c3e6;  --earth-rim-dawn: #f2b97c;  --earth-rim-day: #d3e6f7;  --earth-rim-dusk: #ee9c7e;
+
+    /* The sign on the Tai Chi figure's chest: the rainbow infinity, left to
+       right, and its glow with the inhale (exactly as drawn from the start). */
+    --sign-rainbow-1: #ec4899;  --sign-rainbow-2: #8b5cf6;  --sign-rainbow-3: #3b82f6;  --sign-rainbow-4: #10b981;  --sign-rainbow-5: #f59e0b;
+    --sign-glow: #fbbf24;
+
+    /* The Tai Chi figure (TaiChiHero): skin, the green hoodie and joggers,
+       the light edge from behind, and its shadow on the earth. */
+    --tc-skin: #e5bda3;  --tc-skin-shade: #d9b197;  --tc-skin-crease: #c89e84;
+    --tc-hoodie: #36463a;  --tc-hoodie-top: #425547;  --tc-hoodie-bottom: #2c392f;  --tc-hood: #3c4e40;
+    --tc-hood-inner: #222d25;  --tc-band: #2a372d;  --tc-pocket: #2e3c31;  --tc-line: #1b241d;
+    --tc-rim: #a7f3d0;  --tc-backlight: #5eead4;  --tc-shadow: #000000;
+    /* Its night: the sky, the dawn light with the inhale, the stars, the
+       axis of gravity and its pulses, and the frame of the picture. */
+    --tc-stage: #070b14;  --tc-frame: oklch(27.9% 0.041 260.031);
+    --tc-sky-0: #020617;  --tc-sky-1: #0f172a;  --tc-sky-2: #064e3b;  --tc-sky-3: #1e3a8a;
+    --tc-aurora-1: #34d399;  --tc-aurora-2: #818cf8;  --tc-star: #ffffff;
+    --tc-axis-root: #f59e0b;  --tc-axis: #facc15;  --tc-pulse-1: #fef08a;  --tc-pulse-2: #fed7aa;
+    /* Its earth (the globe it stands on): the air round it, the rim, the
+       oceans, the lands and the shade at its edge. */
+    --globe-air: #7dd3fc;  --globe-rim: #fed7aa;  --globe-ocean-0: #102e5c;  --globe-ocean-1: #0a1d3a;  --globe-ocean-2: #040913;
+    --globe-land-0: #b4a34f;  --globe-land-1: #a3923c;  --globe-land-2: #645d25;  --globe-shade: #000000;  --globe-edge: #030712;
+    /* The seated figure's night (the swaying) and its silver axis. */
+    --sway-sky-0: #0f192b;  --sway-sky-1: #070c16;  --sway-sky-2: #030408;
+    --sway-axis: #ffffff;  --sway-axis-edge: #f8fafc;  --sway-axis-low: #e2e8f0;
+    /* The 3D figure (lib/heroColors reads these once, with the same values
+       as its fallbacks): cloth, skin, the dark of the hood and the universe
+       in it, and the lights of its small studio. */
+    --tc3d-hoodie: #3b4d3f;  --tc3d-hood: #3f5243;  --tc3d-hood-inner: #1d261f;
+    --tc3d-skin: #e0a96f;  --tc3d-skin-shade: #c88e58;  --tc3d-void: #05060a;  --tc3d-gold-deep: #453615;
+    --tc3d-studio: #0b1020;  --tc3d-ground-light: #161426;  --tc3d-key-light: #fff1d6;
+    --tc3d-cosmos: #070816;  --tc3d-nebula: #8270cd;  --tc3d-starlight: #e6e2ff;  --tc3d-star-core: #fff6e1;
   }
 
   body {
@@ -575,6 +607,28 @@ html.text-easy :is(.italic, em, i) {
 .plato-shadow-1 { animation: plato-shadow-drift-1 14s infinite ease-in-out; }
 .plato-shadow-2 { animation: plato-shadow-drift-2 18s infinite ease-in-out reverse; }
 .plato-shadow-3 { animation: plato-shadow-drift-3 22s infinite ease-in-out; }
+
+/* The stars of the Tai Chi pictures (TwinkleStars) twinkle on their own, each
+   at its own pace (set on the star): the brightness rises and falls as
+   |sin|, from 0.2 (a dot) or 0.3 (a small cross) up to full. The browser
+   runs it, so nothing is redrawn by the page; with less motion (the app's
+   setting or the device's) they keep still at their own brightness. */
+@keyframes tc-twinkle-dot {
+  0%, 100% { opacity: 0.2; }
+  12.5%, 87.5% { opacity: 0.506; }
+  25%, 75% { opacity: 0.766; }
+  37.5%, 62.5% { opacity: 0.939; }
+  50% { opacity: 1; }
+}
+@keyframes tc-twinkle-cross {
+  0%, 100% { opacity: 0.3; }
+  12.5%, 87.5% { opacity: 0.568; }
+  25%, 75% { opacity: 0.795; }
+  37.5%, 62.5% { opacity: 0.947; }
+  50% { opacity: 1; }
+}
+.tc-star-dot { animation: tc-twinkle-dot 1s linear infinite; }
+.tc-star-cross { animation: tc-twinkle-cross 1s linear infinite; }
 
 
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {

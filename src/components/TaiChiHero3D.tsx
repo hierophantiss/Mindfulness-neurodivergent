@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { createTaiChi3D, type TaiChi3D } from "../lib/taiChi3D";
 import type { TreeLeg } from "../lib/taiChiPose";
 import TaiChiHero from "./TaiChiHero";
@@ -24,8 +24,9 @@ interface Props {
 export default function TaiChiHero3D({ breathForce, isRising, movementType, idle = false, breathStateText, treeLeg, onTrouble }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<TaiChi3D | null>(null);
+  // The latest onTrouble, kept after each render (not during it).
   const troubleRef = useRef(onTrouble);
-  troubleRef.current = onTrouble;
+  useLayoutEffect(() => { troubleRef.current = onTrouble; });
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -50,14 +51,15 @@ export default function TaiChiHero3D({ breathForce, isRising, movementType, idle
   return (
     <div className="relative w-full">
       <TaiChiHero backdrop breathForce={breathForce} isRising={isRising} movementType={movementType} idle={idle} treeLeg={treeLeg} breathStateText="" />
-      <div ref={mountRef} className="absolute inset-0 rounded-2xl overflow-hidden" />
-      {breathStateText && (
-        <div className="absolute top-4 inset-x-0 flex flex-col items-center">
+      <div ref={mountRef} aria-hidden="true" className="absolute inset-0 rounded-2xl overflow-hidden" />
+      {/* The phase in a word (the slow demonstration): said politely as it changes. */}
+      <div className="absolute top-4 inset-x-0 flex flex-col items-center" role="status" aria-live="polite" aria-atomic="true">
+        {breathStateText && (
           <span className="text-[13px] text-[var(--tint-lav-ink)] bg-[var(--tint-lav-bg)] px-3 py-1 rounded-full border border-[var(--tint-lav-line)]">
             {breathStateText}
           </span>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

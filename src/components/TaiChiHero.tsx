@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { memo, useEffect, useMemo, useRef } from "react";
+import { memo, useLayoutEffect, useMemo, useRef } from "react";
+import { TwinkleStars } from "./TwinkleStars";
 import {
   type Pt, type PoseMemo, type TreeLeg, type TreeLegs, taiChiPose,
   SHOULDER_Y, HEART_Y, HEM_Y, KNEE_Y, SEAT_PIVOT,
@@ -130,14 +131,14 @@ const SeatedLegs = memo(function SeatedLegs() {
   // A foot, past the ankle, resting under the other knee: the sole a little up, the toes outward.
   const foot = (s: 1 | -1) => (
     <g key={`f${s}`}>
-      <path d={`M ${X(-s, 12.2)} 248.4 C ${X(-s, 17)} 247.4 ${X(-s, 22.5)} 247.6 ${X(-s, 25.2)} 249.4 C ${X(-s, 26.4)} 250.6 ${X(-s, 25.8)} 252.6 ${X(-s, 23.6)} 253.2 C ${X(-s, 19)} 254 ${X(-s, 15)} 253.9 ${X(-s, 12.2)} 253.4 Z`} fill="#e5bda3" />
-      <path d={`M ${X(-s, 14)} 249.6 C ${X(-s, 18)} 249 ${X(-s, 22)} 249.2 ${X(-s, 24)} 250.4`} stroke="#d9b197" strokeWidth={1.1} fill="none" strokeLinecap="round" />
-      {[0, 1, 2, 3].map(k => <circle key={k} cx={X(-s, 25 - k * 0.25)} cy={249.6 + k * 0.95} r={0.6 - k * 0.07} fill="#d9b197" />)}
+      <path d={`M ${X(-s, 12.2)} 248.4 C ${X(-s, 17)} 247.4 ${X(-s, 22.5)} 247.6 ${X(-s, 25.2)} 249.4 C ${X(-s, 26.4)} 250.6 ${X(-s, 25.8)} 252.6 ${X(-s, 23.6)} 253.2 C ${X(-s, 19)} 254 ${X(-s, 15)} 253.9 ${X(-s, 12.2)} 253.4 Z`} fill="var(--tc-skin)" />
+      <path d={`M ${X(-s, 14)} 249.6 C ${X(-s, 18)} 249 ${X(-s, 22)} 249.2 ${X(-s, 24)} 250.4`} stroke="var(--tc-skin-shade)" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+      {[0, 1, 2, 3].map(k => <circle key={k} cx={X(-s, 25 - k * 0.25)} cy={249.6 + k * 0.95} r={0.6 - k * 0.07} fill="var(--tc-skin-shade)" />)}
     </g>
   );
   return (
     <g id="tc-seated-legs">
-      <g fill="url(#tc-pants-shade)" stroke="#1b241d" strokeWidth="0.5">
+      <g fill="url(#tc-pants-shade)" stroke="var(--tc-line)" strokeWidth="0.5">
         {([-1, 1] as const).map(s => <path key={`t${s}`} d={thigh(s)} />)}
         {([-1, 1] as const).map(s => (
           <path key={`k${s}`} fill="none" strokeOpacity={0.6} d={`M ${X(s, 9)} 240.2 q ${s * 4} 0.6 ${s * 8} 2.2`} />
@@ -150,7 +151,7 @@ const SeatedLegs = memo(function SeatedLegs() {
       {/* both feet show, tucked under the knees, the same on each side */}
       {foot(1)}
       {foot(-1)}
-      {([-1, 1] as const).map(s => <rect key={`c${s}`} x={s < 0 ? f2(200 - 12.4 - 2.4) : f2(200 + 12.4 - 0.2)} y={248.4} width={2.6} height={5.6} rx={0.9} fill="#1b241d" />)}
+      {([-1, 1] as const).map(s => <rect key={`c${s}`} x={s < 0 ? f2(200 - 12.4 - 2.4) : f2(200 + 12.4 - 0.2)} y={248.4} width={2.6} height={5.6} rx={0.9} fill="var(--tc-line)" />)}
     </g>
   );
 });
@@ -160,9 +161,9 @@ const SeatedLegs = memo(function SeatedLegs() {
 function Foot({ at, side, rot = 0 }: { at: Pt; side: 1 | -1; rot?: number }) {
   return (
     <g transform={`translate(${f2(at.x)}, ${f2(at.y)}) rotate(${f2(rot)}) translate(0, 2) scale(${side}, 1)`}>
-      <path d={FOOT_PATH} fill="#e5bda3" />
-      <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="#d9b197" />
-      <path d={TOE_CREASES} stroke="#c89e84" strokeWidth="0.55" strokeLinecap="round" fill="none" />
+      <path d={FOOT_PATH} fill="var(--tc-skin)" />
+      <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="var(--tc-skin-shade)" />
+      <path d={TOE_CREASES} stroke="var(--tc-skin-crease)" strokeWidth="0.55" strokeLinecap="round" fill="none" />
     </g>
   );
 }
@@ -170,7 +171,7 @@ function Foot({ at, side, rot = 0 }: { at: Pt; side: 1 | -1; rot?: number }) {
 /** The cuff at an ankle, along the shin. */
 function Cuff({ knee, ankle }: { knee: Pt; ankle: Pt }) {
   const deg = (Math.atan2(-(ankle.x - knee.x), ankle.y - knee.y) * 180) / Math.PI;
-  return <rect x={-3.3} y={-2} width={6.6} height={4} rx={1.4} fill="#1b241d" transform={`translate(${f2(ankle.x)}, ${f2(ankle.y)}) rotate(${f2(deg)})`} />;
+  return <rect x={-3.3} y={-2} width={6.6} height={4} rx={1.4} fill="var(--tc-line)" transform={`translate(${f2(ankle.x)}, ${f2(ankle.y)}) rotate(${f2(deg)})`} />;
 }
 
 /**
@@ -193,7 +194,7 @@ function TreeLegsDrawing({ legs }: { legs: TreeLegs }) {
       {/* the lifted foot first: its toes tuck behind the standing ankle */}
       <Foot at={up.ankle} side={ls} rot={legs.footRot} />
       <Foot at={st.ankle} side={ss} />
-      <g fill="url(#tc-pants-shade)" stroke="#1b241d" strokeWidth="0.5">
+      <g fill="url(#tc-pants-shade)" stroke="var(--tc-line)" strokeWidth="0.5">
         <path d={jointLegPath(st.hip, st.knee, st.ankle)} />
         <path fill="none" strokeOpacity={0.6} d={fold(st)} />
         <Cuff knee={st.knee} ankle={st.ankle} />
@@ -208,9 +209,9 @@ function TreeLegsDrawing({ legs }: { legs: TreeLegs }) {
 interface TaiChiHeroProps {
   breathForce: number; // 0 to 1
   isRising: boolean; // true = inhaling, false = exhaling
+  /** A word over the picture (the slow demonstration's phase); said politely to a screen reader as it changes. */
   breathStateText: string;
   movementType: "taichi" | "lotus" | "bow" | "be-like-a-flower-5-5" | string;
-  rhythmText?: string;
   /** Not running: show the movement's resting pose. */
   idle?: boolean;
   /** Only the figure and the earth, on the page's own sky (the Practice cards). */
@@ -236,12 +237,41 @@ interface TaiChiHeroProps {
   treeLeg?: TreeLeg;
 }
 
+// ── Light trails: each palm leaves a soft trail that fades in under a
+// second, so the path of the movement can be seen (the arc of the 5-5, the
+// Lotus's V, the circles of Cloud Hands). Kept as the last moments' palms.
+const TRAIL_MS = 900;
+// Lines kept ready for the trail (a point every 16 ms or more, for 900 ms: at most 57).
+const TRAIL_MAX = 64;
+type TrailPt = { t: number; l: Pt; r: Pt };
+
+/** Draws the trail into its ready lines (two per step, left and right palm); returns how many show. */
+function drawTrail(g: SVGGElement, pts: TrailPt[], now: number, shown: number): number {
+  const lines = g.children;
+  let k = 0;
+  const set = (el: Element, a: Pt, b: Pt, w: number, o: number) => {
+    el.setAttribute('x1', String(a.x)); el.setAttribute('y1', String(a.y));
+    el.setAttribute('x2', String(b.x)); el.setAttribute('y2', String(b.y));
+    el.setAttribute('stroke-width', String(w)); el.setAttribute('opacity', String(o));
+    el.removeAttribute('display');
+  };
+  for (let i = Math.max(1, pts.length - TRAIL_MAX); i < pts.length; i++) {
+    const p = pts[i], q = pts[i - 1];
+    const fresh = 1 - Math.min(1, (now - p.t) / TRAIL_MS);
+    const o = 0.5 * fresh * fresh;
+    const w = 0.4 + 2.2 * fresh;
+    set(lines[k++], q.l, p.l, w, o);
+    set(lines[k++], q.r, p.r, w, o);
+  }
+  for (let i = k; i < shown; i++) lines[i].setAttribute('display', 'none');
+  return k;
+}
+
 export default function TaiChiHero({
   breathForce,
   isRising,
   breathStateText,
   movementType: givenType,
-  rhythmText,
   idle = false,
   bare = false,
   figureOnly = false,
@@ -255,73 +285,47 @@ export default function TaiChiHero({
   const natural = stance === "natural" || seated;
   // The Tai Chi flows move as the 5-5 Sync (from Theodoros's video), in their own rhythms.
   const movementType = givenType === "taichi" ? "5-5" : givenType;
-  // Generate a list of randomized cosmic stars (twinkling)
-  const stars = useMemo(() => {
-    const list = [];
-    const seedRandom = (str: string) => {
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = str.charCodeAt(i) + ((hash << 5) - hash);
-      }
-      return () => {
-        const x = Math.sin(hash++) * 10000;
-        return x - Math.floor(x);
-      };
-    };
-    const random = seedRandom("taichi_stars_v2");
-    for (let i = 0; i < 45; i++) {
-      list.push({
-        id: i,
-        cx: random() * 400,
-        cy: random() * 240, // Sky is above Earth (mostly y < 280)
-        r: random() * 1.5 + 0.6,
-        delay: random() * 3,
-        pulseSpeed: random() * 2 + 1,
-        isSparkle: random() > 0.85, // Cross-shaped blinking stars
-      });
-    }
-    return list;
-  }, []);
-
-  const selectedColor = {
-    primary: "#fbbf24", // yellow-400
-    secondary: "#f59e0b", // amber-500
-    glow: "rgba(251, 191, 36, 0.4)",
-  };
 
   const bf = breathForce;
-  // The last pose drawn, so elbows and hands carry on from where they were.
-  const memo = useRef<PoseMemo>({});
-  const trailRef = useRef<{ type?: string; pts: { t: number; l: Pt; r: Pt }[] }>({ pts: [] });
-  if (memo.current.type !== movementType || idle) memo.current = { type: movementType };
+  // The pose's memory of the last frame drawn, so elbows and hands carry on
+  // from where they were. The drawing works on a copy and the copy is kept
+  // once the frame is on screen, so drawing itself changes nothing.
+  const poseMemoRef = useRef<PoseMemo>({});
+  const lastPose = poseMemoRef.current;
+  const poseMemo: PoseMemo = lastPose.type !== movementType || idle ? { type: movementType } : { ...lastPose };
   const { sL, sR, eL: eLf, hL: hLf, eR, hR, leftRot, rightRot: rightHandRotation, palmVis, bodyShift, sinkY, torsoBendY, leanBackY, bowBend, legs } =
-    taiChiPose({ bf, isRising, movementType, idle, natural, seated, sway, armsUp, treeLeg }, memo.current);
+    taiChiPose({ bf, isRising, movementType, idle, natural, seated, sway, armsUp, treeLeg }, poseMemo);
+  useLayoutEffect(() => { poseMemoRef.current = poseMemo; });
 
-  // ── Light trails: each palm leaves a soft trail that fades in under a
-  // second, so the path of the movement can be seen (the arc of the 5-5, the
-  // Lotus's V, the circles of Cloud Hands). Kept as the last moments' palms.
-  const TRAIL_MS = 900;
-  const nowMs = typeof performance !== 'undefined' ? performance.now() : 0;
+  // The palms' light trails (see TRAIL_MS): the points are gathered and the
+  // lines set after each frame is drawn, straight on the ready lines.
+  const showTrail = !idle && !bare && !backdrop;
   const palmAt = (h: Pt, rot: number): Pt => {
     const r = (rot * Math.PI) / 180;
     return { x: h.x - 5 * Math.sin(r), y: h.y + 5 * Math.cos(r) + sinkY };
   };
-  if (idle || bare || trailRef.current.type !== movementType) trailRef.current = { type: movementType, pts: [] };
-  if (!idle && !bare) {
-    const pts = trailRef.current.pts;
-    const l = palmAt(hLf, leftRot), r = palmAt(hR, rightHandRotation);
-    const last = pts[pts.length - 1];
-    // A jump (a new practice, a new phase that starts elsewhere) starts afresh.
-    if (last && Math.hypot(last.l.x - l.x, last.l.y - l.y) > 20) pts.length = 0;
-    if (!last || nowMs - last.t > 16) pts.push({ t: nowMs, l, r });
-    while (pts.length && nowMs - pts[0].t > TRAIL_MS) pts.shift();
-  }
-  const trail = trailRef.current.pts;
+  const palmL = palmAt(hLf, leftRot), palmR = palmAt(hR, rightHandRotation);
+  const trailRef = useRef<{ type?: string; pts: TrailPt[]; shown: number }>({ pts: [], shown: 0 });
+  const trailG = useRef<SVGGElement>(null);
+  useLayoutEffect(() => {
+    const tr = trailRef.current;
+    const now = performance.now();
+    if (!showTrail || tr.type !== movementType) { tr.type = movementType; tr.pts = []; }
+    if (showTrail) {
+      const pts = tr.pts;
+      const last = pts[pts.length - 1];
+      // A jump (a new practice, a new phase that starts elsewhere) starts afresh.
+      if (last && Math.hypot(last.l.x - palmL.x, last.l.y - palmL.y) > 20) pts.length = 0;
+      if (!last || now - last.t > 16) pts.push({ t: now, l: palmL, r: palmR });
+      while (pts.length && now - pts[0].t > TRAIL_MS) pts.shift();
+    }
+    if (trailG.current) tr.shown = drawTrail(trailG.current, tr.pts, now, tr.shown);
+  });
 
   // The axis of gravity: in the Tree it moves with the body over the standing foot.
   const axisShift = legs ? legs.shift : 0;
   const axisRef = useRef<SVGGElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     axisRef.current?.setAttribute('transform', `translate(${axisShift.toFixed(2)} 0)`);
   });
 
@@ -341,18 +345,18 @@ export default function TaiChiHero({
 
   // Drawn once and kept (see the layers below).
   const staticSky = useMemo(() => (
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
         <defs>
-          {/* Main Space Sky Gradient */}
+          {/* The night sky */}
           <linearGradient id="tc-northern-lights-base" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#020617" />
-            <stop offset="25%" stopColor="#0f172a" />
-            <stop offset="50%" stopColor="#064e3b" />
-            <stop offset="80%" stopColor="#1e3a8a" />
-            <stop offset="100%" stopColor="#020617" />
+            <stop offset="0%" stopColor="var(--tc-sky-0)" />
+            <stop offset="25%" stopColor="var(--tc-sky-1)" />
+            <stop offset="50%" stopColor="var(--tc-sky-2)" />
+            <stop offset="80%" stopColor="var(--tc-sky-3)" />
+            <stop offset="100%" stopColor="var(--tc-sky-0)" />
           </linearGradient>
 
-          {/* Central Vertical Beam High Glow Filter */}
+          {/* The axis's glow */}
           <filter id="tc-beam-glow" x="-50%" y="-10%" width="200%" height="120%">
             <feGaussianBlur stdDeviation="6" result="blur" />
             <feMerge>
@@ -361,7 +365,7 @@ export default function TaiChiHero({
             </feMerge>
           </filter>
 
-          {/* Hand Aura Glow */}
+          {/* The sign's glow */}
           <filter id="tc-aura-glow" x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="8" result="blur" />
             <feMerge>
@@ -370,7 +374,7 @@ export default function TaiChiHero({
             </feMerge>
           </filter>
 
-          {/* Earth Atmosphere Outer Glow */}
+          {/* The earth's air */}
           <filter id="tc-earth-glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="15" result="blur" />
             <feMerge>
@@ -379,147 +383,139 @@ export default function TaiChiHero({
             </feMerge>
           </filter>
 
-          {/* Rainbow Infinity Symbol Gradient */}
+          {/* The rainbow of the infinity sign */}
           <linearGradient id="tc-rainbow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ec4899" /> {/* Pink */}
-            <stop offset="25%" stopColor="#8b5cf6" /> {/* Violet */}
-            <stop offset="50%" stopColor="#3b82f6" /> {/* Blue */}
-            <stop offset="75%" stopColor="#10b981" /> {/* Green */}
-            <stop offset="100%" stopColor="#f59e0b" /> {/* Amber */}
+            <stop offset="0%" stopColor="var(--sign-rainbow-1)" />
+            <stop offset="25%" stopColor="var(--sign-rainbow-2)" />
+            <stop offset="50%" stopColor="var(--sign-rainbow-3)" />
+            <stop offset="75%" stopColor="var(--sign-rainbow-4)" />
+            <stop offset="100%" stopColor="var(--sign-rainbow-5)" />
           </linearGradient>
 
-          {/* Earth Oceans Gradient */}
+          {/* The earth's oceans */}
           <radialGradient id="tc-ocean-grad" cx="50%" cy="10%" r="90%">
-            <stop offset="0%" stopColor="#102e5c" />
-            <stop offset="60%" stopColor="#0a1d3a" />
-            <stop offset="100%" stopColor="#040913" />
+            <stop offset="0%" stopColor="var(--globe-ocean-0)" />
+            <stop offset="60%" stopColor="var(--globe-ocean-1)" />
+            <stop offset="100%" stopColor="var(--globe-ocean-2)" />
           </radialGradient>
 
-          {/* Earth Continents Shading */}
+          {/* The earth's lands */}
           <linearGradient id="tc-land-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#b4a34f" />
-            <stop offset="50%" stopColor="#a3923c" />
-            <stop offset="100%" stopColor="#645d25" />
+            <stop offset="0%" stopColor="var(--globe-land-0)" />
+            <stop offset="50%" stopColor="var(--globe-land-1)" />
+            <stop offset="100%" stopColor="var(--globe-land-2)" />
           </linearGradient>
 
-          {/* Dawn Glow Overlay Gradient */}
+          {/* The dawn light that grows with the inhale */}
           <radialGradient id="tc-northern-lights-active" cx="50%" cy="50%" r="70%">
-            <stop offset="0%" stopColor="#34d399" stopOpacity="0.6" />
-            <stop offset="40%" stopColor="#818cf8" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#020617" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--tc-aurora-1)" stopOpacity="0.6" />
+            <stop offset="40%" stopColor="var(--tc-aurora-2)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="var(--tc-sky-0)" stopOpacity="0" />
           </radialGradient>
 
-          {/* Particle Glow */}
-          <filter id="tc-particle-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           {/* The clothes: light from above, a little darker towards the hem */}
           <linearGradient id="tc-hoodie-shade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#425547" />
-            <stop offset="45%" stopColor="#36463a" />
-            <stop offset="100%" stopColor="#2c392f" />
+            <stop offset="0%" stopColor="var(--tc-hoodie-top)" />
+            <stop offset="45%" stopColor="var(--tc-hoodie)" />
+            <stop offset="100%" stopColor="var(--tc-hoodie-bottom)" />
           </linearGradient>
           <linearGradient id="tc-pants-shade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2a372d" />
-            <stop offset="100%" stopColor="#222d25" />
+            <stop offset="0%" stopColor="var(--tc-band)" />
+            <stop offset="100%" stopColor="var(--tc-hood-inner)" />
           </linearGradient>
           {/* Light behind the figure, so its outline reads against the night */}
           <radialGradient id="tc-backlight">
-            <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.55" />
-            <stop offset="55%" stopColor="#5eead4" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#5eead4" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--tc-rim)" stopOpacity="0.55" />
+            <stop offset="55%" stopColor="var(--tc-backlight)" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="var(--tc-backlight)" stopOpacity="0" />
           </radialGradient>
           {/* Under the feet */}
           <radialGradient id="tc-foot-shadow">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--tc-shadow)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--tc-shadow)" stopOpacity="0" />
           </radialGradient>
         </defs>
-        {/* Sky Background */}
+        {/* The sky */}
         {!bare && <rect width="400" height="400" fill="url(#tc-northern-lights-base)" />}
       </svg>
   ), [bare]);
   const staticScene = useMemo(() => (
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
-        {/* SCENE WRAPPER: Double size hero and earth */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        {/* The figure and its earth, framed */}
         <g transform={sceneTf}>
-          {/* CENTRAL ENERGY LIGHT BEAM (Passing through earth and cosmic body).
-              In the Tree the axis goes over with the body, onto the standing
-              foot: moved each frame through axisRef, so this layer is still drawn once. */}
+          {/* THE AXIS OF GRAVITY, through the earth and the body. In the Tree
+              the axis goes over with the body, onto the standing foot: moved
+              each frame through axisRef, so this layer is still drawn once. */}
           <g ref={axisRef}>
-          {/* Under Earth Beam (Golden orange, rich glow) */}
+          {/* Under the earth: gold, with a rich glow */}
           <line
             x1="200"
             y1="284"
             x2="200"
             y2="400"
-            stroke="#f59e0b"
+            stroke="var(--tc-axis-root)"
             strokeWidth="3.2"
             filter="url(#tc-beam-glow)"
             opacity={0.85}
           />
-          {/* Above Earth Beam: the axis, thinner, fading softly towards the top */}
+          {/* Above the earth: the axis, thinner, fading softly towards the top */}
           <linearGradient id="tc-axis-fade" gradientUnits="userSpaceOnUse" x1="0" y1="284" x2="0" y2="60">
-            <stop offset="0%" stopColor="#facc15" stopOpacity="0.85" />
-            <stop offset="55%" stopColor="#facc15" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#facc15" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--tc-axis)" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="var(--tc-axis)" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="var(--tc-axis)" stopOpacity="0" />
           </linearGradient>
           <line x1="200" y1="60" x2="200" y2="284" stroke="url(#tc-axis-fade)" strokeWidth="1.8" filter="url(#tc-beam-glow)" opacity={0.6} />
           <line x1="200" y1="60" x2="200" y2="284" stroke="url(#tc-axis-fade)" strokeWidth="0.8" />
           </g>
 
-          {/* EARTH GLOBE AT THE BOTTOM */}
-          {/* Atmospheric Blue Glow Ring */}
+          {/* THE EARTH AT THE BOTTOM */}
+          {/* Its air, a soft blue ring */}
           <circle
             cx="200"
             cy="500"
             r="216"
             fill="none"
-            stroke="#7dd3fc"
+            stroke="var(--globe-air)"
             strokeWidth="4"
             opacity="0.25"
             filter="url(#tc-earth-glow)"
           />
 
-          {/* Base Earth Circle (Ocean Backdrop) */}
-          <circle cx="200" cy="500" r="215" fill="url(#tc-ocean-grad)" stroke="#fed7aa" strokeWidth={0.8} />
+          {/* The globe, its oceans */}
+          <circle cx="200" cy="500" r="215" fill="url(#tc-ocean-grad)" stroke="var(--globe-rim)" strokeWidth={0.8} />
 
-          {/* Earth Continent Shapes (Clipped to Globe Sphere) */}
+          {/* The lands, inside the globe */}
           <g clipPath="url(#tc-earth-clip)">
             <clipPath id="tc-earth-clip">
               <circle cx="200" cy="500" r="215" />
             </clipPath>
 
-            {/* Mediterranean Continent (Europe Vector outline) */}
+            {/* Europe and the Mediterranean */}
             <path
               d="M 120 400 Q 140 375 160 380 T 195 365 T 220 370 T 250 355 T 280 375 L 305 410 Q 280 432 250 430 T 180 415 Z"
               fill="url(#tc-land-grad)"
               opacity="0.8"
             />
 
-            {/* Africa Continent Vector */}
+            {/* Africa */}
             <path
               d="M 115 410 Q 140 420 170 422 T 190 435 T 230 440 T 260 420 T 290 445 Q 260 482 240 500 T 210 528 T 190 550 T 165 520 Z"
               fill="url(#tc-land-grad)"
               opacity="0.88"
             />
 
-            {/* Middle East & India Vector Peninsula */}
+            {/* The Middle East and India */}
             <path
               d="M 285 362 Q 300 375 320 370 T 345 390 T 330 415 T 290 425 Z"
               fill="url(#tc-land-grad)"
               opacity="0.85"
             />
 
-            {/* Soft atmospheric shadowing at edge of globe */}
+            {/* The shade towards the globe's edge */}
             <radialGradient id="tc-earth-shading" cx="50%" cy="10%" r="90%">
-              <stop offset="0%" stopColor="#000000" stopOpacity="0" />
-              <stop offset="75%" stopColor="#000000" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#030712" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="var(--globe-shade)" stopOpacity="0" />
+              <stop offset="75%" stopColor="var(--globe-shade)" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="var(--globe-edge)" stopOpacity="0.95" />
             </radialGradient>
             <circle cx="200" cy="500" r="215" fill="url(#tc-earth-shading)" />
           </g>
@@ -529,67 +525,46 @@ export default function TaiChiHero({
   ), [sceneTf]);
 
   return (
-    <div className={bare ? 'relative w-full aspect-square flex items-center justify-center' : 'relative w-full aspect-square bg-[#070b14] rounded-2xl overflow-hidden border border-slate-800 shadow-2xl flex items-center justify-center'}>
-      {/* Absolute Layer - Subtle star twinkling sky */}
+    <div className={bare ? 'relative w-full aspect-square flex items-center justify-center' : 'relative w-full aspect-square bg-[var(--tc-stage)] rounded-2xl overflow-hidden border border-[var(--tc-frame)] shadow-2xl flex items-center justify-center'}>
       {/* The picture is drawn in layers. What never changes (the sky, the beam and
           the earth with their soft glows) is drawn once and kept; what moves with
-          the breath (stars, the light trails, the figure) is drawn on its own layers,
-          and the light that rises and falls is a plain change of opacity. A
-          single picture had every glow drawn again on every frame, which made
-          the movement stutter on phones. */}
+          the breath (the light trails, the figure) is drawn on its own layers,
+          and the light that rises and falls is a plain change of opacity. The
+          stars twinkle by themselves (CSS), drawn once. A single picture had
+          every glow drawn again on every frame, which made the movement
+          stutter on phones. Everything here is a picture: hidden from screen
+          readers, which hear the phase from the page. */}
       {staticSky}
       {!bare && (<>
-      <div className="absolute inset-0 pointer-events-none bg-[#020617]" style={{ opacity: 0.4 * (1 - bf) }} />
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" style={{ opacity: bf }}>
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[var(--tc-sky-0)]" style={{ opacity: 0.4 * (1 - bf) }} />
+      <svg aria-hidden="true" focusable="false" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" style={{ opacity: bf }}>
         <rect width="400" height="400" fill="url(#tc-northern-lights-active)" />
       </svg>
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
-        {/* Stars */}
+      <svg aria-hidden="true" focusable="false" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
+        {/* The stars, brighter with the inhale */}
         <g opacity={0.3 + 0.7 * bf}>
-          {stars.map((star) => (
-            <g key={star.id}>
-              {star.isSparkle ? (
-                // Cross Sparkle blinking
-                <path
-                  d={`M ${star.cx - 3} ${star.cy} L ${star.cx + 3} ${star.cy} M ${star.cx} ${star.cy - 3} L ${star.cx} ${star.cy + 3}`}
-                  stroke="#ffffff"
-                  strokeWidth={0.6}
-                  opacity={0.3 + 0.7 * Math.abs(Math.sin((Date.now() / 1500) * star.pulseSpeed + star.delay))}
-                />
-              ) : (
-                // Round star twinkling
-                <circle
-                  cx={star.cx}
-                  cy={star.cy}
-                  r={star.r}
-                  fill="#ffffff"
-                  opacity={0.2 + 0.8 * Math.abs(Math.sin((Date.now() / 1000) * star.pulseSpeed + star.delay))}
-                />
-              )}
-            </g>
-          ))}
+          <TwinkleStars seed="taichi_stars_v2" />
         </g>
-
       </svg>
       </>)}
       {!figureOnly && staticScene}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
-        {/* SCENE WRAPPER: Double size hero and earth */}
+      <svg aria-hidden="true" focusable="false" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400">
+        {/* The figure and its earth, framed */}
         <g transform={sceneTf}>
-          {/* Energy pulses expanding up the central beam */}
+          {/* Light rising up the axis with the breath */}
           {!figureOnly && (<>
           <circle
             cx={200 + axisShift}
             cy={284 - breathForce * 200}
             r={2 + breathForce * 4}
-            fill="#fef08a"
+            fill="var(--tc-pulse-1)"
             opacity={1 - breathForce}
           />
           <circle
             cx={200 + axisShift}
             cy={284 - ((breathForce + 0.5) % 1) * 200}
             r={1 + ((breathForce + 0.5) % 1) * 3}
-            fill="#fed7aa"
+            fill="var(--tc-pulse-2)"
             opacity={1 - ((breathForce + 0.5) % 1)}
           />
           </>)}
@@ -608,18 +583,18 @@ export default function TaiChiHero({
           {/* The Tree: the legs through their joints, one of them lifted */}
           {!seated && legs && <TreeLegsDrawing legs={legs} />}
 
-          {/* CHARACTER / HERO MODEL: drawn from one half and its mirror, so both sides match */}
+          {/* THE FIGURE: drawn from one half and its mirror, so both sides match */}
           {/* Bare feet on the earth */}
           {!seated && !legs && ([-1, 1] as const).map(side => (
             <g key={side} id={side < 0 ? 'tc-left-foot' : 'tc-right-foot'} transform={`translate(${200 + side * FOOT_X}, 283) scale(${side}, 1)`}>
-              <path d={FOOT_PATH} fill="#e5bda3" />
-              <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="#d9b197" />
-              <path d={TOE_CREASES} stroke="#c89e84" strokeWidth="0.55" strokeLinecap="round" fill="none" />
+              <path d={FOOT_PATH} fill="var(--tc-skin)" />
+              <path d="M -2.7 -1 L 2.7 -1 L 2.8 0.6 L -2.8 0.6 Z" fill="var(--tc-skin-shade)" />
+              <path d={TOE_CREASES} stroke="var(--tc-skin-crease)" strokeWidth="0.55" strokeLinecap="round" fill="none" />
             </g>
           ))}
 
           {/* LEGS: joggers in the meditator's green, so it is the same person everywhere */}
-          {!seated && !legs && <g id="tc-legs" fill="url(#tc-pants-shade)" stroke="#1b241d" strokeWidth="0.5" transform={bodyShift ? `translate(0, 283) skewX(${(-Math.atan2(bodyShift, 38) * 180) / Math.PI}) translate(0, -283)` : undefined}>
+          {!seated && !legs && <g id="tc-legs" fill="url(#tc-pants-shade)" stroke="var(--tc-line)" strokeWidth="0.5" transform={bodyShift ? `translate(0, 283) skewX(${(-Math.atan2(bodyShift, 38) * 180) / Math.PI}) translate(0, -283)` : undefined}>
             {([-1, 1] as const).map(side => <path key={side} d={legPath(side, HEM_Y - 3 + sinkY, sinkY)} />)}
             {/* Soft folds at the knees, and where the cuff gathers */}
             {([-1, 1] as const).map(side => {
@@ -630,36 +605,36 @@ export default function TaiChiHero({
               );
             })}
             {/* Cuffs */}
-            {([-1, 1] as const).map(side => <rect key={side} x={200 + side * FOOT_X - 3.3} y={279} width={6.6} height={4} rx={1.4} fill="#1b241d" />)}
+            {([-1, 1] as const).map(side => <rect key={side} x={200 + side * FOOT_X - 3.3} y={279} width={6.6} height={4} rx={1.4} fill="var(--tc-line)" />)}
           </g>}
 
           <g id="tc-upper" transform={seated ? (sway ? `rotate(${-sway} 200 ${SEAT_PIVOT})` : undefined) : sinkY ? `translate(0, ${sinkY})` : undefined}>
           {/* TORSO / HOODIE */}
           <g id="tc-torso" fill="url(#tc-hoodie-shade)" transform={bodyShift ? `translate(${bodyShift}, 0)` : undefined}>
             {/* The shoulders slope up to the neck, the waist comes in a little; a light edge from behind */}
-            <path stroke="#a7f3d0" strokeOpacity={bare ? 0 : 0.22} strokeWidth={0.7} strokeLinejoin="round" d={hoodiePath(200, collarTopY, HEM_Y)} />
-            {/* Hoodie Drawstrings hanging softly from collar */}
+            <path stroke="var(--tc-rim)" strokeOpacity={bare ? 0 : 0.22} strokeWidth={0.7} strokeLinejoin="round" d={hoodiePath(200, collarTopY, HEM_Y)} />
+            {/* The hood's drawstrings, hanging softly from the collar */}
             <path
               d={`M 197.6 ${f2(collarTopY + 1.2)} Q 197.1 ${f2(collarTopY + 6.5 * torsoScale)} 197.8 ${f2(collarTopY + 11.5 * torsoScale)} M 202.4 ${f2(collarTopY + 1.2)} Q 202.9 ${f2(collarTopY + 6.5 * torsoScale)} 202.2 ${f2(collarTopY + 11.5 * torsoScale)}`}
               fill="none"
-              stroke="#222d25"
+              stroke="var(--tc-hood-inner)"
               strokeWidth="0.75"
               strokeLinecap="round"
             />
             {/* The ribbed band at the hem */}
-            <path d={`M 188.4 ${HEM_Y - 2.6} L 211.6 ${HEM_Y - 2.6} L 211.5 ${HEM_Y} L 188.5 ${HEM_Y} Z`} fill="#2a372d" opacity={0.85} />
-            {/* Kangaroo Pocket with softened curves */}
+            <path d={`M 188.4 ${HEM_Y - 2.6} L 211.6 ${HEM_Y - 2.6} L 211.5 ${HEM_Y} L 188.5 ${HEM_Y} Z`} fill="var(--tc-band)" opacity={0.85} />
+            {/* The kangaroo pocket, its curves soft */}
             <path
               d={`M 191.5 ${f2(pocketTopY)} Q 200 ${f2(pocketTopY + 0.8)} 208.5 ${f2(pocketTopY)} L 210.4 ${HEM_Y - 3} L 189.6 ${HEM_Y - 3} Z`}
-              fill="#2e3c31"
-              stroke="#1b241d"
+              fill="var(--tc-pocket)"
+              stroke="var(--tc-line)"
               strokeWidth="0.7"
               strokeLinejoin="round"
             />
             <path
               d={`M 191.5 ${f2(pocketTopY)} Q 193.8 ${f2((pocketTopY + HEM_Y - 3) / 2)} 194.6 ${HEM_Y - 7.5} M 208.5 ${f2(pocketTopY)} Q 206.2 ${f2((pocketTopY + HEM_Y - 3) / 2)} 205.4 ${HEM_Y - 7.5}`}
               fill="none"
-              stroke="#1b241d"
+              stroke="var(--tc-line)"
               strokeWidth="0.5"
               strokeLinecap="round"
             />
@@ -669,91 +644,71 @@ export default function TaiChiHero({
           <g id="tc-neck" transform={bodyShift ? `translate(${bodyShift * 1.07}, 0)` : undefined}>
             <path
               d={`M 196.9 ${206 + torsoBendY + leanBackY * 1.5 - NECK_LIFT - 3} L 203.1 ${206 + torsoBendY + leanBackY * 1.5 - NECK_LIFT - 3} L 204.3 ${SHOULDER_Y + torsoBendY + leanBackY + 1} L 195.7 ${SHOULDER_Y + torsoBendY + leanBackY + 1} Z`}
-              fill="#e5bda3"
+              fill="var(--tc-skin)"
             />
             {/* the hood's shadow on the neck */}
-            <rect x="196.9" y={206 + torsoBendY + leanBackY * 1.5 - NECK_LIFT - 3} width="6.2" height="2.4" fill="#d9b197" />
+            <rect x="196.9" y={206 + torsoBendY + leanBackY * 1.5 - NECK_LIFT - 3} width="6.2" height="2.4" fill="var(--tc-skin-shade)" />
           </g>
           <g id="tc-head-group" transform={`translate(${200 + bodyShift * 1.15}, ${206 + torsoBendY + leanBackY * 1.5 - NECK_LIFT}) scale(${HEAD_SCALE * (0.85 + bowBend * 0.15)}) translate(-200, -206)`}>
-            {/* INNER HEAD & FACE peeking from under hood */}
-            <g id="tc-face">
-              {/* Neck */}
-              <rect x="195" y="196" width="10" height="11" fill="#e5bda3" />
-
-              {/* Face Oval */}
-              <ellipse cx="200" cy="183" rx="12" ry="14" fill="#e5bda3" />
-
-              {/* Peaceful Closed Eyes */}
-              <path d="M 191 182 Q 194 185 197 182" fill="none" stroke="#6b4c35" strokeWidth="1.2" strokeLinecap="round" />
-              <path d="M 203 182 Q 206 185 209 182" fill="none" stroke="#6b4c35" strokeWidth="1.2" strokeLinecap="round" />
-
-              {/* Peaceful Smile */}
-              <path d="M 197 190 Q 200 193 203 190" fill="none" stroke="#7e533c" strokeWidth="1.2" strokeLinecap="round" />
-
-              {/* Subtle blush */}
-              <circle cx="190" cy="186" r="1.8" fill="#f87171" opacity="0.35" />
-              <circle cx="210" cy="186" r="1.8" fill="#f87171" opacity="0.35" />
-            </g>
-
-            {/* HOOD (Curved base draping naturally onto the collar) */}
-            <g id="tc-hood" fill="#36463a" stroke="#1b241d" strokeWidth="0.5">
+            {/* THE HOOD, its base draping onto the collar. No face: the dark
+                inside of the hood (the author's decision). */}
+            <g id="tc-hood" fill="var(--tc-hoodie)" stroke="var(--tc-line)" strokeWidth="0.5">
               {!bare && (
                 <path
                   d="M 180 205 C 175 193 177 172 188 164 C 194 159 206 159 212 164 C 223 172 225 193 220 205"
                   fill="none"
-                  stroke="#a7f3d0"
+                  stroke="var(--tc-rim)"
                   strokeOpacity={0.28}
                   strokeWidth={2.0}
                 />
               )}
               <path
                 d="M 180 205 C 175 193 177 172 188 164 C 194 159 206 159 212 164 C 223 172 225 193 220 205 C 213 210 187 210 180 205 Z"
-                fill="#3c4e40"
+                fill="var(--tc-hood)"
               />
-              {/* Inner Hood Cutout (Face shadow contrast) */}
+              {/* The dark inside of the hood */}
               <path
                 d="M 185 203 C 182 194 184 178 191 172 C 196 168 204 168 209 172 C 216 178 218 194 215 203 C 209 207 191 207 185 203 Z"
-                fill="#222d25"
+                fill="var(--tc-hood-inner)"
               />
-              {/* Subtle hood seam */}
+              {/* A soft seam along the hood */}
               <path
                 d="M 183 204 C 179 193 181 175 190 168 C 195 164 205 164 210 168 C 219 175 221 193 217 204"
                 fill="none"
-                stroke="#2a372d"
+                stroke="var(--tc-band)"
                 strokeWidth="0.7"
               />
             </g>
           </g>
 
-          {/* ARMS & HANDS (Animate via calculated coordinates) */}
-          {/* LEFT ARM (Shoulder -> Elbow -> Wrist) */}
+          {/* ARMS & HANDS (from the pose) */}
           {/* A light edge round the sleeves, from the light behind */}
           {!bare && (
-            <g fill="#a7f3d0" opacity={0.2}>
+            <g fill="var(--tc-rim)" opacity={0.2}>
               {[...sleeveParts(sL, eLf, hLf, 0.8), ...sleeveParts(sR, eR, hR, 0.8)].map((d, i) => <path key={i} d={d} />)}
             </g>
           )}
           {/* The two sleeves, the same shape, and a shadow down the middle of each */}
           {([[sL, eLf, hLf], [sR, eR, hR]] as const).map(([sh, el, wr], k) => (
             <g key={k}>
-              <g fill="#36463a">{sleeveParts(sh, el, wr).map((d, i) => <path key={i} d={d} />)}</g>
-              <path d={`M ${sh.x} ${sh.y} L ${el.x} ${el.y} L ${wr.x} ${wr.y}`} fill="none" stroke="#222d25" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.35" />
+              <g fill="var(--tc-hoodie)">{sleeveParts(sh, el, wr).map((d, i) => <path key={i} d={d} />)}</g>
+              <path d={`M ${sh.x} ${sh.y} L ${el.x} ${el.y} L ${wr.x} ${wr.y}`} fill="none" stroke="var(--tc-hood-inner)" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.35" />
             </g>
           ))}
 
-          {/* RAINBOW INFINITY SYMBOL ON CHEST: drawn over the sleeves, as a light on the
+          {/* THE RAINBOW INFINITY ON THE CHEST: drawn over the sleeves, as a light on the
               heart, so arms crossing the chest never cut it; the hands stay in front. */}
           <g id="tc-infinity-symbol" transform={`translate(${200 + bodyShift}, ${HEART_Y + torsoBendY * 0.6 + leanBackY * 0.6})`}>
-            {/* Outer glow around symbol when breathing in */}
+            {/* Its glow, as the breath comes in */}
             <path
               d="M -6.5 0 C -6.5 -3.5 -2.5 -3.5 0 0 C 2.5 3.5 6.5 3.5 6.5 0 C 6.5 -3.5 2.5 -3.5 0 0 C -2.5 3.5 -6.5 3.5 -6.5 0 Z"
               fill="none"
-              stroke={selectedColor.primary}
+              stroke="var(--sign-glow)"
               strokeWidth={1.5 + breathForce * 2.5}
               opacity={0.15 + breathForce * 0.55}
               filter="url(#tc-aura-glow)"
             />
-            {/* Real infinity symbol */}
+            {/* The sign */}
             <path
               d="M -6.5 0 C -6.5 -3.5 -2.5 -3.5 0 0 C 2.5 3.5 6.5 3.5 6.5 0 C 6.5 -3.5 2.5 -3.5 0 0 C -2.5 3.5 -6.5 3.5 -6.5 0 Z"
               fill="none"
@@ -768,69 +723,42 @@ export default function TaiChiHero({
           {[[eLf, hLf], [eR, hR]].map(([e, h], k) => {
             const d = Math.max(0.1, Math.hypot(e.x - h.x, e.y - h.y));
             const c = Math.min(2.4, d * 0.4) / d;
-            return <line key={k} x1={h.x} y1={h.y} x2={h.x + (e.x - h.x) * c} y2={h.y + (e.y - h.y) * c} stroke="#2a372d" strokeWidth={SLEEVE_R.wrist * 2} strokeLinecap="round" />;
+            return <line key={k} x1={h.x} y1={h.y} x2={h.x + (e.x - h.x) * c} y2={h.y + (e.y - h.y) * c} stroke="var(--tc-band)" strokeWidth={SLEEVE_R.wrist * 2} strokeLinecap="round" />;
           })}
 
           {/* LEFT HAND (mirrored, so the thumb faces in like the right one) */}
           <g transform={`translate(${hLf.x}, ${hLf.y}) rotate(${leftRot}) scale(-1, 1)`}>
-            <path d={HAND_PATH} fill="#e5bda3" />
+            <path d={HAND_PATH} fill="var(--tc-skin)" />
             {palmVis > 0.01 && <path d={HAND_PATH} transform="translate(0 1.2) scale(0.72)" fill="var(--color-ink)" opacity={0.38 * palmVis} />}
           </g>
 
           {/* RIGHT HAND */}
           <g transform={`translate(${hR.x}, ${hR.y}) rotate(${rightHandRotation}) `}>
-            <path d={HAND_PATH} fill="#e5bda3" />
+            <path d={HAND_PATH} fill="var(--tc-skin)" />
             {palmVis > 0.01 && <path d={HAND_PATH} transform="translate(0 1.2) scale(0.72)" fill="var(--color-ink)" opacity={0.38 * palmVis} />}
           </g>
           </g>
 
           </>)}
 
-          {/* The palms' light trails */}
-          {!backdrop && trail.length > 1 && (
-            <g stroke="var(--color-sign-gold)" strokeLinecap="round" fill="none">
-              {trail.slice(1).map((p, i) => {
-                const q = trail[i];
-                const fresh = 1 - Math.min(1, (nowMs - p.t) / TRAIL_MS);
-                const o = 0.5 * fresh * fresh;
-                const w = 0.4 + 2.2 * fresh;
-                return (
-                  <g key={p.t}>
-                    <line x1={q.l.x} y1={q.l.y} x2={p.l.x} y2={p.l.y} strokeWidth={w} opacity={o} />
-                    <line x1={q.r.x} y1={q.r.y} x2={p.r.x} y2={p.r.y} strokeWidth={w} opacity={o} />
-                  </g>
-                );
-              })}
+          {/* The palms' light trails: lines kept ready, set after each frame (see drawTrail) */}
+          {showTrail && (
+            <g ref={trailG} stroke="var(--color-sign-gold)" strokeLinecap="round" fill="none">
+              {Array.from({ length: TRAIL_MAX * 2 }, (_, i) => <line key={i} display="none" />)}
             </g>
           )}
         </g>
       </svg>
 
-      {/* Floating Soothing Breath/Phase Label overlay at top centers */}
-      {breathStateText && (
-      <div className="absolute top-4 flex flex-col items-center">
+      {/* The phase in a word over the picture (the slow demonstration): said
+          politely to a screen reader when it changes, never every second. */}
+      {!bare && !figureOnly && !backdrop && (
+      <div className="absolute top-4 flex flex-col items-center" role="status" aria-live="polite" aria-atomic="true">
+        {breathStateText && (
         <span className="text-[13px] text-[var(--tint-lav-ink)] bg-[var(--tint-lav-bg)] px-3 py-1 rounded-full border border-[var(--tint-lav-line)]">
           {breathStateText}
         </span>
-      </div>
-      )}
-
-      {/* Floating Breathing Ripple indicator inside circle */}
-      {rhythmText && (
-      <div className="absolute bottom-6 bg-slate-900/40 border border-slate-700/50 backdrop-blur-md px-3 py-1 rounded-lg">
-        <div className="flex items-center gap-2">
-          {/* Inner pulsating dot */}
-          <div
-            className="w-2 h-2 rounded-full transition-colors duration-500"
-            style={{
-              backgroundColor: selectedColor.primary,
-              transform: `scale(${1 + breathForce * 0.6})`,
-            }}
-          />
-          <span className="text-[10px] font-mono tracking-wider text-slate-300">
-            {rhythmText}
-          </span>
-        </div>
+        )}
       </div>
       )}
     </div>

@@ -259,10 +259,6 @@ export default function PracticeSection() {
 
   currentSec = Math.min(currentSec, Math.ceil(totalPhaseSec));
   
-  const liveRhythmText = lang === "el"
-    ? `${phaseNameEl} ${currentSec} / ${totalPhaseSec}`
-    : `${phaseNameEn} ${currentSec} / ${totalPhaseSec}`;
-
   // The sound grows with the inhale and softens with the exhale.
   useEffect(() => {
     if (audioEnabled && step === 'player') updateArmPos(breathForce);
@@ -450,8 +446,12 @@ export default function PracticeSection() {
           isRising={isRising}
           breathStateText={""}
           movementType={movementType}
-          rhythmText={""}
         />
+
+        {/* The phase in words, for a screen reader: said as each phase begins (not every second). */}
+        <p className="sr-only" role="status" aria-live="polite">
+          {isPlaying ? (lang === 'el' ? phaseNameEl : phaseNameEn) : ''}
+        </p>
 
         {/* Just numbers counter below the avatar (natural flow) */}
         <div className="flex-1 flex flex-col items-center justify-center my-6 z-10 pointer-events-none">

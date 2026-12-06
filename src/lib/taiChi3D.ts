@@ -15,6 +15,7 @@ import {
   type TreeLeg,
   FIGURE_H, UPPER_ARM, FOREARM, SHOULDER_Y, SHOULDER_HALF, HEART_Y, HEM_Y, KNEE_Y, ANKLE_Y, TREE,
 } from './taiChiPose';
+import { readHeroColors, hexRgb, rgba } from './heroColors';
 
 export interface TaiChi3DState {
   bf: number;
@@ -49,12 +50,14 @@ const smc = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c
 export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiChi3D {
   type SweptLimb = ReturnType<typeof createSweptLimbMesh>;
   let state: TaiChi3DState = { bf: 1, isRising: true, movementType: '5-5', idle: true };
+  // The colours, from index.css (read once; see heroColors).
+  const C = readHeroColors();
 
   // Lighter on a phone: on a sharp screen (2× and more) the pixels are fine
   // enough without antialiasing, and 1.5× is drawn instead of 2× or 3×.
   const dpr = window.devicePixelRatio || 1;
   const renderer = new THREE.WebGLRenderer({ antialias: dpr < 2, powerPreference: 'default', alpha: true, premultipliedAlpha: true });
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -72,10 +75,10 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   // A soft studio light to reflect (made here, no files).
   {
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x0b1020);
-    const top = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ color: 0xf0d397, side: THREE.DoubleSide }));
+    envScene.background = new THREE.Color(C.studio);
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ color: C.gold, side: THREE.DoubleSide }));
     top.position.set(0, 4, 2); top.lookAt(0, 0, 0); envScene.add(top);
-    const side = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: 0xc9bdf0, side: THREE.DoubleSide }));
+    const side = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: C.lavender, side: THREE.DoubleSide }));
     side.position.set(-4, 2, -2); side.lookAt(0, 0, 0); envScene.add(side);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(envScene, 0.04).texture;
@@ -110,17 +113,19 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   }
   fitCamera();
 
-  scene.add(new THREE.HemisphereLight(0xc9bdf0, 0x161426, 1.35));
-  const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.25);
+  scene.add(new THREE.HemisphereLight(C.lavender, C.groundLight, 1.35));
+  const keyLight = new THREE.DirectionalLight(C.keyLight, 1.25);
   keyLight.position.set(1.6, 3.4, 3.0); scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(0xc9bdf0, 0.7);
+  const fillLight = new THREE.DirectionalLight(C.lavender, 0.7);
   fillLight.position.set(-2.2, 2.0, 2.2); scene.add(fillLight);
-  const rimLight = new THREE.DirectionalLight(0xf0d397, 0.95);
+  const rimLight = new THREE.DirectionalLight(C.gold, 0.95);
   rimLight.position.set(-1.5, 2.8, -2.6); scene.add(rimLight);
-  const floorGlowLight = new THREE.PointLight(0xf0d397, 0.75, 3.2);
+  const floorGlowLight = new THREE.PointLight(C.gold, 0.75, 3.2);
   floorGlowLight.position.set(0, 0.14, 0.18); scene.add(floorGlowLight);
 
   // ── Materials (Green Hoodie + Covered Hood + Soft Gold Rim & Lavender Accents) ──
+  // The rim's gold, as numbers for the shader (0–1, the sRGB channels as they are).
+  const RIM_GOLD = hexRgb(C.gold).map(c => (c / 255).toFixed(3)).join(', ');
   function applySoftGoldRim(material: THREE.MeshStandardMaterial, strength: number) {
     material.customProgramCacheKey = () => 'gold-rim-' + strength;
     material.onBeforeCompile = (shader) => {
@@ -133,7 +138,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
             'vec3 rimViewDir = normalize( vViewPosition );',
             'float rimDot = clamp( abs( dot( normalize( normal ), rimViewDir ) ), 0.0, 1.0 );',
             'float rimMask = smoothstep( 0.44, 0.94, 1.0 - rimDot );',
-            'gl_FragColor.rgb += vec3( 0.941, 0.827, 0.592 ) * rimMask * uGoldRimStrength;',
+            `gl_FragColor.rgb += vec3( ${RIM_GOLD} ) * rimMask * uGoldRimStrength;`,
             '#include <dithering_fragment>'
           ].join('\n')
         );
@@ -142,57 +147,57 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   }
 
   const hoodieMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
-    color: 0x3b4d3f, // green hoodie from TaiChiHero.tsx (#36463a / #425547)
+    color: C.hoodie, // the green hoodie, between the 2D one's light and shade
     roughness: 0.76,
     metalness: 0.03
   }), 0.34);
 
   const hoodiePocketMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
-    color: 0x2e3c31,
+    color: C.pocket,
     roughness: 0.84,
     metalness: 0.02
   }), 0.20);
 
   const hoodOuterMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
-    color: 0x3f5243,
+    color: C.hood,
     roughness: 0.74,
     metalness: 0.03,
     side: THREE.DoubleSide
   }), 0.42);
 
   const hoodInnerMat = new THREE.MeshStandardMaterial({
-    color: 0x1d261f,
+    color: C.hoodInner,
     roughness: 0.94,
     metalness: 0.01,
     side: THREE.DoubleSide
   });
 
   const pantsMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
-    color: 0x2a372d, // green joggers from TaiChiHero.tsx
+    color: C.pants, // the green joggers, as the 2D figure's
     roughness: 0.82,
     metalness: 0.02
   }), 0.28);
 
   const cuffMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
-    color: 0x1b241d,
+    color: C.cuff,
     roughness: 0.90,
     metalness: 0.02
   }), 0.22);
 
   const skinMat = new THREE.MeshStandardMaterial({
-    color: 0xe0a96f,
+    color: C.skin,
     roughness: 0.64,
     metalness: 0.0
   });
 
   const skinShadowMat = new THREE.MeshStandardMaterial({
-    color: 0xc88e58,
+    color: C.skinShade,
     roughness: 0.68,
     metalness: 0.0
   });
 
   const hoodVoidMat = new THREE.MeshStandardMaterial({
-    color: 0x05060a,
+    color: C.hoodVoid,
     roughness: 1.0,
     metalness: 0.0
   });
@@ -207,7 +212,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const ctx = c.getContext('2d')!;
     let seed = 7;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    ctx.fillStyle = '#070816';
+    ctx.fillStyle = C.cosmos;
     ctx.fillRect(0, 0, W, H);
     const cloud = (x: number, y: number, r: number, col: string, a: number) => {
       for (const dx of [-W, 0, W]) {
@@ -221,20 +226,20 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     for (let i = 0; i < 14; i++) {
       const lav = i % 3 !== 0;
       cloud(rnd() * W, H * (0.25 + rnd() * 0.5), 30 + rnd() * 70,
-        lav ? 'rgba(130,112,205,A)' : 'rgba(240,211,151,A)', lav ? 0.20 + rnd() * 0.12 : 0.10 + rnd() * 0.08);
+        lav ? rgba(C.nebula, 'A') : rgba(C.gold, 'A'), lav ? 0.20 + rnd() * 0.12 : 0.10 + rnd() * 0.08);
     }
     for (let i = 0; i < 260; i++) {
       const x = rnd() * W, y = rnd() * H, b = rnd();
       const r = b > 0.93 ? 2.0 : b > 0.7 ? 1.4 : 1.0;
-      ctx.fillStyle = b > 0.9 && rnd() > 0.5 ? `rgba(240,211,151,${0.7 + 0.3 * b})` : `rgba(230,226,255,${0.55 + 0.45 * b})`;
+      ctx.fillStyle = b > 0.9 && rnd() > 0.5 ? rgba(C.gold, 0.7 + 0.3 * b) : rgba(C.starlight, 0.55 + 0.45 * b);
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
     for (let i = 0; i < 12; i++) {
       const x = rnd() * W, y = H * (0.2 + rnd() * 0.6);
       const g = ctx.createRadialGradient(x, y, 0, x, y, 6);
-      g.addColorStop(0, 'rgba(255,246,225,0.95)');
-      g.addColorStop(0.25, 'rgba(240,211,151,0.45)');
-      g.addColorStop(1, 'rgba(240,211,151,0)');
+      g.addColorStop(0, rgba(C.starCore, 0.95));
+      g.addColorStop(0.25, rgba(C.gold, 0.45));
+      g.addColorStop(1, rgba(C.gold, 0));
       ctx.fillStyle = g; ctx.fillRect(x - 6, y - 6, 12, 12);
     }
     const tex = new THREE.CanvasTexture(c);
@@ -246,8 +251,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const cosmosMat = new THREE.MeshBasicMaterial({ map: cosmosTex, toneMapped: false });
 
   const goldRimMat = new THREE.MeshStandardMaterial({
-    color: 0xf0d397,
-    emissive: 0x453615,
+    color: C.gold,
+    emissive: C.goldDeep,
     emissiveIntensity: 0.45,
     roughness: 0.42,
     metalness: 0.35
@@ -406,16 +411,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   })();
 
   const infinityGeo = new THREE.TubeGeometry(infinityCurve, 36, 0.0065, 6, true);
-  // Apply rainbow vertex colors matching #ec4899 -> #8b5cf6 -> #3b82f6 -> #10b981 -> #f59e0b
+  // The rainbow along the sign, left to right, as on the 2D figure (--sign-rainbow-1 … 5)
   (function colorInfinity() {
     const pos = infinityGeo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
     const stops = [
-      new THREE.Color(0xec4899),
-      new THREE.Color(0x8b5cf6),
-      new THREE.Color(0x3b82f6),
-      new THREE.Color(0x10b981),
-      new THREE.Color(0xf59e0b)
+      new THREE.Color(C.rainbow1),
+      new THREE.Color(C.rainbow2),
+      new THREE.Color(C.rainbow3),
+      new THREE.Color(C.rainbow4),
+      new THREE.Color(C.rainbow5)
     ];
     const tmp = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
@@ -438,7 +443,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
   const infinityAura = new THREE.Mesh(
     new THREE.TubeGeometry(infinityCurve, 28, 0.013, 6, true),
-    new THREE.MeshBasicMaterial({ color: 0xf0d397, transparent: true, opacity: 0.25 })
+    new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.25 })
   );
   infinityGroup.add(infinityAura);
 
@@ -727,6 +732,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
   const leftLeg = createLegObjects(-1);
   const rightLeg = createLegObjects(1);
+  const LEGS = [leftLeg, rightLeg] as const;
 
   // ── Dynamic Arms (Continuous Swept Hoodie Sleeves), Wrist Joints & Slim Palms ──
   const ARM_RINGS = 19;
@@ -818,6 +824,10 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
   const trailLeft = createTrailLine();
   const trailRight = createTrailLine();
+  const TRAILS = [trailLeft, trailRight] as const;
+  // A trail point fades from the gold into the picture's night (as 0–1 channels).
+  const TRAIL_NIGHT = hexRgb(C.night).map(c => c / 255);
+  const TRAIL_SPAN = hexRgb(C.gold).map((c, i) => c / 255 - TRAIL_NIGHT[i]);
 
   // ── Pre-allocated Math Helpers (Zero GC inside render loop) ──
   const _vDir = new THREE.Vector3();
@@ -995,7 +1005,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
     // Legs: the feet stay; the hips and knees follow the weight and the sink.
     const legs = pose.legs;
-    for (const leg of [leftLeg, rightLeg]) {
+    for (const leg of LEGS) {
       leg.ankleRoot.position.set(leg.xFoot, ANKLE_3Y, leg.footZ);
       leg.ankleRoot.quaternion.identity();
       leg.footPivot.quaternion.identity();
@@ -1103,11 +1113,13 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       }
     }
 
-    const arms: [typeof leftArm, THREE.Vector3, THREE.Vector3, THREE.Vector3, number, boolean, Pt][] = [
-      [leftArm, _sL3, _eL3, _hL3, pose.leftRot, true, pose.hL],
-      [rightArm, _sR3, _eR3, _hR3, pose.rightRot, false, pose.hR],
-    ];
-    for (const [arm, s3, e3, h3, rot, left, h2] of arms) {
+    // The two arms (no lists made each frame).
+    for (let k = 0; k < 2; k++) {
+      const left = k === 0;
+      const arm = left ? leftArm : rightArm;
+      const s3 = left ? _sL3 : _sR3, e3 = left ? _eL3 : _eR3, h3 = left ? _hL3 : _hR3;
+      const rot = left ? pose.leftRot : pose.rightRot;
+      const h2 = left ? pose.hL : pose.hR;
       updateSweptLimb(arm.armLimb, s3, e3, h3, _endDir);
       _quat.setFromUnitVectors(_vUp, _endDir);
       arm.cuff.position.copy(h3).addScaledVector(_endDir, -0.008);
@@ -1168,13 +1180,13 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       const pt = trailPoints[i];
       const fresh = 1 - Math.min(1, (nowMs - pt.t) / TRAIL_MS);
       const fade = fresh * fresh;
-      const cr = 0.027 + 0.91 * fade, cg = 0.043 + 0.78 * fade, cb = 0.078 + 0.51 * fade;
-      for (const [tr, x, y, z] of [[trailLeft, pt.lx, pt.ly, pt.lz], [trailRight, pt.rx, pt.ry, pt.rz]] as const) {
-        tr.posArr[i * 3] = x; tr.posArr[i * 3 + 1] = y; tr.posArr[i * 3 + 2] = z;
-        tr.colArr[i * 3] = cr; tr.colArr[i * 3 + 1] = cg; tr.colArr[i * 3 + 2] = cb;
-      }
+      const cr = TRAIL_NIGHT[0] + TRAIL_SPAN[0] * fade, cg = TRAIL_NIGHT[1] + TRAIL_SPAN[1] * fade, cb = TRAIL_NIGHT[2] + TRAIL_SPAN[2] * fade;
+      const L = trailLeft, R = trailRight, j = i * 3;
+      L.posArr[j] = pt.lx; L.posArr[j + 1] = pt.ly; L.posArr[j + 2] = pt.lz;
+      R.posArr[j] = pt.rx; R.posArr[j + 1] = pt.ry; R.posArr[j + 2] = pt.rz;
+      L.colArr[j] = R.colArr[j] = cr; L.colArr[j + 1] = R.colArr[j + 1] = cg; L.colArr[j + 2] = R.colArr[j + 2] = cb;
     }
-    for (const tr of [trailLeft, trailRight]) {
+    for (const tr of TRAILS) {
       tr.geo.attributes.position.needsUpdate = true;
       tr.geo.attributes.color.needsUpdate = true;
       tr.geo.setDrawRange(0, nPts);
@@ -1233,6 +1245,11 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       });
       scene.environment?.dispose();
       renderer.dispose();
+      // Give the drawing context back now (the listener above is already
+      // gone), not whenever the browser collects it: going from practice to
+      // practice otherwise piles up contexts until the browser drops the
+      // oldest (it allows only a few).
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };
