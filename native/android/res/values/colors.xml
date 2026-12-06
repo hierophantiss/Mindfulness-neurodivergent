@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shortcuts' and widget's colours. Native resources cannot read the
+     CSS variables, so these are copies of the values in src/index.css (the
+     variable each one mirrors is named beside it, without its two leading
+     dashes, which an XML comment cannot hold): change both together.
+     The widget is dark and calm like the app; never a bright white. -->
+<resources>
+    <color name="quick_bg">#0f1117</color>            <!-- color-bg -->
+    <color name="quick_surface">#1a1d27</color>       <!-- color-surface -->
+    <color name="quick_relief_top">#232838</color>    <!-- relief-top -->
+    <color name="quick_relief_bottom">#151823</color> <!-- relief-bottom -->
+    <color name="quick_ink">#e8e3d9</color>           <!-- color-ink (the app's off-white text) -->
+
+    <!-- SOS: the rose of the home page's SOS button -->
+    <color name="quick_rose_bg">#2c2127</color>       <!-- tint-rose-bg -->
+    <color name="quick_rose_line">#47d9a0a8</color>   <!-- tint-rose-line: rgb(217 160 168 / 0.28) -->
+    <color name="quick_rose_ink">#eab9c0</color>      <!-- tint-rose-ink -->
+
+    <!-- Small doses: the home page's drop, in the Attention gold -->
+    <color name="quick_sand_bg">#2a261f</color>       <!-- tint-sand-bg -->
+    <color name="quick_sand_line">#4dd6c3a1</color>   <!-- tint-sand-line: rgb(214 195 161 / 0.30) -->
+    <color name="quick_gold_ink">#e6c27e</color>      <!-- axis-attention-ink (= color-sign-gold) -->
+
+    <!-- Axis 1′: the Body axis, sage -->
+    <color name="quick_sage_bg">#1e2a25</color>       <!-- tint-sage-bg -->
+    <color name="quick_sage_line">#478fb8a0</color>   <!-- tint-sage-line: rgb(143 184 160 / 0.28) -->
+    <color name="quick_sage_ink">#a9dcbc</color>      <!-- axis-body-ink -->
+</resources>

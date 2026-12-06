@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget: 4×1 to start (Android 12+), from 3×1, taller if
+     the person wants. Nothing to refresh: the buttons only open the app. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/quick_widget"
+    android:previewLayout="@layout/quick_widget"
+    android:previewImage="@drawable/quick_widget_preview"
+    android:description="@string/quick_widget_description" />

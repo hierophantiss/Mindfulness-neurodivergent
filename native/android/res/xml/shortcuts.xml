@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The long-press shortcuts on the app's icon: SOS · Small dose · Axis 1′.
+     Each opens the app with the site's address of its page, without /el or
+     /en, so it shows in the language chosen in the app (src/lib/launchLink.ts).
+     __APP_ID__ and __ACTIVITY__ are filled in by scripts/android-native.mjs
+     (the test copy has its own id). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sos"
+        android:enabled="true"
+        android:icon="@drawable/quick_shortcut_sos"
+        android:shortcutShortLabel="@string/quick_sos_short"
+        android:shortcutLongLabel="@string/quick_sos_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://neurodivergent-mindfulness.org/practice/breath/sos-breath"
+            android:targetPackage="__APP_ID__"
+            android:targetClass="__ACTIVITY__" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="small-dose"
+        android:enabled="true"
+        android:icon="@drawable/quick_shortcut_dose"
+        android:shortcutShortLabel="@string/quick_dose_short"
+        android:shortcutLongLabel="@string/quick_dose_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://neurodivergent-mindfulness.org/practice/microdoses"
+            android:targetPackage="__APP_ID__"
+            android:targetClass="__ACTIVITY__" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="axis-minute"
+        android:enabled="true"
+        android:icon="@drawable/quick_shortcut_axis"
+        android:shortcutShortLabel="@string/quick_axis_short"
+        android:shortcutLongLabel="@string/quick_axis_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://neurodivergent-mindfulness.org/practice/body/axis-pause"
+            android:targetPackage="__APP_ID__"
+            android:targetClass="__ACTIVITY__" />
+    </shortcut>
+</shortcuts>

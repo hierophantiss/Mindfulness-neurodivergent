@@ -20,5 +20,5 @@ test-results/
 playwright-report/
 
 # The Android project and its icon sources are made fresh by the Android workflow
-android/
+/android/
 assets/

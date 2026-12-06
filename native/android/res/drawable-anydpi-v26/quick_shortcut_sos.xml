@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The long-press shortcut's icon (Android 8+): the glyph on its tint, shaped by the launcher. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/quick_rose_bg" />
+    <foreground>
+        <inset android:drawable="@drawable/quick_glyph_sos" android:inset="31%" />
+    </foreground>
+</adaptive-icon>
