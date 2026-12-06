@@ -217,7 +217,7 @@ export function glassSurfaceY(level: number): number {
 }
 
 /** The air's gradients, along each way it goes: faint where it comes from or fades out. */
-function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
+const AirDefs = React.memo(function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
   const o = EXHALE[via].from;
   return (
     <>
@@ -242,7 +242,7 @@ function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
       </radialGradient>
     </>
   );
-}
+});
 
 interface AirProps {
   /** Which way the air goes now (a hold keeps the last way, still); none before the start. */
@@ -295,6 +295,23 @@ function Air({ way, moving, travel, via, still }: AirProps) {
     </>
   );
 }
+
+/** The glass's rim and its glow (see BreathingHero). */
+const GlassRim = React.memo(function GlassRim({ quiet }: { quiet: boolean }) {
+  return (
+    <svg viewBox="0 0 320 320" className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" style={{ willChange: 'transform' }} aria-hidden="true">
+      <defs>
+        <filter id="breath-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <g opacity={quiet ? 0.7 : 1}>
+        <circle cx={C} cy={C} r={R_GLASS} fill="none" stroke="#7ca7d6" strokeWidth="2.5" opacity="0.6" filter="url(#breath-glow)" />
+      </g>
+    </svg>
+  );
+});
 
 /**
  * The breathing guide: a glass of water. The circle keeps its size; the inhale
@@ -366,10 +383,6 @@ export function BreathingHero({
           {/* The air above the head, behind the number */}
           <clipPath id="breath-airflow-back">{airClip(C - R_GLASS, AIR_SPLIT - (C - R_GLASS))}</clipPath>
           <AirDefs via={exhaleVia} />
-          <filter id="breath-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3" result="b" />
-            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
         </defs>
 
         {/* The glass, and the breath in it */}
@@ -400,9 +413,13 @@ export function BreathingHero({
               {second}
             </text>
           )}
-          <circle cx={C} cy={C} r={R_GLASS} fill="none" stroke="#7ca7d6" strokeWidth="2.5" opacity="0.6" filter="url(#breath-glow)" />
         </g>
       </svg>
+
+      {/* The rim of the glass with its soft glow: it never changes, so it is a
+          picture of its own (its own layer), drawn once. In the same picture as
+          the water, its blur was drawn again on every frame. */}
+      <GlassRim quiet={quiet} />
 
       {/* The figure, still, sitting on the floor of the glass, in front of the water */}
       <div className="absolute" style={{ left: '17%', top: '14.2%', width: '66%' }}>

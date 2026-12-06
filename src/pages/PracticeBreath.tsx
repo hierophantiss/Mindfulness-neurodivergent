@@ -887,9 +887,9 @@ export default function PracticeBreath() {
         </p>
 
         {/* Organic Motion Circle & Counter (Centered exactly in the globe) */}
-        <div
-          className={cn("breath-hero-inner absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none", !isTaiChi && "drop-shadow-lg")}
-        >
+        {/* (No drop shadow over all of this: on the dark stage it could hardly be
+            seen, and it was drawn again, as a blur, on every frame of the breath.) */}
+        <div className="breath-hero-inner absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
           {/* The phase in a word, above the figure, in its colour: not by colour alone. */}
           {running && (
             <p aria-hidden="true" data-testid="breath-phase-word" className="mb-2 text-[22px] desk:text-[26px] leading-none font-medium tracking-wide transition-colors duration-500" style={{ color: phaseColor }}>

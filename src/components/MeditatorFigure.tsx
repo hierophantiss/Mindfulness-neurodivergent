@@ -30,7 +30,9 @@ export interface MeditatorFigureProps {
 }
 
 
-export const MeditatorFigure: React.FC<MeditatorFigureProps> = ({
+// Kept (memo): in a breathing practice its parent redraws on every frame, and
+// the figure's own props change only from one phase to the next.
+export const MeditatorFigure = React.memo(function MeditatorFigure({
   showAxisSymbols = 'all',
   animationMode = 'idle',
   dimmed = false,
@@ -46,7 +48,7 @@ export const MeditatorFigure: React.FC<MeditatorFigureProps> = ({
   voice = false,
   ninja = false,
   small = false
-}) => {
+}: MeditatorFigureProps) {
   const { reduceMotion } = useAccessibility();
 
   const tokens = {
@@ -427,4 +429,4 @@ export const MeditatorFigure: React.FC<MeditatorFigureProps> = ({
       </svg>
     </div>
   );
-};
+});

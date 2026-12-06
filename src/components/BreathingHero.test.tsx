@@ -89,9 +89,11 @@ describe('the breathing guide: a glass of water', () => {
     glassAt(box, 1, 0.6);
     expect(screen.getByTestId('breath-count').textContent).toBe('3');
     // Only the glass itself is a circle now: no ring of the phase round it.
+    // (Its rim, with its glow, is a picture of its own over the water.)
     const svg = screen.getByTestId('breath-glass').closest('svg')!;
     expect(svg.querySelectorAll(':scope > circle').length).toBe(0);
-    expect(Array.from(svg.querySelectorAll('circle')).filter(c => !c.closest('defs') && !c.closest('[data-testid="breath-air"]')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
+    const stage = svg.parentElement!;
+    expect(Array.from(stage.querySelectorAll(':scope > svg circle')).filter(c => !c.closest('defs') && !c.closest('[data-testid="breath-air"]') && !c.closest('[data-testid="breath-air-front"]')).map(c => c.getAttribute('r'))).toEqual(['144', '144']);
   });
 
   it('the humming practices count too: without the ring the number is their cue of time', () => {
