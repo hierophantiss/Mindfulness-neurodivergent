@@ -71,3 +71,83 @@ for (const easyRead of [false, true]) {
     });
   }
 }
+
+// A gentle return (lib/revisit.ts): the practice of a chapter read some days
+// ago comes back in the place of "Continue" — one line, never two — and
+// someone new sees the home page as before.
+
+const REVISIT = {
+  el: { name: 'Από παλιό κεφάλαιο: Αίσθηση Γείωσης (Κεφ. 1) · 5 λεπτά', read: 'Τι έχεις διαβάσει' },
+  en: { name: 'From an earlier chapter: Sense of Grounding (Ch. 1) · 5 min', read: 'What you have read' },
+} as const;
+
+/** Someone who finished Chapter 1 ten days ago (and, if asked, practised something today). */
+async function seedFinished(page: Page, practisedToday?: string) {
+  await asReturningVisitor(page);
+  await page.addInitScript((id) => {
+    const tenDaysAgo = new Date(Date.now() - 10 * 86400000).toISOString();
+    localStorage.setItem('awareness_progress', JSON.stringify({ completedLessons: [], completedChapters: ['1'], chapterScheme: 2 }));
+    localStorage.setItem('mindful_companion_v5', JSON.stringify({
+      chapterProgress: { 1: { scrollPct: 1, page: 0, timeSpent: 0, lastVisit: tenDaysAgo, completed: true, visits: 2 } },
+      programProgress: { week: 0, day: 0, lastVisit: null }, lastChapter: 1, chapterScheme: 2, fabPos: null,
+    }));
+    if (id) localStorage.setItem('neurodivergent_mindfulness_detailed_activity_logs', JSON.stringify([
+      { id: 'seed', timestamp: new Date().toISOString(), category: 'breath', itemId: id, completed: true },
+    ]));
+  }, practisedToday ?? '');
+}
+
+for (const lang of ['el', 'en'] as const) {
+  test(`/${lang}: a chapter finished 10 days ago brings its practice back, under the book`, async ({ page }, info) => {
+    if (info.project.name === 'phone') await page.setViewportSize({ width: 390, height: 844 });
+    await seedFinished(page);
+    await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+    const row = page.getByTestId('home-under-book');
+    const link = row.getByRole('link', { name: REVISIT[lang].name });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', `/${lang}/practice/body/grounding-scan`);
+    await expect(row.getByRole('button', { name: REVISIT[lang].read })).toBeVisible();
+    // One suggestion in that place, not two.
+    await expect(row.getByTestId('home-last-practice-title')).toHaveCount(0);
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/practice/body/grounding-scan$`));
+    await expect(page.locator('h1').first()).toHaveText(lang === 'el' ? 'Αίσθηση Γείωσης' : 'Sense of Grounding');
+  });
+}
+
+test('with a practice to continue, the two take turns by day, never both', async ({ page }) => {
+  await seedFinished(page, 'cyclic-sigh');
+  const row = page.getByTestId('home-under-book');
+  // 7 December: the return's day.
+  await page.clock.setFixedTime(new Date('2026-12-07T10:00:00+02:00'));
+  await page.goto('/en', { waitUntil: 'networkidle' });
+  await expect(row.getByTestId('home-revisit')).toBeVisible();
+  await expect(row.getByTestId('home-last-practice-title')).toHaveCount(0);
+  // 8 December: "Continue" as before.
+  await page.clock.setFixedTime(new Date('2026-12-08T10:00:00+02:00'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(row.getByTestId('home-last-practice-title')).toHaveText('Double Inhale · Cyclic Sighing');
+  await expect(row.getByTestId('home-revisit')).toHaveCount(0);
+});
+
+for (const lang of ['el', 'en'] as const) {
+  test(`/${lang}: someone new sees the home page as before (no return line)`, async ({ page }) => {
+    await asReturningVisitor(page);
+    await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('#home-learn-title')).toBeVisible();
+    await expect(page.getByTestId('home-revisit')).toHaveCount(0);
+    await expect(page.getByTestId('home-under-book')).toHaveCount(0);
+    await expect(page.getByText(lang === 'el' ? 'Από παλιό κεφάλαιο' : 'From an earlier chapter')).toHaveCount(0);
+  });
+
+  test(`/${lang}: a chapter read this week does not come back yet`, async ({ page }) => {
+    await seed(page, 'cyclic-sigh');
+    await page.addInitScript(() => {
+      localStorage.setItem('awareness_progress', JSON.stringify({ completedLessons: [], completedChapters: ['1'], chapterScheme: 2 }));
+    });
+    await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('home-under-book').getByTestId('home-last-practice-title')).toBeVisible();
+    await expect(page.getByTestId('home-revisit')).toHaveCount(0);
+  });
+}
