@@ -365,8 +365,9 @@ export default function TaiChiHero({
             </feMerge>
           </filter>
 
-          {/* The sign's glow */}
-          <filter id="tc-aura-glow" x="-80%" y="-80%" width="260%" height="260%">
+          {/* The sign's glow: its area is set in the sign's own units, wide enough
+              (±3 blur radii) that the glow fades out round, never cut to a box. */}
+          <filter id="tc-aura-glow" filterUnits="userSpaceOnUse" x="-40" y="-36" width="80" height="72">
             <feGaussianBlur stdDeviation="8" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
