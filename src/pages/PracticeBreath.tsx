@@ -26,6 +26,7 @@ import { vibrate } from '../lib/sound';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
 import { continuesPrevious, phaseKind, phaseSecond } from '../lib/breathPhase';
+import { useCoversSky } from '../lib/skyCover';
 
 /** Before any breathing: the axis of gravity (Chapter 10, stage 1), then the breath. */
 const GRAVITY_FIRST = {
@@ -111,6 +112,8 @@ function HowTo({ text, language, gravityFirst = false, longExhale = false, chant
 }
 
 export default function PracticeBreath() {
+  // Its dark stage covers the app's sky (on a computer too, Layout): the sky waits.
+  useCoversSky();
   const { id } = useParams();
   const navigate = useNavigate();
   const { language } = useLanguage();

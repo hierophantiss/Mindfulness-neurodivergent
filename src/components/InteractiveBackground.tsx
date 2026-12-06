@@ -2,6 +2,7 @@ import { useAccessibility } from '../hooks/useAccessibility';
 import React, { useEffect, useRef } from 'react';
 import { useTime } from '../contexts/TimeContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { onSkyCover, skyCovered } from '../lib/skyCover';
 import { skyStars, starsForScreen, discRadius, starAlpha, auroraStrength, type Star } from '../lib/nightSky';
 
 // The sky follows the hour: blue by day, orange at dawn and dusk, dark at night
@@ -17,6 +18,14 @@ const TINTS: [number, number, number][] = [
 const TINT_FILL = TINTS.map(([r, g, b]) => `rgb(${r},${g},${b})`);
 const FRAME_MS = 500;          // two pictures a second: the sky turns a tenth of a degree a second
                                // (under a pixel between pictures), so more would only cost battery
+// A phone that cannot keep up (each picture of the sky holds the next frame
+// back by three frames or more, as a software-drawn canvas does on some cheap
+// phones) gets one picture a second instead of two: the sky turns about a
+// pixel a second at the screen's corners, so it still looks still. Decided
+// once per visit, like the 3D figure (lib/can3D.ts).
+const SLOW_FRAME_MS = 1000;
+const SLOW_GAP_MS = 50;
+let slowSky = false;
 const TURN_SECONDS = 3600;     // one turn of the sky
 const POLE_Y = 0.35;           // the point the sky turns around, from the top
 const AURORA_HEIGHT = 0.62;    // share of the screen the aurora may cover, from the top
@@ -173,9 +182,21 @@ export function InteractiveBackground() {
     // draws. The page is not woken on every frame in between (it used to ask
     // for every frame only to see whether half a second had passed), and with
     // the app in the background no frame comes, so the sky simply waits.
-    const loop = () => {
-      draw(Date.now());
-      timer = window.setTimeout(() => { raf = requestAnimationFrame(loop); }, FRAME_MS);
+    // While a practice covers the whole screen with its own stage, nothing is drawn.
+    const gaps: number[] = [];
+    const loop = (ts: number) => {
+      if (!skyCovered()) {
+        draw(Date.now());
+        if (!slowSky) {
+          // How long the frame after this picture took to come.
+          requestAnimationFrame((next) => {
+            gaps.push(next - ts);
+            if (gaps.length > 6) gaps.shift();
+            if (gaps.length === 6 && [...gaps].sort((a, b) => a - b)[3] > SLOW_GAP_MS) slowSky = true;
+          });
+        }
+      }
+      timer = window.setTimeout(() => { raf = requestAnimationFrame(loop); }, slowSky ? SLOW_FRAME_MS : FRAME_MS);
     };
     redraw.current = () => draw(Date.now());
     const onResize = () => { resize(); rectsDirty = true; draw(Date.now()); };
@@ -185,8 +206,10 @@ export function InteractiveBackground() {
     const onScroll = () => {
       rectsDirty = true;
       if (!reduceMotion || pending) return;
-      pending = requestAnimationFrame(() => { pending = 0; draw(Date.now()); });
+      pending = requestAnimationFrame(() => { pending = 0; if (!skyCovered()) draw(Date.now()); });
     };
+    // Uncovered again: the sky as it is now, at once.
+    const offCover = onSkyCover(() => { if (started && !skyCovered()) draw(Date.now()); });
     document.addEventListener('scroll', onScroll, { capture: true, passive: true });
     // (once more after the page has laid out its text)
     const settle = reduceMotion ? window.setTimeout(() => draw(Date.now()), 1200) : 0;
@@ -208,6 +231,7 @@ export function InteractiveBackground() {
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
+      offCover();
       window.removeEventListener('load', afterLoad);
       if (idle) (window as any).cancelIdleCallback?.(startTimer); else clearTimeout(startTimer);
       window.removeEventListener('resize', onResize);
