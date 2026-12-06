@@ -222,16 +222,37 @@ export default function Journal() {
   const sectionLabel = "text-[13px] desk:text-[14px] text-ink/65 font-semibold mb-3 ml-1";
 
   // The writing area grows with the words, so the page scrolls, not the box.
+  // While typing, the text only gets longer: the box grows when the words no
+  // longer fit, with one measurement and nothing else. Only when the text gets
+  // shorter (or another day's text comes in) is it measured afresh from 'auto',
+  // which makes the page lay itself out twice for every key.
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const sized = useRef<{ el: HTMLTextAreaElement | null; len: number }>({ el: null, len: 0 });
   useLayoutEffect(() => {
     const el = textRef.current;
     if (!el) return;
+    const len = entry.text.length;
+    const growing = sized.current.el === el && len >= sized.current.len;
+    sized.current = { el, len };
+    const border = el.offsetHeight - el.clientHeight;
+    if (growing) {
+      if (el.scrollHeight > el.clientHeight) el.style.height = `${el.scrollHeight + border}px`;
+      return;
+    }
     el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`; // with its border
-  }, [entry.text, viewState]);
+    el.style.height = `${el.scrollHeight + border}px`; // with its border
+  }, [entry.text, viewState, dateStr]);
 
   // The axes of every earlier day, as the week page and its PDF count them.
   const practised = useMemo(() => practisedByDay(logs), [logs]);
+  // The date in words: worked out once per day shown, not on every key typed.
+  const dateLabel = useMemo(() => {
+    const loc = lang === 'el' ? 'el-GR' : 'en-GB';
+    return {
+      day: currentDate.toLocaleDateString(loc, { day: 'numeric', month: 'long' }),
+      weekday: currentDate.toLocaleDateString(loc, { weekday: 'long' }),
+    };
+  }, [currentDate, lang]);
   const history = viewState === 'history';
 
   return (
@@ -267,10 +288,10 @@ export default function Journal() {
               </button>
               <div className="flex flex-col items-center">
                 <span className="text-sm desk:text-[15px] font-semibold text-ink/90">
-                  {currentDate.toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long' })}
+                  {dateLabel.day}
                 </span>
                 <span className="text-[12px] desk:text-[12px] tracking-wider text-ink/70">
-                  {currentDate.toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { weekday: 'long' })} · {currentDate.getFullYear()}
+                  {dateLabel.weekday} · {currentDate.getFullYear()}
                 </span>
               </div>
               <button onClick={() => changeDate(1)} disabled={isToday} aria-label={lang === 'el' ? 'Επόμενη μέρα' : 'Next day'} className={cn("w-11 h-11 flex items-center justify-center rounded-full transition-colors", isToday ? "opacity-30 cursor-not-allowed text-ink/70" : "hover:bg-white/[0.05] text-ink/70 hover:text-ink")}>
