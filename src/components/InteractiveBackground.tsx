@@ -14,6 +14,7 @@ const TINTS: [number, number, number][] = [
   [255, 236, 214], // warm
   [255, 222, 176], // pale gold
 ];
+const TINT_FILL = TINTS.map(([r, g, b]) => `rgb(${r},${g},${b})`);
 const FRAME_MS = 500;          // two pictures a second: the sky turns a tenth of a degree a second
                                // (under a pixel between pictures), so more would only cost battery
 const TURN_SECONDS = 3600;     // one turn of the sky
@@ -151,9 +152,8 @@ export function InteractiveBackground() {
           sctx.globalAlpha = alpha * 0.5;
           sctx.drawImage(halos[s.tint], x - hs / 2, y - hs / 2, hs, hs);
         }
-        const [cr, cg, cb] = TINTS[s.tint];
         sctx.globalAlpha = alpha;
-        sctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+        sctx.fillStyle = TINT_FILL[s.tint];
         sctx.beginPath();
         sctx.arc(x, y, r, 0, Math.PI * 2);
         sctx.fill();
@@ -167,11 +167,15 @@ export function InteractiveBackground() {
     };
 
     resize();
-    let raf = 0, last = 0, started = false;
+    let raf = 0, timer = 0, started = false;
     let rects: ReturnType<typeof textRects> = [], rectsAt = 0, rectsDirty = true;
-    const loop = (ts: number) => {
-      if (ts - last >= FRAME_MS) { last = ts; draw(Date.now()); }
-      raf = requestAnimationFrame(loop);
+    // One picture, then a pause of FRAME_MS, then the next frame the screen
+    // draws. The page is not woken on every frame in between (it used to ask
+    // for every frame only to see whether half a second had passed), and with
+    // the app in the background no frame comes, so the sky simply waits.
+    const loop = () => {
+      draw(Date.now());
+      timer = window.setTimeout(() => { raf = requestAnimationFrame(loop); }, FRAME_MS);
     };
     redraw.current = () => draw(Date.now());
     const onResize = () => { resize(); rectsDirty = true; draw(Date.now()); };
@@ -203,6 +207,7 @@ export function InteractiveBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(timer);
       window.removeEventListener('load', afterLoad);
       if (idle) (window as any).cancelIdleCallback?.(startTimer); else clearTimeout(startTimer);
       window.removeEventListener('resize', onResize);
