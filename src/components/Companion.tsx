@@ -265,17 +265,12 @@ export default function Companion() {
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSheetVisible(true); } }}
         >
           <div className="absolute inset-0 rounded-full bg-teal-500/10 pointer-events-none" />
-          <motion.div 
-            className="relative w-full h-full flex items-center justify-center transition-transform duration-300"
-            animate={{ y: [0, -3, 0] }}
-            transition={reduceMotion ? { duration: 0.01 } : { 
-              repeat: Infinity, 
-              duration: 4, 
-              ease: "easeInOut" 
-            }}
-          >
+          {/* The cat floats up and down a little (3px, every 4 s): a CSS animation
+              (.cat-bob), which the phone's graphics run by themselves. It was
+              animated from the page on every frame, on every page with the cat. */}
+          <div className={`relative w-full h-full flex items-center justify-center${reduceMotion ? '' : ' cat-bob'}`}>
             <CatInfinityAvatar className="w-[79%] h-[79%]" />
-          </motion.div>
+          </div>
         </div>
         <AnimatePresence>
           {companionMessage && (

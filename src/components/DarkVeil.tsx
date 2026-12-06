@@ -41,6 +41,12 @@ interface DarkVeilProps {
  * frame by frame while the screen is dark. With Reduce motion nothing fades.
  */
 export function DarkVeil({ el, reduceMotion, playing, endsAt, onWake }: DarkVeilProps) {
+  // While it is dark, what loops on its own under the veil (the cat's float) waits.
+  useEffect(() => {
+    document.documentElement.classList.add('veil-on');
+    return () => document.documentElement.classList.remove('veil-on');
+  }, []);
+
   const [hint, setHint] = useState(true);
   useEffect(() => {
     const id = setTimeout(() => setHint(false), reduceMotion ? HINT_STILL_MS : HINT_MS);

@@ -630,6 +630,15 @@ html.text-easy :is(.italic, em, i) {
 .tc-star-dot { animation: tc-twinkle-dot 1s linear infinite; }
 .tc-star-cross { animation: tc-twinkle-cross 1s linear infinite; }
 
+/* The cat companion floats: 3px up and back, every 4 seconds (Companion). */
+@keyframes cat-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.cat-bob { animation: cat-bob 4s ease-in-out infinite; }
+/* Under the Sanctuary's dark veil it waits (nothing is drawn for nobody). */
+.veil-on .cat-bob { animation-play-state: paused; }
+
 
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
   animation-duration: 0.01ms !important;
