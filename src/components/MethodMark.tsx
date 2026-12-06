@@ -67,8 +67,19 @@ export function MethodMark({ className = '', label, breathe = false, dim = false
   const INF_SCALE = small ? 1.4 : 1.3;
   const INF_W = small ? 8 : 6.5;
   const u = (name: string) => `url(#${id}-${name})`;
-  return (
-    <svg viewBox="0 0 200 200" className={`block ${className}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+  const hasGlow = breathe || focus === 'space';
+  // The infinity's glow breathes (brighter on the in-breath). Animated inside
+  // the picture, the whole sign and the blur of the glow were drawn again on
+  // every frame; so a breathing glow sits on its own layer, between the lines
+  // and the infinity, and the browser only changes that layer's opacity.
+  const glowLayer = hasGlow && (moving || focus === 'space') && !reduceMotion;
+  const breatheClass = moving && !small ? 'methodmark-breathe' : '';
+  const infinityTf = `translate(100 100) scale(${INF_SCALE}) translate(-170 -205)`;
+  const glowPath = (animated: boolean) => (
+    <path d={INFINITY_PATH} stroke={u('rainbow')} strokeWidth={INF_W * 1.6} filter={u('soft')}
+      className={animated && !glowLayer ? 'methodmark-glow' : ''} opacity={animated ? undefined : 0.3} />
+  );
+  const defs = (
       <defs>
         <linearGradient id={`${id}-rainbow`} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#e8322b" />
@@ -100,12 +111,13 @@ export function MethodMark({ className = '', label, breathe = false, dim = false
           @keyframes methodmark { 0%, 100% { transform: scale(0.965); } 50% { transform: scale(1.025); } }
           .methodmark-breathe { animation: methodmark 10s ease-in-out infinite; transform-origin: 100px 100px; }
           @keyframes methodmark-glow { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.55; } }
-          .methodmark-glow { animation: methodmark-glow 10s ease-in-out infinite; }
+          .methodmark-glow, .methodmark-glow-layer { animation: methodmark-glow 10s ease-in-out infinite; }
           @keyframes methodmark-enso { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.04); } }
           .methodmark-enso { animation: methodmark-enso 10s ease-in-out infinite; transform-origin: 100px 100px; }
         `}</style>
       </defs>
-      <g className={moving && !small ? 'methodmark-breathe' : ''}>
+  );
+  const lines = (
         <g opacity={dim ? 0.72 : 1} filter={small ? undefined : u('shadow')}>
           {/* The Breath: the blue ensō */}
           <g style={lit('breath')} className={focus === 'breath' && !reduceMotion ? 'methodmark-enso' : ''}>
@@ -120,15 +132,54 @@ export function MethodMark({ className = '', label, breathe = false, dim = false
             </g>
           </g>
         </g>
-        {/* Space: the infinity, exactly at the centre of the circle */}
-        <g transform={`translate(100 100) scale(${INF_SCALE}) translate(-170 -205)`} fill="none" strokeLinecap="round" strokeLinejoin="round" style={lit('space')}>
-          {(breathe || focus === 'space') && (
-            <path d={INFINITY_PATH} stroke={u('rainbow')} strokeWidth={INF_W * 1.6} filter={u('soft')}
-              className={(moving || focus === 'space') && !reduceMotion ? 'methodmark-glow' : ''} opacity={(moving || focus === 'space') && !reduceMotion ? undefined : 0.3} />
-          )}
+  );
+  const infinityLines = (
+    <>
           <path d={INFINITY_PATH} stroke="#2a1f12" strokeOpacity="0.55" strokeWidth={INF_W + 1.6} />
           <path d={INFINITY_PATH} stroke={u('rainbow')} strokeWidth={INF_W} />
           {!small && <path d={INFINITY_PATH} stroke="#fff" strokeOpacity="0.28" strokeWidth="1" transform="translate(0 -1.2)" />}
+    </>
+  );
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
+
+  if (glowLayer) {
+    // Three pictures, one over the other, the same size: the lines, the glow, the infinity.
+    const layer = 'absolute inset-0 w-full h-full';
+    return (
+      <span className={`relative block ${className}`} {...a11y}>
+        <svg viewBox="0 0 200 200" className={layer} aria-hidden="true">
+          {defs}
+          <g className={breatheClass}>{lines}</g>
+        </svg>
+        <span className={`methodmark-glow-layer ${layer}`} aria-hidden="true">
+          <svg viewBox="0 0 200 200" className="block w-full h-full" aria-hidden="true">
+            <g className={breatheClass}>
+              <g transform={infinityTf} fill="none" strokeLinecap="round" strokeLinejoin="round" style={lit('space')}>
+                {glowPath(true)}
+              </g>
+            </g>
+          </svg>
+        </span>
+        <svg viewBox="0 0 200 200" className={layer} aria-hidden="true">
+          <g className={breatheClass}>
+            <g transform={infinityTf} fill="none" strokeLinecap="round" strokeLinejoin="round" style={lit('space')}>
+              {infinityLines}
+            </g>
+          </g>
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 200 200" className={`block ${className}`} {...a11y}>
+      {defs}
+      <g className={breatheClass}>
+        {lines}
+        {/* Space: the infinity, exactly at the centre of the circle */}
+        <g transform={infinityTf} fill="none" strokeLinecap="round" strokeLinejoin="round" style={lit('space')}>
+          {hasGlow && glowPath(false)}
+          {infinityLines}
         </g>
       </g>
     </svg>
