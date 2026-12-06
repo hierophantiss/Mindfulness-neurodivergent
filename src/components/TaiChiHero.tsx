@@ -344,8 +344,11 @@ export default function TaiChiHero({
   const pocketTopY = HEM_Y - 14 + torsoBendY * 0.35 + leanBackY * 0.35;
 
   // Drawn once and kept (see the layers below).
+  // Each on a layer of its own (will-change): the figure moving over them
+  // then never makes the browser draw their blurs (the earth's air, the beam)
+  // again; they are drawn once and only placed.
   const staticSky = useMemo(() => (
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ willChange: 'transform' }} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
         <defs>
           {/* The night sky */}
           <linearGradient id="tc-northern-lights-base" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -441,7 +444,7 @@ export default function TaiChiHero({
       </svg>
   ), [bare]);
   const staticScene = useMemo(() => (
-      <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ willChange: 'transform' }} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
         {/* The figure and its earth, framed */}
         <g transform={sceneTf}>
           {/* THE AXIS OF GRAVITY, through the earth and the body. In the Tree
