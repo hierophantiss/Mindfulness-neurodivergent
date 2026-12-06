@@ -272,11 +272,13 @@ export default function Sanctuary() {
   }, [sleepTimer, isPlaying]);
 
   // ── Breathing wave: follow the sound's 10-second cycle ──
+  // (Not in the dark: the page is hidden under the veil, so it is not redrawn
+  // ten times a second for nobody; it catches up when the light comes back.)
   useEffect(() => {
-    if (!isBreathWave || !isPlaying) return;
+    if (!isBreathWave || !isPlaying || isDimmed) return;
     const id = setInterval(() => setBreathT(((performance.now() - startedAtRef.current) / 1000) % BREATH_WAVE_SECONDS), 100);
     return () => clearInterval(id);
-  }, [isBreathWave, isPlaying]);
+  }, [isBreathWave, isPlaying, isDimmed]);
 
   const onCard = (id: string) => {
     if (activeSound === id && isPlaying) clear();
