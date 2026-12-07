@@ -28,8 +28,14 @@ export default function HomeTour({ language, onClose }: { language: string; onCl
   const stop = STOPS[step];
   const last = step === STOPS.length - 1;
 
-  // Bring the stop into view, then measure it (again when the window changes).
+  // Bring the stop into view, then measure it once everything has come to rest:
+  // the smooth scroll, the page's own entrance (its sections rise into place)
+  // and a card that has just gone (the welcome) all move it after the first
+  // moment. So: watched frame by frame until it has not moved for a few frames.
+  // Again when the window changes or the page is scrolled afterwards.
+  const settling = useRef(false);
   const measure = useCallback(() => {
+    if (settling.current) return;
     const node = document.querySelector(stop.target);
     setRect(node ? node.getBoundingClientRect() : null);
   }, [stop.target]);
@@ -37,9 +43,28 @@ export default function HomeTour({ language, onClose }: { language: string; onCl
   useLayoutEffect(() => {
     const node = document.querySelector(stop.target);
     node?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-    const t = setTimeout(measure, reduceMotion ? 30 : 420);
-    return () => clearTimeout(t);
-  }, [stop.target, measure, reduceMotion]);
+    settling.current = true;
+    const started = performance.now();
+    let last = '';
+    let still = 0;
+    let frame = 0;
+    const watch = () => {
+      const now = document.querySelector(stop.target)?.getBoundingClientRect() ?? null;
+      const key = now ? `${Math.round(now.top)},${Math.round(now.left)},${Math.round(now.width)},${Math.round(now.height)}` : '';
+      still = key === last ? still + 1 : 0;
+      last = key;
+      // Still for 8 frames (about 130ms), and not before the scroll could start; at most 2.5 seconds.
+      const waited = performance.now() - started;
+      if ((still >= 8 && waited > 150) || waited > 2500) {
+        settling.current = false;
+        setRect(now);
+        return;
+      }
+      frame = requestAnimationFrame(watch);
+    };
+    frame = requestAnimationFrame(watch);
+    return () => { cancelAnimationFrame(frame); settling.current = false; };
+  }, [stop.target, reduceMotion]);
 
   useEffect(() => {
     window.addEventListener('resize', measure);

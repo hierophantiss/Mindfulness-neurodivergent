@@ -9,6 +9,7 @@ import { setUpdater, markUpdateWaiting } from './lib/appUpdate';
 import { listenForFirstTap } from './lib/sound';
 import { applyReadingPrefs, readEasyRead } from './lib/readingPrefs';
 import { keepDataOnDevice } from './lib/dataSafety';
+import { noteFirstStart } from './lib/welcome';
 import { installErrorLog } from './lib/errorLog';
 import { isNative } from './lib/native';
 import { keepArrivingText } from './lib/firstPaint';
@@ -19,6 +20,9 @@ installErrorLog();
 
 // The reading settings apply before the first picture, so the text does not jump.
 applyReadingPrefs(readEasyRead());
+
+// New here, or used before? Noted once, before anything is done (lib/welcome.ts).
+noteFirstStart();
 
 // A piece of the old version is gone after an update: load the new version (once).
 window.addEventListener('vite:preloadError', (event) => {

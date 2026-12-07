@@ -89,6 +89,7 @@ const KEYS: Record<string, Check> = {
   companion_tips_seen: list,
   onboarding_completed: oneOf('true'),
   hasCompletedOnboarding: oneOf('true'),
+  n_mindfulness_new_here: oneOf('0', '1'),
   N_MINDFULNESS_SEEN_COMPANION_TUTORIAL: oneOf('true'),
   n_mindfulness_quiet_axis_hidden: like(/^\d{4}-\d{2}-\d{2}$/),
 };
