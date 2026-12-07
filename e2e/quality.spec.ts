@@ -28,12 +28,7 @@ test('the cat\'s bubble never covers the SOS of the «Ένταση» suggestion,
   await expect(page.locator('a[href$="/practice/breath/sos-breath"]').filter({ visible: true }).first()).toBeVisible();
 });
 
-test('someone new finds the three welcome cards on the home page, without the cat', async ({ page }) => {
-  await page.goto('/el', { waitUntil: 'networkidle' });
-  const line = page.getByTestId('home-welcome');
-  await line.getByRole('button', { name: /Γνώρισε την εφαρμογή σε 3 κάρτες/ }).click();
-  await expect(page.locator('#onboarding-title')).toBeVisible();
-});
+// Someone new and the home page's "First time here" card: e2e/first-visit.spec.ts.
 
 test.describe('as a returning visitor', () => {
   test.beforeEach(async ({ page }) => asReturningVisitor(page));

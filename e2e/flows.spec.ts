@@ -719,9 +719,9 @@ test.describe('on an iPhone', () => {
 test.describe('help and rating', () => {
   test.beforeEach(async ({ page }) => asReturningVisitor(page));
 
-  for (const [lang, more, help, intro, faq, faqTitle] of [
-    ['el', /^(Μενού|Περισσότερα)/, 'Βοήθεια', 'Γνώρισε την εφαρμογή', 'Συχνές Ερωτήσεις', 'Συχνές Ερωτήσεις'],
-    ['en', /^(Menu|More Options)/, 'Help', 'Get to know the app', 'Frequently asked questions', 'Frequently asked questions'],
+  for (const [lang, more, help, intro, faq, faqTitle, cards] of [
+    ['el', /^(Μενού|Περισσότερα)/, 'Βοήθεια', 'Γνώρισε την εφαρμογή', 'Συχνές Ερωτήσεις', 'Συχνές Ερωτήσεις', 'Η εφαρμογή σε 3 κάρτες'],
+    ['en', /^(Menu|More Options)/, 'Help', 'Get to know the app', 'Frequently asked questions', 'Frequently asked questions', 'The app in 3 cards'],
   ] as const) {
     test(`the menu has Help: the introduction and the questions (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
@@ -729,6 +729,8 @@ test.describe('help and rating', () => {
       const group = page.getByRole('group', { name: help });
       await expect(group.getByRole('button', { name: intro })).toBeVisible();
       await group.getByRole('button', { name: intro }).click();
+      // The home page's "First time here" again, and from it the three welcome screens.
+      await page.getByTestId('home-welcome').getByRole('button', { name: cards }).click();
       await expect(page.locator('#onboarding-title')).toBeVisible();
 
       await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
@@ -741,7 +743,10 @@ test.describe('help and rating', () => {
     test(`Settings has Help too, and the rate link on Android (${lang})`, async ({ page }, info) => {
       await page.goto(`/${lang}/settings`, { waitUntil: 'networkidle' });
       await page.getByRole('button', { name: intro }).click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/?$`));
+      await page.getByTestId('home-welcome').getByRole('button', { name: cards }).click();
       await expect(page.locator('#onboarding-title')).toBeVisible();
+      await page.goto(`/${lang}/settings`, { waitUntil: 'networkidle' });
       const rate = page.getByRole('link', { name: lang === 'el' ? /Αξιολόγησε στο Google Play/ : /Rate on Google Play/ });
       if (info.project.name === 'phone') {
         // The phone project is an Android browser.

@@ -1,8 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 
-/** A returning visitor: the welcome has been seen, so nothing covers the page. */
+/** A returning visitor: the welcome has been seen, and the device was in use
+ *  before (no first-visit card, no first-visit lines under the titles). */
 export async function asReturningVisitor(page: Page) {
   await page.addInitScript(() => {
+    localStorage.setItem('n_mindfulness_new_here', '0');
     localStorage.setItem('onboarding_completed', 'true');
     localStorage.setItem('hasCompletedOnboarding', 'true');
     localStorage.setItem('n_mindfulness_welcome_seen', '1');
