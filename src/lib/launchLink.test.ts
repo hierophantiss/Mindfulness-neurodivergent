@@ -199,6 +199,68 @@ describe('listenForLaunchLinks: cold and warm', () => {
   });
 });
 
+/**
+ * Capacitor's real JavaScript side (@capacitor/core, @capacitor/app), on a
+ * stand-in for the Android bridge that keeps `appUrlOpen` until someone
+ * listens, as the App plugin does (handleOnNewIntent, retainUntilConsumed).
+ * The fake App above is a plain object; Capacitor's plugin is a Proxy that
+ * answers every property, `then` too — the cause of 7/12's bug: every
+ * shortcut and widget button opened Home.
+ */
+function fakeAndroidBridge() {
+  let listeners: Array<(e: { url: string }) => void> = [];
+  let launchUrl = '';
+  let retained: Array<{ url: string }> = [];
+  const w = window as unknown as Record<string, unknown>;
+  w.androidBridge = { postMessage() { /* not used: the calls below answer */ } };
+  w.Capacitor = {
+    isNativePlatform: () => true,
+    PluginHeaders: [{
+      name: 'App',
+      methods: [['getLaunchUrl', 'promise'], ['addListener', 'callback'], ['removeListener', 'promise']].map(([name, rtype]) => ({ name, rtype })),
+    }],
+    nativePromise: async (plugin: string, method: string) => (plugin === 'App' && method === 'getLaunchUrl' && launchUrl ? { url: launchUrl } : undefined),
+    nativeCallback: (_plugin: string, method: string, _opts: unknown, cb: (e: { url: string }) => void) => {
+      if (method === 'addListener') {
+        listeners.push(cb);
+        for (const e of retained.splice(0)) setTimeout(() => cb(e), 0);
+      }
+      return String(listeners.length);
+    },
+  };
+  return {
+    /** A fresh start of the app, opened with this address (or none). */
+    start: (url = '') => { launchUrl = url; retained = url ? [{ url }] : []; listeners = []; },
+    open: (url: string) => listeners.forEach((cb) => cb({ url })),
+  };
+}
+
+describe("listenForLaunchLinks with Capacitor's own App plugin", () => {
+  // One bridge for these tests: Capacitor's core keeps the one it found first.
+  const bridge = fakeAndroidBridge();
+  beforeEach(() => { sessionStorage.clear(); forgetLaunchForTests(); });
+
+  it('cold start: the widget or shortcut page opens (not Home)', async () => {
+    bridge.start(DOSE);
+    const go = vi.fn();
+    const stop = listenForLaunchLinks(go);
+    await vi.waitFor(() => expect(go).toHaveBeenCalledWith('/practice/microdoses'));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(go).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('warm start: brought to the front with another page, it goes there', async () => {
+    bridge.start();
+    const go = vi.fn();
+    const stop = listenForLaunchLinks(go);
+    await new Promise((r) => setTimeout(r, 20));
+    bridge.open(SOS);
+    expect(go.mock.calls).toEqual([['/practice/breath/sos-breath']]);
+    stop();
+  });
+});
+
 describe('the Android shortcuts and widget (native/android/)', () => {
   const read = (p: string) => readFileSync(`native/android/${p}`, 'utf8');
   const shortcuts = read('res/xml/shortcuts.xml');
