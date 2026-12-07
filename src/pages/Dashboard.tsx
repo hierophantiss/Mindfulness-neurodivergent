@@ -29,6 +29,8 @@ import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { PRACTICE_CATALOG } from '../data/practiceCatalog';
 import { SITE_NAME } from '../seo/head';
 import { welcomeSeen, markWelcomeSeen, openWelcome } from '../lib/welcome';
+import { revisitToday } from '../lib/revisit';
+import { localDay } from '../lib/activityLog';
 
 /** The last practice done (in the last month), to take up again with one tap. */
 function useLastPractice(lang: 'el' | 'en') {
@@ -108,6 +110,19 @@ export default function Dashboard() {
   const hasRead = chaptersRead(chapters, progress.completedChapters, companionData.chapterProgress).length > 0;
   const el = lang === 'el';
   const lastPractice = useLastPractice(lang);
+  const { logs } = useActivityTracker();
+  // Now and then, in the place of "Continue": the practice of a chapter read some days ago
+  // (lib/revisit.ts). The day in the list, so a new day brings the next one while the app stays open.
+  const today = localDay(new Date().toISOString());
+  const revisit = useMemo(() => revisitToday({
+    completed: progress.completedChapters,
+    progress: companionData.chapterProgress,
+    logs,
+    reading: midChapter ? spot.chapter?.num : null,
+    lastPracticePath: lastPractice?.path,
+    hasLastPractice: !!lastPractice,
+    now: new Date(`${today}T12:00:00`),
+  }), [progress.completedChapters, companionData.chapterProgress, logs, midChapter, spot.chapter?.num, lastPractice, today]);
   const finishedGuide = spot.kind === 'done';
   const guideAction = finishedGuide
     ? (el ? 'Όλα τα κεφάλαια' : 'All chapters')
@@ -335,11 +350,25 @@ export default function Dashboard() {
               <span aria-hidden="true" className="home-book-spine absolute left-1/2 top-0 bottom-2 w-0.5 -ml-px" />
             </Link>
             {/* Below the book: the last practice to take up again (this device only), and what you have read.
+                On some days the first place holds instead the practice of a chapter read some days ago
+                (one line either way, never both: lib/revisit.ts).
                 The practice's name is never cut to a few letters: it flows on (two lines at most), and when
                 the two do not fit side by side, «What you have read» moves to its own line, on the right. */}
             {(lastPractice || hasRead) && (
               <div data-testid="home-under-book" className="mt-3 flex flex-wrap items-center justify-between gap-x-4 text-[13.5px] desk:mt-4 desk:text-[14.5px]">
-                {lastPractice && (
+                {revisit ? (
+                  <Link to={revisit.path} data-testid="home-revisit" className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
+                    <span className="min-w-0 leading-snug line-clamp-2">
+                      <span className="text-ink/65">{el ? 'Από παλιό κεφάλαιο:' : 'From an earlier chapter:'}</span>{' '}
+                      <span data-testid="home-revisit-title">{keepRhythm(revisit.title[lang])}</span>
+                      <span className="whitespace-nowrap text-ink/65">
+                        {' '}({el ? `Κεφ. ${revisit.chapter}` : `Ch. ${revisit.chapter}`})
+                        <span className="max-[359px]:hidden"> · {revisit.dur[lang]}</span>
+                        <ArrowRight size={14} aria-hidden="true" className="inline-block align-[-2px] ml-1.5 opacity-70" />
+                      </span>
+                    </span>
+                  </Link>
+                ) : lastPractice && (
                   <Link to={lastPractice.path} className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
                     <span className="min-w-0 leading-snug line-clamp-2">
                       <span className="text-ink/65">{el ? 'Συνέχισε:' : 'Continue:'}</span>{' '}
