@@ -208,8 +208,14 @@ export function InteractiveBackground() {
       if (!reduceMotion || pending) return;
       pending = requestAnimationFrame(() => { pending = 0; if (!skyCovered()) draw(Date.now()); });
     };
-    // Uncovered again: the sky as it is now, at once.
-    const offCover = onSkyCover(() => { if (started && !skyCovered()) draw(Date.now()); });
+    // Covered (a practice's stage, or a chapter being read): the stars fade out,
+    // so nothing moves or sparkles behind the words. Uncovered again: the sky
+    // as it is now, at once.
+    const offCover = onSkyCover(() => {
+      if (!started) return;
+      sc.style.opacity = skyCovered() ? '0' : '1';
+      if (!skyCovered()) draw(Date.now());
+    });
     document.addEventListener('scroll', onScroll, { capture: true, passive: true });
     // (once more after the page has laid out its text)
     const settle = reduceMotion ? window.setTimeout(() => draw(Date.now()), 1200) : 0;
@@ -218,7 +224,7 @@ export function InteractiveBackground() {
     const start = () => {
       if (started) return;
       started = true;
-      sc.style.opacity = '1';
+      sc.style.opacity = skyCovered() ? '0' : '1';
       if (reduceMotion) draw(Date.now());
       else raf = requestAnimationFrame(loop);
     };
