@@ -11,6 +11,7 @@
 // front and the same `appUrlOpen` comes. Loaded only inside the app.
 
 import { SITE } from './native';
+import { recordError } from './errorLog';
 
 const HOST = new URL(SITE).hostname;
 
@@ -78,7 +79,12 @@ export function listenForLaunchLinks(go: (path: string) => void, app?: AppLike):
   };
 
   const start = async () => {
-    const App: AppLike = await (app ? Promise.resolve(app) : import('@capacitor/app').then((m) => m.App));
+    // Never hand Capacitor's plugin through a promise (`.then((m) => m.App)`,
+    // `return App` from an async function): the plugin answers every property,
+    // `then` too, so the promise takes it for one, calls `App.then()` and fails
+    // ("not implemented on android"). That is how, until 7/12, no shortcut
+    // and no widget button ever left Home. Take it from the module itself.
+    const App: AppLike = app ?? (await import('@capacitor/app')).App;
     if (stopped) return;
     const l = await App.addListener('appUrlOpen', (e) => open(e?.url));
     if (stopped) { void l.remove(); return; }
@@ -91,7 +97,10 @@ export function listenForLaunchLinks(go: (path: string) => void, app?: AppLike):
     handledLaunch = url;
     if (handled !== url) open(url);
   };
-  start().catch(() => { /* the app opens as usual */ });
+  // Should it fail all the same, the app opens as usual, and Settings →
+  // Diagnostics says why (nothing leaves the phone).
+  // From the next moment on, so that one stopped at once never begins.
+  Promise.resolve().then(start).catch((e) => recordError('launch-link', e));
 
   return () => {
     stopped = true;
