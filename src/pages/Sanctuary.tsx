@@ -1,4 +1,5 @@
 import { useAccessibility } from '../hooks/useAccessibility';
+import PlaceNote from '../components/PlaceNote';
 import { AudioEnabler } from '../components/AudioEnabler';
 import { DarkVeil } from '../components/DarkVeil';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
@@ -417,6 +418,9 @@ export default function Sanctuary() {
             <span aria-hidden="true" className="text-[11px] leading-none">{language === 'el' ? 'Σκοτάδι' : 'Dark'}</span>
           </button>
         </div>
+
+        {/* The first time here (someone new): one line from the cat on what this place is. */}
+        <PlaceNote className="-mt-3 mb-6 desk:max-w-[640px] desk:mx-auto desk:w-full" />
 
         {/* On a computer the sound that plays stays on the left and the sounds to choose from are on the right; on a phone, one under the other as before. */}
         <div className={cn("flex flex-col", !isDimmed ? "desk:grid desk:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] desk:gap-12 desk:items-start" : "flex-1")}>

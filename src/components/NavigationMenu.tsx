@@ -15,7 +15,7 @@ import { QuillIcon, SpiralIcon, SproutIcon, WavesIcon } from './placeIcons';
 import NowPlaying from './NowPlaying';
 import { useAudioMixer } from '../contexts/AudioContext';
 import { usePageMissing } from '../lib/notFound';
-import { openWelcome } from '../lib/welcome';
+import { askWelcomeAgain } from '../lib/welcome';
 
 export default function NavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -302,12 +302,12 @@ export default function NavigationMenu() {
                     </Link>
                   ))}
                 </nav>
-                {/* Help: the three-card introduction again, and the questions people ask. */}
+                {/* Help: the home page's "First time here" again (it says it is here), and the questions people ask. */}
                 <div role="group" aria-labelledby="menu-help" className="bg-white/[0.03] border border-white/[0.05] rounded-3xl p-4 flex flex-col gap-1">
                   <span id="menu-help" className="text-[13px] font-medium text-ink/65 px-1 pb-1">{el ? 'Βοήθεια' : 'Help'}</span>
                   <button
                     type="button"
-                    onClick={() => { setIsOpen(false); openWelcome(); }}
+                    onClick={() => { askWelcomeAgain(); handleNav('/'); }}
                     className="flex items-center gap-3 min-h-[48px] text-left rounded-2xl hover:bg-white/[0.03] transition-colors"
                   >
                     <span className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-white/[0.05] text-zinc-300">

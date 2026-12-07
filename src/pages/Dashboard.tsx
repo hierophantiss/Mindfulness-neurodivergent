@@ -1,6 +1,6 @@
 import { AudioEnabler } from '../components/AudioEnabler';
 import React, { useState, useEffect, useMemo, useSyncExternalStore, lazy, Suspense } from 'react';
-import { ArrowRight, BookOpen, ChevronDown, Info, Download, X } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Info, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useCompanion } from '../hooks/useCompanion';
@@ -28,7 +28,8 @@ import { readingSpot, chaptersRead } from '../lib/readingSpot';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { PRACTICE_CATALOG } from '../data/practiceCatalog';
 import { SITE_NAME } from '../seo/head';
-import { welcomeSeen, markWelcomeSeen, openWelcome } from '../lib/welcome';
+import { showFirstWelcome, markWelcomeSeen, openWelcome, welcomeAskedAgain, setWelcomeCardUp, WELCOME_AGAIN_EVENT } from '../lib/welcome';
+import HomeWelcome, { type WelcomeWay } from '../components/HomeWelcome';
 
 /** The last practice done (in the last month), to take up again with one tap. */
 function useLastPractice(lang: 'el' | 'en') {
@@ -131,15 +132,30 @@ export default function Dashboard() {
     return () => window.removeEventListener('home-tour', start);
   }, []);
   const [bookOpen, setBookOpen] = useState(false);
-  // First visit only: one quiet line to the welcome's three cards (who the app
-  // is for, that it is not therapy, no streaks), without the cat. Gone once
-  // they are seen or put away.
-  const [newcomer, setNewcomer] = useState(() => !welcomeSeen());
+  // "First time here": the welcome card, for someone new until they take a
+  // way or put it away; and again when asked from Menu › Help. While it shows,
+  // it is the only voice on the page (the floating cat steps away).
+  const [welcome, setWelcome] = useState<'first' | 'again' | null>(() => (showFirstWelcome() ? 'first' : welcomeAskedAgain() ? 'again' : null));
   useEffect(() => {
-    const seen = () => setNewcomer(false);
+    const again = () => setWelcome('again');
+    const seen = () => setWelcome(null);
+    window.addEventListener(WELCOME_AGAIN_EVENT, again);
     window.addEventListener('welcome-seen', seen);
-    return () => window.removeEventListener('welcome-seen', seen);
+    return () => { window.removeEventListener(WELCOME_AGAIN_EVENT, again); window.removeEventListener('welcome-seen', seen); };
   }, []);
+  useEffect(() => {
+    setWelcomeCardUp(welcome !== null);
+    return () => setWelcomeCardUp(false);
+  }, [welcome]);
+  const welcomeWay = (way: WelcomeWay) => {
+    markWelcomeSeen();
+    if (way === 'tour') setTouring(true);
+  };
+  const welcomeAway = () => {
+    markWelcomeSeen();
+    // The card goes; the focus goes on to what comes next, "How do you feel right now?".
+    document.getElementById('home-checkin-title')?.focus({ preventScroll: true });
+  };
   const { installed, canPrompt } = useInstallApp(language);
 
 
@@ -270,23 +286,15 @@ export default function Dashboard() {
           </Link>
         </div>
 
-        {newcomer && (
-          <div className="mt-3 flex items-center gap-1 rounded-full pill-sky pl-4 pr-1 max-w-full w-fit" data-testid="home-welcome">
-            <button type="button" onClick={openWelcome} className="flex items-center gap-1.5 min-h-[44px] text-left text-[14px] leading-snug text-ink/85 hover:text-ink">
-              <span>{el ? 'Πρώτη φορά εδώ; Γνώρισε την εφαρμογή σε 3 κάρτες' : 'First time here? Meet the app in 3 cards'}</span>
-              <ArrowRight size={14} aria-hidden="true" className="shrink-0 opacity-70" />
-            </button>
-            <button type="button" onClick={markWelcomeSeen} aria-label={el ? 'Όχι τώρα' : 'Not now'} className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-ink/65 hover:text-ink">
-              <X size={15} aria-hidden="true" />
-            </button>
-          </div>
+        {welcome && (
+          <HomeWelcome el={el} again={welcome === 'again'} onWay={welcomeWay} onClose={welcomeAway} onIntro={openWelcome} />
         )}
 
         {/* First "How do you feel", then the book; on a computer side by side, in the same order. */}
         <div className="desk:grid desk:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] desk:gap-7 desk:mt-10 desk:items-start">
           {/* How do you feel right now? First, and always in the same place. */}
           <motion.section variants={itemVariants} initial="hidden" animate="show" transition={{ delay: 0.4 }} aria-labelledby="home-checkin-title" className="mt-[26px] short:mt-3 desk:mt-0">
-            <h2 id="home-checkin-title" className={cn(sectionTitle, "mb-3 short:mb-2 desk:mb-5")}>
+            <h2 id="home-checkin-title" tabIndex={-1} className={cn(sectionTitle, "mb-3 short:mb-2 desk:mb-5 outline-none")}>
               {el ? 'Πώς νιώθεις τώρα;' : 'How do you feel right now?'}
             </h2>
             <HomeCheckin embedded />

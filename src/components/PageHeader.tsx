@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import PlaceNote from './PlaceNote';
 
 // One header for the app's pages, so every page opens the same way:
 // a row with the way back (and, if the page has one, its own action on the
@@ -80,6 +81,8 @@ export function PageHeader({ title, eyebrow, eyebrowInTitle = false, lead, back,
           </>
         )}
         {lead && <p className="sky-text text-[16px] desk:text-[17px] leading-relaxed text-ink/75 max-w-[36em]">{lead}</p>}
+        {/* The first time here (someone new): one line from the cat on what this place is. */}
+        <PlaceNote className="mt-1 desk:max-w-[640px]" />
         {children}
       </header>
     </div>

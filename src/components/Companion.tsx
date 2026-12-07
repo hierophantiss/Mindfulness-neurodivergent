@@ -7,7 +7,7 @@ import { X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CatInfinityAvatar } from './CatInfinityAvatar';
 import { useLocation } from 'react-router-dom';
-import { TIPS, placeOf, tipSeen, markTipSeen, unmarkTipSeen, isQuiet, tipsUsedUp, type TipPlace } from '../lib/companionTips';
+import { useWelcomeCardUp } from '../hooks/useWelcomeCardUp';
 
 export const InfinitySVG = ({ size }: { size: number }) => (
   <svg width={size} height={Math.round(size * 0.55)} viewBox="0 0 120 66" fill="none" xmlns="http://www.w3.org/2000/svg" className="inf-svg-glow filter drop-shadow-sm">
@@ -52,6 +52,42 @@ function catBounds() {
   return { desk, size, maxX: window.innerWidth - size - 8, maxY: window.innerHeight - size - (desk ? 101 : 78) };
 }
 
+/** What the cat itself must not sit on: what you can press. For a wide card
+ *  (the whole card is the link) that is what says "press" on it: its arrow or
+ *  chevron, its «Διάβασε →» / «Ξεκίνα ▶». */
+const PRESSABLE = 'a[href], button, [role="button"], [role="switch"], [role="link"], input, textarea, select, summary';
+
+function pressables(): DOMRect[] {
+  const main = document.getElementById('main-content');
+  if (!main) return [];
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const out: DOMRect[] = [];
+  const keep = (r: DOMRect) => { if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh) out.push(r); };
+  main.querySelectorAll<HTMLElement>(PRESSABLE).forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.bottom < 0 || r.top > vh) return;
+    if (r.width <= Math.min(vw * 0.6, 420)) { keep(r); return; }
+    el.querySelectorAll<Element>('.card-start, svg').forEach(part => {
+      const p = part.getBoundingClientRect();
+      if (part.tagName.toLowerCase() === 'svg' && (p.width > 32 || p.height > 32)) return;   // a picture, not a sign to press
+      keep(p);
+    });
+  });
+  return out;
+}
+
+/** How far up (or down) the cat steps from its place so it covers nothing you can press: the nearest clear spot. */
+function stepAside(x: number, y: number, size: number, minY: number, maxY: number): number {
+  const clear = pressables();
+  const free = (top: number) => !clear.some(r => x < r.right && x + size > r.left && top < r.bottom && top + size > r.top);
+  if (free(y)) return 0;
+  for (let d = 4; d <= 260; d += 4) {
+    if (y - d >= minY && free(y - d)) return -d;
+    if (y + d <= maxY && free(y + d)) return d;
+  }
+  return 0;   // nowhere near is clear: it stays in its place
+}
+
 export default function Companion() {
     const { reduceMotion } = useAccessibility();
   
@@ -71,24 +107,51 @@ export default function Companion() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
   const [spot, setSpot] = useState<Spot | null>(null);
-  /** The place whose first tip is showing (to give it back if it cannot be shown). */
-  const tipPlaceRef = useRef<TipPlace | null>(null);
+  // The first-visit words are no longer said here: they are a line under each
+  // page's title (PlaceNote), and the home page has its welcome card.
+  // While that card shows, it is the only voice: the cat steps away.
+  const cardUp = useWelcomeCardUp();
 
-  // The first time you open a place, the cat says in one sentence what it is,
-  // a moment after the page has settled; then never again there. Not if the
-  // welcome is still open, and not at all with "quiet cat".
+  // The cat never sits on something you can press: when the page comes to rest
+  // (opened, scrolled, changed), it steps up or down to the nearest clear spot,
+  // and back to its place once that is clear again. Not while it is dragged.
+  const [aside, setAside] = useState(0);
+  const draggingRef = useRef(false);
+  draggingRef.current = isDragging;
+  const positionRef = useRef(position);
+  positionRef.current = position;
   useEffect(() => {
-    const place = placeOf(pathname);
-    if (!place || isQuiet() || tipSeen(place) || tipsUsedUp()) return;
-    const t = setTimeout(() => {
-      if (document.querySelector('[aria-labelledby="onboarding-title"]')) return;
-      markTipSeen(place);
-      tipPlaceRef.current = place;
-      setCompanionMessage(TIPS[place][language === 'en' ? 'en' : 'el']);
-    }, 1400);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, language]);
+    const settle = () => {
+      if (draggingRef.current) return;
+      const b = catBounds();
+      const { x, y } = positionRef.current;
+      setAside(stepAside(x, y, b.size, 60, b.maxY));
+    };
+    let timer = 0;
+    // A scroll waits for the page to come to rest; a change in the page is
+    // looked at soon after, without waiting for a page that keeps changing.
+    const later = (ms: number) => { window.clearTimeout(timer); timer = window.setTimeout(() => { timer = 0; settle(); }, ms); };
+    const onScroll = () => later(160);
+    const onChange = () => { if (!timer) later(220); };
+    const main = document.getElementById('main-content');
+    main?.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onChange);
+    const observer = new MutationObserver(onChange);
+    if (main) observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-expanded', 'hidden'] });
+    // The page growing or shrinking with nothing else changing (a font or a picture arriving) moves things too.
+    const sized = typeof ResizeObserver === 'function' ? new ResizeObserver(onChange) : null;
+    if (main?.firstElementChild) sized?.observe(main.firstElementChild);
+    later(450);   // after the page's own entrance
+    const again = window.setTimeout(onChange, 1500);   // and once more, when it has surely arrived
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(again);
+      main?.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onChange);
+      observer.disconnect();
+      sized?.disconnect();
+    };
+  }, [pathname, position.x, position.y]);
 
   // Auto-dismiss logic for any message
   useEffect(() => {
@@ -147,18 +210,14 @@ export default function Companion() {
   useLayoutEffect(() => {
     if (!companionMessage) { setSpot(null); return; }
     const check = () => {
-      if (place()) return;
       // Nowhere to say it without covering the page: not now.
-      if (tipPlaceRef.current) unmarkTipSeen(tipPlaceRef.current);
-      tipPlaceRef.current = null;
-      setCompanionMessage(null);
+      if (!place()) setCompanionMessage(null);
     };
     check();
     const observer = new MutationObserver(() => requestAnimationFrame(check));
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-expanded', 'hidden'] });
     window.addEventListener('resize', check);
-    const shown = setTimeout(() => { tipPlaceRef.current = null; }, 600);
-    return () => { observer.disconnect(); window.removeEventListener('resize', check); clearTimeout(shown); };
+    return () => { observer.disconnect(); window.removeEventListener('resize', check); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [companionMessage, place]);
 
@@ -199,7 +258,7 @@ export default function Companion() {
       startX: e.clientX,
       startY: e.clientY,
       initX: position.x,
-      initY: position.y
+      initY: position.y + aside
     };
   };
 
@@ -210,6 +269,7 @@ export default function Companion() {
     const dy = e.clientY - dragRef.current.startY;
     if (!isDragging && Math.sqrt(dx*dx + dy*dy) > 10) {
       setIsDragging(true);
+      setAside(0);
       if (companionMessage) dismissBubble();
     }
 
@@ -248,10 +308,18 @@ export default function Companion() {
 
   const isRightSide = position.x > window.innerWidth / 2;
 
+  if (cardUp) return null;
+
   return (
     <>
       {/* The cat and its speech bubble side by side (a button may not hold another button). */}
-      <div ref={rootRef} data-nosnippet className="fixed z-50" style={{ left: position.x, top: position.y, width: size, height: size }}>
+      <div
+        ref={rootRef}
+        data-nosnippet
+        data-testid="companion-cat"
+        className="fixed z-50"
+        style={{ left: position.x, top: position.y + (isDragging ? 0 : aside), width: size, height: size, transition: isDragging || reduceMotion ? 'none' : 'top 0.35s ease' }}
+      >
         <div
           className={`relative flex items-center justify-center w-full h-full rounded-full bg-[#0d0e12]/80 backdrop-blur-md border-2 border-teal-400/40 shadow-[0_0_25px_rgba(95,143,214,0.25)] cursor-pointer touch-none transition-transform duration-300 ${isDragging ? 'scale-110 opacity-80' : 'hover:scale-110 active:scale-90'}`}
           onPointerDown={onPointerDown}

@@ -14,7 +14,7 @@ import { openIcs, googleCalendarUrl } from '../lib/reminder';
 import { feedbackMailto } from '../lib/feedback';
 import { CONTACT_EMAIL } from '../lib/links';
 import { canRateOnPlay, openPlayStore, PLAY_URL } from '../lib/rate';
-import { openWelcome } from '../lib/welcome';
+import { askWelcomeAgain } from '../lib/welcome';
 import { useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '../hooks/useLanguage';
@@ -187,9 +187,9 @@ export default function Settings() {
           id: 'intro',
           icon: Compass,
           label: { el: 'Γνώρισε την εφαρμογή', en: 'Get to know the app' },
-          hint: { el: 'Τρεις κάρτες για το τι υπάρχει εδώ', en: 'Three cards on what is here' },
+          hint: { el: 'Από πού να ξεκινήσεις, και η εφαρμογή σε 3 κάρτες', en: 'Where to start, and the app in 3 cards' },
           value: null,
-          action: () => openWelcome(),
+          action: () => { askWelcomeAgain(); navigate('/'); },
           color: 'text-teal-400'
         },
         {
