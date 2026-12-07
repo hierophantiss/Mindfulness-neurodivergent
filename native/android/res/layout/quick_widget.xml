@@ -1,119 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget (QuickAccessWidget.java): SOS · Small dose · Axis 1′,
-     three large buttons on the app's dark relief. Also its preview on
-     Android 12+ (xml/quick_widget_info.xml). Labels from values/ (English) and
-     values-el/ (Greek); each button says what it opens to a screen reader. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The home-screen widget (QuickAccessWidget.java): the rainbow infinity
+     sign, drawn whole as one picture at the widget's size (WidgetArt.java),
+     transparent outside the sign. Over it, three touch areas in the sign's
+     proportions (3 : 2 : 3): the time (left loop) → Home, the cat (where the
+     loops cross) → the last chapter or the cat's sheet, Small dose (right
+     loop). Each says what it shows and opens to a screen reader (set in code,
+     in the app's language). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:gravity="center"
-    android:padding="6dp"
-    android:background="@drawable/quick_widget_bg"
-    android:clipToOutline="true">
+    android:background="@android:color/transparent">
+
+    <ImageView
+        android:id="@+id/quick_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
-        android:id="@+id/quick_sos"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_marginEnd="6dp"
-        android:minHeight="48dp"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp"
-        android:background="@drawable/quick_btn_sos"
-        android:contentDescription="@string/quick_sos_description">
+        android:orientation="horizontal">
 
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/quick_glyph_sos"
-            android:importantForAccessibility="no" />
+        <FrameLayout
+            android:id="@+id/quick_time"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="3"
+            android:minHeight="48dp"
+            android:focusable="true"
+            android:contentDescription="@string/quick_time_label" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:layout_marginTop="3dp"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/quick_sos_short"
-            android:textColor="@color/quick_ink"
-            android:textSize="13sp"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="9sp"
-            android:autoSizeMaxTextSize="14sp"
-            android:importantForAccessibility="no" />
+        <FrameLayout
+            android:id="@+id/quick_cat"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:focusable="true"
+            android:contentDescription="@string/quick_cat_ask_description" />
+
+        <FrameLayout
+            android:id="@+id/quick_dose"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="3"
+            android:minHeight="48dp"
+            android:focusable="true"
+            android:contentDescription="@string/quick_dose_description" />
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/quick_dose"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_marginEnd="6dp"
-        android:minHeight="48dp"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp"
-        android:background="@drawable/quick_btn_dose"
-        android:contentDescription="@string/quick_dose_description">
-
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/quick_glyph_dose"
-            android:importantForAccessibility="no" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:layout_marginTop="3dp"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/quick_dose_short"
-            android:textColor="@color/quick_ink"
-            android:textSize="13sp"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="9sp"
-            android:autoSizeMaxTextSize="14sp"
-            android:importantForAccessibility="no" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/quick_axis"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:minHeight="48dp"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp"
-        android:background="@drawable/quick_btn_axis"
-        android:contentDescription="@string/quick_axis_description">
-
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/quick_glyph_axis"
-            android:importantForAccessibility="no" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:layout_marginTop="3dp"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/quick_axis_short"
-            android:textColor="@color/quick_ink"
-            android:textSize="13sp"
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="9sp"
-            android:autoSizeMaxTextSize="14sp"
-            android:importantForAccessibility="no" />
-    </LinearLayout>
-</LinearLayout>
+</FrameLayout>

@@ -1,6 +1,7 @@
 // The Android app opened at a page: from a long-press shortcut on its icon
-// (SOS, Small dose, Axis 1′) or from the home-screen widget's buttons
-// (native/android/). Each one opens the app with the site's own address of
+// (SOS, Small dose, Axis 1′) or from the home-screen widget (native/android/:
+// the time of day → Home, Small dose, the cat → the last chapter, or Home with
+// the cat's sheet open: `/?open=cat`). Each one opens the app with the site's own address of
 // that page, without /el or /en, so the page shows in the language the person
 // chose in the app. Only addresses of this site, and only the app's own
 // sections, are followed; anything else is ignored and the app opens as usual.
@@ -41,6 +42,12 @@ export function launchPath(url: unknown): string | null {
   if (!SAFE_PATH.test(path) || !SECTIONS.has(path.split('/')[1] ?? '')) return null;
   const query = u.search && SAFE_QUERY.test(u.search) ? u.search : '';
   return (path || '/') + query;
+}
+
+/** Where a launch path goes, and whether the cat's sheet opens there (`/?open=cat`, the widget's cat). */
+export function launchTarget(path: string): { to: string; cat: boolean } {
+  if (/^\/\?(.*&)?open=cat(&|$)/.test(path)) return { to: '/', cat: true };
+  return { to: path, cat: false };
 }
 
 /** The address the app was started with, once handled: not again after a reload of the page. */

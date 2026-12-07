@@ -1,15 +1,20 @@
 // The Android app's quick access: the long-press shortcuts on its icon
-// (SOS · Small dose · Axis 1′) and the home-screen widget with the same three
-// buttons. Their files are kept in native/android/ (text only: vector
-// drawables, layouts, strings, one Java class); the Android project itself is
-// made fresh on every run (`npx cap add android`), so the Android workflow runs
-// this after it, and every build has them.
+// (SOS · Small dose · Axis 1′) and the home-screen widget, the rainbow
+// infinity sign (the time of day or the Moon · the guide cat · Small dose).
+// Their files are kept in native/android/ (text only: vector drawables,
+// layouts, strings, Java classes); the Android project itself is made fresh on
+// every run (`npx cap add android`), so the Android workflow runs this after
+// it, and every build has them.
 //
 //   node scripts/android-native.mjs [android]
 //
 // - native/android/res/** is copied into app/src/main/res/ (a file already
-//   there is never overwritten: the run stops instead);
-// - the widget's class goes beside MainActivity, in the app's own package;
+//   there is never overwritten: the run stops instead), and the guide cat's
+//   picture, the app's own public/cat-192.png, as drawable-nodpi/quick_cat.png
+//   (copied here, in CI, never kept in native/: no binary files in the repo);
+// - the widget's classes go beside MainActivity, in the app's own package,
+//   and MainActivity registers the widget's plugin (QuickWidgetPlugin: the
+//   app tells the widget its language and last chapter);
 // - the shortcuts get the app's id and activity (the test copy has its own id);
 // - AndroidManifest.xml gets the shortcuts (on MainActivity) and the widget.
 // Then it checks that all of it is there, or the run stops.
@@ -53,6 +58,10 @@ function copyTree(from, to) {
   }
 }
 copyTree(join(src, 'res'), join(main, 'res'));
+const catFile = join(main, 'res/drawable-nodpi/quick_cat.png');
+if (existsSync(catFile)) fail('res/drawable-nodpi/quick_cat.png is already there');
+mkdirSync(dirname(catFile), { recursive: true });
+cpSync('public/cat-192.png', catFile);
 
 // 2. The shortcuts open this app's own activity.
 const shortcutsFile = join(main, 'res/xml/shortcuts.xml');
@@ -61,16 +70,32 @@ const shortcuts = readFileSync(shortcutsFile, 'utf8')
   .replaceAll('"__ACTIVITY__"', `"${activity}"`);
 writeFileSync(shortcutsFile, shortcuts);
 
-// 3. The widget's class, in the app's package (beside MainActivity). Its R
+// 3. The widget's classes, in the app's package (beside MainActivity). Their R
 // comes from the project's namespace (the same as the package, as Capacitor makes it).
 const namespace = gradle.match(/namespace\s*=?\s*"([^"]+)"/)?.[1] ?? pkg;
-let widget = readFileSync(join(src, 'java/QuickAccessWidget.java'), 'utf8')
-  .replace(/^package __PACKAGE__;/m, `package ${pkg};`);
-if (namespace !== pkg) widget = widget.replace(/^(import android\.app\.PendingIntent;)/m, `import ${namespace}.R;\n$1`);
-writeFileSync(join(dirname(activityFile), 'QuickAccessWidget.java'), widget);
+const javaFiles = readdirSync(join(src, 'java')).filter((f) => f.endsWith('.java'));
+for (const f of javaFiles) {
+  let code = readFileSync(join(src, 'java', f), 'utf8').replace(/^package __PACKAGE__;/m, `package ${pkg};`);
+  if (namespace !== pkg && /\bR\./.test(code)) code = code.replace(/^(import )/m, `import ${namespace}.R;\n$1`);
+  writeFileSync(join(dirname(activityFile), f), code);
+}
+
+// MainActivity registers the widget's plugin before the bridge starts.
+const activitySrc = readFileSync(activityFile, 'utf8');
+const bare = /public class MainActivity extends BridgeActivity \{\s*\}/;
+if (!bare.test(activitySrc)) fail('MainActivity is not the plain one Capacitor makes; register QuickWidgetPlugin by hand');
+writeFileSync(activityFile, activitySrc.replace(bare, `public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        // The home-screen widget's plugin (native/android/java/QuickWidgetPlugin.java).
+        registerPlugin(QuickWidgetPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}`));
 
 // 4. The manifest: the shortcuts on the launcher activity, the widget in the application.
 let manifest = readFileSync(manifestFile, 'utf8');
+const manifestBefore = manifest;
 const activityTag = /<activity\b[^>]*android:name="\.MainActivity"[^>]*>/;
 if (!activityTag.test(manifest)) fail('no MainActivity in AndroidManifest.xml');
 manifest = manifest.replace(activityTag, (tag) => `${tag}
@@ -81,13 +106,18 @@ manifest = manifest.replace(activityTag, (tag) => `${tag}
                 android:resource="@xml/shortcuts" />`);
 manifest = manifest.replace(/(\s*)<\/application>/, `
 
-        <!-- The home-screen widget: the same three buttons (native/android/). -->
+        <!-- The home-screen widget, the rainbow infinity sign (native/android/).
+             Redrawn when the clock, the time zone or the language changes
+             (broadcasts the system still sends to apps; no permission). -->
         <receiver
             android:name=".QuickAccessWidget"
             android:label="@string/quick_widget_label"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -103,7 +133,10 @@ const checks = [
   [out.includes('android:name=".QuickAccessWidget"') && out.includes('@xml/quick_widget_info'), 'widget receiver'],
   [out.includes('android:allowBackup="false"') || !out.includes('android:allowBackup="true"'), 'allowBackup left as it was'],
   [!/__APP_ID__|__ACTIVITY__/.test(readFileSync(shortcutsFile, 'utf8').replace(/<!--[\s\S]*?-->/g, '')), 'shortcuts filled in'],
-  [existsSync(join(dirname(activityFile), 'QuickAccessWidget.java')), 'widget class'],
+  ...javaFiles.map((f) => [existsSync(join(dirname(activityFile), f)), `widget class ${f}`]),
+  [readFileSync(activityFile, 'utf8').includes('registerPlugin(QuickWidgetPlugin.class)'), 'QuickWidgetPlugin registered in MainActivity'],
+  [existsSync(catFile), 'the cat for the widget'],
+  [(out.match(/<uses-permission/g) || []).length === (manifestBefore.match(/<uses-permission/g) || []).length, 'no new permission'],
 ];
 for (const [ok, what] of checks) if (!ok) fail(`missing: ${what}`);
-console.log(`android-native: shortcuts and widget added (${appId}, ${activity})`);
+console.log(`android-native: shortcuts, widget and its plugin added (${appId}, ${activity})`);

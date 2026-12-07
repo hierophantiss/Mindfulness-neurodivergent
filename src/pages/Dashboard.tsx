@@ -32,6 +32,7 @@ import { showFirstWelcome, markWelcomeSeen, openWelcome, welcomeAskedAgain, setW
 import HomeWelcome, { type WelcomeWay } from '../components/HomeWelcome';
 import { revisitToday } from '../lib/revisit';
 import { localDay } from '../lib/activityLog';
+import { greetingPart } from '../lib/skyClock';
 
 /** The last practice done (in the last month), to take up again with one tap. */
 function useLastPractice(lang: 'el' | 'en') {
@@ -196,9 +197,11 @@ export default function Dashboard() {
   const BrandTag = onComputer ? 'span' : 'h1';
   const GreetingTag = 'p';
 
-  const greeting = hour >= 6 && hour < 12
+  // The same hours as the sky and the Android widget (lib/skyClock.ts).
+  const part = greetingPart(hour);
+  const greeting = part === 'morning'
     ? (language === 'el' ? 'Καλημέρα' : 'Good morning')
-    : hour >= 12 && hour < 18
+    : part === 'afternoon'
       ? (language === 'el' ? 'Καλό απόγευμα' : 'Good afternoon')
       : (language === 'el' ? 'Καλό βράδυ' : 'Good evening');
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetLaunchForTests, launchPath, listenForLaunchLinks, type AppLike } from './launchLink';
+import { forgetLaunchForTests, launchPath, launchTarget, listenForLaunchLinks, type AppLike } from './launchLink';
 import { BREATH_PATTERNS } from '../data/breathPatterns';
 import { GUIDED_EXERCISES } from '../data/guidedExercises';
 
@@ -261,18 +261,39 @@ describe("listenForLaunchLinks with Capacitor's own App plugin", () => {
   });
 });
 
+describe('launchTarget: the widget’s cat', () => {
+  it('opens Home with the cat’s sheet for /?open=cat, and any other page as it is', () => {
+    expect(launchTarget(launchPath(`${SITE}/?open=cat`)!)).toEqual({ to: '/', cat: true });
+    expect(launchTarget(launchPath(`${SITE}/el?open=cat`)!)).toEqual({ to: '/', cat: true });
+    expect(launchTarget('/chapters/3')).toEqual({ to: '/chapters/3', cat: false });
+    expect(launchTarget('/practice?category=movement')).toEqual({ to: '/practice?category=movement', cat: false });
+    expect(launchTarget('/practice?open=cat')).toEqual({ to: '/practice?open=cat', cat: false });
+  });
+});
+
 describe('the Android shortcuts and widget (native/android/)', () => {
   const read = (p: string) => readFileSync(`native/android/${p}`, 'utf8');
   const shortcuts = read('res/xml/shortcuts.xml');
   const widget = read('java/QuickAccessWidget.java');
   const shortcutUrls = [...shortcuts.matchAll(/android:data="([^"]+)"/g)].map((m) => m[1]);
-  const widgetPaths = [...widget.matchAll(/static final String \w+ = "(\/[^"]+)"/g)].map((m) => m[1]);
+  const widgetPaths = Object.fromEntries([...widget.matchAll(/static final String (\w+) = "(\/[^"]*)"/g)].map((m) => [m[1], m[2]]));
 
-  it('the shortcuts and the widget open the same three pages, which the app follows', () => {
-    const paths = ['/practice/breath/sos-breath', '/practice/microdoses', '/practice/body/axis-pause'];
-    expect(shortcutUrls.map(launchPath)).toEqual(paths);
-    expect(widgetPaths).toEqual(paths);
+  it('the shortcuts open SOS, Small doses and Axis 1′, which the app follows', () => {
+    expect(shortcutUrls.map(launchPath)).toEqual(['/practice/breath/sos-breath', '/practice/microdoses', '/practice/body/axis-pause']);
+  });
+
+  it('the widget opens Home, Small doses, a chapter, or Home with the cat’s sheet — all pages the app follows', () => {
+    expect(widgetPaths).toEqual({ HOME: '/', SMALL_DOSE: '/practice/microdoses', CAT_SHEET: '/?open=cat', CHAPTER: '/chapters/' });
     expect(widget).toContain('"https://neurodivergent-mindfulness.org"');
+    for (const path of ['/', '/practice/microdoses', '/?open=cat', '/chapters/3', '/chapters/11']) {
+      expect(launchPath(`${SITE}${path}`), path).toBe(path);
+    }
+    // No SOS on the widget any more (it stays in the shortcuts).
+    expect(widget).not.toMatch(/sos-breath|axis-pause/);
+    // Each touch area its own request code (and address), so Android never merges them.
+    const codes = [...widget.matchAll(/open\(context, (\d+), /g)].map((m) => m[1]);
+    expect(codes).toHaveLength(3);
+    expect(new Set(codes).size).toBe(3);
   });
 
   it('those pages exist: the SOS breath and the 1-minute axis practice', () => {
@@ -282,22 +303,28 @@ describe('the Android shortcuts and widget (native/android/)', () => {
     expect(GUIDED_EXERCISES['axis-pause'].duration).toBe(60);
   });
 
-  it('every label in English and in Greek', () => {
+  it('every label in English and in Greek, and every one the code and layouts use', () => {
     const names = (s: string) => [...s.matchAll(/<string name="([^"]+)"/g)].map((m) => m[1]).sort();
     const en = read('res/values/quick_strings.xml');
     const el = read('res/values-el/quick_strings.xml');
     expect(names(el)).toEqual(names(en));
-    for (const ref of new Set([...`${shortcuts}${read('res/layout/quick_widget.xml')}${read('res/xml/quick_widget_info.xml')}`.matchAll(/@string\/(\w+)/g)].map((m) => m[1]))) {
-      expect(names(en)).toContain(ref);
-    }
+    const users = `${shortcuts}${read('res/layout/quick_widget.xml')}${read('res/xml/quick_widget_info.xml')}`;
+    const refs = new Set([
+      ...[...users.matchAll(/@string\/(\w+)/g)].map((m) => m[1]),
+      ...[...widget.matchAll(/R\.string\.(\w+)/g)].map((m) => m[1]),
+    ]);
+    for (const ref of refs) expect(names(en)).toContain(ref);
     expect(en).not.toMatch(/>[^<]*[Mm]icrodose/); // "Small doses" in English
+    // The same placeholders in both languages.
+    const args = (xml: string) => Object.fromEntries([...xml.matchAll(/<string name="(\w+)">([^<]*)</g)].map((m) => [m[1], (m[2].match(/%\d\$[sd]/g) || []).join()]));
+    expect(args(el)).toEqual(args(en));
   });
 
   it('the colours are the app’s own (src/index.css), and no bright white', () => {
     const css = readFileSync('src/index.css', 'utf8');
     const colors = read('res/values/colors.xml');
-    const rows = [...colors.matchAll(/<color name="(\w+)">#([0-9a-f]{6,8})<\/color>\s*<!-- ([a-z-]+)/g)];
-    expect(rows.length).toBeGreaterThan(10);
+    const rows = [...colors.matchAll(/<color name="(\w+)">#([0-9a-f]{6,8})<\/color>\s*<!-- ([a-z0-9-]+)/g)].filter((r) => r[3] !== 'sky');
+    expect(rows.length).toBeGreaterThan(20);
     for (const [, name, hex, cssVar] of rows) {
       const value = css.match(new RegExp(`--${cssVar}:\\s*([^;]+);`))?.[1].trim();
       expect(value, `${name} mirrors --${cssVar}`).toBeDefined();
@@ -312,6 +339,18 @@ describe('the Android shortcuts and widget (native/android/)', () => {
         expect(hex, name).toBe(want);
       }
     }
+    // Every colour is one of these, or the sky's (skyClock.test.ts).
+    expect([...colors.matchAll(/<color name=/g)].length).toBe(rows.length + 12);
     expect(colors.toLowerCase()).not.toMatch(/#(ff)?ffffff\b|#fff\b/);
+  });
+
+  it('the widget asks for no permission and keeps nothing but the language and the last chapter', () => {
+    const java = ['QuickAccessWidget', 'WidgetArt', 'SkyClock', 'QuickWidgetPlugin'].map((f) => read(`java/${f}.java`)).join('\n');
+    expect(java).not.toMatch(/RTC_WAKEUP|setExact|SCHEDULE_EXACT_ALARM|ACCESS_(FINE|COARSE)_LOCATION|LocationManager|HttpURLConnection|java\.net\.URL\b/);
+    expect(java).toMatch(/alarms\.set\(AlarmManager\.RTC,/);
+    const plugin = read('java/QuickWidgetPlugin.java');
+    expect([...plugin.matchAll(/\.put(String|Int)\((\w+),/g)].map((m) => m[2]).sort()).toEqual(['CHAPTER', 'LANG', 'TITLE_EL', 'TITLE_EN']);
+    const script = readFileSync('scripts/android-native.mjs', 'utf8');
+    expect(script).not.toMatch(/uses-permission android:name/);
   });
 });
