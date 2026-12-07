@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The long-press shortcuts and the home-screen widget, in English (the
+     Greek is in values-el/). "Small doses", never "microdoses" in English. -->
+<resources>
+    <string name="quick_sos_short">SOS</string>
+    <string name="quick_sos_long">SOS · Immediate calm</string>
+    <string name="quick_sos_description">SOS: immediate calm, with a long exhale</string>
+
+    <string name="quick_dose_short">Small dose</string>
+    <string name="quick_dose_long">Small doses</string>
+    <string name="quick_dose_description">Small doses: practices of a few seconds</string>
+
+    <string name="quick_axis_short">Axis 1′</string>
+    <string name="quick_axis_long">Axis · 1 minute</string>
+    <string name="quick_axis_description">Axis, one minute: gravity and the axis, first</string>
+
+    <string name="quick_widget_label">Quick access</string>
+    <string name="quick_widget_description">SOS, small doses and a minute for the axis, one tap away</string>
+</resources>

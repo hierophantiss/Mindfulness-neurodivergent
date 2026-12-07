@@ -8,7 +8,9 @@
 # - On main, with the upload key in the secrets, it also makes the package
 #   for Google Play (AAB) in the release "play".
 # - Other branches build a test copy (CAP_TEST=1) with its own id and name,
-#   which installs next to the app from the store.
+#   which installs next to the app from the store, and put it in the release
+#   "android-test" (not when started by hand with "publish" off: then the run
+#   only builds and checks).
 #
 # The Android project is made fresh on every run and never kept in the
 # repository (AGENTS.md: no binary files in the repo).
@@ -19,6 +21,11 @@ on:
   push:
     branches: [main, android-app]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'From a branch: put the test APK in the release "android-test" (off: build and check only)'
+        type: boolean
+        default: true
 
 # Read only; the jobs that publish ask for writing themselves. The build
 # (npm ci, Gradle, third-party actions) never holds a token that can write.
@@ -95,6 +102,14 @@ jobs:
           node scripts/android-assets.mjs
           npx @capacitor/assets generate --android
 
+      # Quick access without searching the app: the long-press shortcuts on its
+      # icon (SOS · Small dose · Axis 1′) and a home-screen widget with the same
+      # three buttons. Their files are kept in native/android/ (text only: vector
+      # drawables, layout, strings, one Java class); the script copies them in
+      # and adds them to the manifest, or stops the run.
+      - name: Shortcuts and widget
+        run: node scripts/android-native.mjs
+
       - name: Version
         run: |
           f=android/app/build.gradle
@@ -103,6 +118,9 @@ jobs:
           # The Gradle download may be slow: a minute instead of ten seconds.
           sed -i -E 's/^networkTimeout=.*/networkTimeout=60000/' android/gradle/wrapper/gradle-wrapper.properties
           npx cap sync android
+          # Still there after the sync: the shortcuts, the widget, no backup.
+          m=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.app.shortcuts' "$m" && grep -q 'QuickAccessWidget' "$m" && grep -q 'android:allowBackup="false"' "$m"
 
       # R8 for release builds: unused Java code and resources out, names
       # shortened (Play asks for it: "DEX code optimisation", at least 25%).
@@ -153,6 +171,22 @@ jobs:
             gw assembleDebug --no-daemon
             echo "APK_FILE=android/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
           fi
+
+      # The built app has them: the shortcuts on the launcher activity and the
+      # widget, in the manifest Gradle merged, and their resources.
+      - name: Check the shortcuts and widget in the APK
+        run: |
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt2" dump xmltree --file AndroidManifest.xml "$APK_FILE" > "$RUNNER_TEMP/manifest.txt"
+          grep -E 'allowBackup|android.app.shortcuts|QuickAccessWidget|android.appwidget.provider|APPWIDGET_UPDATE' "$RUNNER_TEMP/manifest.txt" || true
+          for k in 'android.app.shortcuts' 'QuickAccessWidget' 'android.appwidget.provider' 'android.appwidget.action.APPWIDGET_UPDATE'; do
+            grep -q "$k" "$RUNNER_TEMP/manifest.txt" || { echo "::error::$k is not in the APK's manifest"; exit 1; }
+          done
+          "$aapt2" dump resources "$APK_FILE" > "$RUNNER_TEMP/resources.txt"
+          for r in xml/shortcuts xml/quick_widget_info layout/quick_widget drawable/quick_widget_preview string/quick_sos_short; do
+            grep -q "$r" "$RUNNER_TEMP/resources.txt" || { echo "::error::$r is not in the APK"; exit 1; }
+          done
+          grep -A3 'string/quick_axis_short' "$RUNNER_TEMP/resources.txt" || true
 
       # The package for Google Play (AAB), signed with the upload key: the
       # secrets UPLOAD_KEYSTORE (the keystore as base64), UPLOAD_KEYSTORE_PASSWORD,
@@ -230,6 +264,8 @@ jobs:
   # releases "play" and "android-test".
   publish-builds:
     needs: android
+    # From a branch started by hand with "publish" off: nothing is published.
+    if: github.ref == 'refs/heads/main' || github.event_name != 'workflow_dispatch' || inputs.publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

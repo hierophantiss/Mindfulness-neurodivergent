@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Οι συντομεύσεις (παρατεταμένο πάτημα στο εικονίδιο) και το widget της
+     αρχικής οθόνης, στα ελληνικά (τα αγγλικά στο values/). -->
+<resources>
+    <string name="quick_sos_short">SOS</string>
+    <string name="quick_sos_long">SOS · Άμεση ηρέμηση</string>
+    <string name="quick_sos_description">SOS: άμεση ηρέμηση, με μακριά εκπνοή</string>
+
+    <string name="quick_dose_short">Μικροδόση</string>
+    <string name="quick_dose_long">Μικροδόσεις</string>
+    <string name="quick_dose_description">Μικροδόσεις: πρακτικές λίγων δευτερολέπτων</string>
+
+    <string name="quick_axis_short">Άξονας 1′</string>
+    <string name="quick_axis_long">Άξονας · 1 λεπτό</string>
+    <string name="quick_axis_description">Άξονας, ένα λεπτό: πρώτα η βαρύτητα και ο άξονας</string>
+
+    <string name="quick_widget_label">Γρήγορη πρόσβαση</string>
+    <string name="quick_widget_description">SOS, μικροδόσεις και ένα λεπτό για τον άξονα, με ένα άγγιγμα</string>
+</resources>

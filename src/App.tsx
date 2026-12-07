@@ -5,6 +5,7 @@ import { AppProviders } from './components/AppProviders';
 import { lazyWithReload } from './lib/lazyWithReload';
 import { useLanguage } from './hooks/useLanguage';
 import { arrivingText, dropArrivingText } from './lib/firstPaint';
+import { isNative } from './lib/native';
 
 const InteractiveBackground = lazyWithReload(() => import('./components/InteractiveBackground').then(m => ({ default: m.InteractiveBackground })));
 const Dashboard = lazyWithReload(() => import('./pages/Dashboard'));
@@ -33,6 +34,8 @@ const RabbitHole = lazyWithReload(() => import('./pages/RabbitHole'));
 const Sanctuary = lazyWithReload(() => import('./pages/Sanctuary'));
 const Settings = lazyWithReload(() => import('./pages/Settings'));
 const PrintWorkbook = lazyWithReload(() => import('./pages/PrintWorkbook'));
+// The Android app's shortcuts and widget open a page (lib/launchLink.ts); never on the website.
+const LaunchLinks = lazyWithReload(() => import('./components/LaunchLinks'));
 
 // While a page's code loads: on the first page of a visit, the text it arrived
 // with (see lib/firstPaint.ts); afterwards, a quiet dot.
@@ -89,6 +92,7 @@ function AppContent() {
     // reads the corrected address (the shared state lives above it, in AppProviders).
     <Router key={basename} basename={basename}>
       <InteractiveBackground />
+      {isNative() && <Suspense fallback={null}><LaunchLinks /></Suspense>}
       <Suspense fallback={<FallbackLoader />}>
         <Routes>
           <Route path="/workbook/print" element={<PrintWorkbook />} />
