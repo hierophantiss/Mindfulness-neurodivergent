@@ -78,36 +78,37 @@ export default function BreathCanvas({
     state.current.cycles = cycles;
   }, [cycles]);
 
+  // The frames run only while the breath does. Paused, none is asked for: the
+  // figure keeps the last tick, and running again goes on from where the
+  // breath stopped (the effect above).
   useEffect(() => {
-    let animId: number;
+    let animId = 0;
 
     const tick = (now: number) => {
-      if (running) {
-        const elapsed = now - state.current.phaseStartTime;
-        const phase = phases[state.current.phaseIdx];
-        const progress = Math.min(elapsed / phase.dur, 1);
-        const armPos = armPosAt(phases, state.current.phaseIdx, progress);
+      const elapsed = now - state.current.phaseStartTime;
+      const phase = phases[state.current.phaseIdx];
+      const progress = Math.min(elapsed / phase.dur, 1);
+      const armPos = armPosAt(phases, state.current.phaseIdx, progress);
 
-        if (onTick) onTick(armPos, progress);
+      if (onTick) onTick(armPos, progress);
 
-        if (progress >= 1) {
-          state.current.phaseIdx = (state.current.phaseIdx + 1) % phases.length;
-          // The next phase starts when this one ended (not at this frame), so
-          // the breath keeps its time; after a long pause (a hidden tab) it
-          // simply starts now.
-          state.current.phaseStartTime = now - Math.min(elapsed - phase.dur, 100);
-          onPhaseChange(phaseLabels[state.current.phaseIdx], state.current.phaseIdx);
+      if (progress >= 1) {
+        state.current.phaseIdx = (state.current.phaseIdx + 1) % phases.length;
+        // The next phase starts when this one ended (not at this frame), so
+        // the breath keeps its time; after a long pause (a hidden tab) it
+        // simply starts now.
+        state.current.phaseStartTime = now - Math.min(elapsed - phase.dur, 100);
+        onPhaseChange(phaseLabels[state.current.phaseIdx], state.current.phaseIdx);
 
-          if (state.current.phaseIdx === 0) {
-            state.current.cycles++;
-            onCycleComplete(state.current.cycles);
-          }
+        if (state.current.phaseIdx === 0) {
+          state.current.cycles++;
+          onCycleComplete(state.current.cycles);
         }
       }
       animId = requestAnimationFrame(tick);
     };
 
-    animId = requestAnimationFrame(tick);
+    if (running) animId = requestAnimationFrame(tick);
     onPhaseChange(phaseLabels[state.current.phaseIdx], state.current.phaseIdx);
 
     return () => cancelAnimationFrame(animId);

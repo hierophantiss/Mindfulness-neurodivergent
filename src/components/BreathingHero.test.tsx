@@ -100,7 +100,7 @@ describe('the breathing guide: a glass of water', () => {
     render(
       <AccessibilityProvider>
         <BreathingHero phaseIdx={1} isInhale={false} isExhale isHold={false} durationMs={8000}
-          armPos={0.5} progress={0.5} isHumming color={PHASE_COLORS.exhale} />
+          armPos={0.5} progress={0.5} color={PHASE_COLORS.exhale} />
       </AccessibilityProvider>,
     );
     expect(screen.getByTestId('breath-count').textContent).toBe('5');
@@ -109,7 +109,7 @@ describe('the breathing guide: a glass of water', () => {
   it('a hold keeps the water of the inhale; the amber is not the water\'s', () => {
     glassAt(box, 1, 0.5);
     const stops = Array.from(document.querySelectorAll('#breath-water stop')) as SVGStopElement[];
-    expect(stops.map(st => st.style.stopColor)).toEqual(stops.map(() => expect.stringMatching(/7dd3fc|125, 211, 252/i)));
+    expect(stops.map(st => st.style.stopColor)).toEqual(stops.map(() => 'var(--breath-phase-inhale)'));
   });
 
   it('paused, the water stays where it was, with no number; before the start no number either', () => {
