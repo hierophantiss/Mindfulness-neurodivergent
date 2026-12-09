@@ -22,8 +22,10 @@ LABELS = {
         'breath': 'Αναπνοή', 'reflection': 'Αναστοχασμός', 'exercise': 'Άσκηση',
         'day': 'Ημέρα', 'toc': 'Πίνακας Περιεχομένων', 'intro': 'Εισαγωγή',
         'running': 'Οδηγός Ενσυνειδητότητας για Νευροδιαφορετικούς',
-        'pocket': ['ΓΕΙΩΣΗ — ΜΑΚΡΙΑ ΕΚΠΝΟΗ — ΤΑΜΠΕΛΑ — ΑΝΟΙΓΜΑ',
+        'pocket': ['ΛΙΓΟΤΕΡΑ ΕΡΕΘΙΣΜΑΤΑ — ΜΙΑ ΑΓΚΥΡΑ — ΔΙΑΛΕΞΕ — ΣΤΑΜΑΤΑ',
                    'ΒΑΡΥΤΗΤΑ — ΑΝΑΠΝΟΗ — ΧΩΡΟΣ — ΕΝΑ ΒΗΜΑ'],
+        'note': 'Μια σημείωση πριν ξεκινήσεις.',
+        'worksheet': 'Φύλλο Εργασίας της Παρουσίας',
         'jprompt': 'Τι παρατήρησα σήμερα:',
         'rights': '© 2025–2026 · CC BY-NC-ND 4.0 · Δεύτερη έκδοση',
         'author_lbl': 'Συγγραφέας', 'year_lbl': 'Έκδοση', 'year_val': 'Δεύτερη έκδοση, 2026',
@@ -34,8 +36,10 @@ LABELS = {
         'breath': 'Breath', 'reflection': 'Reflection', 'exercise': 'Exercise',
         'day': 'Day', 'toc': 'Table of Contents', 'intro': 'Introduction',
         'running': 'A Mindfulness Guide for Neurodivergents',
-        'pocket': ['GROUND — LONG EXHALE — LABEL — OPEN',
+        'pocket': ['LESS INPUT — ONE ANCHOR — CHOOSE — STOP',
                    'GRAVITY — BREATH — SPACE — ONE STEP'],
+        'note': 'A note before you begin.',
+        'worksheet': 'Presence Worksheet',
         'jprompt': 'What I noticed today:',
         'rights': '© 2025–2026 · CC BY-NC-ND 4.0 · Second edition',
         'author_lbl': 'Author', 'year_lbl': 'Edition', 'year_val': 'Second edition, 2026',
@@ -166,6 +170,7 @@ def parse_body(lines, L, anchors=None):
     headings so the table of contents can resolve page numbers."""
     out = []
     _used = set()
+    in_sheet = [False]
     i, n = 0, len(lines)
     axis_keys = L['axis']
     def flush_para(buf):
@@ -203,7 +208,9 @@ def parse_body(lines, L, anchors=None):
             if anchors is not None:
                 key = anchors_key(plain)
                 hit = anchors.get(key)
-                if hit is None:
+                # A heading with no letters (the "∞" of Chapter 4) matches nothing:
+                # its empty key would be the start of every entry, and took Chapter 5's.
+                if hit is None and key:
                     for k, v in anchors.items():
                         if v in _used: continue
                         if key.startswith(k) or k.startswith(key):
@@ -215,6 +222,10 @@ def parse_body(lines, L, anchors=None):
                 out.append(f'<h1{aid}>{htxt}</h1>')
             elif level == 2:
                 if re.match(r'^(Chapter|Κεφάλαιο)\b', htext):
+                    if in_sheet[0]:
+                        out.append('</section>'); in_sheet[0] = False
+                    if L['worksheet'] in htext:
+                        out.append('<section class="worksheet">'); in_sheet[0] = True
                     out.append(f'<h2 class="chapter"{aid}>{htxt}</h2>')
                 elif ' / ' in htext:
                     out.append(f'<h2 class="axis-section"{aid}>{htxt}</h2>')
@@ -254,8 +265,16 @@ def parse_body(lines, L, anchors=None):
             i += 1; continue
         card = re.sub(r'^>\s*', '', s).strip('*').strip().rstrip('.') if s.startswith('>') else None
         if card in L['pocket']:
-            out.append(f'<div class="pocketcard">{html.escape(card)}</div>')
-            i += 1; continue
+            # The card's words, and the lines under them (the same quote), in one border.
+            i += 1
+            rest = []
+            while i < n and lines[i].strip().startswith('>'):
+                t, _ = inline(re.sub(r'^\s*>\s?', '', lines[i]))
+                if t: rest.append(f'<p>{t}</p>')
+                i += 1
+            out.append(f'<div class="pocketcard"><div class="pc-title">{html.escape(card)}</div>'
+                       + ''.join(rest) + '</div>')
+            continue
         if s.startswith('>'):
             q = []
             applink = False
@@ -308,7 +327,12 @@ def parse_body(lines, L, anchors=None):
                         f'<td class="axdesc" style="background:{rbg}">{dhtml}</td></tr>')
                 out.append('<table class="axistable">'+''.join(rows)+'</table>')
             else:
-                lis = ''.join(f'<li>{inline(it)[0]}</li>' for it in items)
+                def li(it):
+                    m_ = re.match(r'^(.*?)\s*_{6,}\s*$', it)
+                    if m_:
+                        return f'<li class="ask">{inline(m_.group(1))[0]}<span class="wline"></span></li>'
+                    return f'<li>{inline(it)[0]}</li>'
+                lis = ''.join(li(it) for it in items)
                 out.append(f'<ul>{lis}</ul>')
             continue
         if re.match(r'^\d+\.\s+', s):
@@ -375,6 +399,8 @@ def parse_body(lines, L, anchors=None):
         buf = [s]
         i += 1
         flush_para(buf)
+    if in_sheet[0]:
+        out.append('</section>')
     return '\n'.join(out)
 
 # ---------- toc anchoring ----------
@@ -388,7 +414,7 @@ def anchors_key(t):
     return t.strip().lower()
 
 # ---------- front matter ----------
-def build_front(meta, L, cover_data_uri):
+def build_front(meta, L, cover_data_uri, note_html=''):
     title = meta.get('title',''); subtitle = meta.get('subtitle','')
     author = meta.get('author',''); desc = meta.get('description','')
     lang = meta.get('lang','en')
@@ -396,20 +422,11 @@ def build_front(meta, L, cover_data_uri):
         lic=('Αυτό το έργο προσφέρεται δωρεάν υπό τους όρους της άδειας Creative Commons '
              'Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0). '
              'Επιτρέπεται η κοινοποίηση με αναφορά στον δημιουργό. Απαγορεύεται η εμπορική χρήση και η τροποποίηση.')
-        safety=('<strong>Μια σημείωση πριν ξεκινήσεις.</strong> Οι ασκήσεις που ακολουθούν είναι εργαλεία '
-                'αυτορρύθμισης — δεν αντικαθιστούν θεραπεία, διάγνωση ή φαρμακευτική αγωγή. Αν κάποια στιγμή '
-                'τα συναισθήματα σε πλημμυρίσουν, ή αν νιώσεις έντονη δυσφορία, σταμάτα την άσκηση· αν είναι κλειστά, '
-                'άνοιξε τα μάτια και νιώσε τα πέλματα στο έδαφος. Η υποστήριξη ενός θεραπευτή μπορεί να αποδειχθεί '
-                'πολύτιμη. Η πρακτική της παρουσίας έχει τη συμπόνια στον πυρήνα της.')
     else:
         lic=('This work is offered free of charge under the terms of the Creative Commons '
              'Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0). '
              'Sharing is permitted with attribution to the creator. Commercial use and modification are not permitted.')
-        safety=('<strong>A note before you begin.</strong> The exercises that follow are self-regulation tools — '
-                'they are not a substitute for therapy, diagnosis, or medication. If at any point your emotions '
-                'overwhelm you, or you feel intense discomfort, stop the exercise; if your eyes are closed, '
-                'open them, and feel the soles of your feet on the ground. The support of a therapist can prove valuable. The practice '
-                'of presence has compassion at its core.')
+    safety = note_html
     return f'''
 <section class="coverpage">
   <img class="cover-bleed" src="{cover_data_uri}" alt="cover"/>
@@ -539,8 +556,22 @@ div.exercise-title {{ font-weight:800; color:#2e7d80; margin:.2em 0 .5em 0; }}
 div.breath {{ background:#eef2f2; border-left:3pt solid #2e7d80; padding:.28cm .45cm; border-radius:5px;
      margin:0 0 1em 0; line-height:1.6; }}
 div.reflection {{ font-style:italic; color:#5a6b74; margin:0 0 1em 0; }}
-div.pocketcard {{ text-align:center; font-weight:800; color:#1f3a4d; font-size:15pt; letter-spacing:1pt;
-     background:#f6efd6; border:1.5pt solid #c9a227; border-radius:8px; padding:.5cm; margin:0 0 1.5em 0; }}
+div.pocketcard {{ background:#f6efd6; border:1.5pt solid #c9a227; border-radius:8px; padding:.5cm .6cm;
+     margin:0 0 1.5em 0; break-inside:avoid; color:#26404f; }}
+div.pocketcard .pc-title {{ text-align:center; font-weight:800; color:#1f3a4d; font-size:14pt; letter-spacing:1pt; }}
+div.pocketcard p {{ font-size:11pt; line-height:1.55; margin:.55em 0 0 0; }}
+div.pocketcard p:first-of-type {{ margin-top:.7em; }}
+/* Chapter 9, the worksheet: one printed page, with room to write */
+section.worksheet {{ break-after:page; }}
+section.worksheet p, section.worksheet li {{ font-size:10.6pt; line-height:1.42; }}
+section.worksheet p {{ margin:0 0 .55em 0; }}
+section.worksheet ul {{ margin:0 0 .5em 0; }}
+section.worksheet li {{ margin:0 0 .22em 0; }}
+section.worksheet .callout {{ padding:.25cm .45cm; margin:0 0 .7em 0; }}
+section.worksheet h2.chapter {{ margin-bottom:.3cm; }}
+section.worksheet li.ask {{ font-style:italic; }}
+section.worksheet li.ask::before {{ content:""; }}
+section.worksheet .wline {{ display:block; border-bottom:1px solid #b9a56a; height:.75cm; margin:0 0 .1cm 0; }}
 div.jprompt {{ color:#5a6b74; font-size:10.5pt; margin:0 0 .3cm 0; }}
 div.jwrite {{ border-bottom:1px solid #ddd0aa; height:.72cm; margin:0 0 .1cm 0; }}
 div.jrow {{ font-size:13pt; letter-spacing:.6pt; color:#1f3a4d; margin:.15cm 0 .35cm 0; }}
@@ -635,7 +666,10 @@ def main(src, out_pdf, cover_path):
     body_lines = lines[intro_idx:]
     data = base64.b64encode(pathlib.Path(cover_path).read_bytes()).decode()
     cover_uri = f'data:image/jpeg;base64,{data}'
-    front = build_front(meta, L, cover_uri)
+    # The note before you begin, word for word from the book (the quote above the contents).
+    mn = re.search(r'^> \*\*' + re.escape(L['note']) + r'\*\*.*?(?=\n\n)', text, re.M | re.S)
+    note = re.sub(r'\s*\n>\s?', ' ', mn.group(0)[2:]) if mn else ''
+    front = build_front(meta, L, cover_uri, inline(note)[0] if note else '')
     toc_html, anchors = build_toc(toc_lines, L)
     body_html = parse_body(body_lines, L, anchors)
 

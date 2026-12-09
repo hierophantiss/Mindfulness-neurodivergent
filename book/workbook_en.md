@@ -28,11 +28,7 @@ Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4
 Sharing is permitted with attribution to the creator. Commercial use and
 modification are not permitted.
 
-> **A note before you begin.** The exercises that follow are tools for
-> self-regulation. They do not replace therapy, diagnosis or medication. If at any
-> point your emotions overwhelm you, or you feel intense discomfort, stop the
-> exercise; if your eyes are closed, open them, and feel your soles on the ground. The support of a
-> therapist can prove valuable. The practice of presence has compassion at its core.
+> **A note before you begin.** These are practices to explore, not a substitute for therapy, diagnosis, medication or other care. You may adapt, skip or stop any exercise. If practice increases discomfort, overwhelm or disconnection, stop. Open your eyes if helpful, use a familiar point of contact and remind yourself where you are. Body focus is optional. Reduce demands or ask for support rather than pushing through. For immediate danger or severe or unfamiliar physical symptoms, seek urgent help instead of continuing. The practice of presence has compassion at its core.
 
 ---
 
@@ -44,6 +40,8 @@ modification are not permitted.
 - A Note on the Wisdom of the Body
 - Personal Note
 - How We Define Mindfulness
+- Start Here — One Small Return
+- Choose Your Route Through the Book
 - How to Use This Guide
 
 **Part 1: The Core of the Method**
@@ -125,42 +123,57 @@ translation is mine, and so is the responsibility for it.
 
 ## How We Define Mindfulness
 
-Mindfulness is not a mysterious "something" to be achieved. It is the natural
-experience that arises when the four main centres of consciousness function
-simultaneously and in harmony.
+In this guide, mindfulness means coming into contact with what is happening now, with less struggle and more kindness. The mind does not have to stop racing for you to begin.
 
-- **BODY** — The sense that you inhabit a body that touches, feels and connects to
-  the earth through gravity.
-- **BREATH** — Awareness of the rhythm of your life, the continuous flow of inhale
-  and exhale that connects you to the world.
-- **ATTENTION** — The ability to direct the light of your awareness: to focus, to
-  open or to observe.
-- **SPACE** — The sense of the open field within and around you, in which thoughts,
-  feelings and sensations appear and disappear.
+The Fourfold Axis offers four practical anchors:
 
-When you are under pressure or scattered, these centres may function separately or
-even in conflict. The method that follows is simple: to come into contact with each
-centre on its own and then attune them so that they work in parallel.
+- **BODY** — contact with what supports you: the floor, a chair, a bed, or another point of touch.
+- **BREATH** — the movement of breathing, noticed as it is. Changing its rhythm is a separate, optional practice.
+- **ATTENTION** — noticing where the mind has gone and returning gently to an anchor you choose.
+- **SPACE** — noticing a little of the room around your anchor, if that is useful. You do not have to take in everything.
 
-You do not change yourself. You attune, and make room for what is already there.
+These are practical names, not four established centres of consciousness. The Fourfold Axis is my synthesis of practices and ideas. Research on related approaches does not, by itself, establish the effectiveness of this particular method.
+
+You do not need to keep all four anchors in mind at once. One point of contact is enough to begin. You do not change yourself into somebody else. You make room to meet yourself here.
+
+## Start Here — One Small Return
+
+You do not need to read the whole book first.
+
+**If the surroundings are too much, begin there.** Where possible, lower the sound or light, pause a screen or conversation, use a familiar sensory aid, or move somewhere less demanding. You do not have to practise tolerating input that you can reduce.
+
+Then, if you want to try:
+
+1. **Find one point of contact.** Notice the chair beneath you, the bed supporting you, or your feet touching the floor. Sit, lie down, stand or move in a way that suits you. There is no posture to perfect, and tension does not disqualify you.
+2. **Choose whether breath belongs here today.** You may notice one ordinary breath without changing it. No counting, pausing or deeper breathing is needed. If breath is uncomfortable to notice, leave it alone and stay with your first anchor.
+3. **When attention moves, return gently.** Look again at your chosen object, listen again, or notice contact again. The return is the practice. You do not need to make the mind stay.
+4. **Finish, or try a little more room.** If it feels comfortable, notice a little beside your anchor while keeping it in view. You may instead stay with one thing and finish there. Space is an option, not a test to pass.
+
+A few seconds is a whole attempt. You can stop before the next step.
+
+**If body sensations are unclear, painful or unhelpful:** use the fabric against your skin, a familiar object, or one tolerable sound. Choose the sense that asks least of you. You do not need to feel a vertical axis, use vision, hear clearly, remain still or stop stimming. If no anchor is useful, leave the exercise for now. Nothing is missing in you.
+
+**Stop if practice adds strain.** If you become more overwhelmed, dizzy, short of breath, numb, distant or unreal, stop the exercise. Let go of any counted breathing. If your eyes are closed, you may open them; if looking is uncomfortable, use another familiar point of contact. Remind yourself where you are, silently or aloud. Reduce input, rest or ask for support. You do not have to restart.
+
+These exercises are not a substitute for therapy, diagnosis, medication or other care. You do not need to decide that a symptom is "only anxiety" before seeking help. If you feel in immediate danger or have severe or unfamiliar physical symptoms, seek urgent help rather than continuing a practice.
+
+## Choose Your Route Through the Book
+
+- **To explore one anchor:** begin with the short exercises in Chapters 1–4. Body is also called Earth, Breath Air, Attention Fire and Space Water. These are images for the same four anchors, not extra stages.
+- **For an ordinary practice moment:** use the Four Stages in Chapter 10. They offer an order to try, not a requirement to complete.
+- **When anxiety rises or input becomes too much:** go to Chapter 8. Its Pocket Card is the shortest reminder. Changing the environment and asking for support belong to that route.
+- **When you cannot begin a task:** go to "If You're Stuck Right Now" in Chapter 7. Difficulty starting may also need practical supports outside the exercise.
+- **To notice what suits you over time:** use the Presence Worksheet in Chapter 9 or the 7-Day Practice Journal. "Nothing changed" and "this did not suit me" are useful observations too.
 
 ## How to Use This Guide
 
-- The exercises have the quality of play. There are no mistakes, only experiments.
-- Presence does not need to last hours. It begins with victories of a few seconds.
-- The instructions are clear, but do not hesitate to adapt them to your needs.
-- Consistency in small doses matters more than duration.
+The exercises have the quality of play. You are trying something, not sitting an exam. Adapt the instructions, repeat a small part, or leave a practice out. Small doses are an invitation, not another daily obligation.
 
-In Chapter 11 and in the resources at the end of the book you will meet names from
-contemplative traditions: the sources of the exercises and the teachers who passed
-them on. They are cited there as we would cite the researcher behind a study. No
-belief is required, and none is proposed. The method stands entirely on
-observation and on your own experience.
+Each of the first four chapters includes **four graduated exercises**, from a brief moment to a few minutes. Their timings are suggestions, not targets. You do not need to finish a longer exercise before a shorter one counts.
 
-Each chapter includes **four graduated exercises**, from a single moment to a few
-minutes, so that you can begin straight away. The full, structured eight-week
-programme is in the app. At the end of the book you will find a **Glossary** with
-all the terms of the method. If you meet a word you do not remember, it is there.
+> **Two meanings of opening.** In these pages, *open attention* means noticing a wider part of experience instead of only one point. *Open awareness* is the contemplative invitation to let experience come and go without following every thought. A wider gaze may be one way to explore this; it is not proof of a particular state. Neither asks you to absorb every stimulus, and neither is required for the other practices to count.
+
+Chapter 11 introduces the research and contemplative sources that informed this book. They offer background, not proof of this particular synthesis. No belief is required. The **Glossary** at the end is there when a term needs explaining; the companion app offers guided practice and the structured eight-week programme.
 
 > **Companion app.** Every exercise in this book also exists in interactive,
 > animated form at [neurodivergent-mindfulness.org](https://neurodivergent-mindfulness.org).
@@ -176,9 +189,7 @@ all the terms of the method. If you meet a word you do not remember, it is there
 
 **The Fourfold Axis: Body · Breath · Attention · Space**
 
-The next four chapters introduce you to the four centres of consciousness that form
-the core of this practice. Each chapter includes theoretical background, practical
-exercises and space for reflection.
+The next four chapters explore the four practical anchors of the Fourfold Axis. Each includes background, exercises and space for reflection. Try what suits you; you do not have to use every anchor or complete them all in one sitting.
 
 ---
 
@@ -191,7 +202,7 @@ exercises and space for reflection.
 
 ### The Beginning: Relaxation and Grounding
 
-The practice of the Fourfold Axis always begins with the body. The body is your stable base, the undeniable "Here" that connects you with the present. We begin with conscious grounding, because relaxation comes before awareness.
+We usually begin the Fourfold Axis with a point of support: a chair, a bed, the floor. The body may offer a way into "Here", but it does not have to feel stable or relaxed first. If body focus is unhelpful, begin with a familiar object, sound or texture. First the earth, then the sky — one available point before any invitation to open.
 
 Your body is not just a vehicle. It is a living archive of your experiences. The posture you have formed often carries the rejection, the disappointment and the tension you lived through because you felt different. These experiences get "locked in" as chronic tightness in the shoulders, the back, the pelvis and the jaw.
 
@@ -203,7 +214,7 @@ Gravity is not just a force. It is the proof of "Here". It shows you, beyond any
 
 - **Not:** to achieve a specific, perfect posture.
 - **Not:** to stop your thoughts.
-- **Yes:** to be comfortable, grounded and relaxed within your body.
+- **Yes:** to explore a point of contact without demanding a particular posture or feeling.
 
 ### The Body, Space and the Sense of Safety
 
@@ -266,6 +277,8 @@ Observing the breath teaches you the natural rhythm of existence and the accepta
 - **PAUSE — The Moment:** existing in the now.
 - **EXHALE — The Ending:** release, acceptance.
 
+These are images of receiving and letting go, not instructions to stop the breath. In observation, let the breath follow its own course.
+
 This matters for the neurodivergent mind: when you feel an intense emotion, it can feel permanent. By observing the rhythm of the breath, you learn that every state is passing.
 
 ### The Act of Observation — Inner Touch
@@ -279,23 +292,25 @@ The first step is acceptance. You do not need to control your breath. It is enou
 
 **The breath as an indicator.** If it is tight or shallow, it shows tension. If it is slow and deep, it shows relaxation. The breath is the indicator of your inner state.
 
-### The Three Rhythms
+### Observation and Optional Paced Breathing
 
-Throughout this book you will meet three breathing rhythms. They do not compete: each has its own job.
+Observing means leaving the breath unchanged. Paced breathing means deliberately trying a rhythm. They are different practices; neither is required.
 
-| Rhythm | When | What it does |
+If you want to try pacing, you will meet three rhythms in this book and in the app. Each is an option for a different moment, not a step to climb:
+
+| Rhythm | When it may suit | What it offers |
 |---|---|---|
 | **5-5** (inhale 5, exhale 5) | daily, in a neutral state | balance and steadying; restless air becomes a current |
-| **4-6** (inhale 4, exhale 6) | at the peak, when the wind picks up | the longer exhale tells the nervous system "we are safe" |
-| **4-2-7** (inhale 4, hold 2, exhale 7) | in a quiet moment, for deep relaxation | a pause and a very long exhale; the strongest regulator |
+| **4-6** (inhale 4, exhale 6) | when the wind picks up | a slightly longer exhale, which can tell the nervous system "we are safe" |
+| **4-2-7** (inhale 4, pause 2, exhale 7) | in a quiet moment, for deep relaxation | a soft pause and a long, unhurried exhale |
 
-*In the app you will also find the 4-7-8 variation, which works on the same principle as 4-2-7: a long exhale after a pause.*
+*In the app you will also find the 4-7-8 variation, the well-known pattern taught by Andrew Weil; it is not the same as 4-2-7, though it too brings a long exhale after a pause.*
 
-One rule holds for all three: **the exhale is the tool, not the inhale.** You never need to force the air in.
+No rhythm is required, and there is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in.
 
-### Regulating in Intense Anxiety
+### When to Stop the Count
 
-In moments of intense anxiety or overload, the breath can become a direct tool of regulation. Let the exhale leave through the mouth, a little more slowly and for longer. Allow the belly to soften and draw gently inwards.
+If pacing brings dizziness, air hunger, strain or more anxiety, stop the count and leave the breath to itself. Use an external anchor (an object, a sound, a point of support) or finish. For anxiety and overload, Chapter 8 begins with reducing demands; breathing is only one possible choice.
 
 ### The Winds of Emotion
 
@@ -311,17 +326,13 @@ If the question "what are you feeling?" brings you a blank, nothing is missing i
 
 **First you read the weather.** What wind is it? Where do I feel it in the body? How long has it been blowing? No "why", no stories. Just the weather, now. Recognition is already regulation: a wind you have seen does not rule you the way a wind you deny is blowing does.
 
-**Then you accompany the wind.** You do not stop it; you give it a rhythm:
-
-- At the peak (anger rising, anxiety getting away from you): **4-6**.
-- When it eases a little: **5-5**.
-- **Chanting or humming on the exhale:** a long exhale with vibration. The body calms the body. If you already hum instinctively when you are under pressure, you knew this before you read it.
+**Then you choose how to accompany the weather.** You may leave breathing alone, try one of the optional rhythms above, or use another anchor entirely. A familiar hum is also an option if you like it; no sound or rhythm is required, and none promises to stop the weather.
 
 ### Gusts, Systems, Climate
 
 An honest word: not all winds obey the same tools.
 
-- **Gusts (minutes):** a sudden irritation, a wave of anxiety. The breath softens them right away.
+- **Gusts (minutes):** a sudden irritation, a wave of anxiety. Breath practice may be useful, or another kind of support may suit you better.
 - **Weather systems (days):** the anger or hurt after a rejection may still be blowing tomorrow. If the breathing does not put it out, you have not failed: this wind has its own duration. Here the goal changes. Not to change the weather, but to keep the boat seaworthy. Food, sleep, a person to talk to, reading the weather again. That is success.
 - **Climate (years):** the long patterns that come from far back. They are not solved in a day, and for the deepest ones it is worth having a professional alongside you. But knowing your climate changes what happens in between: when the wind rises out of proportion to its trigger, you do not conclude "something is wrong with me", you recognise "I know this pattern". The pain stays; what goes is the second pain, the confusion and the self-blame.
 
@@ -331,11 +342,10 @@ None of this means you are broken. It means you have weather, like everyone. Now
 
 ### Practice Exercise: The Active Return
 
-- **Grounding (Body):** Stand upright or sit comfortably. Feel gravity, the contact with the ground.
-- **Awareness (Breath):** Turn your attention to the inhale and exhale. Feel the air touching the nostrils.
-- **On the exhale:** Let the belly draw gently inwards, as if letting all the tension out with the air.
-- **Acceptance:** Do not try to change the breath. Awareness is enough.
-- **Regulation (optional):** If you feel a lot of anxiety, move into the 4-6 rhythm, with the exhale leaving through the mouth.
+- **Body or another anchor:** Sit, lie down, stand or move comfortably. Notice support, or choose a familiar external point.
+- **Breath observation, if wanted:** Notice one ordinary inhale or exhale without changing it. No belly movement needs to be added.
+- **A separate choice:** If you want paced breathing, use one of the optional rhythms described above. Do not add it automatically because you feel anxious.
+- **Finish:** Stay with your anchor, change it or stop. If discomfort increases, let go of the exercise and reorient to something familiar.
 
 ### The Axis of Presence
 
@@ -353,10 +363,10 @@ The breath teaches you to observe without intervening. That ability is the bridg
 
 1. **One breath** *(1 breath)* — Observe a single inhale and exhale, without changing anything. Just see it as it is.
 2. **The air at the nostrils** *(30 seconds)* — Feel the cool stream on the inhale, the warmer one on the exhale. Only the point where the air touches.
-3. **Soft belly** *(1 minute)* — Let the belly soften. On the exhale, let the air out slowly through the mouth (4-6 rhythm). Feel the belly draw in gently.
-4. **Humming on the exhale** *(1–2 minutes)* — Take a quiet inhale and, on the exhale, make a soft "mmm". Feel the vibration. The body calms the body.
+3. **Optional pacing** *(briefly)* — If comfortable, try an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This changes the breath; the observation exercises do not.
+4. **Humming on the exhale** *(1–2 minutes)* — Take a quiet inhale and, on the exhale, make a soft "mmm". Feel the vibration. Stop if sound, vibration or following the exhale adds discomfort.
 
-> ★ **Key Point:** I observe without intervening. Every breath is a new beginning. The tool is always the exhale.
+> ★ **Key Point:** I can observe the breath unchanged, choose a comfortable rhythm, or use another anchor. There is no breathing task to complete.
 
 ---
 
@@ -398,14 +408,9 @@ The way out is not to analyse the circle; "why am I thinking this?" is a circle 
 
 If these circles are very familiar to you, it is not a flaw in your logic. It is an ability working overtime. The mind that runs scenarios is the same mind that predicts, plans and creates. And the "should" is often not even yours: it is years of other people's expectations speaking in your voice. We do not fight the scenario machine; we learn to see when it is spinning in empty space.
 
-### Fourfold Attention
+### Noticing Where Attention Goes
 
-At this stage, attention becomes fourfold. You hold awareness of four levels at once:
-
-- **Body** — which gives a base and stability to the present moment.
-- **Breath** — which gives rhythm and brings you back to now.
-- **Attention itself** — which learns to steady itself and to notice where it goes.
-- **Thoughts** — which are recognised without carrying you away; simply observed.
+Attention moves among sensations, sounds, thoughts and whatever else is here. You do not have to monitor them all. Choose one anchor and notice when you return to it. Thoughts are part of experience, not a fifth anchor or a replacement for Space in the Fourfold Axis.
 
 ### The Power of the Label (Thought Labelling)
 
@@ -417,10 +422,10 @@ When a thought pulls at you, simply going back to the breath can be hard. **Labe
 
 ### Practice Exercise: Steadying the Lens
 
-- **Body & Breath:** Stand or sit comfortably. Close your eyes if you like. Feel your body and the rhythm of your breath.
-- **Steady point:** Open your eyes and choose a point of focus (visual, auditory or bodily).
-- **Fourfold awareness:** Keep your attention there, while staying aware of body, breath and thoughts.
-- **Gentle return:** If you drift, notice it (with a label if needed) and come back gently: body → breath → steady point.
+- **Choose:** Notice for a moment what supports you, if that helps. Then choose an object, sound or point of contact. Eyes may stay open; movement can continue.
+- **Notice:** Let attention rest there without demanding that it stay.
+- **Return:** When you notice it elsewhere, come back. A thought label is optional. Body and breath can remain in the background; you do not have to track them.
+- **Finish or change:** If the anchor adds strain, choose another or stop. The exercise does not need a particular feeling at the end.
 
 *In the app: Attention small doses for training the lens.*
 
@@ -504,20 +509,15 @@ Awareness does not need duration. You do not need to "stay" in the open field fo
 
 What seems to matter is not duration but repetition: many short moments, scattered through the day, build familiarity with the open more steadily than one long, effortful session. The small doses and the final weeks of the programme in the companion app are built on this.
 
-One condition, always — the golden rule of every exercise in this book: **opening is safe only on a grounded body.**
+**Before opening, the golden rule:** Choose a familiar anchor. Grounding is an invitation, not a safety guarantee, and widening is optional.
 
-### Practice Exercise: Widening the Space
+### Practice Exercise: A Little More Room
 
-- **Grounding:** Sit comfortably. Close or lower your eyes. Feel the weight of your body and the rhythm of your breath.
-- **Focus:** Settle on one point (an image, a sound or a sensation) for a few seconds.
-- **The question without an object:** "Can I feel the space between my eyes?" Do not look for an answer; let the question loosen the grip.
-- **Widening:** As when driving you open from the road to the surroundings and the mirrors, let your attention spread in every direction. The axis of gravity stays the centre.
-- **Acceptance:** Listen, see, feel, without focusing, without judging. Contents come and go. You are the field.
-- **Return:** If you get lost, the flash will come, "oh, I was gone". That flash is awareness. Come back to the open.
+Begin with an object, a tolerable sound or a point of support. If it suits you, notice a little beside that anchor. Keep it small; there is no need to open in every direction or use the space-between-the-eyes question. You may stay with one thing instead.
 
-*In the app: Space small doses.*
+If you feel more distant, unreal, disconnected or overwhelmed, stop widening. Open your eyes if helpful, or use another familiar sense. Notice something near you and remind yourself where you are. Reduce demands, rest or seek support. You do not have to return to the exercise.
 
-> **If at some point you feel yourself "drifting away"** If, as you open your attention to the space, you feel disconnected or as if you are moving away from yourself, that is not the goal. Stop the opening. If your eyes are closed, open them. Let your gaze rest on something near you, feel your soles on the ground and the weight of your body, say where you are right now. You come back to the earth. **First the earth, then the sky.**
+*In the app: Space small doses. Adapt or stop guided practice in the same way.*
 
 **Reflection:** What changed in my attention when it had nowhere to hook on?
 
@@ -543,10 +543,10 @@ Each axis has its shape: a line for the earth, a circle for the breath, a triang
 
 ### Four Exercises for Water
 
-Always with a grounded body. First the earth, then the sky.
+Choose a familiar anchor first. Try any opening only if it suits you, and use the stop cue from the practice above. First the earth, then the sky — with no need to widen today.
 
 1. **The space between the eyes** *(10 seconds)* — Ask: "Can I feel the space between my eyes?" Do not look for an answer. Let the grip loosen.
-2. **Gazing at the sky** *(30 seconds)* — Raise your gaze to the sky or the horizon and soften it. Let the field open in every direction.
+2. **Gazing at the sky** *(30 seconds)* — Raise your gaze to the sky or the horizon — never at the sun — and soften it. Let the field open in every direction.
 3. **Short moment** *(2–5 seconds, many times)* — For a few seconds, leave everything exactly as it is. Nothing to fix, nothing to correct.
 4. **Thoughts like clouds** *(1–2 minutes)* — Let thoughts pass like clouds. They come, stay a little, leave. You are the space that holds them.
 
@@ -670,10 +670,9 @@ Self-regulation is the ability to bring your nervous system back from overstimul
 
 **1. In noisy places (sensory overload)**
 
-- Feel your feet on the ground. Immediate grounding in the chaos.
-- Take 3 quiet breaths, exhaling through the mouth.
-- Open your peripheral vision. Soften your gaze instead of focusing.
-- Use headphones or a fidget toy if you need to.
+- Reduce sound or other input, use a familiar sensory aid (headphones, a fidget toy), or move somewhere quieter if possible.
+- If useful, choose one tolerable object, texture, sound or point of support. Body focus is optional.
+- Leave breathing unforced. Widening awareness is not required; use Chapter 8's overload route for the fuller choices and stop cues.
 
 **2. In social moments (overstimulation and fatigue)**
 
@@ -683,9 +682,9 @@ Self-regulation is the ability to bring your nervous system back from overstimul
 
 **3. With anxiety or tension (immediate regulation)**
 
-- Ground: feel your weight and the axis.
-- Take 10 breaths in the 4-6 rhythm: inhale through the nose, exhale through the mouth, slowly.
-- Walk with awareness. Rhythmic movement "burns off" anxiety.
+- Reduce a demand where possible and choose a familiar anchor if useful.
+- Leave breathing alone, observe one ordinary breath, or choose comfortable pacing as described in Chapter 8. There is no ten-breath target.
+- Move if it suits you, or rest. If practice adds strain or disconnection, stop and use the reorientation choices in Chapter 8.
 
 **4. When the system shuts down (gentle activation)**
 
@@ -759,11 +758,11 @@ So the move is not to find the strength to lift the mountain, but not to let it 
 
 ### Desire, Intention, and the Will of the Act
 
-The usual advice says "find motivation." But what we call motivation is usually desire: aimed at the result — the clean body, the license in your hand. It lives in mood, and in that moment it may be absent.
+The usual advice says "find motivation." But what we call motivation is usually desire: aimed at the result — the clean body, the licence in your hand. It lives in mood, and in that moment it may be absent.
 
-Intention is something else: the direction you chose, which stands on its own without needing to be felt again at every step. It stays at the edge of the mind and orients you from there, while your attention takes the next step. When the goal comes to the front, it paralyzes; when it stays at the edge, it guides.
+Intention is something else: the direction you chose, which stands on its own without needing to be felt again at every step. It stays at the edge of the mind and orients you from there, while your attention takes the next step. When the goal comes to the front, it paralyses; when it stays at the edge, it guides.
 
-And there is the will of the act — not the kind that clenches. You don't manufacture it by straining: the strength belongs to the body, its vital energy, and you direct it gently with intention. Desire you feel high up, in the chest and the head; this will you feel low, in the belly, where you also feel your center of gravity. Mood and thoughts you may not control. The body, most of the time, you can move. And when even the body won't move, a point of contact remains: not always controllable, but always there.
+And there is the will of the act — not the kind that clenches. You don't manufacture it by straining: the strength belongs to the body, its vital energy, and you direct it gently with intention. Desire you feel high up, in the chest and the head; this will you feel low, in the belly, where you also feel your centre of gravity. Mood and thoughts you may not control. The body, most of the time, you can move. And when even the body won't move, a point of contact remains: not always controllable, but always there.
 
 One kind of will is worth letting go of: the one that wants to decide how reality will be and how it will unfold. You keep the act and let go of the outcome. The outcome, not the act: the act is done whole, now, for now.
 
@@ -779,7 +778,7 @@ The new driver treats you the way you would stand beside a neurodivergent child 
 
 With something big — a driving licence, an application — the barrier is also the size. Here one step comes before the card: once, you write down what it involves, with information, not scenarios. What is needed, in what order, whom you ask. A scenario guesses how you will feel and breeds refusal; information simply says what is there. The unknown swells; what is written down shrinks.
 
-Then you put the map at the edge of the mind and work only on the next step. For the license: first you go to the instructor and start working together. Not the lessons, not the exam.
+Then you put the map at the edge of the mind and work only on the next step. For the licence: first you go to the instructor and start working together. Not the lessons, not the exam.
 
 ### Play and Practice
 
@@ -795,9 +794,9 @@ For many neurodivergent people, the difficulty of starting also has a neurologic
 - **Executive dysfunction:** you want it, you have decided, you feel no resistance — and you simply don't move, as if the command were missing rather than the mood. Gentleness helps, but it isn't enough; something outside you has to hold what the system cannot hold on its own.
 - **Often both:** executive dysfunction brings shame, and shame builds avoidance on top. Then you work with both layers together.
 
-External supports are not a betrayal of the method; they are the Harbor of Chapter 6, applied to starting: a five-minute timer, a list of just three steps, someone beside you doing their own work too (body doubling), a reminder on your phone, a quieter environment.
+External supports are not a betrayal of the method; they are the Harbour of Chapter 6, applied to starting: a five-minute timer, a list of just three steps, someone beside you doing their own work too (body doubling), a reminder on your phone, a quieter environment.
 
-And if procrastination has become a chronic pattern that costs you work, relationships or health, or if it comes together with depression, active trauma or substance use, talk to a therapist, a psychiatrist, or someone who specialises in neurodivergence. It is not a failure of the practice; it is the same harbor, only larger.
+And if procrastination has become a chronic pattern that costs you work, relationships or health, or if it comes together with depression, active trauma or substance use, talk to a therapist, a psychiatrist, or someone who specialises in neurodivergence. It is not a failure of the practice; it is the same harbour, only larger.
 
 ### Why It Changes Over Time
 
@@ -816,75 +815,94 @@ None of this changes how your brain is made. The method does not cure avoidance;
 ## Chapter 8 — When the Wave Rises: Anxiety, Overload
 
 > **In this chapter**
-> Two practical protocols, for intense anxiety and for overload, together with what comes before the wave, and what comes after.
+> Two routes to choose from when anxiety rises or input becomes too much. They can overlap; you do not have to identify the state perfectly. Start with what is making this moment harder, and reduce the demands you can. The Pocket Card at the end is a short reminder, not a sequence you must complete.
+
+### First: Less to Carry
+
+Before turning inward, ask whether something outside you needs to change. Can the sound come down? Can the screen or conversation pause? Could you move to a quieter place, use a familiar sensory aid, or ask someone to give you space?
+
+If you cannot leave, choose any small reduction available. You do not owe the room stillness, eye contact or an explanation while you are struggling. You can use a prepared message or ask someone to help with the practical next step.
+
+The exercise does not make a harmful situation harmless. If you are in immediate danger, or have severe or unfamiliar physical symptoms, seek urgent help rather than assuming this is anxiety or overload.
 
 ### The Barometer: Before the Storm
 
-Every wave announces itself; the announcement is simply silent. A jaw that tightens. Breath that rises high into the chest. Irritation at sounds you tolerated an hour ago. The same sentence read three times. These are the readings of your **barometer**.
+You may notice a tightening jaw, a change in breathing, irritation at sound, or the same sentence read three times. Your signs may be different. Sometimes there is no warning you can recognise until afterwards.
 
-The earlier you catch the wind, the less force it takes: at the first signals, one long exhale may be enough; at the peak, the whole protocol is needed. Learn your own three first signs. The reflection at the end of the chapter asks for them. Take that question as field research for the week.
+If you catch an early sign, let it be permission to pause or change something. There is no promise that noticing early will stop the wave, and missing a sign is not a failure. Learn your **barometer** with curiosity, not surveillance.
 
-### Protocol 1: Immediate Response to Intense Anxiety
+### Route 1 — When Anxiety Is Rising
 
-Intense anxiety is a "fight or flight" state that calls for an immediate signal of safety to the nervous system, through body and breath.
+1. **Find one anchor, if useful.** Notice a point of support or something familiar near you. If body sensations intensify the anxiety, use an external object or tolerable sound. You do not need to scan for every tension.
+2. **Choose what to do with breathing.** You may leave it entirely alone. If observation helps, notice one ordinary breath without changing it. If you prefer paced breathing and it feels comfortable, try an easy inhale for four counts and exhale for six, with no pause. Nose or mouth is your choice. Shorten the count or stop pacing at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop.
+3. **Return without an argument.** If a scenario keeps pulling you in, a word such as "Worry" may help you return to your anchor. Naming is optional. You can leave the explanation for later without denying that there may be a real problem to address.
+4. **Choose one next support.** Stay with the anchor, move in a familiar way, reduce another demand, or contact someone. If a slightly wider view feels helpful, you may try it briefly. Opening awareness is not the required ending of this route.
 
-1. **Grounding (Body)** — Feel the weight of the body, its posture, its tensions, without verbal analysis. Simply notice where you are holding the tension.
-2. **Regulation (Breath)** — Close your eyes if you wish, and move into the 4-6 rhythm. Let the exhale leave slowly through the mouth, as if gently blowing on a flame. Do not force the inhale; work only with the exhale.
-3. **Labelling (Attention)** — If the mind gets stuck in a scenario, use a label ("Worry", "Scenario") and return to the breath.
-4. **Opening (Space)** — Open your peripheral vision and notice the space around you. Widening reduces the sense of being trapped.
-5. **Movement & Axis** — If you can, walk a little, feeling your soles. Keep the sense of the vertical axis. Open gaze and awareness of space.
+You may stop after any step. If the anxiety continues, that does not mean you performed the steps badly.
 
-### Protocol 2: Managing Overload
+### Route 2 — When Input Is Too Much
 
-When everything falls on you at once, the aim is to find space to hold the stimuli without reacting. Instead of focusing on reducing anxiety, you focus on widening awareness.
+1. **Reduce input before asking yourself to hold more.** Lower sound or light where possible, pause incoming demands, use a familiar sensory aid, or leave for somewhere less demanding. Ask for help making that change if you want it.
+2. **Make the practice smaller.** Choose one tolerable point: an object, the chair, a familiar texture or a sound you can bear. If no anchor helps, stop adding instructions. Rest or support from another person may be more useful than another exercise.
+3. **Leave breathing unforced.** You do not need a count, a long exhale or attention inside the body. If noticing one ordinary breath is useful, you may do that. Otherwise stay with the external anchor or with the practical task of reducing input.
+4. **Let less be enough.** Keep the field narrow if that asks less of you. You do not have to open peripheral vision, take in every sound or imagine holding the whole room. If input has eased and a little widening genuinely suits you, it remains an option, not the aim.
 
-1. **Grounding (Stage 1)** — Feel your soles, your weight. Reset your position, as if pressing your body's reset button.
-2. **Breath (Stage 2)** — Stay with its flow. Exhaling through the mouth is optional, but recommended if you feel tight.
-3. **Attention (Stage 3)** — Keep your attention in front of you. Instead of being carried away by every detail, choose one steady point as your anchor.
-4. **Opening (Space — Stage 4)** — Soften your gaze (peripheral vision). Remember the sky: all the stimuli, sounds, lights, thoughts, are clouds passing through the open space of your awareness.
+Anxiety and overload can arrive together. You can move between these routes or use neither. Reducing input is not avoidance of the practice; it is responding to the conditions you are in.
 
-**Keep the distance:** remember, you are not the clouds. You are the space that holds them. Simply recognising this immediately lowers the sense of danger.
+### If You Feel Distant, Unreal or More Overwhelmed
 
-> **If at some point you feel yourself "drifting away"** If, inside the wave, you feel disconnected or as if you are moving away from yourself, stop the opening. If your eyes are closed, open them. Let your gaze rest on something near you, feel your soles on the ground and the weight of your body, say out loud where you are right now. **First the earth, then the sky.**
+Stop the exercise, including any widening or counted breathing. If your eyes are closed, you may open them. If vision is uncomfortable or unavailable, use another familiar sense. Look at or touch something near you, if welcome, and remind yourself where you are, silently or aloud.
 
-### What Not to Do
+You do not have to feel your feet or force contact with a numb or painful body. Reduce demands, rest, or ask someone you trust for the support you choose. You do not have to restart. If distress is severe, persists or keeps returning, seek appropriate professional support rather than extending the exercise.
 
-One more honest word, because inside the wave all of the following seem reasonable:
+### What Not to Demand of Yourself
 
-- **Do not try to think your way out.** The way out does not go through the content (Chapter 6: the function that got stuck cannot also be the rescue crew).
-- **Do not analyse in the middle of the wave.** "Why am I like this?" is a bellows, not an investigation. Analysis can come later, if it is still needed, which is rarer than it seems.
-- **Do not force deep inhalations.** Forceful deep breaths can heighten the alarm. The tool is the long exhale, gently.
-- **Do not suppress your self-regulating movements (stims).** Rocking, pacing, moving your hands: this is the body's own self-regulation, already at work. Let it be.
-- **Do not demand calm as proof of success.** Success is the boat staying seaworthy (Chapter 2).
+- **No perfect explanation in the middle of the wave.** Useful thinking and practical decisions are welcome; self-interrogation can wait.
+- **No forced deep inhale, long exhale or pause, and no count to complete.** Ordinary breathing is an option throughout.
+- **No stillness or suppression of familiar stimming.** Move as suits your body and surroundings, or remain still if you prefer.
+- **No wider awareness as proof of progress.** One anchor, fewer demands or no exercise may fit better.
+- **No calm as proof of success.** Choosing support counts even while the wave is still here.
 
 ### After the Wave
 
-No protocol says what happens afterwards, and afterwards matters. When the wave has passed, the mind often turns round to bite: "why did I let it happen again?". Recognise it: it is the "Should" with a life jacket, the bellows that fans up the wind that has just died down.
+When demands ease, ask what you need now. Water, food, rest or quiet may be useful. So may company, distance from a difficult situation, or help with what has been left unfinished. There is no fixed recovery timetable.
 
-After the wave: water, food, rest. A wave is physical strain; treat it as such. No analysis for a few hours; let the water settle before you look at the bottom. If the wave splashed someone, one short sentence of repair later ("that was my overload talking, not you") is worth more than a perfect apology. And kindness: you did not fail an exam. Weather passed through, and you kept the boat.
+If "why did I let this happen again?" arrives, recognise the familiar "Should". You did not fail an exam. Reflection can wait until you want it and have room for it.
+
+If someone was hurt, repair can come when you are able. You might say, "I was overloaded. I am sorry I spoke sharply. Can we return to this later?" Overload can explain a reaction without making its impact disappear. You choose what to disclose.
+
+When you are ready, note one thing that helped or one demand you would like to change next time. The harbour matters as much as the boat.
 
 ### The Pocket Card
 
-Inside the wave, nobody reads paragraphs. Four words, in order:
+Inside the wave, paragraphs may be too much. Keep this reminder close. These are choices, not four tasks to finish.
 
-> **GROUND — LONG EXHALE — LABEL — OPEN**
+> **LESS INPUT — ONE ANCHOR — CHOOSE — STOP**
 >
-> (Soles. Through the mouth, slowly. Name the scenario. Peripheral vision.)
+> **LESS INPUT** · Lower sound or light, pause demands, or move somewhere quieter if possible. Ask for help if wanted.
+>
+> **ONE ANCHOR** · A familiar object, texture, sound or point of support. Body focus is optional. Movement and stimming are allowed.
+>
+> **CHOOSE** · Stay with one thing. Leave breathing alone, or notice one ordinary breath. Optional pacing: easy in for 4, out for 6, no pause; shorten or stop the count. A wider view is optional too. You can skip either.
+>
+> **STOP** · If more overwhelmed, dizzy, short of air, distant or unreal: stop the exercise and any breath count. Open your eyes if helpful; use a familiar sense and remind yourself where you are. Reduce demands or seek support. No need to restart.
+>
+> *No task to finish. No calm to prove. Immediate danger or severe or unfamiliar symptoms: seek urgent help, not another exercise.*
 
-If you keep just one thing from this chapter, keep these four words. They are the version for inside the wave. For inside the day there is the Worksheet (Ch. 9); for a quiet moment, the Four Stages (Ch. 10).
+For a moment inside the day, there is the Worksheet in Chapter 9. For an ordinary practice session, there are the Four Stages in Chapter 10. Neither is a requirement to return to immediately after the wave.
 
 *In the Rabbit Hole: The Lute String and the Vagus Nerve.*
 
-**Reflection:** What are the first signals my body gives when overload begins?
+**Reflection:** What signs did I notice, if any? Which change in the surroundings or kind of support would I like available next time?
 
-> ★ **Key Point:** Catch the wind early, keep the boat seaworthy, and treat yourself with kindness afterwards. The wave is weather, not a verdict.
+> ★ **Key Point:** The wave is weather, not a verdict. Reduce what you can, choose what helps, and stop what adds strain. The harbour belongs to the practice too.
 
 ---
 
 ## Chapter 9 — Presence Worksheet
 
 > **In this chapter**
-> A one-page sheet you can fill in. It is the **short** version of the practice, for inside the day. The full, seated version is Chapter 10; the version for inside the wave is the Pocket Card (Ch. 8).
+> A one-page sheet you can fill in. It is the **short** version of the practice, for inside the day. The longer, step-by-step version is Chapter 10; the version for inside the wave is the Pocket Card (Ch. 8).
 
 **Goal:** to come back to "now" within a few seconds. Do them in order or choose the one you need.
 
@@ -896,9 +914,8 @@ If you keep just one thing from this chapter, keep these four words. They are th
 
 **2. BREATH / RHYTHM**
 - *Observation:* How is my breath? Fast, shallow, tight?
-- *Tool:* An exhale through the mouth, a little slower (4-6 rhythm). I feel my belly
-  draw in gently.
-- *How did my breath change?* ______________________
+- *Choice:* I leave breathing alone, notice an ordinary breath without changing it, or choose a comfortable rhythm as in Chapter 10. No strained pause, forced belly movement or count to finish.
+- *Was breath a useful anchor, or did I choose another?* ______________________
 
 **3. ATTENTION / STEADYING**
 - *Observation:* Where is my attention? Is it racing? Is it stuck somewhere?
@@ -907,8 +924,8 @@ If you keep just one thing from this chapter, keep these four words. They are th
 
 **4. SPACE / WIDENING**
 - *Observation:* Do I feel trapped? Is my attention like a tunnel?
-- *Tool:* I soften my gaze. I let my attention spread. Thoughts = clouds.
-- *What changed when the space opened?* ______________________
+- *Choice:* I stay with one anchor, reduce input, or notice a little more of the room if comfortable. I stop if widening adds overwhelm or disconnection.
+- *Did one anchor or a wider view suit me today?* ______________________
 
 > ★ **Key Point:** Four centres, four questions. You do not need to do them all. One, done well, is enough.
 
@@ -917,48 +934,65 @@ If you keep just one thing from this chapter, keep these four words. They are th
 ## Chapter 10 — The Four Stages: Step-by-Step Guide
 
 > **In this chapter**
-> The **full**, sequential exercise of the Fourfold Axis, for a quiet moment. It works best in a quiet position, but the steps can be applied at any moment. The short version for inside the day is the Worksheet (Ch. 9); the version for inside the wave is the Pocket Card (Ch. 8).
+> A sequence for an ordinary practice moment: Body, Breath, Attention, Space. Try the order, but do not turn it into a demand. You can repeat a stage, skip one, or finish with the first point of contact. For anxiety or overload, begin with Chapter 8 instead; you do not need to work through this chapter inside the wave.
 
 ### The Stance Behind the Steps
 
-Before you begin the stages, remember: gentleness is not optional; it is the method itself. Every time you return without criticism, every time you accept distraction as part of the process, you practise kindness. Not as an idea, as an act.
+Gentleness is not an extra; it is the method itself. When you notice distraction and return without criticism, you are already practising. Relaxation may come, or it may not. You do not have to become calm before you can notice what is here.
 
-We saw why in Chapter 5: intense self-criticism appears to activate the same threat circuits as outer danger. The gentle return soothes them. This is the way: not by fighting the autopilot, but by giving it room to settle.
+Choose a position that suits you: seated, lying down, standing with support, or moving gently. Eyes may remain open. Adjust sound, light or other demands where possible. There is no minimum time and no need to hold all four anchors at once.
 
-### Stage 1 — Feel the Earth (Grounding)
+### Stage 1 — Feel the Earth: Body and Support
 
-- Sit or stand comfortably. Back upright but not rigid.
-- Feel the points of contact: soles, back against the seat.
-- Let the weight sink into the earth.
-- With each exhale, soften the neck, jaw and shoulders.
-- **Goal:** to feel the vertical axis, your base.
+Begin with one place where you meet support. It might be your back against a chair, your body on a bed, or your feet on the floor. Notice contact without trying to make it stronger.
 
-### Stage 2 — Feel the Breath (Regulation)
+If the image of an axis helps, notice the line of your posture. It is a pointer, not a shape you must make. You do not need to stand upright or feel your soles. If softening the jaw or shoulders is comfortable, allow it; if tension remains, let that be what you notice.
 
-- Close or half-close your eyes.
-- Feel the path: inhale through the nose → lungs → belly, exhale the other way round.
-- Under tension: move into the 4-6 rhythm, with the exhale slowly through the mouth, as if gently blowing on a flame.
-- **Goal:** a natural, unbroken rhythm; calm in the nervous system.
+If looking inward makes things harder, choose a familiar object, a tolerable sound, or fabric against the skin instead. That is another door into the present, not a lesser version of the exercise.
 
-### Stage 3 — Focus Forward (Concentration)
+**Enough for this stage:** one point of contact, or a decision that another anchor suits you better. You may finish here.
 
-- Open your eyes. Choose a quiet point in front of you.
-- Look at it with a soft, steady gaze.
-- If thoughts come: recognise → label → return gently.
-- **Goal:** training attention to steady itself.
+### Stage 2 — Meet the Breath: Observe, or Choose a Rhythm
 
-### Stage 4 — Open into Space (Open Awareness)
+There are two different options. Choose one, or skip breath practice.
 
-- Soften your gaze. Open your peripheral vision.
-- Without moving your eyes, let your vision open: right, left, up, down.
-- Feel at the same time: body, breath, earth, sky.
-- **Goal:** a direct sense of presence, without words or effort.
+**Option A — Observe without changing.** Let the breath continue on its own. Notice air at the nostrils, movement at the ribs, or the belly moving with the breath. Air enters the lungs; the belly moves as you breathe. There is no need to draw the belly in, deepen the inhale, pause the breath or lengthen the exhale. One ordinary breath is enough.
 
-*In the app: the whole practice with guidance and the structured step-by-step programme · the practice space with all the exercises.*
+**Option B — Optional paced breathing.** If you want to explore a rhythm, and it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.
 
-**Reflection:** Which stage feels most natural to me? Where do I struggle most?
+Paced breathing deliberately changes the breath; observation does not. Neither option is required. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop pacing and leave the breath to itself. You can return to an external anchor or end the practice.
 
-> ★ **Key Point:** Four stages, in order: earth, breath, point, space. And underneath it all, gentleness.
+**Enough for this stage:** noticing what breath practice is like today, including choosing not to use it. Calm is not the pass mark.
+
+### Stage 3 — Choose a Point: Attention and the Gentle Return
+
+Choose something undemanding: an object, a sound, or a point of contact. You do not need a fixed gaze. Movement and stimming can remain part of the moment.
+
+Rest attention there for a little while. When you notice it elsewhere, return. If a word helps, use one: "Planning", "Worry", "Remembering". If naming becomes another task, leave it out.
+
+You do not need to monitor body, breath and thoughts at the same time. Thoughts may continue while you come back to the point you chose.
+
+**Enough for this stage:** noticing one movement of attention. The return is practice, not a correction of a failed attempt.
+
+### Stage 4 — A Little More Room: Space, If Useful
+
+Keep your chosen point of contact. If it feels comfortable, notice a little beside it: the area around an object, or one nearby sound while contact with the chair remains in the background. You do not need to widen in every direction or use vision.
+
+Let thoughts be present without having to follow each one. There is no special feeling to produce. If widening brings in too much, stay with one anchor. You have not stopped short of the "real" practice.
+
+**Enough for this stage:** finding whether a little more room suits you today. Staying narrow, changing the surroundings or stopping are equally available choices.
+
+### Stop, Reorient, Finish
+
+If you feel more overwhelmed, distant, unreal or disconnected, stop widening and end the exercise if needed. Let go of any breath count. Open your eyes if that helps, or use another familiar sense. Notice something near you and remind yourself where you are. Body contact is an option, not an obligation. Reduce input or seek support rather than pushing through.
+
+Finish by choosing what comes next: rest, movement, a practical task or help from someone else. You do not need to carry a special state into the day.
+
+*In the app: guided Fourfold Axis practice and the structured step-by-step programme. Keep these same choices when using a guide: adapt, skip or stop.*
+
+**Reflection:** Which anchor asked least of me today? Was there anything I wanted to change or leave out?
+
+> ★ **Key Point:** Earth, breath, point, space: an order to explore, not a ladder to climb. First the earth, then the sky — and no obligation to open the sky today.
 
 ---
 
@@ -1022,7 +1056,7 @@ That these change with repetition rests on **neuroplasticity**, the brain's abil
 
 ### Part B: The Spiritual Background
 
-**Mahāsatipaṭṭhāna Sutta.** The Four Foundations of Mindfulness (Body, Feelings, Mind, Mental Phenomena) correspond directly to the four stages of the method.
+**Mahāsatipaṭṭhāna Sutta.** The Four Foundations of Mindfulness (body — with the breath within it —, feelings, mind, mental phenomena) hold practices this method draws on; Body, Breath, Attention and Space are my own arrangement, not a one-to-one match.
 
 **Dzogchen.** Traditions such as Dzogchen speak of recognising the "open space" of consciousness, in which thoughts and emotions appear and disappear without confining us.
 
@@ -1051,7 +1085,7 @@ None of these lineages has endorsed this book, and none bears responsibility for
 - Merigar — International Dzogchen Community (Chögyal Namkhai Norbu) — https://www.merigar.it/en/dzogchen-community/
 - Sufism — https://sufi.gr/
 
-> ★ **Key Point:** The method does not ask you to believe anything. It asks you to try and to observe. Science explains why it works; tradition explains where it came from.
+> ★ **Key Point:** The method asks you to try and observe, not to believe. Research on related practices offers background, not proof of this particular synthesis. The contemplative sources explain where its practices and images came from.
 
 ---
 
@@ -1106,17 +1140,17 @@ The terms of the method, one line each, with where they first appear.
 
 **Drop and ocean** *(Ch. 4)* — A drop is not less water than the ocean. In the same way, a brief moment of presence is whole, not smaller.
 
-**Egocentric / spatiocentric** *(Ch. 4)* — Two centres of experience: everything arranged around me, or me inside something vast.
+**Egocentric / spacecentric** *(Ch. 4)* — Two centres of experience: everything arranged around me, or me inside something vast.
 
 **Field / point** *(Ch. 4)* — Awareness is the field; attention is the point that moves within it.
 
-**Fourfold Axis** *(Introduction)* — The four centres of the method: Body, Breath, Attention, Space.
+**Fourfold Axis** *(Introduction)* — The four practical anchors used in this guide: Body, Breath, Attention, Space. An authored synthesis, not four established centres of consciousness.
 
 **Gentle return** *(Ch. 3)* — Bringing attention back without self-criticism. It is not a correction of the exercise; it is the exercise.
 
-**Golden rule** *(Ch. 4)* — A few seconds of grounding before every exercise. First the earth, then the sky.
+**Golden rule** *(Ch. 4)* — Begin with an available anchor; adapt or stop if practice adds strain. "First the earth, then the sky" is a pointer, not a guarantee or a demand to widen.
 
-**Grounding** *(Ch. 1)* — Conscious contact with gravity and the ground. The first act of relaxation and the starting point of every exercise.
+**Grounding** *(Ch. 1)* — Noticing a point of support or contact. Use an external anchor if body focus does not suit you; relaxation is not required.
 
 **Gusts, systems, climate** *(Ch. 2)* — The three time-scales of an emotion: minutes, days, years. Each needs different tools.
 
@@ -1130,9 +1164,9 @@ The terms of the method, one line each, with where they first appear.
 
 **Meta-awareness** *(Ch. 4)* — The moment the mind notices by itself where it is: the "oh, I was gone." You do not decide it; it appears.
 
-**Open attention** *(Ch. 3)* — The beam of attention widens and lights many things at once. The wide lens.
+**Open attention** *(Ch. 3)* — Noticing a wider part of experience rather than only one point. Optional; taking in everything is not the aim.
 
-**Open awareness** *(Ch. 4)* — The open field within which experience happens. It selects nothing and holds nothing, which is why it does not tire you.
+**Open awareness** *(Ch. 4)* — The contemplative invitation to let experience come and go without following every thought. No particular sensation or effortless state is required.
 
 **Open Mind** *(Ch. 1, 5)* — The function that observes without analysing. It complements the Mechanical Mind; it does not replace it.
 
