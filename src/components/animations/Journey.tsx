@@ -12,7 +12,7 @@ import type { TaiChi3D } from '../../lib/taiChi3D';
 import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTiming, markedClock, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 
 // Chapter 10, "The Four Stages": an order to try, as the chapter gives it:
-// the mind that races, then earth, breath (observed, or an optional rhythm), a
+// the mind that races, then earth, breath (observed, then gently regulated), a
 // point chosen and returned to, and a little more room beside it. Nothing is
 // pushed: a thought that pulls may get a word, the attention comes back softly,
 // and if the room is too much you come back to one thing, or stop.
@@ -25,7 +25,7 @@ import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTimin
 // A voice can guide it (the chapters' voice, src/data/narration.json, id
 // "journey"): off until the person turns it on; with it on, the voice keeps the
 // time and the breath of the second and third scenes follows its "in" / "out"
-// (in the third, one breath of the optional rhythm, after observing).
+// (in the third, after observing, one breath of the gentle 4-6).
 
 type Lang = 'el' | 'en';
 const N = 5;
@@ -35,16 +35,16 @@ const SCENES: Record<Lang, { title: string; caption: string }[]> = {
   el: [
     { title: 'Ο νους τρέχει', caption: 'Οι σκέψεις πηδούν από τη μία στην άλλη, και η προσοχή τις ακολουθεί. Η επαφή με τη γη χάνεται.' },
     { title: 'Νιώσε τη γη', caption: 'Ένα σημείο όπου συναντάς στήριξη: η καρέκλα, το κρεβάτι, το πάτωμα. Άφησε το βάρος να ακουμπήσει εκεί· αν σε βολεύει, μαλάκωσε σαγόνι και ώμους.' },
-    { title: 'Συνάντησε την αναπνοή', caption: 'Παρατήρησε την αναπνοή όπως είναι, ή, αν σε βολεύει, έναν προαιρετικό ρυθμό. Κανένα δεν είναι υποχρεωτικό· αν το μέτρημα σε σφίγγει, άφησέ το.' },
+    { title: 'Συνάντησε την αναπνοή', caption: 'Πρώτα παρατήρησε την αναπνοή όπως είναι· μετά, αν σε βολεύει, ρύθμισέ την απαλά. Αν το μέτρημα σε σφίγγει, άφησέ το.' },
     { title: 'Διάλεξε ένα σημείο', caption: 'Ένα αντικείμενο, ένας ήχος ή ένα σημείο επαφής. Έρχεται μια σκέψη: την προσέχεις, μια λέξη αν βοηθά, και γυρνάς απαλά.' },
-    { title: 'Λίγο περισσότερος χώρος', caption: 'Κρατάς την άγκυρά σου και, αν βοηθά, λίγο χώρο δίπλα της. Γίνεται πολύ; Γύρνα σε ένα πράγμα ή σταμάτα, και πρόσεξε πού βρίσκεσαι.' },
+    { title: 'Λίγο περισσότερος χώρος', caption: 'Κρατάς την άγκυρά σου και, αν βοηθά, λίγο χώρο δίπλα της, όπου αφήνεσαι. Γίνεται πολύ; Γύρνα σε ένα πράγμα ή σταμάτα, και πρόσεξε πού βρίσκεσαι.' },
   ],
   en: [
     { title: 'The mind races', caption: 'Thoughts jump from one to the next, and attention follows them. The contact with the ground is lost.' },
     { title: 'Feel the earth', caption: 'One place where you meet support: the chair, the bed, the floor. Let the weight rest there; if it is comfortable, soften jaw and shoulders.' },
-    { title: 'Meet the breath', caption: 'Observe the breath as it is, or, if comfortable, an optional rhythm. Neither is required; if counting adds strain, let it go.' },
+    { title: 'Meet the breath', caption: 'First observe the breath as it is; then, if comfortable, regulate it gently. If counting adds strain, let it go.' },
     { title: 'Choose a point', caption: 'An object, a sound or a point of contact. A thought comes: you notice it, a word if it helps, and you come back gently.' },
-    { title: 'A little more room', caption: 'Keep your anchor and, if useful, a little room beside it. Too much? Come back to one thing, or stop, and notice where you are.' },
+    { title: 'A little more room', caption: 'Keep your anchor and, if useful, a little room beside it, where you let go. Too much? Come back to one thing, or stop, and notice where you are.' },
   ],
 };
 
@@ -369,7 +369,7 @@ export default function Journey() {
 
       // The breath: from the voice when it guides, else the picture's own
       // (one breath while the weight settles; in "Meet the breath", a few
-      // seconds of the breath as it is, then one breath of the optional 4-6).
+      // seconds of the breath as it is, then one breath of the gentle 4-6).
       let br = { force: 0, rising: false, down: 0, active: false };
       if ((L.scene === 1 || L.scene === 2) && !reduceMotion) {
         if (L.voice && L.guided && audioRef.current) br = voiceBreathAt(L.voice, audioRef.current.currentTime);

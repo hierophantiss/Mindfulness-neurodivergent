@@ -39,7 +39,7 @@ test('after a breath practice: no answer keeps the guide card; «Ηρεμία» 
 
   await page.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2/ }).click();
   await expect(page).toHaveURL(/\/el\/chapters\/2\?s=3$/);
-  await expect(page.getByRole('heading', { name: 'Παρατήρηση και Προαιρετικός Ρυθμός', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Παρατήρηση, μετά Απαλή Ρύθμιση', exact: true })).toBeVisible();
   await expect(page.getByTestId('chapter-resumed')).toHaveCount(0);
 });
 

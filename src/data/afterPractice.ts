@@ -59,11 +59,11 @@ export const AXIS_CHAPTER: Record<Axis, { read: SectionLink; animation: SectionL
     animation: { chapter: 1, section: 2, title: { el: 'Η Βαρύτητα: Το Αναμφίβολο «Εδώ»', en: 'Gravity: The Undeniable "Here"' } },
   },
   breath: {
-    read: { chapter: 2, section: 3, title: { el: 'Παρατήρηση και Προαιρετικός Ρυθμός', en: 'Observation and Optional Paced Breathing' } },
+    read: { chapter: 2, section: 3, title: { el: 'Παρατήρηση, μετά Απαλή Ρύθμιση', en: 'Observe, Then Gently Regulate' } },
     animation: { chapter: 2, section: 2, title: { el: 'Η Πράξη της Παρατήρησης — Εσωτερική Αφή', en: 'The Act of Observation — Inner Touch' } },
   },
   attention: {
-    read: { chapter: 3, section: 3, title: { el: 'Πού Πηγαίνει η Προσοχή', en: 'Noticing Where Attention Goes' } },
+    read: { chapter: 3, section: 3, title: { el: 'Η Επίγνωση της Προσοχής', en: 'Awareness of Attention' } },
     animation: { chapter: 3, section: 1, title: { el: 'Οι Τέσσερις Μορφές Προσοχής', en: 'The Four Forms of Attention' } },
   },
   space: {

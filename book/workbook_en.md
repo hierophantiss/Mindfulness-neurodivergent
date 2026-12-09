@@ -127,10 +127,12 @@ In this guide, mindfulness means coming into contact with what is happening now,
 
 The Fourfold Axis offers four practical anchors:
 
-- **BODY** — contact with what supports you: the floor, a chair, a bed, or another point of touch.
-- **BREATH** — the movement of breathing, noticed as it is. Changing its rhythm is a separate, optional practice.
-- **ATTENTION** — noticing where the mind has gone and returning gently to an anchor you choose.
-- **SPACE** — noticing a little of the room around your anchor, if that is useful. You do not have to take in everything.
+- **BODY** — the axis of gravity: contact with what holds you (the floor, a chair, a bed), so that you can feel yourself whole and here, whether you sit, lie down or stand.
+- **BREATH** — first observed as it is, then gently regulated. A calmer rhythm is cultivated over time, especially if you learned to breathe shallow or fast.
+- **ATTENTION** — noticing where the mind has gone and returning gently. It is cultivated in practice and through the day.
+- **SPACE** — non-judging awareness, in the now. It does not ask you to take in everything; here you let go.
+
+**In the first three axes you notice and gently adjust; in the fourth, you let go.**
 
 These are practical names, not four established centres of consciousness. The Fourfold Axis is my synthesis of practices and ideas. Research on related approaches does not, by itself, establish the effectiveness of this particular method.
 
@@ -283,7 +285,7 @@ This matters for the neurodivergent mind: when you feel an intense emotion, it c
 
 ### The Act of Observation — Inner Touch
 
-The first step is acceptance. You do not need to control your breath. It is enough to observe it as it is: deep or shallow, slow or fast, free or tight. Notice:
+The first step is acceptance. You do not need to control your breath. To begin, it is enough to observe it as it is: deep or shallow, slow or fast, free or tight. Notice:
 
 - The feeling of the air touching the nostrils.
 - The expansion and contraction of the chest.
@@ -292,11 +294,11 @@ The first step is acceptance. You do not need to control your breath. It is enou
 
 **The breath as an indicator.** If it is tight or shallow, it shows tension. If it is slow and deep, it shows relaxation. The breath is the indicator of your inner state.
 
-### Observation and Optional Paced Breathing
+### Observe, Then Gently Regulate
 
-Observing means leaving the breath unchanged. Paced breathing means deliberately trying a rhythm. They are different practices; neither is required.
+First you observe: you leave the breath as it is and see it. Then, gently, you regulate: you give it a rhythm, a little slower and steadier. This is cultivated over time. Many of us learned to breathe shallow or fast; a gentle rhythm becomes familiar with practice, not by force.
 
-If you want to try pacing, you will meet three rhythms in this book and in the app. Each is an option for a different moment, not a step to climb:
+The book and the app use three rhythms. Each suits a different moment; they are part of the same cultivation, not a ladder to climb:
 
 | Rhythm | When it may suit | What it offers |
 |---|---|---|
@@ -306,11 +308,11 @@ If you want to try pacing, you will meet three rhythms in this book and in the a
 
 *In the app you will also find the 4-7-8 variation, the well-known pattern taught by Andrew Weil; it is not the same as 4-2-7, though it too brings a long exhale after a pause.*
 
-No rhythm is required, and there is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in.
+Begin with the one that feels comfortable. There is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in.
 
 ### When to Stop the Count
 
-If pacing brings dizziness, air hunger, strain or more anxiety, stop the count and leave the breath to itself. Use an external anchor (an object, a sound, a point of support) or finish. For anxiety and overload, Chapter 8 begins with reducing demands; breathing is only one possible choice.
+If the rhythm brings dizziness, air hunger, strain or more anxiety, stop the count and leave the breath to itself. Use an external anchor (an object, a sound, a point of support) or finish. For anxiety and overload, Chapter 8 begins with reducing demands; breathing is only one possible choice.
 
 ### The Winds of Emotion
 
@@ -326,7 +328,7 @@ If the question "what are you feeling?" brings you a blank, nothing is missing i
 
 **First you read the weather.** What wind is it? Where do I feel it in the body? How long has it been blowing? No "why", no stories. Just the weather, now. Recognition is already regulation: a wind you have seen does not rule you the way a wind you deny is blowing does.
 
-**Then you choose how to accompany the weather.** You may leave breathing alone, try one of the optional rhythms above, or use another anchor entirely. A familiar hum is also an option if you like it; no sound or rhythm is required, and none promises to stop the weather.
+**Then you choose how to accompany the weather.** You observe the breath first; then, if it suits you, you give it one of the rhythms above. You may also use another anchor entirely. A familiar hum is an option too, if you like it; no sound or rhythm promises to stop the weather.
 
 ### Gusts, Systems, Climate
 
@@ -343,8 +345,8 @@ None of this means you are broken. It means you have weather, like everyone. Now
 ### Practice Exercise: The Active Return
 
 - **Body or another anchor:** Sit, lie down, stand or move comfortably. Notice support, or choose a familiar external point.
-- **Breath observation, if wanted:** Notice one ordinary inhale or exhale without changing it. No belly movement needs to be added.
-- **A separate choice:** If you want paced breathing, use one of the optional rhythms described above. Do not add it automatically because you feel anxious.
+- **Observe:** Notice one ordinary inhale or exhale without changing it. No belly movement needs to be added.
+- **Then gently regulate:** If it is comfortable, let the breath take one of the rhythms above, softly. If counting adds strain, let it go.
 - **Finish:** Stay with your anchor, change it or stop. If discomfort increases, let go of the exercise and reorient to something familiar.
 
 ### The Axis of Presence
@@ -353,7 +355,7 @@ Through its movement, the breath strengthens the axis of presence that rests on 
 
 The tool here is twofold: to recognise the rhythm and quality of your breath, and to feel how its movement supports the body–gravity axis, bringing you back against the flow of thoughts.
 
-The breath teaches you to observe without intervening. That ability is the bridge to the next step: Attention.
+The breath teaches you to observe first, and to intervene only gently. That ability is the bridge to the next step: Attention.
 
 *In the app: Guided breathing with a moving inhale/exhale guide · Breath small doses.*
 
@@ -363,10 +365,10 @@ The breath teaches you to observe without intervening. That ability is the bridg
 
 1. **One breath** *(1 breath)* — Observe a single inhale and exhale, without changing anything. Just see it as it is.
 2. **The air at the nostrils** *(30 seconds)* — Feel the cool stream on the inhale, the warmer one on the exhale. Only the point where the air touches.
-3. **Optional pacing** *(briefly)* — If comfortable, try an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This changes the breath; the observation exercises do not.
+3. **Gentle rhythm** *(1 minute)* — After observing, if comfortable, an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This is gentle regulation; exercises 1 and 2 only observe.
 4. **Humming on the exhale** *(1–2 minutes)* — Take a quiet inhale and, on the exhale, make a soft "mmm". Feel the vibration. Stop if sound, vibration or following the exhale adds discomfort.
 
-> ★ **Key Point:** I can observe the breath unchanged, choose a comfortable rhythm, or use another anchor. There is no breathing task to complete.
+> ★ **Key Point:** I observe first, then gently regulate; the rhythm grows with practice. I can shorten the count, stop, or use another anchor at any time.
 
 ---
 
@@ -377,7 +379,7 @@ The breath teaches you to observe without intervening. That ability is the bridg
 
 *Attention as a lens that lights up the present moment.*
 
-Attention is the third centre of consciousness and the tool that decides where the mind will settle. The body is the base, the breath the rhythm, and attention is the lens that lights up the present moment.
+Attention is the third axis and the tool that decides where the mind will settle. The body is the base, the breath the rhythm, and attention is the lens that lights up the present moment.
 
 ### The Four Forms of Attention
 
@@ -402,15 +404,22 @@ Where exactly does the beam get stuck? Most of the time, in two patterns:
 
 These patterns are circles that lead nowhere. Not from weakness, but by construction: they compare the real with something that does not exist, and what does not exist never answers. The beam can circle the same orbit for hours without arriving anywhere.
 
-And they do something more: **they sustain and enlarge emotions.** Remember the winds of the previous chapter. A wind that would have died down on its own in a few minutes is fanned up again by the circle every time it starts to fall. The circle is the wind's bellows. That is why some emotions last for days: it is not the weather blowing, it is us.
+And they do something more: **they sustain and enlarge emotions.** Remember the winds of the previous chapter. A wind that would have died down on its own in a few minutes is fanned up again by the circle every time it starts to fall. The circle is the wind's bellows. That is why some emotions last for days: it is not the weather blowing, it is us, and that is not blame: it is the point where you have a choice.
 
 The way out is not to analyse the circle; "why am I thinking this?" is a circle too. The way out is recognising the orbit: you see that the beam has entered the familiar bend, you give it a label, "Otherwise" or "Should", and you return gently to the steady point. You do not need to win the argument with what does not exist. It is enough to see that it is an argument with what does not exist.
 
 If these circles are very familiar to you, it is not a flaw in your logic. It is an ability working overtime. The mind that runs scenarios is the same mind that predicts, plans and creates. And the "should" is often not even yours: it is years of other people's expectations speaking in your voice. We do not fight the scenario machine; we learn to see when it is spinning in empty space.
 
-### Noticing Where Attention Goes
+### Awareness of Attention
 
-Attention moves among sensations, sounds, thoughts and whatever else is here. You do not have to monitor them all. Choose one anchor and notice when you return to it. Thoughts are part of experience, not a fifth anchor or a replacement for Space in the Fourfold Axis.
+In practice, attention does not start on its own. Here you meet the same four axes from inside attention; this is not a second system.
+
+- **First the body.** Notice for a moment what holds you: gravity, the seat, the floor. Attention has somewhere to stand.
+- **Then the breath.** Notice its rhythm as it is and, if it suits you, let it settle a little. It gives attention a pace to come back to.
+- **Then attention itself.** You see where it goes; you hold it on one point for a while; you widen it or narrow it; and when it has wandered, you bring it back. Noticing, holding, widening and narrowing, returning: these are its functions, and you cultivate them here and through the day.
+- **Finally, awareness.** Non-judging, in the now: thoughts, sounds and sensations come and go, and you do not have to follow each one. Here you no longer do; you let go.
+
+Thoughts are part of what attention meets, not a fifth axis or a replacement for Space. You do not have to hold all of this at once: one point is enough, and the rest can stay in the background.
 
 ### The Power of the Label (Thought Labelling)
 
@@ -422,10 +431,11 @@ When a thought pulls at you, simply going back to the breath can be hard. **Labe
 
 ### Practice Exercise: Steadying the Lens
 
-- **Choose:** Notice for a moment what supports you, if that helps. Then choose an object, sound or point of contact. Eyes may stay open; movement can continue.
-- **Notice:** Let attention rest there without demanding that it stay.
+- **Body:** Notice for a moment what supports you, if that helps. Eyes may stay open; movement can continue.
+- **Breath:** Notice one or two breaths as they are; let the rhythm settle a little if it suits you.
+- **Point:** Choose an object, sound or point of contact, and let attention rest there without demanding that it stay.
 - **Return:** When you notice it elsewhere, come back. A thought label is optional. Body and breath can remain in the background; you do not have to track them.
-- **Finish or change:** If the anchor adds strain, choose another or stop. The exercise does not need a particular feeling at the end.
+- **Finish, letting go:** If the anchor adds strain, choose another or stop. If it suits you, end by letting go of the point for a few seconds, simply here.
 
 *In the app: Attention small doses for training the lens.*
 
@@ -519,7 +529,7 @@ If you feel more distant, unreal, disconnected or overwhelmed, stop widening. Op
 
 *In the app: Space small doses. Adapt or stop guided practice in the same way.*
 
-**Reflection:** What changed in my attention when it had nowhere to hook on?
+**Reflection:** Did one point suit me today, or a little space around it?
 
 ### The Same Water
 
@@ -683,7 +693,7 @@ Self-regulation is the ability to bring your nervous system back from overstimul
 **3. With anxiety or tension (immediate regulation)**
 
 - Reduce a demand where possible and choose a familiar anchor if useful.
-- Leave breathing alone, observe one ordinary breath, or choose comfortable pacing as described in Chapter 8. There is no ten-breath target.
+- Observe one ordinary breath; then, if comfortable, regulate it gently, as in Chapter 2. Or leave breathing alone. There is no ten-breath target.
 - Move if it suits you, or rest. If practice adds strain or disconnection, stop and use the reorientation choices in Chapter 8.
 
 **4. When the system shuts down (gentle activation)**
@@ -692,7 +702,7 @@ Until now the tools pointed in one direction: downwards, towards calm. But regul
 
 - Sway gently. Rhythm wakes the system without startling it.
 - Hum on the exhale. Vibration is movement from within.
-- Raise your gaze to the horizon or the sky. The body reads distance as an invitation.
+- Raise your gaze to the horizon or the sky — never at the sun. The body reads distance as an invitation.
 - Walk slowly, feeling the push of each sole, and let the rhythm rise by itself.
 - Warmth, light, a favourite song. Small, warm, rhythmic: that is the recipe.
 
@@ -752,7 +762,7 @@ And it doesn't bring only pressure. It brings the past: old rejections, old fear
 
 ### The Mountain
 
-The act itself is rarely hard: getting up, turning on the tap, making a phone call. What makes it hard is the weight the mind adds to it: "it'll take ages," "what if it doesn't come out right." Each such thought is an attempt to control the outcome before the act, and each attempt adds weight, until the thing becomes a mountain. Facing it, you put things off, and putting off brings a moment of relief. That is why you repeat it: the mind learns that the act hurts and avoidance soothes.
+Often the act itself is less hard than it seems: getting up, turning on the tap, making a phone call. What makes it hard is the weight the mind adds to it: "it'll take ages," "what if it doesn't come out right." Each such thought is an attempt to control the outcome before the act, and each attempt adds weight, until the thing becomes a mountain. Facing it, you put things off, and putting off brings a moment of relief. That is why you repeat it: the mind learns that the act hurts and avoidance soothes.
 
 So the move is not to find the strength to lift the mountain, but not to let it be built. You don't fight the refusal; you simply don't feed it, keeping your attention on what you are doing now.
 
@@ -834,7 +844,7 @@ If you catch an early sign, let it be permission to pause or change something. T
 ### Route 1 — When Anxiety Is Rising
 
 1. **Find one anchor, if useful.** Notice a point of support or something familiar near you. If body sensations intensify the anxiety, use an external object or tolerable sound. You do not need to scan for every tension.
-2. **Choose what to do with breathing.** You may leave it entirely alone. If observation helps, notice one ordinary breath without changing it. If you prefer paced breathing and it feels comfortable, try an easy inhale for four counts and exhale for six, with no pause. Nose or mouth is your choice. Shorten the count or stop pacing at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop.
+2. **Choose what to do with breathing.** Notice one ordinary breath without changing it. Then, if it feels comfortable, regulate it gently: an easy inhale for four counts and exhale for six, with no pause. You may also leave the breath entirely alone. Nose or mouth is your choice. Shorten the count or stop at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop.
 3. **Return without an argument.** If a scenario keeps pulling you in, a word such as "Worry" may help you return to your anchor. Naming is optional. You can leave the explanation for later without denying that there may be a real problem to address.
 4. **Choose one next support.** Stay with the anchor, move in a familiar way, reduce another demand, or contact someone. If a slightly wider view feels helpful, you may try it briefly. Opening awareness is not the required ending of this route.
 
@@ -883,7 +893,7 @@ Inside the wave, paragraphs may be too much. Keep this reminder close. These are
 >
 > **ONE ANCHOR** · A familiar object, texture, sound or point of support. Body focus is optional. Movement and stimming are allowed.
 >
-> **CHOOSE** · Stay with one thing. Leave breathing alone, or notice one ordinary breath. Optional pacing: easy in for 4, out for 6, no pause; shorten or stop the count. A wider view is optional too. You can skip either.
+> **CHOOSE** · Stay with one thing. Notice one ordinary breath; then, if comfortable, regulate gently: easy in for 4, out for 6, no pause. Or leave breathing alone; shorten or stop the count. A wider view is optional too. You can skip either.
 >
 > **STOP** · If more overwhelmed, dizzy, short of air, distant or unreal: stop the exercise and any breath count. Open your eyes if helpful; use a familiar sense and remind yourself where you are. Reduce demands or seek support. No need to restart.
 >
@@ -914,7 +924,7 @@ For a moment inside the day, there is the Worksheet in Chapter 9. For an ordinar
 
 **2. BREATH / RHYTHM**
 - *Observation:* How is my breath? Fast, shallow, tight?
-- *Choice:* I leave breathing alone, notice an ordinary breath without changing it, or choose a comfortable rhythm as in Chapter 10. No strained pause, forced belly movement or count to finish.
+- *Choice:* I notice an ordinary breath without changing it; then, if comfortable, I regulate it gently, as in Chapter 2. Or I leave it alone. No strained pause, forced belly movement or count to finish.
 - *Was breath a useful anchor, or did I choose another?* ______________________
 
 **3. ATTENTION / STEADYING**
@@ -952,15 +962,15 @@ If looking inward makes things harder, choose a familiar object, a tolerable sou
 
 **Enough for this stage:** one point of contact, or a decision that another anchor suits you better. You may finish here.
 
-### Stage 2 — Meet the Breath: Observe, or Choose a Rhythm
+### Stage 2 — Meet the Breath: Observe, Then Gently Regulate
 
-There are two different options. Choose one, or skip breath practice.
+Observe first; then, if it is comfortable, regulate gently. You can stop after either, or skip breath practice.
 
 **Option A — Observe without changing.** Let the breath continue on its own. Notice air at the nostrils, movement at the ribs, or the belly moving with the breath. Air enters the lungs; the belly moves as you breathe. There is no need to draw the belly in, deepen the inhale, pause the breath or lengthen the exhale. One ordinary breath is enough.
 
-**Option B — Optional paced breathing.** If you want to explore a rhythm, and it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.
+**Option B — Gentle regulation.** After observing, if it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.
 
-Paced breathing deliberately changes the breath; observation does not. Neither option is required. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop pacing and leave the breath to itself. You can return to an external anchor or end the practice.
+Regulation gently changes the breath; observation does not. You can stop after either. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop the count and leave the breath to itself. You can return to an external anchor or end the practice.
 
 **Enough for this stage:** noticing what breath practice is like today, including choosing not to use it. Calm is not the pass mark.
 
@@ -978,7 +988,7 @@ You do not need to monitor body, breath and thoughts at the same time. Thoughts 
 
 Keep your chosen point of contact. If it feels comfortable, notice a little beside it: the area around an object, or one nearby sound while contact with the chair remains in the background. You do not need to widen in every direction or use vision.
 
-Let thoughts be present without having to follow each one. There is no special feeling to produce. If widening brings in too much, stay with one anchor. You have not stopped short of the "real" practice.
+Let thoughts be present without having to follow each one. Here you no longer do; you let go. There is no special feeling to produce. If widening brings in too much, stay with one anchor. You have not stopped short of the "real" practice.
 
 **Enough for this stage:** finding whether a little more room suits you today. Staying narrow, changing the surroundings or stopping are equally available choices.
 
@@ -1127,6 +1137,8 @@ What I noticed today:
 # Glossary
 
 The terms of the method, one line each, with where they first appear.
+
+**Awareness of attention** *(Ch. 3)* — The same four axes met from inside attention: body, breath, attention's own functions (noticing, holding, widening and narrowing, returning) and non-judging awareness. Not a second system.
 
 **Axis** *(Ch. 1)* — The felt vertical line that holds you upright without gripping. Structure without tension.
 

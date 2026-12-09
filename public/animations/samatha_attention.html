@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Πού πηγαίνει η προσοχή</title>
+<title>Η Επίγνωση της Προσοχής</title>
 <style>
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -133,8 +133,8 @@
 </head>
 <body>
 <div class="ex-intro" id="exIntro" onclick="this.classList.add('hidden')">
-  <div class="ex-intro-t">Πού πηγαίνει η προσοχή</div>
-  <div class="ex-intro-s">Ένα σημείο, απαλή επιστροφή</div>
+  <div class="ex-intro-t">Η Επίγνωση της Προσοχής</div>
+  <div class="ex-intro-s">Σώμα, αναπνοή, προσοχή, επίγνωση</div>
   <div class="ex-intro-h">πάτησε για να ξεκινήσεις</div>
 </div>
 
@@ -144,8 +144,8 @@
   <canvas id="c"></canvas>
 </div>
 
-<div id="phase-label">Στήριξη, και ένα σημείο που διαλέγεις</div>
-<div id="phase-el">Support, and one anchor you choose</div>
+<div id="phase-label">Βαρύτητα, αναπνοή, και ένα σημείο</div>
+<div id="phase-el">Gravity, breath, and one point</div>
 
 <div id="controls">
   <button id="btn-pause">⏸ ΠΑΥΣΗ</button>
@@ -185,12 +185,12 @@ if (lang === 'en') {
   labelEn.parentNode.insertBefore(labelEn, labelEl);
   labelEl.style.display = 'none';
   document.documentElement.lang = 'en';
-  document.querySelector('.ex-intro-s').textContent = 'One anchor, a gentle return';
+  document.querySelector('.ex-intro-s').textContent = 'Body, breath, attention, awareness';
   document.querySelector('#speed-wrap span').textContent = 'SPEED';
   document.getElementById('speed').setAttribute('aria-label', 'Speed');
   document.getElementById('title').textContent = 'The Stage of the Mind';
-  document.querySelector('.ex-intro-t').textContent = 'Noticing Where Attention Goes';
-  document.title = 'Noticing Where Attention Goes';
+  document.querySelector('.ex-intro-t').textContent = 'Awareness of Attention';
+  document.title = 'Awareness of Attention';
   document.querySelector('.ex-intro-h').textContent = 'tap to begin';
   btnPause.textContent = '⏸ PAUSE';
   btnPause.onclick = () => { paused = !paused; btnPause.textContent = paused ? '▶ PLAY' : '⏸ PAUSE'; if (!paused) loop(); };
@@ -504,11 +504,11 @@ function drawObject(pulse) {
 // SEQUENCER
 const PHASE_DUR = [3, 2.5, 2, 1.5, 2.5, 2.5, 2, 1.5, 1.5, 2.5];
 const PHASE_LABELS_EL = [
-  'Στήριξη, και ένα σημείο που διαλέγεις',
+  'Βαρύτητα, αναπνοή, και ένα σημείο',
   'Μια σκέψη μπαίνει στη σκηνή…',
   'Η προσοχή πήγε στη σκέψη',
   'Το προσέχεις — και γυρνάς απαλά',
-  'Λίγος χώρος γύρω από το σημείο',
+  'Επίγνωση χωρίς κρίση, στο τώρα',
   'Μια νέα σκέψη αναδύεται…',
   'Σε τραβά μέσα της',
   'Μια λέξη, αν βοηθά: «ανησυχία»',
@@ -516,11 +516,11 @@ const PHASE_LABELS_EL = [
   'Το σημείο σου, εδώ',
 ];
 const PHASE_LABELS_EN = [
-  'Support, and one anchor you choose',
+  'Gravity, breath, and one point',
   'A thought enters the stage…',
   'Attention has gone to the thought',
   'You notice — and come back gently',
-  'A little room around the anchor',
+  'Non-judging awareness, in the now',
   'A new thought arises…',
   'It pulls you in',
   'A word, if it helps: "worry"',

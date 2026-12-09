@@ -1,8 +1,8 @@
 export const CHAPTER_TAKEAWAYS: Record<string, Record<number, string[]>> = {
   el: {
     1: ['Η γείωση{{grounding}} ξεκινά από τη βαρύτητα{{gravity}}, όχι από τη σκέψη.', 'Η επιμονή στην ηπιότητα είναι η μεγαλύτερη πράξη αυτορρύθμισης.', 'Η αληθινή γείωση γίνεται σε έναν χώρο που νιώθεις ότι σε χωρά.'],
-    2: ['Η αναπνοή είναι δείκτης: σφιγμένη ή ρηχή, δείχνει ένταση.', 'Δεν υπακούν όλοι οι άνεμοι στα ίδια εργαλεία: σε μια ριπή μπορεί να βοηθήσει η αναπνοή{{slow_exhale}}· σε ένα σύστημα, κρατάς το σκάφος πλεύσιμο.', 'Τα συναισθήματα είναι άνεμοι: πρώτα διαβάζεις τον καιρό, μετά τον συνοδεύεις.'],
-    3: ['Η προσοχή εστιάζει, ανοίγει, διασπάται ή αγκυλώνεται.', 'Η απαλή επιστροφή{{gentle_return}} δεν είναι αποτυχία· είναι η ίδια η άσκηση.', 'Η ταμπέλα{{labeling}} σε βγάζει από τον κύκλο χωρίς να τον αναλύσεις.'],
+    2: ['Πρώτα παρατηρείς την αναπνοή, μετά τη ρυθμίζεις απαλά· ο ρυθμός καλλιεργείται με τον καιρό.', 'Δεν υπακούν όλοι οι άνεμοι στα ίδια εργαλεία: σε μια ριπή μπορεί να βοηθήσει η αναπνοή{{slow_exhale}}· σε ένα σύστημα, κρατάς το σκάφος πλεύσιμο.', 'Τα συναισθήματα είναι άνεμοι: πρώτα διαβάζεις τον καιρό, μετά τον συνοδεύεις.'],
+    3: ['Σώμα, αναπνοή, προσοχή, επίγνωση: οι ίδιοι τέσσερις άξονες, μέσα από την προσοχή.', 'Η απαλή επιστροφή{{gentle_return}} δεν είναι αποτυχία· είναι η ίδια η άσκηση.', 'Η ταμπέλα{{labeling}} σε βγάζει από τον κύκλο χωρίς να τον αναλύσεις.'],
     4: ['Το τούνελ{{hyperfocus}} δεν είναι εχθρός· είναι πηγή που θέλει φροντίδα.', 'Τον χώρο δεν τον φαντάζεσαι· τον κατοικείς.', 'Ξεκινάς από μια οικεία άγκυρα· η διεύρυνση είναι προαιρετική, και τη σταματάς αν γίνει πολύ.'],
     5: ['Ο νους που τρέχει θέλει σώμα και αναπνοή· ο νους που κλειδώνει, σώμα και χώρο.', 'Η άμυνα χαμηλώνει με σήματα ασφάλειας, όχι με επιχειρήματα.', 'Η μάσκα φοριέται και στο σαγόνι, στους ώμους, στην αναπνοή.'],
     6: ['Η καθημερινή πρακτική είναι επαφή, όχι ενθύμηση.', 'Από παγίδα φτιαγμένη από προσοχή δεν βγαίνεις με την προσοχή· βγαίνεις από κάτω, τη βαρύτητα{{gravity}}, και γύρω, τον χώρο.', 'Η σκέψη μπορεί να είναι καιρός, όχι πάτωμα.'],
@@ -14,8 +14,8 @@ export const CHAPTER_TAKEAWAYS: Record<string, Record<number, string[]>> = {
   },
   en: {
     1: ['Grounding{{grounding}} starts from gravity{{gravity}}, not from thought.', 'Persistence in gentleness is the greatest act of self-regulation.', 'True grounding happens in a space you feel can hold you.'],
-    2: ['The breath is an indicator: tight or shallow, it shows tension.', 'Not all winds obey the same tools: in a gust the breath{{slow_exhale}} may help; in a system, you keep the boat seaworthy.', 'Emotions are winds: first you read the weather, then you accompany it.'],
-    3: ['Attention focuses, opens, scatters or gets stuck.', 'The gentle return{{gentle_return}} is not failure; it is the exercise itself.', 'A label{{labeling}} takes you out of the circle without analysing it.'],
+    2: ['First you observe the breath, then you regulate it gently; the rhythm is cultivated over time.', 'Not all winds obey the same tools: in a gust the breath{{slow_exhale}} may help; in a system, you keep the boat seaworthy.', 'Emotions are winds: first you read the weather, then you accompany it.'],
+    3: ['Body, breath, attention, awareness: the same four axes, met from inside attention.', 'The gentle return{{gentle_return}} is not failure; it is the exercise itself.', 'A label{{labeling}} takes you out of the circle without analysing it.'],
     4: ['The tunnel{{hyperfocus}} is not the enemy; it is a source that needs care.', 'Space is not something you imagine; it is something you inhabit.', 'Begin from a familiar anchor; widening is optional, and you stop it if it becomes too much.'],
     5: ['The racing mind needs body and breath; the locked-in mind, body and space.', 'Defence comes down through signals of safety, not arguments.', 'The mask is worn in the jaw, the shoulders and the breath too.'],
     6: ['Daily practice is contact, not remembering.', 'You cannot use attention to get out of a trap made of attention; you get out from below, gravity{{gravity}}, and around, space.', 'Thinking can be weather, not floor.'],

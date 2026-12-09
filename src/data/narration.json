@@ -273,9 +273,11 @@
   "samatha": {
     "el": [
       [
-        { "say": "Νιώσε τι σε στηρίζει: το κάθισμα, το πάτωμα." },
-        { "pause": 900 },
-        { "say": "Διάλεξε ένα σημείο: ένα αντικείμενο, έναν ήχο, μια επαφή." },
+        { "say": "Νιώσε τη βαρύτητα, ό,τι σε κρατά." },
+        { "pause": 800 },
+        { "say": "Άφησε την αναπνοή να ησυχάσει." },
+        { "pause": 800 },
+        { "say": "Μετά διάλεξε ένα σημείο." },
         { "rest": 2200 }
       ],
       [
@@ -291,9 +293,9 @@
         { "rest": 2200 }
       ],
       [
-        { "say": "Αν σου ταιριάζει, λίγος χώρος γύρω από το σημείο." },
+        { "say": "Η σκηνή ανοίγει: επίγνωση χωρίς κρίση." },
         { "pause": 700 },
-        { "say": "Το σημείο μένει." },
+        { "say": "Δεν κάνεις τίποτα· αφήνεσαι." },
         { "rest": 2200 }
       ],
       [
@@ -323,9 +325,11 @@
     ],
     "en": [
       [
-        { "say": "Notice what supports you: the seat, the floor." },
-        { "pause": 900 },
-        { "say": "Choose one anchor: an object, a sound, a point of contact." },
+        { "say": "Feel gravity, what holds you." },
+        { "pause": 800 },
+        { "say": "Let the breath settle." },
+        { "pause": 800 },
+        { "say": "Then choose one point." },
         { "rest": 2200 }
       ],
       [
@@ -341,9 +345,9 @@
         { "rest": 2200 }
       ],
       [
-        { "say": "If it suits you, a little room around the anchor." },
+        { "say": "The stage opens: awareness without judging." },
         { "pause": 700 },
-        { "say": "The anchor stays." },
+        { "say": "Nothing to do; you let go." },
         { "rest": 2200 }
       ],
       [
@@ -451,9 +455,9 @@
         { "rest": 3000 }
       ],
       [
-        { "say": "Τώρα η αναπνοή, αν βοηθά." },
+        { "say": "Τώρα η αναπνοή." },
         { "pause": 900 },
-        { "say": "Άφησέ την όπως είναι, ή άφησε την εκπνοή να γίνει λίγο πιο μακριά." },
+        { "say": "Πρόσεξέ την όπως είναι· μετά, αν βοηθά, άφησε την εκπνοή να γίνει λίγο πιο μακριά." },
         { "pause": 1500 },
         { "say": "Ο ρυθμός ηρεμεί." },
         { "rest": 3500 }
@@ -507,9 +511,9 @@
         { "rest": 3000 }
       ],
       [
-        { "say": "Now the breath, if it helps." },
+        { "say": "Now the breath." },
         { "pause": 900 },
-        { "say": "Leave it as it is, or let the breath out become a little longer." },
+        { "say": "Notice it as it is; then, if it helps, let the breath out become a little longer." },
         { "pause": 1500 },
         { "say": "The rhythm settles." },
         { "rest": 3500 }
@@ -623,11 +627,11 @@
         { "pause": 1500 },
         { "say": "Πρόσεξε τον αέρα στα ρουθούνια, ή την κοιλιά να κινείται μαζί της." },
         { "pause": 2000 },
-        { "say": "Αν θέλεις, ένας απαλός ρυθμός." },
+        { "say": "Μετά, αν σε βολεύει, ένας απαλός ρυθμός." },
         { "pause": 600 },
         { "breath": "in", "say": "Μέσα, στα τέσσερα…", "ms": 4000 },
         { "breath": "out", "say": "κι έξω, λίγο πιο μακριά, στα έξι…", "ms": 6000 },
-        { "say": "Ή άφησε την αναπνοή στον εαυτό της. Και τα δύο είναι πρακτική." },
+        { "say": "Αν το μέτρημα σφίγγει κάτι, άφησέ το." },
         { "rest": 2000 }
       ],
       [
@@ -649,7 +653,7 @@
         { "pause": 1200 },
         { "say": "Αν σε βολεύει, πρόσεξε λίγο δίπλα της.", "mark": "room" },
         { "pause": 1800 },
-        { "say": "Λίγο περισσότερος χώρος. Δεν χρειάζεται να ανοίξεις προς όλες τις μεριές." },
+        { "say": "Λίγο περισσότερος χώρος. Τίποτα να κάνεις· αφήνεσαι." },
         { "pause": 1500 },
         { "say": "Αν γίνει πολύ, γύρνα σε ένα πράγμα, ή σταμάτα.", "mark": "enough" },
         { "pause": 1000 },
@@ -685,11 +689,11 @@
         { "pause": 1500 },
         { "say": "Notice the air at the nostrils, or the belly moving with it." },
         { "pause": 2000 },
-        { "say": "If you like, a gentle rhythm." },
+        { "say": "Then, if comfortable, a gentle rhythm." },
         { "pause": 600 },
         { "breath": "in", "say": "In, for four…", "ms": 4000 },
         { "breath": "out", "say": "and out, a little longer, for six…", "ms": 6000 },
-        { "say": "Or leave the breath to itself. Both are the practice." },
+        { "say": "If the count tightens anything, let it go." },
         { "rest": 2000 }
       ],
       [
@@ -711,7 +715,7 @@
         { "pause": 1200 },
         { "say": "If it feels comfortable, notice a little beside it.", "mark": "room" },
         { "pause": 1800 },
-        { "say": "A little more room. No need to open in every direction." },
+        { "say": "A little more room. Nothing to do; you let go." },
         { "pause": 1500 },
         { "say": "If it is too much, come back to one thing, or stop.", "mark": "enough" },
         { "pause": 1000 },

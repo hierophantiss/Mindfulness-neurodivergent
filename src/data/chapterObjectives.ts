@@ -25,13 +25,13 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
   2: {
     el: [
       'Μπορείς να παρατηρείς την αναπνοή χωρίς να επεμβαίνεις και να τη διαβάζεις ως δείκτη της κατάστασής σου.',
-      'Μπορείς να ξεχωρίζεις την παρατήρηση από τον προαιρετικό ρυθμό, να διαλέγεις ρυθμό αν σε βολεύει (5-5, 4-6, 4-2-7) και να αφήνεις το μέτρημα όταν φέρνει ζάλη ή σφίξιμο.',
+      'Μπορείς να παρατηρείς πρώτα την αναπνοή και μετά να τη ρυθμίζεις απαλά με έναν ρυθμό (5-5, 4-6, 4-2-7) που καλλιεργείται με τον καιρό, και να αφήνεις το μέτρημα όταν φέρνει ζάλη ή σφίξιμο.',
       'Μπορείς να διαβάζεις τα συναισθήματα ως «άνεμο» στο σώμα και στην αναπνοή, πριν χρειαστεί να τα ονομάσεις με λέξεις.',
       'Μπορείς να ξεχωρίζεις ριπές, συστήματα και κλίμα, και να αλλάζεις στόχο ανάλογα: σε μια ριπή μπορεί να βοηθήσει η αναπνοή· σε ένα σύστημα, ο στόχος είναι να μένει το σκάφος πλεύσιμο.',
     ],
     en: [
       'You can observe the breath without intervening and read it as an indicator of your state.',
-      'You can tell observation from optional paced breathing, choose a rhythm if comfortable (5-5, 4-6, 4-2-7), and drop the count when it brings dizziness or strain.',
+      'You can observe the breath first and then gently regulate it with a rhythm (5-5, 4-6, 4-2-7) cultivated over time, and drop the count when it brings dizziness or strain.',
       'You can read emotions as "winds" in the body and breath, before needing to name them in words.',
       'You can tell gusts, weather systems and climate apart, and shift the goal accordingly: in a gust the breath may help; in a system, the goal is to keep the boat seaworthy.',
     ],
@@ -42,13 +42,13 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
     el: [
       'Μπορείς να αναγνωρίζεις τις τέσσερις μορφές προσοχής και να ονομάζεις πού βρίσκεται η δική σου.',
       'Μπορείς να εντοπίζεις τους φαύλους κύκλους «Αλλιώς» και «Έπρεπε» και να βγαίνεις με αναγνώριση και ταμπέλα, όχι με ανάλυση.',
-      'Μπορείς να διαλέγεις μία άγκυρα και να προσέχεις πού πηγαίνει η προσοχή, χωρίς να χρειάζεται να παρακολουθείς σώμα, αναπνοή και σκέψεις μαζί.',
+      'Μπορείς να συναντάς τους τέσσερις άξονες μέσα από την προσοχή: σώμα, αναπνοή, τις λειτουργίες της προσοχής (προσέχεις, κρατάς, ανοίγεις και στενεύεις, επιστρέφεις) και την επίγνωση χωρίς κρίση, χωρίς να χρειάζεται να τα κρατάς όλα μαζί.',
       'Μπορείς να αντιμετωπίζεις κάθε απαλή επιστροφή ως την ίδια την άσκηση, όχι ως διόρθωση αποτυχίας.',
     ],
     en: [
       'You can recognise the four forms of attention and name where yours is.',
       'You can spot the "Otherwise" and "Should" loops and exit by recognition and a label, not by analysis.',
-      'You can choose one anchor and notice where attention goes, without having to monitor body, breath and thoughts at once.',
+      'You can meet the four axes from inside attention: body, breath, attention\'s own functions (noticing, holding, widening and narrowing, returning) and non-judging awareness, without having to hold them all at once.',
       'You can treat each gentle return as the practice itself, not as a correction of failure.',
     ],
   },
@@ -152,13 +152,13 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
     el: [
       'Μπορείς να δοκιμάζεις τα τέσσερα στάδια με σειρά (Γη → Αναπνοή → Σημείο → Χώρος) ως πρόταση, να επαναλαμβάνεις ή να παραλείπεις ένα, και να τελειώνεις όπου είναι «αρκετό».',
       'Μπορείς να κρατάς την απαλότητα ως την ίδια τη μέθοδο: κάθε επιστροφή χωρίς κριτική είναι εξάσκηση καλοσύνης, όχι ιδέα.',
-      'Μπορείς να ξεχωρίζεις την παρατήρηση της αναπνοής από τον προαιρετικό ρυθμό, και να σταματάς, να προσανατολίζεσαι και να τελειώνεις όταν κάτι προσθέτει ένταση.',
+      'Μπορείς να παρατηρείς πρώτα την αναπνοή και μετά να τη ρυθμίζεις απαλά, και να σταματάς, να προσανατολίζεσαι και να τελειώνεις όταν κάτι προσθέτει ένταση.',
       'Μπορείς να ξεχωρίζεις τις εκδοχές της πρακτικής: Κάρτα της Τσέπης (μέσα στο κύμα), Φύλλο Εργασίας (μέσα στη μέρα), Τέσσερα Στάδια (ήσυχη στιγμή)· και, όταν δεν μπορείς να ξεκινήσεις, την κάρτα του Κεφαλαίου 7.',
     ],
     en: [
       'You can try the four stages in order (Earth → Breath → Point → Space) as a suggestion, repeat or skip one, and finish wherever it is "enough".',
       'You can hold gentleness as the method itself: each return without judgement is kindness practised, not an idea.',
-      'You can tell breath observation from optional pacing, and stop, reorient and finish when something adds strain.',
+      'You can observe the breath first and then regulate it gently, and stop, reorient and finish when something adds strain.',
       'You can tell the versions of the practice apart: Pocket Card (inside the wave), Worksheet (inside the day), Four Stages (quiet moment); and, when you can\'t begin, the card of Chapter 7.',
     ],
   },

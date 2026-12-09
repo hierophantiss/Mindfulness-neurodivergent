@@ -87,7 +87,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "hex": "#7FA9E4",
       "icon": "🫁",
       "summary": "The breath connects you with the rhythm of life and teaches the acceptance of impermanence. Every inhale and exhale is a small rehearsal of beginning and ending.",
-      "tldr": "The breath is the rhythm that is always with you. You do not correct it; you observe it. A rhythm is an option, never a task.",
+      "tldr": "The breath is the rhythm that is always with you. First you observe it; then you regulate it gently, and the rhythm is cultivated over time.",
       "theorySections": [
         {
           "title": "The Rhythm of Existence",
@@ -103,26 +103,26 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "The Act of Observation — Inner Touch",
           "paragraphs": [
-            "The first step is acceptance. You do not need to control your breath. It is enough to observe it as it is: deep or shallow, slow or fast, free or tight. Notice:",
+            "The first step is acceptance. You do not need to control your breath. To begin, it is enough to observe it as it is: deep or shallow, slow or fast, free or tight. Notice:",
             "• The feeling of the air touching the nostrils{{interoception}}.\n• The expansion and contraction of the chest.\n• The movement of the belly.\n• The small change in the body's posture with each inhale and exhale.",
             "<strong>The breath as an indicator.</strong> If it is tight or shallow, it shows tension. If it is slow and deep, it shows relaxation. The breath is the indicator of your inner state."
           ],
           "interactive": "eswterikhafh"
         },
         {
-          "title": "Observation and Optional Paced Breathing",
+          "title": "Observe, Then Gently Regulate",
           "paragraphs": [
-            "Observing means leaving the breath unchanged. Paced breathing means deliberately trying a rhythm. They are different practices; neither is required.",
-            "If you want to try pacing, you will meet three rhythms in this book and in the app. Each is an option for a different moment, not a step to climb:",
+            "First you observe: you leave the breath as it is and see it. Then, gently, you regulate: you give it a rhythm, a little slower and steadier. This is cultivated over time. Many of us learned to breathe shallow or fast; a gentle rhythm becomes familiar with practice, not by force.",
+            "The book and the app use three rhythms. Each suits a different moment; they are part of the same cultivation, not a ladder to climb:",
             "• <strong>5-5</strong> (inhale 5, exhale 5): daily, in a neutral state; balance and steadying; restless air becomes a current\n• <strong>4-6</strong> (inhale 4, exhale 6): when the wind picks up; a slightly longer exhale{{slow_exhale}}, which can tell the nervous system \"we are safe\"{{vagus_nerve}}\n• <strong>4-2-7</strong> (inhale 4, pause 2, exhale 7): in a quiet moment, for deep relaxation; a soft pause and a long, unhurried exhale",
             "In the app you will also find the 4-7-8 variation, the well-known pattern taught by Andrew Weil; it is not the same as 4-2-7, though it too brings a long exhale after a pause.",
-            "No rhythm is required, and there is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in."
+            "Begin with the one that feels comfortable. There is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in."
           ]
         },
         {
           "title": "When to Stop the Count",
           "paragraphs": [
-            "If pacing brings dizziness, air hunger, strain or more anxiety, stop the count and leave the breath to itself. Use an external anchor (an object, a sound, a point of support) or finish. For anxiety and overload, Chapter 8 begins with reducing demands; breathing is only one possible choice."
+            "If the rhythm brings dizziness, air hunger, strain or more anxiety, stop the count and leave the breath to itself. Use an external anchor (an object, a sound, a point of support) or finish. For anxiety and overload, Chapter 8 begins with reducing demands; breathing is only one possible choice."
           ]
         },
         {
@@ -132,7 +132,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "• <strong>Anger</strong> — a strong, rising wind: it swells the chest, lifts the breath and makes it shallow.\n• <strong>Anxiety</strong> — a wind that keeps changing direction: breath unsteady, short, without rhythm.\n• <strong>Sadness</strong> — stillness and damp: the air grows heavy, the breath thins out, with sighs that come on their own.\n• <strong>Numbness</strong> — thick fog in still air: breath so faint it is almost forgotten.\n• <strong>Calm and joy</strong> — a light, steady breeze: breath deep and unforced. The map does not only show bad weather.",
             "If the question \"what are you feeling?\" brings you a blank, nothing is missing in you. You were simply asked to translate the weather into words without first being taught to observe it.",
             "<strong>First you read the weather.</strong> What wind is it? Where do I feel it in the body? How long has it been blowing? No \"why\", no stories. Just the weather, now. Recognition is already regulation{{corrigan_2010}}: a wind you have seen does not rule you the way a wind you deny is blowing does.",
-            "<strong>Then you choose how to accompany the weather.</strong> You may leave breathing alone, try one of the optional rhythms above, or use another anchor entirely. A familiar hum is also an option if you like it; no sound or rhythm is required, and none promises to stop the weather."
+            "<strong>Then you choose how to accompany the weather.</strong> You observe the breath first; then, if it suits you, you give it one of the rhythms above. You may also use another anchor entirely. A familiar hum is an option too, if you like it; no sound or rhythm promises to stop the weather."
           ],
           "actionLink": {
             "url": "/practice?category=vocal",
@@ -156,13 +156,13 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           "paragraphs": [
             "Through its movement, the breath strengthens the axis of presence that rests on gravity. It works as a counterweight to the flow of thoughts: while the mind may be racing, the breath keeps the body in the now.",
             "The tool here is twofold: to recognise the rhythm and quality of your breath, and to feel how its movement supports the body–gravity axis, bringing you back against the flow of thoughts.",
-            "The breath teaches you to observe without intervening. That ability is the bridge to the next step: Attention."
+            "The breath teaches you to observe first, and to intervene only gently. That ability is the bridge to the next step: Attention."
           ]
         },
         {
           "title": "Four Exercises for Air",
           "paragraphs": [
-            "1. <strong>One breath</strong> (1 breath) — Observe a single inhale and exhale, without changing anything. Just see it as it is.\n2. <strong>The air at the nostrils</strong> (30 seconds) — Feel the cool stream on the inhale, the warmer one on the exhale. Only the point where the air touches.\n3. <strong>Optional pacing</strong> (briefly) — If comfortable, try an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This changes the breath; the observation exercises do not.\n4. <strong>Humming on the exhale</strong> (1–2 minutes) — Take a quiet inhale and, on the exhale, make a soft \"mmm\". Feel the vibration. Stop if sound, vibration or following the exhale adds discomfort."
+            "1. <strong>One breath</strong> (1 breath) — Observe a single inhale and exhale, without changing anything. Just see it as it is.\n2. <strong>The air at the nostrils</strong> (30 seconds) — Feel the cool stream on the inhale, the warmer one on the exhale. Only the point where the air touches.\n3. <strong>Gentle rhythm</strong> (1 minute) — After observing, if comfortable, an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This is gentle regulation; exercises 1 and 2 only observe.\n4. <strong>Humming on the exhale</strong> (1–2 minutes) — Take a quiet inhale and, on the exhale, make a soft \"mmm\". Feel the vibration. Stop if sound, vibration or following the exhale adds discomfort."
           ],
           "actionLink": {
             "url": "/practice",
@@ -174,12 +174,12 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "The Active Return",
         "steps": [
           "Body or another anchor: Sit, lie down, stand or move comfortably. Notice support, or choose a familiar external point.",
-          "Breath observation, if wanted: Notice one ordinary inhale or exhale without changing it. No belly movement needs to be added.",
-          "A separate choice: If you want paced breathing, use one of the optional rhythms described above. Do not add it automatically because you feel anxious.",
+          "Observe: Notice one ordinary inhale or exhale without changing it. No belly movement needs to be added.",
+          "Then gently regulate: If it is comfortable, let the breath take one of the rhythms above, softly. If counting adds strain, let it go.",
           "Finish: Stay with your anchor, change it or stop. If discomfort increases, let go of the exercise and reorient to something familiar."
         ]
       },
-      "insight": "I can observe the breath unchanged, choose a comfortable rhythm, or use another anchor. There is no breathing task to complete.",
+      "insight": "I observe first, then gently regulate; the rhythm grows with practice. I can shorten the count, stop, or use another anchor at any time.",
       "reflection": "How was my breath during the exercise? (fast/slow, shallow/deep, tight/free)"
     },
     {
@@ -196,7 +196,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "The Four Forms of Attention",
           "paragraphs": [
-            "Attention is the third centre of consciousness and the tool that decides where the mind will settle. The body is the base, the breath the rhythm, and attention is the lens that lights up the present moment.",
+            "Attention is the third axis and the tool that decides where the mind will settle. The body is the base, the breath the rhythm, and attention is the lens that lights up the present moment.",
             "<strong>Closed Attention.</strong> The beam gathers on one point. Useful for concentration. For example, you look steadily at an object.",
             "<strong>Open Attention.</strong> The beam opens and lights up many things at once. You hear the sounds, feel the body, breathe. Everything fits in the same awareness.",
             "<strong>Scattered Attention.</strong> Attention is like a monkey leaping from branch to branch. The aim is not to \"kill\" it but to bring it gently back.",
@@ -210,15 +210,17 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "Where exactly does the beam get stuck? Most of the time, in two patterns:",
             "• <strong>\"How things could have been\"</strong> — the mind replays the past with a different script: if I had said, if I had done, if it had gone otherwise.\n• <strong>\"How things should be\"</strong> — the mind compares the real with an ideal: this is how the day, the work, the others, I should have been.",
             "These patterns are circles that lead nowhere. Not from weakness, but by construction: they compare the real with something that does not exist, and what does not exist never answers. The beam can circle the same orbit for hours without arriving anywhere.",
-            "And they do something more: <strong>they sustain and enlarge emotions.</strong> Remember the winds of the previous chapter. A wind that would have died down on its own in a few minutes is fanned up again by the circle every time it starts to fall. The circle is the wind's bellows. That is why some emotions last for days: it is not the weather blowing, it is us.",
+            "And they do something more: <strong>they sustain and enlarge emotions.</strong> Remember the winds of the previous chapter. A wind that would have died down on its own in a few minutes is fanned up again by the circle every time it starts to fall. The circle is the wind's bellows. That is why some emotions last for days: it is not the weather blowing, it is us, and that is not blame: it is the point where you have a choice.",
             "The way out is not to analyse the circle; \"why am I thinking this?\" is a circle too. The way out is recognising the orbit: you see that the beam has entered the familiar bend, you give it a label, \"Otherwise\" or \"Should\", and you return gently to the steady point{{gentle_return}}. You do not need to win the argument with what does not exist. It is enough to see that it is an argument with what does not exist.",
             "If these circles are very familiar to you, it is not a flaw in your logic. It is an ability working overtime. The mind that runs scenarios is the same mind that predicts, plans and creates. And the \"should\" is often not even yours: it is years of other people's expectations speaking in your voice. We do not fight the scenario machine; we learn to see when it is spinning in empty space."
           ]
         },
         {
-          "title": "Noticing Where Attention Goes",
+          "title": "Awareness of Attention",
           "paragraphs": [
-            "Attention moves among sensations, sounds, thoughts and whatever else is here. You do not have to monitor them all. Choose one anchor and notice when you return to it. Thoughts are part of experience, not a fifth anchor or a replacement for Space in the Fourfold Axis."
+            "In practice, attention does not start on its own. Here you meet the same four axes from inside attention; this is not a second system.",
+            "• <strong>First the body.</strong> Notice for a moment what holds you: gravity, the seat, the floor. Attention has somewhere to stand.\n• <strong>Then the breath.</strong> Notice its rhythm as it is and, if it suits you, let it settle a little. It gives attention a pace to come back to.\n• <strong>Then attention itself.</strong> You see where it goes; you hold it on one point for a while; you widen it or narrow it; and when it has wandered, you bring it back. Noticing, holding, widening and narrowing, returning: these are its functions, and you cultivate them here and through the day.\n• <strong>Finally, awareness.</strong> Non-judging, in the now: thoughts, sounds and sensations come and go, and you do not have to follow each one. Here you no longer do; you let go.",
+            "Thoughts are part of what attention meets, not a fifth axis or a replacement for Space. You do not have to hold all of this at once: one point is enough, and the rest can stay in the background."
           ],
           "interactive": "samatha_attention"
         },
@@ -254,10 +256,11 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "exercise": {
         "title": "Steadying the Lens",
         "steps": [
-          "Choose: Notice for a moment what supports you, if that helps. Then choose an object, sound or point of contact. Eyes may stay open; movement can continue.",
-          "Notice: Let attention rest there without demanding that it stay.",
+          "Body: Notice for a moment what supports you, if that helps. Eyes may stay open; movement can continue.",
+          "Breath: Notice one or two breaths as they are; let the rhythm settle a little if it suits you.",
+          "Point: Choose an object, sound or point of contact, and let attention rest there without demanding that it stay.",
           "Return: When you notice it elsewhere, come back. A thought label is optional. Body and breath can remain in the background; you do not have to track them.",
-          "Finish or change: If the anchor adds strain, choose another or stop. The exercise does not need a particular feeling at the end."
+          "Finish, letting go: If the anchor adds strain, choose another or stop. If it suits you, end by letting go of the point for a few seconds, simply here."
         ]
       },
       "insight": "Bringing attention back is not failure; it is the exercise itself. Every \"gentle return\" is practice, and with repetition the return becomes easier.",
@@ -380,7 +383,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         ]
       },
       "insight": "Attention is the point; awareness the field in which it moves. The fourth step shifts the centre from the point to the field, from the egocentric to the spacecentric, with the body grounded and present. Short moments, many times.",
-      "reflection": "What changed in my attention when it had nowhere to hook on?"
+      "reflection": "Did one point suit me today, or a little space around it?"
     },
     {
       "num": 5,
@@ -507,14 +510,14 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "With anxiety or tension (immediate regulation)",
           "paragraphs": [
-            "• Reduce a demand where possible and choose a familiar anchor if useful.\n• Leave breathing alone, observe one ordinary breath, or choose comfortable pacing{{slow_exhale}} as described in Chapter 8. There is no ten-breath target.\n• Move if it suits you, or rest. If practice adds strain or disconnection, stop and use the reorientation choices in Chapter 8."
+            "• Reduce a demand where possible and choose a familiar anchor if useful.\n• Observe one ordinary breath; then, if comfortable, regulate it gently{{slow_exhale}}, as in Chapter 2. Or leave breathing alone. There is no ten-breath target.\n• Move if it suits you, or rest. If practice adds strain or disconnection, stop and use the reorientation choices in Chapter 8."
           ]
         },
         {
           "title": "When the system shuts down (gentle activation)",
           "paragraphs": [
             "Until now the tools pointed in one direction: downwards, towards calm. But regulation is a dimmer, not a brake. \"Shutting down\", the flat, foggy, disconnected state, is dysregulation too, and it needs the opposite movement: gentle activation. When the fire has gone out, you do not blow on it hard. You add kindling:",
-            "• Sway gently. Rhythm wakes the system without startling it.\n• Hum on the exhale. Vibration is movement from within.\n• Raise your gaze to the horizon or the sky. The body reads distance as an invitation.\n• Walk slowly, feeling the push of each sole, and let the rhythm rise by itself.\n• Warmth, light, a favourite song. Small, warm, rhythmic: that is the recipe.",
+            "• Sway gently. Rhythm wakes the system without startling it.\n• Hum on the exhale. Vibration is movement from within.\n• Raise your gaze to the horizon or the sky — never at the sun. The body reads distance as an invitation.\n• Walk slowly, feeling the push of each sole, and let the rhythm rise by itself.\n• Warmth, light, a favourite song. Small, warm, rhythmic: that is the recipe.",
             "The aim is not to force energy, but to let the wind rise again by itself."
           ],
           "interactive": "metronomos",
@@ -586,7 +589,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "The Mountain",
           "paragraphs": [
-            "The act itself is rarely hard: getting up, turning on the tap, making a call. What makes it hard is the weight the mechanical mind{{mechanical_mind}} adds: 'it'll take ages', 'what if it doesn't come out right'. Each such thought tries to control the outcome before the act, until the thing becomes a mountain. Putting it off brings a moment of relief, and that is why it repeats.",
+            "Often the act itself is less hard than it seems: getting up, turning on the tap, making a call. What makes it hard is the weight the mechanical mind{{mechanical_mind}} adds: 'it'll take ages', 'what if it doesn't come out right'. Each such thought tries to control the outcome before the act, until the thing becomes a mountain. Putting it off brings a moment of relief, and that is why it repeats.",
             "You don't fight the refusal; you simply don't feed it, keeping your attention on what you are doing now."
           ]
         },
@@ -649,7 +652,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "hex": "#C07050",
       "icon": "🌊",
       "summary": "Two routes to choose from when anxiety rises or input becomes too much. They can overlap; you do not have to identify the state perfectly. Start with what is making this moment harder, and reduce the demands you can. The Pocket Card at the end is a short reminder, not a sequence you must complete.",
-      "tldr": "First, less to carry. Then one anchor and a choice: leave the breath alone or pace it gently; widening is optional. Stop what adds strain.",
+      "tldr": "First, less to carry. Then one anchor and a choice: observe the breath, then regulate it gently, or leave it alone; widening is optional. Stop what adds strain.",
       "theorySections": [
         {
           "title": "First: Less to Carry",
@@ -669,7 +672,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Route 1 — When Anxiety Is Rising",
           "paragraphs": [
-            "1. <strong>Find one anchor, if useful.</strong> Notice a point of support or something familiar near you. If body sensations intensify the anxiety, use an external object or tolerable sound. You do not need to scan for every tension. 2. <strong>Choose what to do with breathing.</strong> You may leave it entirely alone. If observation helps, notice one ordinary breath without changing it. If you prefer paced breathing and it feels comfortable, try an easy inhale for four counts and exhale for six{{slow_exhale}}, with no pause. Nose or mouth is your choice. Shorten the count or stop pacing at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop. 3. <strong>Return without an argument.</strong> If a scenario keeps pulling you in, a word such as \"Worry\"{{labeling}} may help you return to your anchor. Naming is optional. You can leave the explanation for later without denying that there may be a real problem to address. 4. <strong>Choose one next support.</strong> Stay with the anchor, move in a familiar way, reduce another demand, or contact someone. If a slightly wider view feels helpful, you may try it briefly. Opening awareness is not the required ending of this route.",
+            "1. <strong>Find one anchor, if useful.</strong> Notice a point of support or something familiar near you. If body sensations intensify the anxiety, use an external object or tolerable sound. You do not need to scan for every tension. 2. <strong>Choose what to do with breathing.</strong> Notice one ordinary breath without changing it. Then, if it feels comfortable, regulate it gently: an easy inhale for four counts and exhale for six{{slow_exhale}}, with no pause. You may also leave the breath entirely alone. Nose or mouth is your choice. Shorten the count or stop at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop. 3. <strong>Return without an argument.</strong> If a scenario keeps pulling you in, a word such as \"Worry\"{{labeling}} may help you return to your anchor. Naming is optional. You can leave the explanation for later without denying that there may be a real problem to address. 4. <strong>Choose one next support.</strong> Stay with the anchor, move in a familiar way, reduce another demand, or contact someone. If a slightly wider view feels helpful, you may try it briefly. Opening awareness is not the required ending of this route.",
             "You may stop after any step. If the anxiety continues, that does not mean you performed the steps badly."
           ]
         },
@@ -709,7 +712,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "<strong>LESS INPUT — ONE ANCHOR — CHOOSE — STOP</strong>",
             "<strong>LESS INPUT</strong> · Lower sound or light, pause demands, or move somewhere quieter if possible. Ask for help if wanted.",
             "<strong>ONE ANCHOR</strong> · A familiar object, texture, sound or point of support. Body focus is optional. Movement and stimming are allowed.",
-            "<strong>CHOOSE</strong> · Stay with one thing. Leave breathing alone, or notice one ordinary breath. Optional pacing: easy in for 4, out for 6, no pause; shorten or stop the count. A wider view is optional too. You can skip either.",
+            "<strong>CHOOSE</strong> · Stay with one thing. Notice one ordinary breath; then, if comfortable, regulate gently: easy in for 4, out for 6, no pause. Or leave breathing alone; shorten or stop the count. A wider view is optional too. You can skip either.",
             "<strong>STOP</strong> · If more overwhelmed, dizzy, short of air, distant or unreal: stop the exercise and any breath count. Open your eyes if helpful; use a familiar sense and remind yourself where you are. Reduce demands or seek support. No need to restart.",
             "No task to finish. No calm to prove. Immediate danger or severe or unfamiliar symptoms: seek urgent help, not another exercise.",
             "For a moment inside the day, there is the Worksheet in Chapter 9. For an ordinary practice session, there are the Four Stages in Chapter 10. Neither is a requirement to return to immediately after the wave."
@@ -725,7 +728,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "steps": [
           "Less input: Lower sound or light, pause demands, or move somewhere quieter if possible. Ask for help if wanted.",
           "One anchor: A familiar object, texture, sound or point of support. Body focus is optional. Movement and stimming are allowed.",
-          "Choose: Stay with one thing. Leave breathing alone, or notice one ordinary breath. Optional pacing: easy in for 4, out for 6, no pause; shorten or stop the count. A wider view is optional too. You can skip either.",
+          "Choose: Stay with one thing. Notice one ordinary breath; then, if comfortable, regulate gently: easy in for 4, out for 6, no pause. Or leave breathing alone; shorten or stop the count. A wider view is optional too. You can skip either.",
           "Stop: If more overwhelmed, dizzy, short of air, distant or unreal: stop the exercise and any breath count. Open your eyes if helpful; use a familiar sense and remind yourself where you are. Reduce demands or seek support. No need to restart."
         ]
       },
@@ -759,7 +762,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "2. Breath / Rhythm",
           "paragraphs": [
-            "• <strong>Observation:</strong> How is my breath? Fast, shallow, tight?\n• <strong>Choice:</strong> I leave breathing alone, notice an ordinary breath without changing it, or choose a comfortable rhythm as in Chapter 10. No strained pause, forced belly movement or count to finish.",
+            "• <strong>Observation:</strong> How is my breath? Fast, shallow, tight?\n• <strong>Choice:</strong> I notice an ordinary breath without changing it; then, if comfortable, I regulate it gently, as in Chapter 2. Or I leave it alone. No strained pause, forced belly movement or count to finish.",
             "<strong>Was breath a useful anchor, or did I choose another?</strong>"
           ]
         },
@@ -782,7 +785,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "The Four Steps of Presence",
         "steps": [
           "Body: Feel your weight. Soften your jaw and shoulders.",
-          "Breath: Leave it alone, notice one ordinary breath, or choose a comfortable rhythm.",
+          "Breath: Notice one ordinary breath; then, if comfortable, regulate it gently.",
           "Attention: Come back to one steady point. If a thought pulls you, give it a label.",
           "Space: Stay with one anchor, or notice a little more of the room if comfortable."
         ]
@@ -823,12 +826,12 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           ]
         },
         {
-          "title": "Stage 2 — Meet the Breath: Observe, or Choose a Rhythm",
+          "title": "Stage 2 — Meet the Breath: Observe, Then Gently Regulate",
           "paragraphs": [
-            "There are two different options. Choose one, or skip breath practice.",
+            "Observe first; then, if it is comfortable, regulate gently. You can stop after either, or skip breath practice.",
             "<strong>Option A — Observe without changing.</strong> Let the breath continue on its own. Notice air at the nostrils, movement at the ribs, or the belly moving with the breath. Air enters the lungs; the belly moves as you breathe. There is no need to draw the belly in, deepen the inhale, pause the breath or lengthen the exhale. One ordinary breath is enough.",
-            "<strong>Option B — Optional paced breathing.</strong> If you want to explore a rhythm, and it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.",
-            "Paced breathing deliberately changes the breath; observation does not. Neither option is required. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop pacing and leave the breath to itself. You can return to an external anchor or end the practice.",
+            "<strong>Option B — Gentle regulation.</strong> After observing, if it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.",
+            "Regulation gently changes the breath; observation does not. You can stop after either. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop the count and leave the breath to itself. You can return to an external anchor or end the practice.",
             "<strong>Enough for this stage:</strong> noticing what breath practice is like today, including choosing not to use it. Calm is not the pass mark."
           ]
         },
@@ -845,7 +848,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           "title": "Stage 4 — A Little More Room: Space, If Useful",
           "paragraphs": [
             "Keep your chosen point of contact. If it feels comfortable, notice a little beside it: the area around an object, or one nearby sound while contact with the chair remains in the background. You do not need to widen in every direction or use vision.",
-            "Let thoughts be present without having to follow each one. There is no special feeling to produce. If widening brings in too much, stay with one anchor. You have not stopped short of the \"real\" practice.",
+            "Let thoughts be present without having to follow each one. Here you no longer do; you let go. There is no special feeling to produce. If widening brings in too much, stay with one anchor. You have not stopped short of the \"real\" practice.",
             "<strong>Enough for this stage:</strong> finding whether a little more room suits you today. Staying narrow, changing the surroundings or stopping are equally available choices."
           ]
         },
@@ -861,7 +864,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "The Complete Exercise",
         "steps": [
           "Stage 1 — Earth: One place where you meet support. One point of contact is enough; you may finish here.",
-          "Stage 2 — Breath: Notice one ordinary breath without changing it, or, if comfortable, choose a rhythm (5-5, 4-6, or 4-2-7 with a soft pause). Or skip breath.",
+          "Stage 2 — Breath: First notice one ordinary breath without changing it; then, if comfortable, regulate it gently (5-5, 4-6, or 4-2-7 with a soft pause). You can stop at either.",
           "Stage 3 — A point: Choose something undemanding. When attention goes elsewhere, come back; a word only if it helps.",
           "Stage 4 — A little more room: Keep your anchor and notice a little beside it, if useful. Staying narrow is just as valid.",
           "Stop, reorient: If you feel more overwhelmed, distant or unreal, stop. Notice something near you and remind yourself where you are."
@@ -1035,7 +1038,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "hex": "#7FA9E4",
       "icon": "🫁",
       "summary": "Η αναπνοή σε συνδέει με τον ρυθμό της ζωής και διδάσκει την αποδοχή της παροδικότητας. Κάθε εισπνοή και εκπνοή είναι μια μικρή πρόβα αρχής και τέλους.",
-      "tldr": "Η αναπνοή είναι ο ρυθμός που σε συνοδεύει πάντα. Δεν τη διορθώνεις· την παρατηρείς. Ένας ρυθμός είναι επιλογή, ποτέ καθήκον.",
+      "tldr": "Η αναπνοή είναι ο ρυθμός που σε συνοδεύει πάντα. Πρώτα την παρατηρείς· μετά τη ρυθμίζεις απαλά, και ο ρυθμός καλλιεργείται με τον καιρό.",
       "theorySections": [
         {
           "title": "Ο Ρυθμός της Ύπαρξης",
@@ -1051,20 +1054,20 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Η Πράξη της Παρατήρησης — Εσωτερική Αφή",
           "paragraphs": [
-            "Το πρώτο βήμα είναι η αποδοχή. Δεν χρειάζεται να ελέγξεις την αναπνοή σου. Αρκεί να την παρατηρήσεις όπως είναι: βαθιά ή ρηχή, αργή ή γρήγορη, ελεύθερη ή σφιγμένη. Παρατήρησε:",
+            "Το πρώτο βήμα είναι η αποδοχή. Δεν χρειάζεται να ελέγξεις την αναπνοή σου. Για αρχή, αρκεί να την παρατηρήσεις όπως είναι: βαθιά ή ρηχή, αργή ή γρήγορη, ελεύθερη ή σφιγμένη. Παρατήρησε:",
             "• Την αίσθηση του αέρα που αγγίζει τα ρουθούνια{{interoception}}.\n• Τη διαστολή και συστολή του θώρακα.\n• Την κίνηση της κοιλιάς.\n• Τη μικρή αλλαγή στη στάση του σώματος με κάθε εισπνοή και εκπνοή.",
             "<strong>Η αναπνοή ως δείκτης.</strong> Αν είναι σφιγμένη ή ρηχή, δείχνει ένταση. Αν είναι αργή και βαθιά, δείχνει χαλάρωση. Η αναπνοή είναι ο δείκτης της ψυχικής σου κατάστασης."
           ],
           "interactive": "eswterikhafh"
         },
         {
-          "title": "Παρατήρηση και Προαιρετικός Ρυθμός",
+          "title": "Παρατήρηση, μετά Απαλή Ρύθμιση",
           "paragraphs": [
-            "Το να παρατηρείς σημαίνει να αφήνεις την αναπνοή όπως είναι. Ο ρυθμός σημαίνει να δοκιμάζεις σκόπιμα ένα μέτρημα. Είναι δύο διαφορετικές πρακτικές· καμία δεν είναι υποχρεωτική.",
-            "Αν θέλεις να δοκιμάσεις ρυθμό, σε αυτό το βιβλίο και στην εφαρμογή θα συναντήσεις τρεις. Ο καθένας είναι επιλογή για άλλη στιγμή, όχι σκαλοπάτι να ανέβεις:",
+            "Πρώτα παρατηρείς: αφήνεις την αναπνοή όπως είναι και τη βλέπεις. Μετά, απαλά, τη ρυθμίζεις: της δίνεις έναν ρυθμό, λίγο πιο αργό και πιο σταθερό. Αυτό καλλιεργείται με τον καιρό. Πολλοί από εμάς μάθαμε να ανασαίνουμε ρηχά ή γρήγορα· ένας απαλός ρυθμός γίνεται οικείος με την εξάσκηση, όχι με το ζόρι.",
+            "Το βιβλίο και η εφαρμογή χρησιμοποιούν τρεις ρυθμούς. Ο καθένας ταιριάζει σε άλλη στιγμή· είναι μέρος της ίδιας καλλιέργειας, όχι σκάλα να ανέβεις:",
             "• <strong>5-5</strong> (εισπνοή 5, εκπνοή 5): καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση· ο άστατος αέρας γίνεται ρεύμα\n• <strong>4-6</strong> (εισπνοή 4, εκπνοή 6): όταν ο άνεμος δυναμώνει· λίγο μακρύτερη εκπνοή{{slow_exhale}}, που μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς»{{vagus_nerve}}\n• <strong>4-2-7</strong> (εισπνοή 4, παύση 2, εκπνοή 7): σε ήσυχη στιγμή, για βαθιά χαλάρωση· μια απαλή παύση και μια μακριά, αβίαστη εκπνοή",
             "Στην εφαρμογή θα βρεις και την παραλλαγή 4-7-8, το γνωστό μοτίβο που διδάσκει ο Andrew Weil· δεν είναι το ίδιο με το 4-2-7, αν και φέρνει κι αυτό μακριά εκπνοή μετά από παύση.",
-            "Κανένας ρυθμός δεν είναι υποχρεωτικός, και δεν υπάρχει αριθμός γύρων να ολοκληρώσεις. Ανάπνεε από τη μύτη ή από το στόμα, όπως σε βολεύει. Μη γεμίζεις ούτε αδειάζεις τους πνεύμονες με το ζόρι, και δεν χρειάζεται να μαζεύεις την κοιλιά. Η παύση του 4-2-7 είναι μια απαλή στιγμή ανάπαυσης, ποτέ σφιγμένη· αν σφίγγει κάτι, παράλειψέ την. Μίκρυνε το μέτρημα ή γύρνα στη συνηθισμένη αναπνοή όποτε θέλεις. Δεν χρειάζεται ποτέ να πιέσεις τον αέρα μέσα."
+            "Ξεκίνα από αυτόν που σε βολεύει. Δεν υπάρχει αριθμός γύρων να ολοκληρώσεις. Ανάπνεε από τη μύτη ή από το στόμα, όπως σε βολεύει. Μη γεμίζεις ούτε αδειάζεις τους πνεύμονες με το ζόρι, και δεν χρειάζεται να μαζεύεις την κοιλιά. Η παύση του 4-2-7 είναι μια απαλή στιγμή ανάπαυσης, ποτέ σφιγμένη· αν σφίγγει κάτι, παράλειψέ την. Μίκρυνε το μέτρημα ή γύρνα στη συνηθισμένη αναπνοή όποτε θέλεις. Δεν χρειάζεται ποτέ να πιέσεις τον αέρα μέσα."
           ]
         },
         {
@@ -1080,7 +1083,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "• <strong>Θυμός</strong> — δυνατός, ανοδικός άνεμος: φουσκώνει το στήθος, ανεβάζει και ρηχαίνει την αναπνοή.\n• <strong>Άγχος</strong> — άνεμος που αλλάζει διαρκώς κατεύθυνση: αναπνοή άστατη, κοντή, χωρίς ρυθμό.\n• <strong>Λύπη</strong> — άπνοια και υγρασία: ο αέρας βαραίνει, η αναπνοή αραιώνει, με αναστεναγμούς που έρχονται μόνοι τους.\n• <strong>Μούδιασμα</strong> — πυκνή ομίχλη σε ακίνητο αέρα: αναπνοή τόσο αχνή που σχεδόν ξεχνιέται.\n• <strong>Γαλήνη και χαρά</strong> — ελαφρύ, σταθερό αεράκι: αναπνοή βαθιά και αβίαστη. Ο χάρτης δεν έχει μόνο κακοκαιρία.",
             "Αν η ερώτηση «τι νιώθεις;» σού φέρνει κενό, δεν σου λείπει κάτι. Απλώς σου ζητούσαν να μεταφράσεις τον καιρό σε λόγια, χωρίς να σου μάθουν πρώτα να τον παρατηρείς.",
             "<strong>Πρώτα διαβάζεις τον καιρό.</strong> Τι άνεμος είναι; Πού τον νιώθω στο σώμα; Πόση ώρα φυσάει; Χωρίς «γιατί», χωρίς ιστορίες. Μόνο ο καιρός, τώρα. Η αναγνώριση είναι ήδη ρύθμιση{{corrigan_2010}}: ένας άνεμος που τον έχεις δει δεν σε κυβερνά όπως ένας άνεμος που αρνείσαι ότι φυσάει.",
-            "<strong>Μετά διαλέγεις πώς θα συνοδεύσεις τον καιρό.</strong> Μπορείς να αφήσεις την αναπνοή ήσυχη, να δοκιμάσεις έναν από τους προαιρετικούς ρυθμούς παραπάνω, ή να πας σε μια εντελώς άλλη άγκυρα. Ένα οικείο βουητό (humming) είναι κι αυτό επιλογή, αν σου αρέσει· κανένας ήχος και κανένας ρυθμός δεν είναι υποχρεωτικός, και κανένας δεν υπόσχεται να σταματήσει τον καιρό."
+            "<strong>Μετά διαλέγεις πώς θα συνοδεύσεις τον καιρό.</strong> Πρώτα παρατηρείς την αναπνοή· μετά, αν σου ταιριάζει, της δίνεις έναν από τους ρυθμούς παραπάνω. Μπορείς και να πας σε μια εντελώς άλλη άγκυρα. Ένα οικείο βουητό (humming) είναι κι αυτό επιλογή, αν σου αρέσει· κανένας ήχος και κανένας ρυθμός δεν υπόσχεται να σταματήσει τον καιρό."
           ],
           "actionLink": {
             "url": "/practice?category=vocal",
@@ -1104,13 +1107,13 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           "paragraphs": [
             "Με την κίνησή της, η αναπνοή δυναμώνει τον άξονα της παρουσίας που στηρίζεται στη βαρύτητα. Λειτουργεί σαν αντίβαρο απέναντι στη ροή των σκέψεων: ενώ το μυαλό μπορεί να τρέχει, η αναπνοή στηρίζει το σώμα στο τώρα.",
             "Το εργαλείο εδώ είναι διπλό: να αναγνωρίζεις τον ρυθμό και την ποιότητα της αναπνοής σου, και να νιώθεις πώς η κίνησή της στηρίζει τον άξονα σώμα–βαρύτητα, επαναφέροντάς σε απέναντι στη ροή των σκέψεων.",
-            "Η αναπνοή σε διδάσκει να παρατηρείς χωρίς να επεμβαίνεις. Αυτή η ικανότητα είναι η γέφυρα για το επόμενο βήμα: την Προσοχή."
+            "Η αναπνοή σε διδάσκει να παρατηρείς πρώτα, και να επεμβαίνεις μόνο απαλά. Αυτή η ικανότητα είναι η γέφυρα για το επόμενο βήμα: την Προσοχή."
           ]
         },
         {
           "title": "Τέσσερις Ασκήσεις για τον Αέρα",
           "paragraphs": [
-            "1. <strong>Μία αναπνοή</strong> (1 αναπνοή) — Παρατήρησε μία μόνο εισπνοή και εκπνοή, χωρίς να αλλάξεις τίποτα. Απλώς δες την όπως είναι.\n2. <strong>Ο αέρας στα ρουθούνια</strong> (30 δευτερόλεπτα) — Νιώσε το δροσερό ρεύμα στην εισπνοή, το πιο ζεστό στην εκπνοή. Μόνο το σημείο όπου ο αέρας αγγίζει.\n3. <strong>Προαιρετικός ρυθμός</strong> (για λίγο) — Αν σε βολεύει, δοκίμασε ένα άνετο μέτρημα: τέσσερα μέσα, έξι έξω, χωρίς παύση και χωρίς να σφίγγεις την κοιλιά. Μίκρυνε το μέτρημα ή σταμάτα όποτε θέλεις. Αυτό αλλάζει την αναπνοή· οι ασκήσεις παρατήρησης δεν την αλλάζουν.\n4. <strong>Βουητό στην εκπνοή</strong> (1–2 λεπτά) — Πάρε μια ήσυχη εισπνοή και, στην εκπνοή, βγάλε ένα απαλό «μμμ». Νιώσε τη δόνηση. Σταμάτα αν ο ήχος, η δόνηση ή το να ακολουθείς την εκπνοή σού προσθέτει δυσφορία."
+            "1. <strong>Μία αναπνοή</strong> (1 αναπνοή) — Παρατήρησε μία μόνο εισπνοή και εκπνοή, χωρίς να αλλάξεις τίποτα. Απλώς δες την όπως είναι.\n2. <strong>Ο αέρας στα ρουθούνια</strong> (30 δευτερόλεπτα) — Νιώσε το δροσερό ρεύμα στην εισπνοή, το πιο ζεστό στην εκπνοή. Μόνο το σημείο όπου ο αέρας αγγίζει.\n3. <strong>Απαλός ρυθμός</strong> (1 λεπτό) — Αφού παρατηρήσεις, αν σε βολεύει, ένα άνετο μέτρημα: τέσσερα μέσα, έξι έξω, χωρίς παύση και χωρίς να σφίγγεις την κοιλιά. Μίκρυνε το μέτρημα ή σταμάτα όποτε θέλεις. Αυτή είναι η απαλή ρύθμιση· οι ασκήσεις 1 και 2 μόνο παρατηρούν.\n4. <strong>Βουητό στην εκπνοή</strong> (1–2 λεπτά) — Πάρε μια ήσυχη εισπνοή και, στην εκπνοή, βγάλε ένα απαλό «μμμ». Νιώσε τη δόνηση. Σταμάτα αν ο ήχος, η δόνηση ή το να ακολουθείς την εκπνοή σού προσθέτει δυσφορία."
           ],
           "actionLink": {
             "url": "/practice",
@@ -1122,12 +1125,12 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "Η Ενεργή Επιστροφή",
         "steps": [
           "Σώμα ή άλλη άγκυρα: Κάθισε, ξάπλωσε, στάσου ή κινήσου όπως σε βολεύει. Πρόσεξε τη στήριξη, ή διάλεξε ένα οικείο εξωτερικό σημείο.",
-          "Παρατήρηση της αναπνοής, αν θέλεις: Πρόσεξε μία συνηθισμένη εισπνοή ή εκπνοή χωρίς να την αλλάξεις. Δεν χρειάζεται να προσθέσεις κίνηση στην κοιλιά.",
-          "Μια ξεχωριστή επιλογή: Αν θέλεις ρυθμό, χρησιμοποίησε έναν από τους προαιρετικούς ρυθμούς παραπάνω. Μην τον προσθέτεις αυτόματα επειδή νιώθεις άγχος.",
+          "Παρατήρηση: Πρόσεξε μία συνηθισμένη εισπνοή ή εκπνοή χωρίς να την αλλάξεις. Δεν χρειάζεται να προσθέσεις κίνηση στην κοιλιά.",
+          "Μετά, απαλή ρύθμιση: Αν σε βολεύει, άφησε την αναπνοή να πάρει απαλά έναν από τους ρυθμούς παραπάνω. Αν το μέτρημα σε σφίγγει, άφησέ το.",
           "Τέλος: Μείνε με την άγκυρά σου, άλλαξέ την ή σταμάτα. Αν η δυσφορία μεγαλώνει, άφησε την άσκηση και στρέψου σε κάτι οικείο."
         ]
       },
-      "insight": "Μπορώ να παρατηρώ την αναπνοή όπως είναι, να διαλέξω έναν ρυθμό που με βολεύει, ή να πάω σε άλλη άγκυρα. Δεν υπάρχει αναπνευστικό καθήκον να ολοκληρώσω.",
+      "insight": "Πρώτα παρατηρώ, μετά ρυθμίζω απαλά· ο ρυθμός καλλιεργείται με την εξάσκηση. Μπορώ να μικρύνω το μέτρημα, να σταματήσω ή να πάω σε άλλη άγκυρα όποτε θέλω.",
       "reflection": "Πώς ήταν η αναπνοή μου στην άσκηση; (γρήγορη/αργή, ρηχή/βαθιά, σφιγμένη/ελεύθερη)"
     },
     {
@@ -1144,7 +1147,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Οι Τέσσερις Μορφές Προσοχής",
           "paragraphs": [
-            "Η προσοχή είναι το τρίτο κέντρο συνείδησης και το εργαλείο που καθορίζει πού θα σταθεί ο νους. Το σώμα είναι η βάση, η αναπνοή ο ρυθμός, και η προσοχή είναι ο φακός που φωτίζει την παρούσα στιγμή.",
+            "Η προσοχή είναι ο τρίτος άξονας και το εργαλείο που καθορίζει πού θα σταθεί ο νους. Το σώμα είναι η βάση, η αναπνοή ο ρυθμός, και η προσοχή είναι ο φακός που φωτίζει την παρούσα στιγμή.",
             "<strong>Κλειστή Προσοχή.</strong> Η δέσμη μαζεύεται σε ένα σημείο. Χρήσιμη για συγκέντρωση. Π.χ. κοιτάς σταθερά ένα αντικείμενο.",
             "<strong>Ανοιχτή Προσοχή.</strong> Η δέσμη ανοίγει και φωτίζει πολλά μαζί. Ακούς τους ήχους, νιώθεις το σώμα, αναπνέεις. Όλα χωράνε στην ίδια επίγνωση.",
             "<strong>Διασπασμένη Προσοχή.</strong> Η προσοχή μοιάζει με μαϊμού που πηδά από κλαδί σε κλαδί. Ο στόχος δεν είναι να τη «σκοτώσεις» αλλά να τη φέρνεις πίσω απαλά.",
@@ -1158,15 +1161,17 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "Πού ακριβώς αγκυλώνεται η δέσμη; Τις περισσότερες φορές, σε δύο μοτίβα:",
             "• <strong>«Πώς θα μπορούσαν να ήταν τα πράγματα»</strong> — ο νους ξαναπαίζει το παρελθόν με άλλο σενάριο: αν είχα πει, αν είχα κάνει, αν είχε γίνει αλλιώς.\n• <strong>«Πώς θα έπρεπε να είναι τα πράγματα»</strong> — ο νους συγκρίνει το πραγματικό με ένα ιδεατό: έτσι έπρεπε να είναι η μέρα, η δουλειά, οι άλλοι, εγώ.",
             "Αυτά τα μοτίβα είναι κύκλοι που δεν οδηγούν πουθενά. Όχι από αδυναμία, αλλά από κατασκευή: συγκρίνουν το πραγματικό με κάτι που δεν υπάρχει, και το ανύπαρκτο δεν απαντά ποτέ. Η δέσμη μπορεί να γυρίζει στην ίδια τροχιά για ώρες χωρίς να φτάνει κάπου.",
-            "Και κάνουν κάτι ακόμη: <strong>συντηρούν και μεγαλώνουν τα συναισθήματα.</strong> Θυμήσου τους ανέμους του προηγούμενου κεφαλαίου. Ένας άνεμος που θα κόπαζε μόνος του σε λίγα λεπτά, με τον κύκλο ξαναφουσκώνει κάθε φορά που πάει να πέσει. Ο κύκλος είναι το φυσερό του ανέμου. Γι' αυτό κάποια συναισθήματα κρατούν μέρες: δεν φυσάει ο καιρός, φυσάμε εμείς.",
+            "Και κάνουν κάτι ακόμη: <strong>συντηρούν και μεγαλώνουν τα συναισθήματα.</strong> Θυμήσου τους ανέμους του προηγούμενου κεφαλαίου. Ένας άνεμος που θα κόπαζε μόνος του σε λίγα λεπτά, με τον κύκλο ξαναφουσκώνει κάθε φορά που πάει να πέσει. Ο κύκλος είναι το φυσερό του ανέμου. Γι' αυτό κάποια συναισθήματα κρατούν μέρες: δεν φυσάει ο καιρός, φυσάμε εμείς — και αυτό δεν είναι φταίξιμο: είναι το σημείο όπου έχεις επιλογή.",
             "Η έξοδος δεν είναι να αναλύσεις τον κύκλο· το «γιατί το σκέφτομαι αυτό;» είναι κι αυτό κύκλος. Η έξοδος είναι η αναγνώριση της τροχιάς: βλέπεις ότι η δέσμη μπήκε στη γνωστή στροφή, της βάζεις ταμπέλα, «Αλλιώς» ή «Έπρεπε», και επιστρέφεις απαλά στο σταθερό σημείο{{gentle_return}}. Δεν χρειάζεται να κερδίσεις τη συζήτηση με το ανύπαρκτο. Αρκεί να δεις ότι είναι συζήτηση με το ανύπαρκτο.",
             "Αν αυτοί οι κύκλοι σού είναι πολύ οικείοι, δεν είναι ελάττωμα λογικής. Είναι υπερλειτουργία μιας ικανότητας. Ο νους που τρέχει σενάρια είναι ο ίδιος νους που προβλέπει, σχεδιάζει, δημιουργεί. Και το «έπρεπε» συχνά δεν είναι καν δικό σου: είναι χρόνια προσδοκιών των άλλων που μιλούν με τη φωνή σου. Δεν πολεμάμε τη μηχανή των σεναρίων· μαθαίνουμε να βλέπουμε πότε γυρίζει στο κενό."
           ]
         },
         {
-          "title": "Πού Πηγαίνει η Προσοχή",
+          "title": "Η Επίγνωση της Προσοχής",
           "paragraphs": [
-            "Η προσοχή κινείται ανάμεσα σε αισθήσεις, ήχους, σκέψεις και ό,τι άλλο είναι εδώ. Δεν χρειάζεται να τα παρακολουθείς όλα. Διάλεξε μία άγκυρα και πρόσεξε πότε επιστρέφεις σε αυτήν. Οι σκέψεις είναι μέρος της εμπειρίας· δεν είναι πέμπτη άγκυρα, ούτε παίρνουν τη θέση του Χώρου στον Τετραπλό Άξονα."
+            "Στην πρακτική, η προσοχή δεν ξεκινά μόνη της. Εδώ συναντάς τους ίδιους τέσσερις άξονες μέσα από την προσοχή· δεν είναι ένα δεύτερο σύστημα.",
+            "• <strong>Πρώτα το σώμα.</strong> Νιώσε για μια στιγμή τι σε κρατά: τη βαρύτητα, το κάθισμα, το πάτωμα. Η προσοχή έχει πού να πατήσει.\n• <strong>Μετά η αναπνοή.</strong> Πρόσεξε τον ρυθμό της όπως είναι και, αν σου ταιριάζει, άφησέ τον να ησυχάσει λίγο. Δίνει στην προσοχή έναν ρυθμό να γυρίζει.\n• <strong>Μετά η ίδια η προσοχή.</strong> Βλέπεις πού πηγαίνει· την κρατάς σε ένα σημείο για λίγο· την ανοίγεις ή τη στενεύεις· κι όταν έχει φύγει, τη φέρνεις πίσω. Προσέχεις, κρατάς, ανοίγεις και στενεύεις, επιστρέφεις: αυτές είναι οι λειτουργίες της, και τις καλλιεργείς εδώ και μέσα στη μέρα.\n• <strong>Τέλος, η επίγνωση.</strong> Χωρίς κρίση, στο τώρα: σκέψεις, ήχοι και αισθήσεις έρχονται και φεύγουν, και δεν χρειάζεται να ακολουθείς την καθεμία. Εδώ δεν κάνεις πια· αφήνεσαι.",
+            "Οι σκέψεις είναι μέρος αυτού που συναντά η προσοχή· δεν είναι πέμπτος άξονας, ούτε παίρνουν τη θέση του Χώρου. Δεν χρειάζεται να τα κρατάς όλα μαζί: ένα σημείο αρκεί, και τα υπόλοιπα μπορούν να μένουν στο βάθος."
           ],
           "interactive": "samatha_attention"
         },
@@ -1202,10 +1207,11 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "exercise": {
         "title": "Σταθεροποίηση του Φακού",
         "steps": [
-          "Διάλεξε: Νιώσε για μια στιγμή τι σε στηρίζει, αν βοηθά. Μετά διάλεξε ένα αντικείμενο, έναν ήχο ή ένα σημείο επαφής. Τα μάτια μπορούν να μείνουν ανοιχτά· η κίνηση μπορεί να συνεχίζει.",
-          "Πρόσεξε: Άφησε την προσοχή να ακουμπήσει εκεί, χωρίς να απαιτείς να μείνει.",
-          "Γύρνα: Όταν την πιάσεις αλλού, γύρνα πίσω. Η ταμπέλα στη σκέψη είναι προαιρετική. Το σώμα και η αναπνοή μπορούν να μένουν στο βάθος· δεν χρειάζεται να τα παρακολουθείς.",
-          "Τελείωσε ή άλλαξε: Αν η άγκυρα σού προσθέτει ένταση, διάλεξε άλλη ή σταμάτα. Η άσκηση δεν χρειάζεται μια συγκεκριμένη αίσθηση στο τέλος."
+          "Σώμα: Νιώσε για μια στιγμή τι σε στηρίζει, αν βοηθά. Τα μάτια μπορούν να μείνουν ανοιχτά· η κίνηση μπορεί να συνεχίζει.",
+          "Αναπνοή: Πρόσεξε μία δυο ανάσες όπως είναι· άφησε τον ρυθμό να ησυχάσει λίγο, αν σου ταιριάζει.",
+          "Σημείο: Διάλεξε ένα αντικείμενο, έναν ήχο ή ένα σημείο επαφής, και άφησε την προσοχή να ακουμπήσει εκεί, χωρίς να απαιτείς να μείνει.",
+          "Επιστροφή: Όταν την πιάσεις αλλού, γύρνα πίσω. Η ταμπέλα στη σκέψη είναι προαιρετική. Το σώμα και η αναπνοή μπορούν να μένουν στο βάθος· δεν χρειάζεται να τα παρακολουθείς.",
+          "Τέλος, άφεση: Αν η άγκυρα σού προσθέτει ένταση, διάλεξε άλλη ή σταμάτα. Αν σου ταιριάζει, τελείωσε αφήνοντας το σημείο για λίγα δευτερόλεπτα, απλώς εδώ."
         ]
       },
       "insight": "Η επιστροφή της προσοχής δεν είναι αποτυχία, είναι η ίδια η άσκηση. Κάθε «απαλή επιστροφή» είναι εξάσκηση, και με την επανάληψη η επιστροφή γίνεται πιο εύκολη.",
@@ -1328,7 +1334,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         ]
       },
       "insight": "Η προσοχή είναι το σημείο· η επίγνωση το πεδίο μέσα στο οποίο κινείται. Το τέταρτο βήμα μετατοπίζει το κέντρο από το σημείο στο πεδίο, από το εγωκεντρικό στο χωροκεντρικό, με το σώμα γειωμένο και παρόν. Σύντομες στιγμές, πολλές φορές.",
-      "reflection": "Τι άλλαξε στην προσοχή μου όταν δεν είχε πού να γαντζωθεί;"
+      "reflection": "Μου ταίριαξε σήμερα ένα σημείο, ή λίγος χώρος γύρω του;"
     },
     {
       "num": 5,
@@ -1455,14 +1461,14 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Με άγχος ή ένταση (άμεση ρύθμιση)",
           "paragraphs": [
-            "• Μείωσε μια απαίτηση όπου μπορείς, και διάλεξε μια οικεία άγκυρα, αν βοηθά.\n• Άσε την αναπνοή ήσυχη, πρόσεξε μία συνηθισμένη ανάσα, ή διάλεξε έναν ρυθμό που σε βολεύει{{slow_exhale}}, όπως στο Κεφάλαιο 8. Δεν υπάρχει στόχος δέκα αναπνοών.\n• Κινήσου, αν σου ταιριάζει, ή ξεκουράσου. Αν η πρακτική σού προσθέτει ένταση ή αποσύνδεση, σταμάτα και χρησιμοποίησε τις επιλογές του Κεφαλαίου 8 για να ξαναβρείς πού βρίσκεσαι."
+            "• Μείωσε μια απαίτηση όπου μπορείς, και διάλεξε μια οικεία άγκυρα, αν βοηθά.\n• Πρόσεξε μία συνηθισμένη ανάσα· μετά, αν σε βολεύει, ρύθμισέ την απαλά{{slow_exhale}}, όπως στο Κεφάλαιο 2. Ή άσε την αναπνοή ήσυχη. Δεν υπάρχει στόχος δέκα αναπνοών.\n• Κινήσου, αν σου ταιριάζει, ή ξεκουράσου. Αν η πρακτική σού προσθέτει ένταση ή αποσύνδεση, σταμάτα και χρησιμοποίησε τις επιλογές του Κεφαλαίου 8 για να ξαναβρείς πού βρίσκεσαι."
           ]
         },
         {
           "title": "Όταν το σύστημα σβήνει (ήπια ενεργοποίηση)",
           "paragraphs": [
             "Ως εδώ τα εργαλεία έδειχναν προς μία κατεύθυνση: προς τα κάτω, προς την ηρεμία. Η ρύθμιση όμως είναι ροοστάτης, όχι φρένο. Το «σβήσιμο», η επίπεδη, ομιχλώδης, αποσυνδεδεμένη κατάσταση, είναι κι αυτό απορρύθμιση, και χρειάζεται την αντίθετη κίνηση: ήπια ενεργοποίηση. Όταν η φωτιά έχει σβήσει, δεν τη φυσάς δυνατά. Βάζεις προσάναμμα:",
-            "• Λικνίσου απαλά. Ο ρυθμός ξυπνά το σύστημα χωρίς να το τρομάζει.\n• Βούισε στην εκπνοή. Η δόνηση είναι κίνηση από μέσα.\n• Σήκωσε το βλέμμα στον ορίζοντα ή στον ουρανό. Το σώμα διαβάζει την απόσταση ως πρόσκληση.\n• Περπάτα αργά, νιώθοντας το σπρώξιμο κάθε πέλματος, και άφησε τον ρυθμό να ανέβει μόνος του.\n• Ζεστασιά, φως, ένα αγαπημένο τραγούδι. Μικρό, ζεστό, ρυθμικό: αυτή είναι η συνταγή.",
+            "• Λικνίσου απαλά. Ο ρυθμός ξυπνά το σύστημα χωρίς να το τρομάζει.\n• Βούισε στην εκπνοή. Η δόνηση είναι κίνηση από μέσα.\n• Σήκωσε το βλέμμα στον ορίζοντα ή στον ουρανό — ποτέ στον ήλιο. Το σώμα διαβάζει την απόσταση ως πρόσκληση.\n• Περπάτα αργά, νιώθοντας το σπρώξιμο κάθε πέλματος, και άφησε τον ρυθμό να ανέβει μόνος του.\n• Ζεστασιά, φως, ένα αγαπημένο τραγούδι. Μικρό, ζεστό, ρυθμικό: αυτή είναι η συνταγή.",
             "Στόχος δεν είναι να πιέσεις ενέργεια, αλλά να αφήσεις τον άνεμο να ξανασηκωθεί μόνος του."
           ],
           "interactive": "metronomos",
@@ -1534,7 +1540,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Το Βουνό",
           "paragraphs": [
-            "Η ίδια η πράξη σπάνια είναι δύσκολη: να σηκωθείς, να ανοίξεις τη βρύση, να πάρεις ένα τηλέφωνο. Δύσκολο γίνεται το βάρος που της προσθέτει ο μηχανικός νους{{mechanical_mind}}: «θα πάρει ώρα», «κι αν δεν βγει όπως πρέπει». Κάθε τέτοια σκέψη προσπαθεί να ελέγξει την έκβαση πριν από την πράξη, ώσπου το πράγμα γίνεται βουνό. Η αναβολή ανακουφίζει για λίγο, και γι' αυτό επαναλαμβάνεται.",
+            "Συχνά η ίδια η πράξη είναι λιγότερο δύσκολη απ' όσο φαίνεται: να σηκωθείς, να ανοίξεις τη βρύση, να πάρεις ένα τηλέφωνο. Δύσκολο γίνεται το βάρος που της προσθέτει ο μηχανικός νους{{mechanical_mind}}: «θα πάρει ώρα», «κι αν δεν βγει όπως πρέπει». Κάθε τέτοια σκέψη προσπαθεί να ελέγξει την έκβαση πριν από την πράξη, ώσπου το πράγμα γίνεται βουνό. Η αναβολή ανακουφίζει για λίγο, και γι' αυτό επαναλαμβάνεται.",
             "Δεν παλεύεις την άρνηση· απλώς δεν της δίνεις υλικό, κρατώντας την προσοχή σε αυτό που κάνεις τώρα."
           ]
         },
@@ -1597,7 +1603,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
       "hex": "#C07050",
       "icon": "🌊",
       "summary": "Δύο διαδρομές για να διαλέξεις, όταν ανεβαίνει το άγχος ή όταν τα ερεθίσματα γίνονται πάρα πολλά. Μπορεί να μπλέκονται· δεν χρειάζεται να αναγνωρίσεις την κατάσταση τέλεια. Ξεκίνα από ό,τι κάνει αυτή τη στιγμή πιο δύσκολη, και μείωσε όσες απαιτήσεις μπορείς. Η Κάρτα της Τσέπης στο τέλος είναι μια σύντομη υπενθύμιση, όχι σειρά βημάτων που πρέπει να ολοκληρώσεις.",
-      "tldr": "Πρώτα, λιγότερο φορτίο. Μετά μία άγκυρα και μια επιλογή: άσε την αναπνοή ήσυχη ή δώσ' της απαλά ρυθμό· το άνοιγμα είναι προαιρετικό. Σταμάτα ό,τι προσθέτει ένταση.",
+      "tldr": "Πρώτα, λιγότερο φορτίο. Μετά μία άγκυρα και μια επιλογή: παρατήρησε την αναπνοή και μετά ρύθμισέ την απαλά, ή άσε την ήσυχη· το άνοιγμα είναι προαιρετικό. Σταμάτα ό,τι προσθέτει ένταση.",
       "theorySections": [
         {
           "title": "Πρώτα: Λιγότερο Φορτίο",
@@ -1617,7 +1623,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "Διαδρομή 1 — Όταν Ανεβαίνει το Άγχος",
           "paragraphs": [
-            "1. <strong>Βρες μία άγκυρα, αν βοηθά.</strong> Πρόσεξε ένα σημείο στήριξης ή κάτι οικείο κοντά σου. Αν οι αισθήσεις του σώματος δυναμώνουν το άγχος, πήγαινε σε ένα εξωτερικό αντικείμενο ή σε έναν ήχο που αντέχεις. Δεν χρειάζεται να ψάξεις κάθε ένταση. 2. <strong>Διάλεξε τι θα κάνεις με την αναπνοή.</strong> Μπορείς να την αφήσεις εντελώς ήσυχη. Αν σε βοηθά η παρατήρηση, πρόσεξε μία συνηθισμένη ανάσα χωρίς να την αλλάξεις. Αν προτιμάς ρυθμό και σε βολεύει, δοκίμασε μια άνετη εισπνοή στα τέσσερα και εκπνοή στα έξι{{slow_exhale}}, χωρίς παύση. Από τη μύτη ή από το στόμα, όπως διαλέξεις. Μίκρυνε το μέτρημα ή άφησε τον ρυθμό όποτε θέλεις· μην πιέζεις την αναπνοή και μη μαζεύεις την κοιλιά. Δεν υπάρχει αριθμός αναπνοών να τελειώσεις. Αν νιώσεις ζάλη, ότι σου λείπει αέρας ή περισσότερο άγχος, άφησε την αναπνοή στον εαυτό της και άλλαξε άγκυρα ή σταμάτα. 3. <strong>Γύρνα χωρίς καβγά.</strong> Αν ένα σενάριο σε τραβά συνέχεια, μια λέξη όπως «Ανησυχία»{{labeling}} μπορεί να σε βοηθήσει να γυρίσεις στην άγκυρά σου. Η ταμπέλα είναι προαιρετική. Μπορείς να αφήσεις την εξήγηση για αργότερα, χωρίς να αρνείσαι ότι μπορεί να υπάρχει ένα πραγματικό πρόβλημα να το φροντίσεις. 4. <strong>Διάλεξε μία επόμενη στήριξη.</strong> Μείνε με την άγκυρα, κινήσου με έναν οικείο τρόπο, μείωσε μια ακόμα απαίτηση, ή μίλησε με κάποιον. Αν μια λίγο πιο ανοιχτή ματιά σε βοηθά, μπορείς να τη δοκιμάσεις για λίγο. Το άνοιγμα της επίγνωσης δεν είναι το υποχρεωτικό τέλος αυτής της διαδρομής.",
+            "1. <strong>Βρες μία άγκυρα, αν βοηθά.</strong> Πρόσεξε ένα σημείο στήριξης ή κάτι οικείο κοντά σου. Αν οι αισθήσεις του σώματος δυναμώνουν το άγχος, πήγαινε σε ένα εξωτερικό αντικείμενο ή σε έναν ήχο που αντέχεις. Δεν χρειάζεται να ψάξεις κάθε ένταση. 2. <strong>Διάλεξε τι θα κάνεις με την αναπνοή.</strong> Πρόσεξε μία συνηθισμένη ανάσα χωρίς να την αλλάξεις. Μετά, αν σε βολεύει, ρύθμισέ την απαλά: μια άνετη εισπνοή στα τέσσερα και εκπνοή στα έξι{{slow_exhale}}, χωρίς παύση. Μπορείς και να την αφήσεις εντελώς ήσυχη. Από τη μύτη ή από το στόμα, όπως διαλέξεις. Μίκρυνε το μέτρημα ή σταμάτα όποτε θέλεις· μην πιέζεις την αναπνοή και μη μαζεύεις την κοιλιά. Δεν υπάρχει αριθμός αναπνοών να τελειώσεις. Αν νιώσεις ζάλη, ότι σου λείπει αέρας ή περισσότερο άγχος, άφησε την αναπνοή στον εαυτό της και άλλαξε άγκυρα ή σταμάτα. 3. <strong>Γύρνα χωρίς καβγά.</strong> Αν ένα σενάριο σε τραβά συνέχεια, μια λέξη όπως «Ανησυχία»{{labeling}} μπορεί να σε βοηθήσει να γυρίσεις στην άγκυρά σου. Η ταμπέλα είναι προαιρετική. Μπορείς να αφήσεις την εξήγηση για αργότερα, χωρίς να αρνείσαι ότι μπορεί να υπάρχει ένα πραγματικό πρόβλημα να το φροντίσεις. 4. <strong>Διάλεξε μία επόμενη στήριξη.</strong> Μείνε με την άγκυρα, κινήσου με έναν οικείο τρόπο, μείωσε μια ακόμα απαίτηση, ή μίλησε με κάποιον. Αν μια λίγο πιο ανοιχτή ματιά σε βοηθά, μπορείς να τη δοκιμάσεις για λίγο. Το άνοιγμα της επίγνωσης δεν είναι το υποχρεωτικό τέλος αυτής της διαδρομής.",
             "Μπορείς να σταματήσεις μετά από οποιοδήποτε βήμα. Αν το άγχος συνεχίζει, δεν σημαίνει ότι έκανες λάθος τα βήματα."
           ]
         },
@@ -1657,7 +1663,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
             "<strong>ΛΙΓΟΤΕΡΑ ΕΡΕΘΙΣΜΑΤΑ — ΜΙΑ ΑΓΚΥΡΑ — ΔΙΑΛΕΞΕ — ΣΤΑΜΑΤΑ</strong>",
             "<strong>ΛΙΓΟΤΕΡΑ ΕΡΕΘΙΣΜΑΤΑ</strong> · Χαμήλωσε ήχο ή φως, σταμάτα για λίγο τις απαιτήσεις, ή πήγαινε κάπου πιο ήσυχα, αν μπορείς. Ζήτησε βοήθεια, αν θέλεις.",
             "<strong>ΜΙΑ ΑΓΚΥΡΑ</strong> · Ένα οικείο αντικείμενο, μια υφή, ένας ήχος ή ένα σημείο στήριξης. Η εστίαση στο σώμα είναι προαιρετική. Η κίνηση και τα stims επιτρέπονται.",
-            "<strong>ΔΙΑΛΕΞΕ</strong> · Μείνε σε ένα πράγμα. Άσε την αναπνοή ήσυχη, ή πρόσεξε μία συνηθισμένη ανάσα. Προαιρετικός ρυθμός: άνετα μέσα στα 4, έξω στα 6, χωρίς παύση· μίκρυνε ή άφησε το μέτρημα. Και μια πιο ανοιχτή ματιά είναι προαιρετική. Μπορείς να παραλείψεις και τα δύο.",
+            "<strong>ΔΙΑΛΕΞΕ</strong> · Μείνε σε ένα πράγμα. Πρόσεξε μία συνηθισμένη ανάσα· μετά, αν σε βολεύει, ρύθμισέ την απαλά: άνετα μέσα στα 4, έξω στα 6, χωρίς παύση. Ή άσε την αναπνοή ήσυχη· μίκρυνε ή άφησε το μέτρημα. Και μια πιο ανοιχτή ματιά είναι προαιρετική. Μπορείς να παραλείψεις και τα δύο.",
             "<strong>ΣΤΑΜΑΤΑ</strong> · Αν νιώσεις πιο υπερφορτωμένος/η, ζάλη, ότι σου λείπει αέρας, απόσταση ή ότι τίποτα δεν μοιάζει αληθινό: σταμάτα την άσκηση και κάθε μέτρημα. Άνοιξε τα μάτια, αν βοηθά· πήγαινε σε μια οικεία αίσθηση και θύμισε στον εαυτό σου πού βρίσκεσαι. Μείωσε τις απαιτήσεις ή ζήτησε στήριξη. Δεν χρειάζεται να ξαναρχίσεις.",
             "Κανένα καθήκον να τελειώσεις. Καμία ηρεμία να αποδείξεις. Άμεσος κίνδυνος ή σοβαρά ή άγνωστα συμπτώματα: ζήτησε επείγουσα βοήθεια, όχι άλλη άσκηση.",
             "Για μια στιγμή μέσα στη μέρα, υπάρχει το Φύλλο Εργασίας του Κεφαλαίου 9. Για μια συνηθισμένη στιγμή πρακτικής, τα Τέσσερα Στάδια του Κεφαλαίου 10. Κανένα από τα δύο δεν είναι υποχρέωση αμέσως μετά το κύμα."
@@ -1673,7 +1679,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "steps": [
           "Λιγότερα ερεθίσματα: Χαμήλωσε ήχο ή φως, σταμάτα για λίγο τις απαιτήσεις, ή πήγαινε κάπου πιο ήσυχα, αν μπορείς. Ζήτησε βοήθεια, αν θέλεις.",
           "Μία άγκυρα: Ένα οικείο αντικείμενο, μια υφή, ένας ήχος ή ένα σημείο στήριξης. Η εστίαση στο σώμα είναι προαιρετική. Η κίνηση και τα stims επιτρέπονται.",
-          "Διάλεξε: Μείνε σε ένα πράγμα. Άσε την αναπνοή ήσυχη, ή πρόσεξε μία συνηθισμένη ανάσα. Προαιρετικός ρυθμός: άνετα μέσα στα 4, έξω στα 6, χωρίς παύση· μίκρυνε ή άφησε το μέτρημα. Και μια πιο ανοιχτή ματιά είναι προαιρετική. Μπορείς να παραλείψεις και τα δύο.",
+          "Διάλεξε: Μείνε σε ένα πράγμα. Πρόσεξε μία συνηθισμένη ανάσα· μετά, αν σε βολεύει, ρύθμισέ την απαλά: άνετα μέσα στα 4, έξω στα 6, χωρίς παύση. Ή άσε την αναπνοή ήσυχη· μίκρυνε ή άφησε το μέτρημα. Και μια πιο ανοιχτή ματιά είναι προαιρετική. Μπορείς να παραλείψεις και τα δύο.",
           "Σταμάτα: Αν νιώσεις πιο υπερφορτωμένος/η, ζάλη, ότι σου λείπει αέρας, απόσταση ή ότι τίποτα δεν μοιάζει αληθινό: σταμάτα την άσκηση και κάθε μέτρημα. Άνοιξε τα μάτια, αν βοηθά· πήγαινε σε μια οικεία αίσθηση και θύμισε στον εαυτό σου πού βρίσκεσαι. Μείωσε τις απαιτήσεις ή ζήτησε στήριξη. Δεν χρειάζεται να ξαναρχίσεις."
         ]
       },
@@ -1707,7 +1713,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         {
           "title": "2. Αναπνοή / Ρυθμός",
           "paragraphs": [
-            "• <strong>Παρατήρηση:</strong> Πώς είναι η αναπνοή μου; Γρήγορη, ρηχή, σφιγμένη;\n• <strong>Επιλογή:</strong> Αφήνω την αναπνοή ήσυχη, προσέχω μια συνηθισμένη ανάσα χωρίς να την αλλάξω, ή διαλέγω έναν ρυθμό που με βολεύει, όπως στο Κεφάλαιο 10. Καμία σφιγμένη παύση, καμία βεβιασμένη κίνηση της κοιλιάς, κανένα μέτρημα να τελειώσω.",
+            "• <strong>Παρατήρηση:</strong> Πώς είναι η αναπνοή μου; Γρήγορη, ρηχή, σφιγμένη;\n• <strong>Επιλογή:</strong> Προσέχω μια συνηθισμένη ανάσα χωρίς να την αλλάξω· μετά, αν με βολεύει, τη ρυθμίζω απαλά, όπως στο Κεφάλαιο 2. Ή την αφήνω ήσυχη. Καμία σφιγμένη παύση, καμία βεβιασμένη κίνηση της κοιλιάς, κανένα μέτρημα να τελειώσω.",
             "<strong>Ήταν η αναπνοή χρήσιμη άγκυρα, ή διάλεξα άλλη;</strong>"
           ]
         },
@@ -1730,7 +1736,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "Τα Τέσσερα Βήματα Παρουσίας",
         "steps": [
           "Σώμα: Νιώσε το βάρος σου. Χαλάρωσε σαγόνι και ώμους.",
-          "Αναπνοή: Άσε την ήσυχη, πρόσεξε μία συνηθισμένη ανάσα, ή διάλεξε έναν ρυθμό που σε βολεύει.",
+          "Αναπνοή: Πρόσεξε μία συνηθισμένη ανάσα· μετά, αν σε βολεύει, ρύθμισέ την απαλά.",
           "Προσοχή: Επίστρεψε σε ένα σταθερό σημείο. Αν σε τραβήξει μια σκέψη, δώσ' της μια ταμπέλα.",
           "Χώρος: Μείνε σε μία άγκυρα, ή πρόσεξε λίγο περισσότερο από το δωμάτιο, αν σε βολεύει."
         ]
@@ -1771,12 +1777,12 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           ]
         },
         {
-          "title": "Στάδιο 2 — Συνάντησε την Αναπνοή: Παρατήρηση ή Ρυθμός",
+          "title": "Στάδιο 2 — Συνάντησε την Αναπνοή: Παρατήρηση, μετά Απαλή Ρύθμιση",
           "paragraphs": [
-            "Υπάρχουν δύο διαφορετικές επιλογές. Διάλεξε μία, ή άφησε την αναπνοή έξω.",
+            "Πρώτα παρατηρείς· μετά, αν σε βολεύει, ρυθμίζεις απαλά. Μπορείς να σταματήσεις μετά από οποιαδήποτε από τις δύο, ή να αφήσεις την αναπνοή έξω.",
             "<strong>Επιλογή Α — Παρατήρηση χωρίς αλλαγή.</strong> Άφησε την αναπνοή να συνεχίζει μόνη της. Πρόσεξε τον αέρα στα ρουθούνια, την κίνηση στα πλευρά, ή την κοιλιά να κινείται με την αναπνοή. Ο αέρας μπαίνει στους πνεύμονες· η κοιλιά κινείται καθώς ανασαίνεις. Δεν χρειάζεται να μαζέψεις την κοιλιά, να βαθύνεις την εισπνοή, να σταματήσεις την ανάσα ή να μακρύνεις την εκπνοή. Μία συνηθισμένη ανάσα αρκεί.",
-            "<strong>Επιλογή Β — Προαιρετικός ρυθμός.</strong> Αν θέλεις να εξερευνήσεις έναν ρυθμό και σε βολεύει, διάλεξε έναν από τους τρεις του Κεφαλαίου 2: 5-5 για μια συνηθισμένη στιγμή, 4-6 όταν ανεβαίνει η ένταση, ή 4-2-7 σε ήσυχη στιγμή, με την παύση απαλή και προαιρετική, ποτέ σφιγμένη. Δεν χρειάζεται να γεμίσεις ή να αδειάσεις εντελώς τους πνεύμονες, ούτε να σφίξεις την κοιλιά. Ανάπνεε από τη μύτη ή από το στόμα, όπως σε βολεύει. Το μέτρημα είναι πρόταση, όχι στόχος: μίκρυνέ το ή γύρνα στον συνηθισμένο σου ρυθμό όποτε χρειαστεί. Δεν υπάρχει ορισμένος αριθμός γύρων.",
-            "Ο ρυθμός αλλάζει σκόπιμα την αναπνοή· η παρατήρηση όχι. Καμία από τις δύο επιλογές δεν είναι υποχρεωτική. Αν το μέτρημα σού προσθέτει πίεση, ή η αναπνοή σφίγγεται, σε ζαλίζει ή νιώθεις ότι σου λείπει αέρας, άφησε τον ρυθμό και την αναπνοή στον εαυτό της. Μπορείς να γυρίσεις σε μια εξωτερική άγκυρα ή να τελειώσεις την πρακτική.",
+            "<strong>Επιλογή Β — Απαλή ρύθμιση.</strong> Αφού παρατηρήσεις, αν σε βολεύει, διάλεξε έναν από τους τρεις του Κεφαλαίου 2: 5-5 για μια συνηθισμένη στιγμή, 4-6 όταν ανεβαίνει η ένταση, ή 4-2-7 σε ήσυχη στιγμή, με την παύση απαλή και προαιρετική, ποτέ σφιγμένη. Δεν χρειάζεται να γεμίσεις ή να αδειάσεις εντελώς τους πνεύμονες, ούτε να σφίξεις την κοιλιά. Ανάπνεε από τη μύτη ή από το στόμα, όπως σε βολεύει. Το μέτρημα είναι πρόταση, όχι στόχος: μίκρυνέ το ή γύρνα στον συνηθισμένο σου ρυθμό όποτε χρειαστεί. Δεν υπάρχει ορισμένος αριθμός γύρων.",
+            "Η ρύθμιση αλλάζει απαλά την αναπνοή· η παρατήρηση όχι. Μπορείς να σταματήσεις μετά από οποιαδήποτε από τις δύο. Αν το μέτρημα σού προσθέτει πίεση, ή η αναπνοή σφίγγεται, σε ζαλίζει ή νιώθεις ότι σου λείπει αέρας, άφησε τον ρυθμό και την αναπνοή στον εαυτό της. Μπορείς να γυρίσεις σε μια εξωτερική άγκυρα ή να τελειώσεις την πρακτική.",
             "<strong>Αρκετό για αυτό το στάδιο:</strong> να προσέξεις πώς είναι σήμερα η πρακτική της αναπνοής, ακόμα κι αν διαλέξεις να μην τη χρησιμοποιήσεις. Η ηρεμία δεν είναι ο βαθμός της επιτυχίας."
           ]
         },
@@ -1793,7 +1799,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
           "title": "Στάδιο 4 — Λίγο Περισσότερος Χώρος: ο Χώρος, αν Βοηθά",
           "paragraphs": [
             "Κράτα το σημείο επαφής που διάλεξες. Αν σε βολεύει, πρόσεξε λίγο δίπλα του: τον χώρο γύρω από ένα αντικείμενο, ή έναν κοντινό ήχο, ενώ η επαφή με την καρέκλα μένει στο βάθος. Δεν χρειάζεται να ανοίξεις προς όλες τις κατευθύνσεις ούτε να χρησιμοποιήσεις την όραση.",
-            "Άφησε τις σκέψεις να είναι εδώ, χωρίς να χρειάζεται να ακολουθείς την καθεμία. Δεν υπάρχει ιδιαίτερη αίσθηση να φτιάξεις. Αν το άνοιγμα φέρνει πάρα πολλά, μείνε σε μία άγκυρα. Δεν σταμάτησες πριν από την «αληθινή» πρακτική.",
+            "Άφησε τις σκέψεις να είναι εδώ, χωρίς να χρειάζεται να ακολουθείς την καθεμία. Εδώ δεν κάνεις πια· αφήνεσαι. Δεν υπάρχει ιδιαίτερη αίσθηση να φτιάξεις. Αν το άνοιγμα φέρνει πάρα πολλά, μείνε σε μία άγκυρα. Δεν σταμάτησες πριν από την «αληθινή» πρακτική.",
             "<strong>Αρκετό για αυτό το στάδιο:</strong> να δεις αν σήμερα σού ταιριάζει λίγος περισσότερος χώρος. Το να μείνεις στενά, να αλλάξεις το περιβάλλον ή να σταματήσεις είναι εξίσου διαθέσιμες επιλογές."
           ]
         },
@@ -1809,7 +1815,7 @@ export const CHAPTERS_DATA: Record<string, Chapter[]> = {
         "title": "Ολοκληρωμένη Άσκηση",
         "steps": [
           "Στάδιο 1 — Γη: Ένα σημείο όπου συναντάς στήριξη. Ένα σημείο επαφής αρκεί· μπορείς να τελειώσεις εδώ.",
-          "Στάδιο 2 — Αναπνοή: Πρόσεξε μία συνηθισμένη ανάσα χωρίς να την αλλάξεις, ή, αν σε βολεύει, διάλεξε έναν ρυθμό (5-5, 4-6, ή 4-2-7 με απαλή παύση). Ή άφησε την αναπνοή έξω.",
+          "Στάδιο 2 — Αναπνοή: Πρώτα πρόσεξε μία συνηθισμένη ανάσα χωρίς να την αλλάξεις· μετά, αν σε βολεύει, ρύθμισέ την απαλά (5-5, 4-6, ή 4-2-7 με απαλή παύση). Μπορείς να σταματήσεις σε οποιοδήποτε από τα δύο.",
           "Στάδιο 3 — Ένα σημείο: Διάλεξε κάτι που δεν σου ζητά πολλά. Όταν η προσοχή φύγει, γύρνα· μια λέξη μόνο αν βοηθά.",
           "Στάδιο 4 — Λίγος χώρος: Κράτα την άγκυρά σου και πρόσεξε λίγο δίπλα της, αν βοηθά. Το να μείνεις στενά είναι εξίσου σωστό.",
           "Σταμάτα, προσανατολίσου: Αν νιώσεις περισσότερη υπερφόρτωση, απόσταση ή ότι τίποτα δεν μοιάζει αληθινό, σταμάτα. Πρόσεξε κάτι κοντά σου και θύμισε στον εαυτό σου πού βρίσκεσαι."

@@ -24,12 +24,12 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 2,
       "title": "Αναπνοή",
       "sub": "Ο Ρυθμός της Ζωής",
-      "insight": "Μπορώ να παρατηρώ την αναπνοή όπως είναι, να διαλέξω έναν ρυθμό που με βολεύει, ή να πάω σε άλλη άγκυρα. Δεν υπάρχει αναπνευστικό καθήκον να ολοκληρώσω.",
+      "insight": "Πρώτα παρατηρώ, μετά ρυθμίζω απαλά· ο ρυθμός καλλιεργείται με την εξάσκηση. Μπορώ να μικρύνω το μέτρημα, να σταματήσω ή να πάω σε άλλη άγκυρα όποτε θέλω.",
       "lead": "Η αναπνοή είναι ο ρυθμός που σε συνοδεύει πάντα.",
       "sections": [
         "Ο Ρυθμός της Ύπαρξης",
         "Η Πράξη της Παρατήρησης — Εσωτερική Αφή",
-        "Παρατήρηση και Προαιρετικός Ρυθμός",
+        "Παρατήρηση, μετά Απαλή Ρύθμιση",
         "Πότε Αφήνεις το Μέτρημα",
         "Οι Άνεμοι του Συναισθήματος",
         "Ριπές, Συστήματα, Κλίμα",
@@ -47,7 +47,7 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "sections": [
         "Οι Τέσσερις Μορφές Προσοχής",
         "Οι Φαύλοι Κύκλοι: «Αλλιώς» και «Έπρεπε»",
-        "Πού Πηγαίνει η Προσοχή",
+        "Η Επίγνωση της Προσοχής",
         "Η Δύναμη της Ταμπέλας (thought labelling)",
         "Υπερφόρτωση Αισθήσεων",
         "Τέσσερις Ασκήσεις για τη Φωτιά"
@@ -169,7 +169,7 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "sections": [
         "Η Στάση Πίσω από τα Βήματα",
         "Στάδιο 1 — Νιώσε τη Γη: Σώμα και Στήριξη",
-        "Στάδιο 2 — Συνάντησε την Αναπνοή: Παρατήρηση ή Ρυθμός",
+        "Στάδιο 2 — Συνάντησε την Αναπνοή: Παρατήρηση, μετά Απαλή Ρύθμιση",
         "Στάδιο 3 — Διάλεξε ένα Σημείο: Προσοχή και Απαλή Επιστροφή",
         "Στάδιο 4 — Λίγο Περισσότερος Χώρος: ο Χώρος, αν Βοηθά",
         "Σταμάτα, Προσανατολίσου, Τελείωσε"
@@ -216,12 +216,12 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 2,
       "title": "Breath",
       "sub": "The Rhythm of Life",
-      "insight": "I can observe the breath unchanged, choose a comfortable rhythm, or use another anchor. There is no breathing task to complete.",
+      "insight": "I observe first, then gently regulate; the rhythm grows with practice. I can shorten the count, stop, or use another anchor at any time.",
       "lead": "The breath is the rhythm that is always with you.",
       "sections": [
         "The Rhythm of Existence",
         "The Act of Observation — Inner Touch",
-        "Observation and Optional Paced Breathing",
+        "Observe, Then Gently Regulate",
         "When to Stop the Count",
         "The Winds of Emotion",
         "Gusts, Systems, Climate",
@@ -239,7 +239,7 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "sections": [
         "The Four Forms of Attention",
         "The Vicious Circles: \"Otherwise\" and \"Should\"",
-        "Noticing Where Attention Goes",
+        "Awareness of Attention",
         "The Power of the Label (Thought Labelling)",
         "Sensory Overload",
         "Four Exercises for Fire"
@@ -361,7 +361,7 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "sections": [
         "The Stance Behind the Steps",
         "Stage 1 — Feel the Earth: Body and Support",
-        "Stage 2 — Meet the Breath: Observe, or Choose a Rhythm",
+        "Stage 2 — Meet the Breath: Observe, Then Gently Regulate",
         "Stage 3 — Choose a Point: Attention and the Gentle Return",
         "Stage 4 — A Little More Room: Space, If Useful",
         "Stop, Reorient, Finish"

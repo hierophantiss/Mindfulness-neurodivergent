@@ -32,7 +32,7 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ηρεμία' }));
     expect(screen.getByRole('button', { name: 'Ηρεμία' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('status').textContent).toContain('Μοιάζει να υπάρχει ηρεμία.');
-    expect(screen.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2 · Παρατήρηση και Προαιρετικός Ρυθμός/ }).getAttribute('href')).toBe('/chapters/2?s=3');
+    expect(screen.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2 · Παρατήρηση, μετά Απαλή Ρύθμιση/ }).getAttribute('href')).toBe('/chapters/2?s=3');
     expect(screen.getByRole('link', { name: /^Άκου: Κεφάλαιο 2/ }).getAttribute('href')).toBe('/chapters/2?s=3&listen=1');
     expect(screen.getByRole('link', { name: /Δες την κινούμενη εικόνα/ }).getAttribute('href')).toBe('/chapters/2?s=2&anim=1');
     expect(screen.getByRole('link', { name: 'Γράψε στο Ημερολόγιο' })).toBeTruthy();

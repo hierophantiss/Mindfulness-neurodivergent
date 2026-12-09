@@ -125,6 +125,15 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "definition": "Η καθημερινή μορφή της πρακτικής: ένα λεπτό νήμα προς τα πέλματα, την ανάσα και τον χώρο, που τρέχει κάτω από ό,τι κάνεις."
       },
       {
+        "id": "επιγνωση-της-προσοχης",
+        "term": "Επίγνωση της προσοχής",
+        "where": "Κεφ. 3",
+        "chapters": [
+          3
+        ],
+        "definition": "Οι ίδιοι τέσσερις άξονες μέσα από την προσοχή: σώμα, αναπνοή, οι λειτουργίες της προσοχής (προσέχεις, κρατάς, ανοίγεις και στενεύεις, επιστρέφεις) και η επίγνωση χωρίς κρίση. Όχι δεύτερο σύστημα."
+      },
+      {
         "id": "ετικετοποιηση",
         "term": "Ετικετοποίηση",
         "where": "Κεφ. 3",
@@ -299,6 +308,15 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
   "en": {
     "intro": "The terms of the method, one line each, with where they first appear.",
     "terms": [
+      {
+        "id": "awareness-of-attention",
+        "term": "Awareness of attention",
+        "where": "Ch. 3",
+        "chapters": [
+          3
+        ],
+        "definition": "The same four axes met from inside attention: body, breath, attention's own functions (noticing, holding, widening and narrowing, returning) and non-judging awareness. Not a second system."
+      },
       {
         "id": "axis",
         "term": "Axis",

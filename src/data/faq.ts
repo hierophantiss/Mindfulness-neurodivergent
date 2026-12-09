@@ -235,7 +235,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Τι μοτίβο αναπνοής να χρησιμοποιήσω;',
-        a: 'Πρώτα: δεν χρειάζεται κανένας ρυθμός. Μπορείς απλώς να παρατηρείς την αναπνοή όπως είναι. Αν θέλεις ρυθμό και σε βολεύει (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: όταν ο άνεμος δυναμώνει· η λίγο μακρύτερη εκπνοή μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση· η παύση απαλή, ποτέ σφιγμένη.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (ο ρυθμός του Τετραπλού Άξονα), το 4-7-8 (το γνωστό μοτίβο του Andrew Weil, όχι το ίδιο με το 4-2-7) και η τετράγωνη αναπνοή. Κανένας δεν είναι υποχρεωτικός· αν το μέτρημα φέρει ζάλη, σφίξιμο ή περισσότερο άγχος, άφησέ το.',
+        a: 'Πρώτα παρατηρείς την αναπνοή όπως είναι· μετά τη ρυθμίζεις απαλά, με έναν ρυθμό που καλλιεργείται με τον καιρό (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: όταν ο άνεμος δυναμώνει· η λίγο μακρύτερη εκπνοή μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση· η παύση απαλή, ποτέ σφιγμένη.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (ο ρυθμός του Τετραπλού Άξονα), το 4-7-8 (το γνωστό μοτίβο του Andrew Weil, όχι το ίδιο με το 4-2-7) και η τετράγωνη αναπνοή. Ξεκίνα από αυτόν που σε βολεύει· αν το μέτρημα φέρει ζάλη, σφίξιμο ή περισσότερο άγχος, άφησέ το.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'
@@ -277,7 +277,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Which breathing pattern should I use?',
-        a: 'First: no rhythm is required. You can simply observe the breath as it is. If you want a rhythm and it feels comfortable (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: when the wind picks up; the slightly longer exhale can tell the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation; the pause soft, never strained.\n\nThe app also has 4-2-6-1 (the Fourfold Axis rhythm), 4-7-8 (the well-known pattern taught by Andrew Weil, not the same as 4-2-7) and box breathing. None is required; if the count brings dizziness, strain or more anxiety, let it go.',
+        a: 'First you observe the breath as it is; then you regulate it gently, with a rhythm cultivated over time (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: when the wind picks up; the slightly longer exhale can tell the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation; the pause soft, never strained.\n\nThe app also has 4-2-6-1 (the Fourfold Axis rhythm), 4-7-8 (the well-known pattern taught by Andrew Weil, not the same as 4-2-7) and box breathing. Begin with the one that feels comfortable; if the count brings dizziness, strain or more anxiety, let it go.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'
@@ -340,8 +340,8 @@ export const KNOWLEDGE_FAQ: Faq = {
         relatedConcept: 'gentle_return'
       },
       {
-        q: 'Τι σημαίνει «Πού πηγαίνει η προσοχή»;',
-        a: 'Είναι η ενότητα του Κεφαλαίου 3 για το πώς κινείται η προσοχή: ανάμεσα σε αισθήσεις, ήχους, σκέψεις και ό,τι άλλο είναι εδώ. Δεν χρειάζεται να τα παρακολουθείς όλα μαζί. Διαλέγεις μία άγκυρα και προσέχεις πότε επιστρέφεις σε αυτήν. Οι σκέψεις είναι μέρος της εμπειρίας· δεν είναι πέμπτη άγκυρα, ούτε παίρνουν τη θέση του Χώρου στον Τετραπλό Άξονα.',
+        q: 'Τι σημαίνει «Η Επίγνωση της Προσοχής»;',
+        a: 'Είναι η ενότητα του Κεφαλαίου 3 όπου συναντάς τους ίδιους τέσσερις άξονες μέσα από την προσοχή· δεν είναι δεύτερο σύστημα. Πρώτα το σώμα, που δίνει στην προσοχή πού να πατήσει. Μετά η αναπνοή, που της δίνει ρυθμό. Μετά η ίδια η προσοχή και οι λειτουργίες της: προσέχεις πού πηγαίνει, την κρατάς, την ανοίγεις ή τη στενεύεις, την επιστρέφεις. Τέλος, η επίγνωση χωρίς κρίση, στο τώρα, όπου αφήνεσαι. Δεν χρειάζεται να τα κρατάς όλα μαζί· ένα σημείο αρκεί.',
         tags: ['attention', 'anchor', 'gentle-return'],
         depth: 2,
         relatedChapter: 9
@@ -378,8 +378,8 @@ export const KNOWLEDGE_FAQ: Faq = {
         relatedConcept: 'gentle_return'
       },
       {
-        q: 'What does "Noticing Where Attention Goes" mean?',
-        a: 'It is the Chapter 3 section on how attention moves: among sensations, sounds, thoughts and whatever else is here. You do not have to monitor them all at once. You choose one anchor and notice when you return to it. Thoughts are part of experience, not a fifth anchor or a replacement for Space in the Fourfold Axis.',
+        q: 'What does "Awareness of Attention" mean?',
+        a: 'It is the Chapter 3 section where you meet the same four axes from inside attention; it is not a second system. First the body, which gives attention somewhere to stand. Then the breath, which gives it a pace. Then attention itself and its functions: noticing where it goes, holding it, widening or narrowing it, bringing it back. Finally, non-judging awareness in the now, where you let go. You do not have to hold all of this at once; one point is enough.',
         tags: ['attention', 'anchor', 'gentle-return'],
         depth: 2,
         relatedChapter: 9
@@ -590,7 +590,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     el: [
       {
         q: 'Τι κάνω σε κρίση άγχους;',
-        a: 'Το Κεφάλαιο 8 ξεκινά από το «λιγότερο φορτίο»: αν μπορείς, μείωσε ό,τι σε βαραίνει γύρω σου. Μετά, η Κάρτα της Τσέπης — επιλογές, όχι καθήκοντα:\n1. Λιγότερα ερεθίσματα: χαμήλωσε ήχο ή φως, ή πήγαινε κάπου πιο ήσυχα.\n2. Μία άγκυρα: ένα οικείο αντικείμενο, ένας ήχος, ένα σημείο στήριξης.\n3. Διάλεξε: άσε την αναπνοή ήσυχη, ή, αν σε βολεύει, 4 μέσα και 6 έξω, χωρίς παύση.\n4. Σταμάτα: αν νιώσεις ζάλη, απόσταση ή περισσότερη υπερφόρτωση, σταμάτα και θύμισε στον εαυτό σου πού βρίσκεσαι.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
+        a: 'Το Κεφάλαιο 8 ξεκινά από το «λιγότερο φορτίο»: αν μπορείς, μείωσε ό,τι σε βαραίνει γύρω σου. Μετά, η Κάρτα της Τσέπης — επιλογές, όχι καθήκοντα:\n1. Λιγότερα ερεθίσματα: χαμήλωσε ήχο ή φως, ή πήγαινε κάπου πιο ήσυχα.\n2. Μία άγκυρα: ένα οικείο αντικείμενο, ένας ήχος, ένα σημείο στήριξης.\n3. Διάλεξε: πρόσεξε μία ανάσα· μετά, αν σε βολεύει, ρύθμισέ την απαλά, 4 μέσα και 6 έξω, χωρίς παύση. Ή άσε την ήσυχη.\n4. Σταμάτα: αν νιώσεις ζάλη, απόσταση ή περισσότερη υπερφόρτωση, σταμάτα και θύμισε στον εαυτό σου πού βρίσκεσαι.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },
@@ -610,7 +610,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     en: [
       {
         q: 'What do I do in an anxiety crisis?',
-        a: 'Chapter 8 begins with "less to carry": if you can, reduce what is weighing on you around you. Then the Pocket Card — choices, not tasks:\n1. Less input: lower sound or light, or move somewhere quieter.\n2. One anchor: a familiar object, a sound, a point of support.\n3. Choose: leave the breath alone or, if comfortable, 4 in and 6 out, no pause.\n4. Stop: if you feel dizzy, distant or more overwhelmed, stop and remind yourself where you are.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
+        a: 'Chapter 8 begins with "less to carry": if you can, reduce what is weighing on you around you. Then the Pocket Card — choices, not tasks:\n1. Less input: lower sound or light, or move somewhere quieter.\n2. One anchor: a familiar object, a sound, a point of support.\n3. Choose: notice one breath; then, if comfortable, regulate it gently, 4 in and 6 out, no pause. Or leave it alone.\n4. Stop: if you feel dizzy, distant or more overwhelmed, stop and remind yourself where you are.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },
