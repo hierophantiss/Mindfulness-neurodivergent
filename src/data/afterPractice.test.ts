@@ -64,7 +64,7 @@ describe('"How are you now?": the chapters it opens', () => {
   });
 
   it('the links open the chapter at the section, and «Άκου» starts there', () => {
-    expect(sectionHref(SECTIONS.afterWave)).toBe('/chapters/8?s=5');
+    expect(sectionHref(SECTIONS.afterWave)).toBe('/chapters/8?s=7');
     expect(sectionHref(SECTIONS.shutdown, { listen: true })).toBe('/chapters/6?s=6&listen=1');
     expect(sectionHref(AXIS_CHAPTER.breath.animation, { animation: true })).toBe('/chapters/2?s=2&anim=1');
   });

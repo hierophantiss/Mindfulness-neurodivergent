@@ -23,7 +23,7 @@ export const translations: Record<string, Record<Language, string>> = {
   'onboarding.s3.title': { el: 'Τι να περιμένεις', en: 'What to expect' },
   'onboarding.s3.body': { el: 'Δωρεάν, χωρίς λογαριασμό, χωρίς διαφημίσεις. Όλα μένουν στη συσκευή σου. Δεν μετράμε σερί: λίγα δευτερόλεπτα αρκούν, και αν χάσεις μέρες δεν πειράζει. Δεν είναι θεραπεία και δεν την αντικαθιστά.', en: "Free, no account, no ads. Everything stays on your device. We don't count streaks: a few seconds are enough, and missing days is fine. It is not therapy and does not replace it." },
   // The book's note before the first exercise (word for word): when to stop.
-  'onboarding.stop': { el: 'Αν κάποια στιγμή τα συναισθήματα σε πλημμυρίσουν, ή αν νιώσεις έντονη δυσφορία, σταμάτα την άσκηση· αν είναι κλειστά, άνοιξε τα μάτια και νιώσε τα πέλματα στο έδαφος.', en: 'If at any point your emotions overwhelm you, or you feel intense discomfort, stop the exercise; if your eyes are closed, open them, and feel your soles on the ground.' },
+  'onboarding.stop': { el: 'Αν η πρακτική αυξάνει τη δυσφορία, την υπερφόρτωση ή την αποσύνδεση, σταμάτα. Άνοιξε τα μάτια, αν βοηθά, ακούμπησε σε ένα οικείο σημείο επαφής και θύμισε στον εαυτό σου πού βρίσκεσαι.', en: 'If practice increases discomfort, overwhelm or disconnection, stop. Open your eyes if helpful, use a familiar point of contact and remind yourself where you are.' },
   'onboarding.next': { el: 'Επόμενο', en: 'Next' },
   'onboarding.skip': { el: 'Παράλειψη', en: 'Skip' },
 };

@@ -32,7 +32,7 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ηρεμία' }));
     expect(screen.getByRole('button', { name: 'Ηρεμία' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('status').textContent).toContain('Μοιάζει να υπάρχει ηρεμία.');
-    expect(screen.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2 · Οι Τρεις Ρυθμοί/ }).getAttribute('href')).toBe('/chapters/2?s=3');
+    expect(screen.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2 · Παρατήρηση και Προαιρετικός Ρυθμός/ }).getAttribute('href')).toBe('/chapters/2?s=3');
     expect(screen.getByRole('link', { name: /^Άκου: Κεφάλαιο 2/ }).getAttribute('href')).toBe('/chapters/2?s=3&listen=1');
     expect(screen.getByRole('link', { name: /Δες την κινούμενη εικόνα/ }).getAttribute('href')).toBe('/chapters/2?s=2&anim=1');
     expect(screen.getByRole('link', { name: 'Γράψε στο Ημερολόγιο' })).toBeTruthy();
@@ -53,7 +53,7 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ένταση' }));
     expect(screen.getByRole('link', { name: /Παράδοση στη Βαρύτητα/ }).getAttribute('href')).toBe('/practice/body/gravity-surrender');
     expect(screen.getByRole('link', { name: 'SOS' }).getAttribute('href')).toBe('/practice/breath/sos-breath');
-    expect(screen.getByRole('link', { name: /Για αργότερα · Κεφάλαιο 8: Το Βαρόμετρο/ }).getAttribute('href')).toBe('/chapters/8?s=1');
+    expect(screen.getByRole('link', { name: /Για αργότερα · Κεφάλαιο 8: Το Βαρόμετρο/ }).getAttribute('href')).toBe('/chapters/8?s=2');
   });
 
   it('a second tap on the same answer takes it back: the guide card returns', () => {
@@ -67,7 +67,7 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
   it('numbness after a Space practice: the drifting note first', () => {
     show({ axis: 'space', path: '/practice/space/soft-eyes', language: 'en' });
     fireEvent.click(screen.getByRole('button', { name: 'Numbness' }));
-    expect(screen.getByRole('note', { name: /drifting away/ })).toBeTruthy();
+    expect(screen.getByRole('note', { name: /When to stop widening/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: /^Listen: Chapter 6/ }).getAttribute('href')).toBe('/chapters/6?s=6&listen=1');
   });
 
@@ -81,6 +81,6 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
     expect(screen.queryByRole('link', { name: /Κεφάλαιο/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Πέρασε' }));
     expect(within(screen.getByTestId('after-answer')).getByText('Μετά το κύμα: νερό, φαγητό, ξεκούραση.')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /Μετά το Κύμα/ }).getAttribute('href')).toBe('/chapters/8?s=5');
+    expect(screen.getByRole('link', { name: /Μετά το Κύμα/ }).getAttribute('href')).toBe('/chapters/8?s=7');
   });
 });

@@ -579,8 +579,8 @@ test('"The four stages" (Chapter 10) plays its five scenes, with no accessibilit
   await expect(anim.getByRole('button', { name: 'Παύση' }).last()).toBeVisible();
   await anim.getByRole('button', { name: 'Επόμενη σκηνή' }).click();
   await expect(anim.getByRole('heading', { name: 'Νιώσε τη γη' })).toBeVisible();
-  await anim.getByRole('button', { name: 'Σκηνή 5: Άνοιξε στον χώρο' }).click();
-  await expect(anim.getByRole('heading', { name: 'Άνοιξε στον χώρο' })).toBeVisible();
+  await anim.getByRole('button', { name: 'Σκηνή 5: Λίγο περισσότερος χώρος' }).click();
+  await expect(anim.getByRole('heading', { name: 'Λίγο περισσότερος χώρος' })).toBeVisible();
   await expect(anim.getByRole('button', { name: 'Επόμενη σκηνή' })).toBeDisabled();
   const r = await new AxeBuilder({ page: page as never }).include('[role="group"]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(r.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);

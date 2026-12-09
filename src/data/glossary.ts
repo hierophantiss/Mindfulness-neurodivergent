@@ -40,7 +40,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           4
         ],
-        "definition": "Το ανοιχτό πεδίο μέσα στο οποίο συμβαίνει η εμπειρία. Δεν διαλέγει και δεν κρατά τίποτα, γι' αυτό δεν κουράζει."
+        "definition": "Η στοχαστική πρόσκληση να αφήνεις την εμπειρία να έρχεται και να φεύγει, χωρίς να ακολουθείς κάθε σκέψη. Δεν απαιτείται καμία ιδιαίτερη αίσθηση ή αβίαστη κατάσταση."
       },
       {
         "id": "ανοιχτη-προσοχη",
@@ -49,7 +49,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           3
         ],
-        "definition": "Η δέσμη της προσοχής ανοίγει και φωτίζει πολλά μαζί. Ο ευρύς φακός."
+        "definition": "Προσέχεις ένα ευρύτερο κομμάτι της εμπειρίας, όχι μόνο ένα σημείο. Προαιρετική· ο στόχος δεν είναι να τα χωρέσεις όλα."
       },
       {
         "id": "ανοιχτος-νους",
@@ -95,7 +95,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           1
         ],
-        "definition": "Η συνειδητή επαφή με τη βαρύτητα και το έδαφος. Η πρώτη πράξη χαλάρωσης και η αφετηρία κάθε άσκησης."
+        "definition": "Η επαφή με ένα σημείο στήριξης ή αφής. Αν η εστίαση στο σώμα δεν σου ταιριάζει, πας σε μια εξωτερική άγκυρα· η χαλάρωση δεν είναι προϋπόθεση."
       },
       {
         "id": "διασπασμενη-προσοχη",
@@ -247,7 +247,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "term": "Τετραπλός Άξονας",
         "where": "Εισαγωγή",
         "chapters": [],
-        "definition": "Τα τέσσερα κέντρα της μεθόδου: Σώμα, Αναπνοή, Προσοχή, Χώρος."
+        "definition": "Οι τέσσερις πρακτικές άγκυρες αυτού του οδηγού: Σώμα, Αναπνοή, Προσοχή, Χώρος. Σύνθεση του συγγραφέα, όχι τέσσερα αποδεδειγμένα κέντρα της συνείδησης."
       },
       {
         "id": "τουνελ",
@@ -292,7 +292,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           4
         ],
-        "definition": "Πριν από κάθε άσκηση, λίγα δευτερόλεπτα γείωσης. Πρώτα η γη, μετά ο ουρανός."
+        "definition": "Ξεκινάς από μια διαθέσιμη άγκυρα· προσαρμόζεις ή σταματάς αν η πρακτική προσθέτει ένταση. Το «Πρώτα η γη, μετά ο ουρανός» είναι δείκτης, όχι εγγύηση ούτε απαίτηση να ανοίξεις."
       }
     ]
   },
@@ -354,8 +354,8 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "definition": "A drop is not less water than the ocean. In the same way, a brief moment of presence is whole, not smaller."
       },
       {
-        "id": "egocentric-spatiocentric",
-        "term": "Egocentric / spatiocentric",
+        "id": "egocentric-spacecentric",
+        "term": "Egocentric / spacecentric",
         "where": "Ch. 4",
         "chapters": [
           4
@@ -376,7 +376,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "term": "Fourfold Axis",
         "where": "Introduction",
         "chapters": [],
-        "definition": "The four centres of the method: Body, Breath, Attention, Space."
+        "definition": "The four practical anchors used in this guide: Body, Breath, Attention, Space. An authored synthesis, not four established centres of consciousness."
       },
       {
         "id": "gentle-return",
@@ -394,7 +394,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           4
         ],
-        "definition": "A few seconds of grounding before every exercise. First the earth, then the sky."
+        "definition": "Begin with an available anchor; adapt or stop if practice adds strain. \"First the earth, then the sky\" is a pointer, not a guarantee or a demand to widen."
       },
       {
         "id": "grounding",
@@ -403,7 +403,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           1
         ],
-        "definition": "Conscious contact with gravity and the ground. The first act of relaxation and the starting point of every exercise."
+        "definition": "Noticing a point of support or contact. Use an external anchor if body focus does not suit you; relaxation is not required."
       },
       {
         "id": "gusts-systems-climate",
@@ -467,7 +467,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           3
         ],
-        "definition": "The beam of attention widens and lights many things at once. The wide lens."
+        "definition": "Noticing a wider part of experience rather than only one point. Optional; taking in everything is not the aim."
       },
       {
         "id": "open-awareness",
@@ -476,7 +476,7 @@ export const GLOSSARY: Record<'el' | 'en', Glossary> = {
         "chapters": [
           4
         ],
-        "definition": "The open field within which experience happens. It selects nothing and holds nothing, which is why it does not tire you."
+        "definition": "The contemplative invitation to let experience come and go without following every thought. No particular sensation or effortless state is required."
       },
       {
         "id": "open-mind",

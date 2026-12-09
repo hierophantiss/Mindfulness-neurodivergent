@@ -62,5 +62,5 @@ test('in English too: week 7 leads to Chapter 4 and shows the way back from drif
   await page.goto('/en/program/week/7', { waitUntil: 'networkidle' });
   await expect(page.getByRole('link', { name: /Chapter 4 · Space/ })).toHaveAttribute('href', '/en/chapters/4');
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByRole('note', { name: /drifting away/ })).toBeVisible();
+  await expect(page.getByRole('note', { name: /When to stop widening/ })).toBeVisible();
 });

@@ -25,15 +25,15 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
   2: {
     el: [
       'Μπορείς να παρατηρείς την αναπνοή χωρίς να επεμβαίνεις και να τη διαβάζεις ως δείκτη της κατάστασής σου.',
-      'Μπορείς να επιλέγεις ρυθμό ανάλογα με τη στιγμή (5-5, 4-6, 4-2-7), κρατώντας πάντα την εκπνοή ως εργαλείο.',
+      'Μπορείς να ξεχωρίζεις την παρατήρηση από τον προαιρετικό ρυθμό, να διαλέγεις ρυθμό αν σε βολεύει (5-5, 4-6, 4-2-7) και να αφήνεις το μέτρημα όταν φέρνει ζάλη ή σφίξιμο.',
       'Μπορείς να διαβάζεις τα συναισθήματα ως «άνεμο» στο σώμα και στην αναπνοή, πριν χρειαστεί να τα ονομάσεις με λέξεις.',
-      'Μπορείς να ξεχωρίζεις ριπές, συστήματα και κλίμα, και να αλλάζεις στόχο ανάλογα: σε μια ριπή βοηθά η αναπνοή· σε ένα σύστημα, ο στόχος είναι να μένει το σκάφος πλεύσιμο.',
+      'Μπορείς να ξεχωρίζεις ριπές, συστήματα και κλίμα, και να αλλάζεις στόχο ανάλογα: σε μια ριπή μπορεί να βοηθήσει η αναπνοή· σε ένα σύστημα, ο στόχος είναι να μένει το σκάφος πλεύσιμο.',
     ],
     en: [
       'You can observe the breath without intervening and read it as an indicator of your state.',
-      'You can choose a rhythm for the moment (5-5, 4-6, 4-2-7), always keeping the exhale as the tool.',
+      'You can tell observation from optional paced breathing, choose a rhythm if comfortable (5-5, 4-6, 4-2-7), and drop the count when it brings dizziness or strain.',
       'You can read emotions as "winds" in the body and breath, before needing to name them in words.',
-      'You can tell gusts, weather systems and climate apart, and shift the goal accordingly: in a gust the breath helps; in a system, the goal is to keep the boat seaworthy.',
+      'You can tell gusts, weather systems and climate apart, and shift the goal accordingly: in a gust the breath may help; in a system, the goal is to keep the boat seaworthy.',
     ],
   },
   // Κεφ.3 Προσοχή — Μαθαίνεις τις 4 μορφές, τους φαύλους κύκλους «Αλλιώς»/«Έπρεπε»,
@@ -42,13 +42,13 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
     el: [
       'Μπορείς να αναγνωρίζεις τις τέσσερις μορφές προσοχής και να ονομάζεις πού βρίσκεται η δική σου.',
       'Μπορείς να εντοπίζεις τους φαύλους κύκλους «Αλλιώς» και «Έπρεπε» και να βγαίνεις με αναγνώριση και ταμπέλα, όχι με ανάλυση.',
-      'Μπορείς να κρατάς τετραπλή επίγνωση (σώμα, αναπνοή, προσοχή, σκέψεις) ενώ εστιάζεις σε ένα σταθερό σημείο.',
+      'Μπορείς να διαλέγεις μία άγκυρα και να προσέχεις πού πηγαίνει η προσοχή, χωρίς να χρειάζεται να παρακολουθείς σώμα, αναπνοή και σκέψεις μαζί.',
       'Μπορείς να αντιμετωπίζεις κάθε απαλή επιστροφή ως την ίδια την άσκηση, όχι ως διόρθωση αποτυχίας.',
     ],
     en: [
       'You can recognise the four forms of attention and name where yours is.',
       'You can spot the "Otherwise" and "Should" loops and exit by recognition and a label, not by analysis.',
-      'You can hold fourfold attention (body, breath, attention, thoughts) while focusing on a steady point.',
+      'You can choose one anchor and notice where attention goes, without having to monitor body, breath and thoughts at once.',
       'You can treat each gentle return as the practice itself, not as a correction of failure.',
     ],
   },
@@ -59,13 +59,13 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
       'Μπορείς να ξεχωρίζεις την προσοχή (σημείο) από την επίγνωση (πεδίο) και να μετατοπίζεις το κέντρο από το εγωκεντρικό στο χωροκεντρικό.',
       'Μπορείς να ανοίγεις την περιφέρεια με την ερώτηση χωρίς αντικείμενο («ο χώρος ανάμεσα στα μάτια»), κρατώντας κέντρο τον άξονα της βαρύτητας.',
       'Μπορείς να αναγνωρίζεις τη μετα-επίγνωση («α, είχα χαθεί») ως κάτι που εμφανίζεται μόνο του, και να φροντίζεις το τούνελ της έντονης εστίασης: δεν το σβήνεις· το αφήνεις να ξαναγεμίσει στο ανοιχτό.',
-      'Μπορείς να εφαρμόζεις τον χρυσό κανόνα: άνοιγμα μόνο πάνω σε γειωμένο σώμα· αν νιώσεις αποσύνδεση, επιστρέφεις στη γη.',
+      'Μπορείς να εφαρμόζεις τον χρυσό κανόνα: ξεκινάς από μια οικεία άγκυρα, η διεύρυνση είναι προαιρετική, και τη σταματάς αν φέρνει απόσταση ή υπερφόρτωση.',
     ],
     en: [
       'You can tell attention (the point) from awareness (the field) and shift the centre from the egocentric to the spacecentric.',
       'You can open the periphery with the objectless question ("the space between the eyes"), keeping the gravity axis as centre.',
       'You can recognise meta-awareness ("ah, I was lost") as something that arises on its own, and care for the tunnel of intense focus: you don\'t switch it off; you let it refill in the open.',
-      'You can apply the golden rule: opening only on a grounded body; if you feel disconnected, return to the earth.',
+      'You can apply the golden rule: begin from a familiar anchor, treat widening as optional, and stop it if it brings distance or overwhelm.',
     ],
   },
   // Κεφ.5 Ο Νευροδιαφορετικός Νους — Μαθαίνεις τρέξιμο/κλείδωμα, την άμυνα ως ρύθμιση που επιλέγει
@@ -120,16 +120,16 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
   // Κάρτα της Τσέπης, τι να μην κάνεις μέσα στο κύμα, και τη φροντίδα μετά.
   8: {
     el: [
-      'Μπορείς να αναγνωρίζεις τα τρία πρώτα σημάδια του βαρομέτρου σου και να πιάνεις τον άνεμο νωρίς, πριν χρειαστεί ολόκληρο το πρωτόκολλο.',
-      'Μπορείς να εφαρμόζεις την Κάρτα της Τσέπης (Γείωση → Μακριά Εκπνοή → Ταμπέλα → Άνοιγμα) και τα δύο πρωτόκολλα μέσα στο κύμα.',
-      'Μπορείς να αποφεύγεις ό,τι τροφοδοτεί το κύμα (ανάλυση εν μέσω, βίαιες εισπνοές, καταπίεση των αυτορρυθμιστικών κινήσεων) και να μην απαιτείς ηρεμία ως απόδειξη επιτυχίας.',
-      'Μπορείς να φροντίζεις το «μετά το κύμα» (νερό, φαγητό, ξεκούραση, καμία ανάλυση για λίγες ώρες, καλοσύνη) και να σταματάς το άνοιγμα αν νιώσεις αποσύνδεση.',
+      'Μπορείς να προσέχεις τα πρώτα σημάδια του βαρομέτρου σου με περιέργεια, ως άδεια να σταματήσεις ή να αλλάξεις κάτι.',
+      'Μπορείς να ξεκινάς από λιγότερο φορτίο και να διαλέγεις τη διαδρομή του άγχους ή της υπερφόρτωσης· η Κάρτα της Τσέπης (Λιγότερα ερεθίσματα → Μία άγκυρα → Διάλεξε → Σταμάτα) είναι υπενθύμιση, όχι καθήκον.',
+      'Μπορείς να μην απαιτείς από τον εαυτό σου τέλεια εξήγηση, βεβιασμένες αναπνοές, ακινησία ή ηρεμία ως απόδειξη επιτυχίας.',
+      'Μπορείς να σταματάς την άσκηση αν όλα μοιάζουν μακρινά ή γίνονται πιο πολλά, και μετά το κύμα να ρωτάς τι χρειάζεσαι, χωρίς σταθερό πρόγραμμα ανάκαμψης.',
     ],
     en: [
-      'You can recognise your barometer\'s three first signs and catch the wind early, before the whole protocol is needed.',
-      'You can apply the Pocket Card (Grounding → Long Exhale → Label → Opening) and the two protocols inside the wave.',
-      'You can avoid what feeds the wave (mid-wave analysis, forced inhales, holding back your self-soothing movements) and not demand calm as proof of success.',
-      'You can care for the "after the wave" (water, food, rest, no analysis for a few hours, kindness) and stop the opening if you feel disconnected.',
+      'You can notice your barometer\'s first signs with curiosity, as permission to pause or change something.',
+      'You can start from less to carry and choose the anxiety or the overload route; the Pocket Card (Less input → One anchor → Choose → Stop) is a reminder, not a task.',
+      'You can stop demanding of yourself a perfect explanation, forced breaths, stillness or calm as proof of success.',
+      'You can stop the exercise if things feel distant or more overwhelming, and after the wave ask what you need, with no fixed recovery timetable.',
     ],
   },
   // Κεφ.9 Φύλλο Εργασίας — Μαθαίνεις τη σύντομη μορφή για μέσα στη μέρα:
@@ -150,15 +150,15 @@ export const CHAPTER_OBJECTIVES: Record<number, { el: string[]; en: string[] }> 
   // με την απαλότητα ως μέθοδο, και ξεχωρίζεις τις τρεις εκδοχές (Κάρτα/Φύλλο/Στάδια).
   10: {
     el: [
-      'Μπορείς να εκτελείς τα τέσσερα στάδια με σειρά (Γη → Αναπνοή → Σημείο → Χώρος) σε ήσυχη στιγμή, και να τα εφαρμόζεις εν μέρει οποιαδήποτε στιγμή.',
+      'Μπορείς να δοκιμάζεις τα τέσσερα στάδια με σειρά (Γη → Αναπνοή → Σημείο → Χώρος) ως πρόταση, να επαναλαμβάνεις ή να παραλείπεις ένα, και να τελειώνεις όπου είναι «αρκετό».',
       'Μπορείς να κρατάς την απαλότητα ως την ίδια τη μέθοδο: κάθε επιστροφή χωρίς κριτική είναι εξάσκηση καλοσύνης, όχι ιδέα.',
-      'Μπορείς να προσαρμόζεις διάρκεια και συνθήκες χωρίς να χάνεις τη σειρά, και να αναγνωρίζεις ποιο στάδιο σου είναι φυσικό και πού δυσκολεύεσαι.',
+      'Μπορείς να ξεχωρίζεις την παρατήρηση της αναπνοής από τον προαιρετικό ρυθμό, και να σταματάς, να προσανατολίζεσαι και να τελειώνεις όταν κάτι προσθέτει ένταση.',
       'Μπορείς να ξεχωρίζεις τις εκδοχές της πρακτικής: Κάρτα της Τσέπης (μέσα στο κύμα), Φύλλο Εργασίας (μέσα στη μέρα), Τέσσερα Στάδια (ήσυχη στιγμή)· και, όταν δεν μπορείς να ξεκινήσεις, την κάρτα του Κεφαλαίου 7.',
     ],
     en: [
-      'You can run the four stages in order (Earth → Breath → Point → Space) in a quiet moment, and apply them partly at any time.',
+      'You can try the four stages in order (Earth → Breath → Point → Space) as a suggestion, repeat or skip one, and finish wherever it is "enough".',
       'You can hold gentleness as the method itself: each return without judgement is kindness practised, not an idea.',
-      'You can adjust duration and conditions without losing the sequence, and recognise which stage feels natural and where you struggle.',
+      'You can tell breath observation from optional pacing, and stop, reorient and finish when something adds strain.',
       'You can tell the versions of the practice apart: Pocket Card (inside the wave), Worksheet (inside the day), Four Stages (quiet moment); and, when you can\'t begin, the card of Chapter 7.',
     ],
   },

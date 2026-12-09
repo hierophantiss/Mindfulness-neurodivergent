@@ -39,7 +39,7 @@ test('after a breath practice: no answer keeps the guide card; «Ηρεμία» 
 
   await page.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2/ }).click();
   await expect(page).toHaveURL(/\/el\/chapters\/2\?s=3$/);
-  await expect(page.getByRole('heading', { name: 'Οι Τρεις Ρυθμοί', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Παρατήρηση και Προαιρετικός Ρυθμός', exact: true })).toBeVisible();
   await expect(page.getByTestId('chapter-resumed')).toHaveCount(0);
 });
 
@@ -54,8 +54,8 @@ test('in tension, one more regulation without a hold, SOS, and the chapter for l
   await expect(answer.getByRole('link', { name: 'SOS', exact: true })).toBeVisible();
   // (Opened afresh: after the test clock has run, the test browser leaves a page change waiting.)
   const later = answer.getByRole('link', { name: /Για αργότερα · Κεφάλαιο 8/ });
-  await expect(later).toHaveAttribute('href', '/el/chapters/8?s=1');
-  await page.goto('/el/chapters/8?s=1', { waitUntil: 'networkidle' });
+  await expect(later).toHaveAttribute('href', '/el/chapters/8?s=2');
+  await page.goto('/el/chapters/8?s=2', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'Το Βαρόμετρο: Πριν από την Καταιγίδα' })).toBeVisible();
 });
 
@@ -71,7 +71,7 @@ test('SOS: «Ακόμα ένταση» gives «Ξανά» and the numbers; «Π�
   await page.getByRole('button', { name: 'Πέρασε', exact: true }).click();
   await expect(answer).toContainText('Μετά το κύμα: νερό, φαγητό, ξεκούραση.');
   await answer.getByRole('link', { name: /Μετά το Κύμα/ }).click();
-  await expect(page).toHaveURL(/\/el\/chapters\/8\?s=5$/);
+  await expect(page).toHaveURL(/\/el\/chapters\/8\?s=7$/);
   await expect(page.getByRole('heading', { name: 'Μετά το Κύμα', exact: true })).toBeVisible();
 });
 

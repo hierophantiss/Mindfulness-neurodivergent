@@ -235,7 +235,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Τι μοτίβο αναπνοής να χρησιμοποιήσω;',
-        a: 'Εξαρτάται από το πού βρίσκεσαι (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: στην κορύφωση, όταν ο άνεμος δυναμώνει· η μακρύτερη εκπνοή λέει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (ο ρυθμός του Τετραπλού Άξονα), το 4-7-8 (παραλλαγή του 4-2-7) και η τετράγωνη αναπνοή. Σε όλους, το εργαλείο είναι η εκπνοή, όχι η εισπνοή.',
+        a: 'Πρώτα: δεν χρειάζεται κανένας ρυθμός. Μπορείς απλώς να παρατηρείς την αναπνοή όπως είναι. Αν θέλεις ρυθμό και σε βολεύει (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: όταν ο άνεμος δυναμώνει· η λίγο μακρύτερη εκπνοή μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση· η παύση απαλή, ποτέ σφιγμένη.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (ο ρυθμός του Τετραπλού Άξονα), το 4-7-8 (το γνωστό μοτίβο του Andrew Weil, όχι το ίδιο με το 4-2-7) και η τετράγωνη αναπνοή. Κανένας δεν είναι υποχρεωτικός· αν το μέτρημα φέρει ζάλη, σφίξιμο ή περισσότερο άγχος, άφησέ το.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'
@@ -277,7 +277,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Which breathing pattern should I use?',
-        a: 'It depends on where you are (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: at the peak, when the wind picks up; the longer exhale tells the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation.\n\nThe app also has 4-2-6-1 (the Fourfold Axis rhythm), 4-7-8 (a variant of 4-2-7) and box breathing. In all of them, the exhale is the tool, not the inhale.',
+        a: 'First: no rhythm is required. You can simply observe the breath as it is. If you want a rhythm and it feels comfortable (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: when the wind picks up; the slightly longer exhale can tell the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation; the pause soft, never strained.\n\nThe app also has 4-2-6-1 (the Fourfold Axis rhythm), 4-7-8 (the well-known pattern taught by Andrew Weil, not the same as 4-2-7) and box breathing. None is required; if the count brings dizziness, strain or more anxiety, let it go.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'
@@ -340,9 +340,9 @@ export const KNOWLEDGE_FAQ: Faq = {
         relatedConcept: 'gentle_return'
       },
       {
-        q: 'Τι σημαίνει «Τετραπλή Προσοχή»;',
-        a: 'Τετραπλή Προσοχή σημαίνει ότι κρατάς ταυτόχρονα επίγνωση τεσσάρων πραγμάτων: του σώματος, της αναπνοής, της ίδιας της προσοχής και των σκέψεων. Στην πλήρη πρακτική, η προσοχή δεν λειτουργεί μόνη. Εστιάζει πάνω στον κατακόρυφο άξονα (Σώμα + Αναπνοή), και από εκεί ανοίγει στον Χώρο. Τέσσερα κέντρα, μία παρουσία.',
-        tags: ['attention', 'fourfold', 'axis', 'integration'],
+        q: 'Τι σημαίνει «Πού πηγαίνει η προσοχή»;',
+        a: 'Είναι η ενότητα του Κεφαλαίου 3 για το πώς κινείται η προσοχή: ανάμεσα σε αισθήσεις, ήχους, σκέψεις και ό,τι άλλο είναι εδώ. Δεν χρειάζεται να τα παρακολουθείς όλα μαζί. Διαλέγεις μία άγκυρα και προσέχεις πότε επιστρέφεις σε αυτήν. Οι σκέψεις είναι μέρος της εμπειρίας· δεν είναι πέμπτη άγκυρα, ούτε παίρνουν τη θέση του Χώρου στον Τετραπλό Άξονα.',
+        tags: ['attention', 'anchor', 'gentle-return'],
         depth: 2,
         relatedChapter: 9
       }
@@ -378,9 +378,9 @@ export const KNOWLEDGE_FAQ: Faq = {
         relatedConcept: 'gentle_return'
       },
       {
-        q: 'What does "Fourfold Attention" mean?',
-        a: 'Fourfold Attention means holding awareness of four things at once: the body, the breath, attention itself, and thoughts. In the full practice, attention does not work alone. It focuses upon the vertical axis (Body + Breath), and from there opens into Space. Four centres, one presence.',
-        tags: ['attention', 'fourfold', 'axis', 'integration'],
+        q: 'What does "Noticing Where Attention Goes" mean?',
+        a: 'It is the Chapter 3 section on how attention moves: among sensations, sounds, thoughts and whatever else is here. You do not have to monitor them all at once. You choose one anchor and notice when you return to it. Thoughts are part of experience, not a fifth anchor or a replacement for Space in the Fourfold Axis.',
+        tags: ['attention', 'anchor', 'gentle-return'],
         depth: 2,
         relatedChapter: 9
       }
@@ -590,13 +590,13 @@ export const KNOWLEDGE_FAQ: Faq = {
     el: [
       {
         q: 'Τι κάνω σε κρίση άγχους;',
-        a: 'Η Κάρτα της Τσέπης (Κεφάλαιο 8) — τέσσερις λέξεις, με τη σειρά:\n1. Γείωση: πέλματα, το βάρος σου.\n2. Μακριά εκπνοή: από το στόμα, αργά (ρυθμός 4-6, χωρίς παύση).\n3. Ταμπέλα: ονόμασε το σενάριο («Ανησυχία», «Σενάριο»).\n4. Άνοιγμα: περιφερειακή όραση.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
+        a: 'Το Κεφάλαιο 8 ξεκινά από το «λιγότερο φορτίο»: αν μπορείς, μείωσε ό,τι σε βαραίνει γύρω σου. Μετά, η Κάρτα της Τσέπης — επιλογές, όχι καθήκοντα:\n1. Λιγότερα ερεθίσματα: χαμήλωσε ήχο ή φως, ή πήγαινε κάπου πιο ήσυχα.\n2. Μία άγκυρα: ένα οικείο αντικείμενο, ένας ήχος, ένα σημείο στήριξης.\n3. Διάλεξε: άσε την αναπνοή ήσυχη, ή, αν σε βολεύει, 4 μέσα και 6 έξω, χωρίς παύση.\n4. Σταμάτα: αν νιώσεις ζάλη, απόσταση ή περισσότερη υπερφόρτωση, σταμάτα και θύμισε στον εαυτό σου πού βρίσκεσαι.\n\nΜπορείς να κάνεις μόνο ένα βήμα. Ακόμα και αυτό αρκεί. Αν είναι πολύ, πάτα το SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },
       {
         q: 'Τι κάνω σε υπερφόρτωση ερεθισμάτων;',
-        a: 'Πρωτόκολλο Υπερφόρτωσης — 4 βήματα:\n1. Πέλματα: νιώσε τα στο πάτωμα\n2. Ροή: μείνε στη ροή της αναπνοής\n3. Ένα σημείο: σταθερό σημείο εστίασης\n4. Μαλάκωσε: τα ερεθίσματα είναι σύννεφα\n\nΑν είναι πολύ έντονο, πάτα το SOS.',
+        a: 'Η διαδρομή της υπερφόρτωσης (Κεφάλαιο 8):\n1. Λιγότερα ερεθίσματα: χαμήλωσε ήχο ή φως, σταμάτα τις απαιτήσεις, πήγαινε κάπου πιο ήσυχα, αν μπορείς.\n2. Μικρότερη πρακτική: ένα σημείο που αντέχεις.\n3. Η αναπνοή χωρίς πίεση: κανένα μέτρημα δεν χρειάζεται.\n4. Το λιγότερο αρκεί: η διεύρυνση είναι επιλογή, όχι στόχος.\n\nΑν είναι πολύ έντονο, πάτα το SOS.',
         tags: ['crisis', 'overload', 'protocol', 'practical', 'sos'],
         depth: 1
       },
@@ -610,13 +610,13 @@ export const KNOWLEDGE_FAQ: Faq = {
     en: [
       {
         q: 'What do I do in an anxiety crisis?',
-        a: 'The Pocket Card (Chapter 8) — four words, in order:\n1. Ground: your soles, your weight.\n2. Long exhale: through the mouth, slowly (the 4-6 rhythm, no pause).\n3. Label: name the scenario ("Worry", "Scenario").\n4. Open: peripheral vision.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
+        a: 'Chapter 8 begins with "less to carry": if you can, reduce what is weighing on you around you. Then the Pocket Card — choices, not tasks:\n1. Less input: lower sound or light, or move somewhere quieter.\n2. One anchor: a familiar object, a sound, a point of support.\n3. Choose: leave the breath alone or, if comfortable, 4 in and 6 out, no pause.\n4. Stop: if you feel dizzy, distant or more overwhelmed, stop and remind yourself where you are.\n\nYou can do just one step. Even that is enough. If it is too much, tap SOS.',
         tags: ['crisis', 'anxiety', 'protocol', 'practical', 'sos'],
         depth: 1
       },
       {
         q: 'What do I do in sensory overload?',
-        a: 'Overload Protocol — 4 steps:\n1. Soles: feel them on the floor\n2. Flow: stay with the breath flow\n3. One point: stable focus point\n4. Soften: stimuli are clouds\n\nIf it is too intense, tap SOS.',
+        a: 'The overload route (Chapter 8):\n1. Less input: lower sound or light, pause demands, move somewhere quieter if you can.\n2. A smaller practice: one tolerable point.\n3. Breath unforced: no count needed.\n4. Less is enough: widening is an option, not the aim.\n\nIf it is too intense, tap SOS.',
         tags: ['crisis', 'overload', 'protocol', 'practical', 'sos'],
         depth: 1
       },

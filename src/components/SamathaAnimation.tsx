@@ -5,7 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { getAudio } from '../lib/chapterAudio';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt, sceneLength } from '../lib/animVoice';
 
-// "The fourfold attention" (Chapter 3): the page public/animations/samatha_attention.html,
+// "Noticing where attention goes" (Chapter 3): the page public/animations/samatha_attention.html,
 // as it is, with a voice that can guide it (src/data/narration.json, "samatha").
 // The page plays by itself; "With voice" plays the guidance from the start,
 // and while it plays it sets the page's time, so each of the ten phases lasts
@@ -111,7 +111,7 @@ export default function SamathaAnimation({ bare = false }: { bare?: boolean }) {
         ref={frameRef}
         src={`/animations/samatha_attention.html?lang=${language}`}
         className="absolute inset-0 w-full h-full border-0"
-        title="Attention Geometry"
+        title="Noticing Where Attention Goes"
         sandbox="allow-scripts allow-same-origin"
       />
       <div ref={wrapRef} className="absolute top-3 left-3 flex flex-col items-start gap-1.5">

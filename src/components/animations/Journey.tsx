@@ -11,10 +11,11 @@ import { no3D, wants3D } from '../../lib/can3D';
 import type { TaiChi3D } from '../../lib/taiChi3D';
 import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTiming, markedClock, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 
-// Chapter 10, "The Four Stages": the complete exercise, in order, as the
-// chapter gives it: the mind that races, then earth, breath, a point ahead and
-// space. Underneath it all, gentleness: nothing is pushed, a thought that
-// pulls is labelled and left, and the attention comes back softly.
+// Chapter 10, "The Four Stages": an order to try, as the chapter gives it:
+// the mind that races, then earth, breath (observed, or an optional rhythm), a
+// point chosen and returned to, and a little more room beside it. Nothing is
+// pushed: a thought that pulls may get a word, the attention comes back softly,
+// and if the room is too much you come back to one thing, or stop.
 //
 // The same person as in the Tai Chi practices, in 3D where the device draws it
 // well (the hood holds a small universe), standing on the earth of the home
@@ -23,7 +24,8 @@ import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTimin
 //
 // A voice can guide it (the chapters' voice, src/data/narration.json, id
 // "journey"): off until the person turns it on; with it on, the voice keeps the
-// time and the breath of the second and third scenes follows its "in" / "out".
+// time and the breath of the second and third scenes follows its "in" / "out"
+// (in the third, one breath of the optional rhythm, after observing).
 
 type Lang = 'el' | 'en';
 const N = 5;
@@ -32,17 +34,17 @@ const VOICE_ID = 'journey';
 const SCENES: Record<Lang, { title: string; caption: string }[]> = {
   el: [
     { title: 'Ο νους τρέχει', caption: 'Οι σκέψεις πηδούν από τη μία στην άλλη, και η προσοχή τις ακολουθεί. Η επαφή με τη γη χάνεται.' },
-    { title: 'Νιώσε τη γη', caption: 'Νιώσε τα σημεία επαφής. Άφησε το βάρος να βυθιστεί στη γη· με την εκπνοή, χαλάρωσε σαγόνι και ώμους.' },
-    { title: 'Νιώσε την αναπνοή', caption: 'Η διαδρομή του αέρα: μέσα από τη μύτη, έξω αργά από το στόμα, σαν να φυσάς απαλά μια φλόγα. Σε ένταση, ρυθμός 4-6.' },
-    { title: 'Εστίασε μπροστά', caption: 'Ένα ήσυχο σημείο μπροστά σου, με απαλό βλέμμα. Έρχεται σκέψη: την αναγνωρίζεις, της δίνεις ταμπέλα, επιστρέφεις απαλά.' },
-    { title: 'Άνοιξε στον χώρο', caption: 'Χωρίς να κουνήσεις τα μάτια, η όραση ανοίγει: δεξιά, αριστερά, πάνω, κάτω. Σώμα, αναπνοή, γη, ουρανός, μαζί.' },
+    { title: 'Νιώσε τη γη', caption: 'Ένα σημείο όπου συναντάς στήριξη: η καρέκλα, το κρεβάτι, το πάτωμα. Άφησε το βάρος να ακουμπήσει εκεί· αν σε βολεύει, μαλάκωσε σαγόνι και ώμους.' },
+    { title: 'Συνάντησε την αναπνοή', caption: 'Παρατήρησε την αναπνοή όπως είναι, ή, αν σε βολεύει, έναν προαιρετικό ρυθμό. Κανένα δεν είναι υποχρεωτικό· αν το μέτρημα σε σφίγγει, άφησέ το.' },
+    { title: 'Διάλεξε ένα σημείο', caption: 'Ένα αντικείμενο, ένας ήχος ή ένα σημείο επαφής. Έρχεται μια σκέψη: την προσέχεις, μια λέξη αν βοηθά, και γυρνάς απαλά.' },
+    { title: 'Λίγο περισσότερος χώρος', caption: 'Κρατάς την άγκυρά σου και, αν βοηθά, λίγο χώρο δίπλα της. Γίνεται πολύ; Γύρνα σε ένα πράγμα ή σταμάτα, και πρόσεξε πού βρίσκεσαι.' },
   ],
   en: [
     { title: 'The mind races', caption: 'Thoughts jump from one to the next, and attention follows them. The contact with the ground is lost.' },
-    { title: 'Feel the earth', caption: 'Feel the points of contact. Let the weight sink into the earth; with the exhale, soften your jaw and shoulders.' },
-    { title: 'Feel the breath', caption: 'The path of the air: in through the nose, slowly out through the mouth, as if gently blowing on a flame. Under tension, the 4-6 rhythm.' },
-    { title: 'Focus forward', caption: 'A quiet point in front of you, a soft gaze. A thought comes: you recognise it, give it a label, return gently.' },
-    { title: 'Open into space', caption: 'Without moving your eyes, your vision opens: right, left, up, down. Body, breath, earth, sky, together.' },
+    { title: 'Feel the earth', caption: 'One place where you meet support: the chair, the bed, the floor. Let the weight rest there; if it is comfortable, soften jaw and shoulders.' },
+    { title: 'Meet the breath', caption: 'Observe the breath as it is, or, if comfortable, an optional rhythm. Neither is required; if counting adds strain, let it go.' },
+    { title: 'Choose a point', caption: 'An object, a sound or a point of contact. A thought comes: you notice it, a word if it helps, and you come back gently.' },
+    { title: 'A little more room', caption: 'Keep your anchor and, if useful, a little room beside it. Too much? Come back to one thing, or stop, and notice where you are.' },
   ],
 };
 
@@ -54,16 +56,14 @@ const THOUGHT: Record<Lang, { word: string; tag: string }> = {
   el: { word: 'κι αν δεν προλάβω;', tag: 'ανησυχία' },
   en: { word: 'what if I am late?', tag: 'worry' },
 };
-// Screen right first, as in the metronome of Chapter 4: the figure faces us,
-// so "right" is shown as in a mirror.
-const DIRS: Record<Lang, string[]> = {
-  el: ['δεξιά', 'αριστερά', 'πάνω', 'κάτω'],
-  en: ['right', 'left', 'up', 'down'],
-};
 const BREATH_WORD: Record<Lang, [string, string]> = { el: ['εισπνοή', 'εκπνοή'], en: ['in', 'out'] };
 
-/** Seconds each scene lasts when it plays by itself. The third holds two breaths (4 in, 6 out). */
-const DURATION = [10, 13, 21, 16, 16];
+/** Seconds each scene lasts when it plays by itself. The third observes, then holds one optional breath (4 in, 6 out). */
+const DURATION = [10, 13, 18, 16, 16];
+/** In "Meet the breath", the seconds of plain observation before the optional rhythm. */
+const OBSERVE = 5;
+/** "A little more room": how far the field opens, as a share of the frame (a little, not everything). */
+const ROOM = 0.32;
 /** In the hero's 400 box: where the soles touch the ground, the middle of the head, the belly, the chest. */
 const SOLE = 331, HEAD = 152, BELLY = 238, CHEST = 214;
 // The 3D figure in a square whose side is this share of the 2D box, soles and
@@ -91,7 +91,7 @@ const LOOKS: Look[] = [
   { lift: 0, sway: 0, ground: 1, stars: 0.6, bg: one(1), halo: one(1), ring: 0, gaze: 0, field: 0 },
   { lift: 0, sway: 0, ground: 0.55, stars: 0.6, bg: one(2), halo: one(2), ring: 1, gaze: 0, field: 0 },
   { lift: 0, sway: 0, ground: 0.15, stars: 0.6, bg: one(3), halo: one(3), ring: 0, gaze: 1, field: 0 },
-  { lift: 0, sway: 0, ground: 0.7, stars: 0.95, bg: one(4), halo: one(4), ring: 0.35, gaze: 0.3, field: 1 },
+  { lift: 0, sway: 0, ground: 0.7, stars: 0.8, bg: one(4), halo: one(4), ring: 0.35, gaze: 0.6, field: 1 },
 ];
 
 const ease = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, x)));
@@ -106,7 +106,7 @@ function breathAt(clock: number, cycles: number) {
     : { force: 1 - ease((c - 4) / 6), rising: false, down: ease((c - 4) / 6), active: true };
 }
 
-/** Where the gaze rests in "Focus forward", 0 = the point, 1 = the thought; and how far the thought and its label show. */
+/** Where the gaze rests in "Choose a point", 0 = the point, 1 = the thought; and how far the thought and its label show. */
 function focusAt(t: number) {
   const pull = t < 3.5 ? 0 : t < 5.5 ? ease((t - 3.5) / 2) : t < 8 ? 1 : t < 10.5 ? 1 - ease((t - 8) / 2.5) : 0;
   const thought = t < 3 ? 0 : t < 4 ? t - 3 : t < 8.5 ? 1 : t < 10 ? 1 - (t - 8.5) / 1.5 : 0;
@@ -115,14 +115,15 @@ function focusAt(t: number) {
 }
 
 // With the voice, these moments of the picture meet its words (the marks in
-// narration.json, "journey"): the thought, its label, the return; then each
-// side the vision opens to, and all of it together.
+// narration.json, "journey"): the thought, its optional word, the return; then
+// the anchor kept, a little room beside it, and the way back if it is too much.
 const FOCUS_KEYS = { thought: 3, label: 6, return: 8 };
-const SPACE_KEYS = { right: 0.6, left: 3.4, up: 6.2, down: 9, all: 12.6 };
+const SPACE_KEYS = { anchor: 0.6, room: 3.4, enough: 9 };
 
-/** How far the vision has opened in "Open into space": right, left, up, down, one after the other. */
-function openAt(t: number) {
-  return [0, 1, 2, 3].map(i => ease((t - 0.6 - i * 2.8) / 2.4));
+/** How far the room has opened in "A little more room": a little, around the anchor, and back to it at "enough". */
+function roomAt(t: number) {
+  const open = ease((t - 3.4) / 3);
+  return t < 9 ? open : open * (1 - 0.6 * ease((t - 9) / 2.5));
 }
 
 // The 2D figure stands still; the breath shows as light.
@@ -169,7 +170,6 @@ export default function Journey() {
   const thoughtRef = useRef<SVGTextElement>(null);
   const tagRef = useRef<SVGGElement>(null);
   const fieldRef = useRef<SVGPathElement>(null);
-  const dirRefs = useRef<(SVGTextElement | null)[]>([]);
   const starsRef = useRef<SVGGElement>(null);
   const attnRef = useRef<SVGCircleElement>(null);
   const bgRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -184,7 +184,7 @@ export default function Journey() {
     look: { ...LOOKS[0], bg: [...LOOKS[0].bg], halo: [...LOOKS[0].halo] } as Look,
     words: SLOTS.map(([x, y]) => ({ x, y, o: 0 })),
     attn: { x: SLOTS[0][0], y: SLOTS[0][1] },
-    gazeK: 0, fieldK: [0, 0, 0, 0], thoughtW: 0,
+    gazeK: 0, fieldK: 0, thoughtW: 0,
   });
   live.current.playing = playing;
   live.current.started = started;
@@ -367,13 +367,14 @@ export default function Journey() {
       const lift = lk.lift * u;
       const sway = reduceMotion ? 0 : Math.sin(now * 0.9) * lk.sway;
 
-      // The breath: from the voice when it guides, else the picture's own 4-6
-      // (one breath while the weight settles, two in "Feel the breath").
+      // The breath: from the voice when it guides, else the picture's own
+      // (one breath while the weight settles; in "Meet the breath", a few
+      // seconds of the breath as it is, then one breath of the optional 4-6).
       let br = { force: 0, rising: false, down: 0, active: false };
       if ((L.scene === 1 || L.scene === 2) && !reduceMotion) {
         if (L.voice && L.guided && audioRef.current) br = voiceBreathAt(L.voice, audioRef.current.currentTime);
-        else br = breathAt(t, L.scene === 1 ? 1 : 2);
-      } else if (reduceMotion && L.scene === 2) br = { force: 0.8, rising: true, down: 0, active: true };
+        else br = L.scene === 1 ? breathAt(t, 1) : breathAt(t - OBSERVE, 1);
+      }
       const arrived = br.active ? (br.rising ? 1 - br.force : br.down) : (L.scene >= 1 ? 1 : 0);
 
       if (heroRef.current) heroRef.current.style.transform = `translateY(${-lift}px) rotate(${sway}deg)`;
@@ -395,9 +396,10 @@ export default function Journey() {
         shadowRef.current.setAttribute('rx', String(Math.max(8, 24 - lk.lift * 0.45) * u));
         shadowRef.current.style.opacity = String(Math.max(0.12, 0.6 - lk.lift * 0.017));
       }
-      // The breath's ring around chest and belly: wider with the inhale, settling with the long exhale.
+      // The breath's ring around chest and belly: wider with the inhale, settling with the long exhale;
+      // while the breath is only observed, it moves a little by itself.
       if (ringRef.current) {
-        const f = br.active ? br.force : L.scene === 4 ? 0.35 + 0.15 * Math.sin(now * 0.63) : 0.2;
+        const f = br.active ? br.force : L.scene === 2 ? 0.3 + 0.14 * Math.sin(now * 1.2) : L.scene === 4 ? 0.35 + 0.15 * Math.sin(now * 0.63) : 0.2;
         ringRef.current.setAttribute('rx', String((40 + 26 * f) * u));
         ringRef.current.setAttribute('ry', String((30 + 20 * f) * u));
         ringRef.current.style.opacity = String(lk.ring * (0.35 + 0.55 * f));
@@ -409,7 +411,7 @@ export default function Journey() {
         n.style.opacity = String(cur + ((on ? 0.85 : 0) - cur) * kQuick);
       });
 
-      // "Focus forward": a soft line of gaze from the eyes to the point; a
+      // "Choose a point": a soft line of gaze from the eyes to the point; a
       // thought pulls it aside, gets its label, and the gaze comes back.
       const fc = L.scene === 3 ? focusAt(t) : { pull: 0, thought: 0, tag: 0 };
       L.gazeK += (fc.pull - L.gazeK) * (reduceMotion ? 1 : 1 - Math.exp(-dt / 0.35));
@@ -434,22 +436,18 @@ export default function Journey() {
       if (thoughtRef.current) thoughtRef.current.style.opacity = String(fc.thought * 0.9);
       if (tagRef.current) tagRef.current.style.opacity = String(fc.tag);
 
-      // "Open into space": the field of vision widens to each side in turn.
-      const op = L.scene === 4 ? openAt(t) : [0, 0, 0, 0];
-      for (let i = 0; i < 4; i++) L.fieldK[i] += (op[i] - L.fieldK[i]) * (reduceMotion ? 1 : 1 - Math.exp(-dt / 0.6));
+      // "A little more room": the field widens a little around the figure and
+      // its anchor (the point stays lit), never to the whole frame.
+      const op = L.scene === 4 ? (reduceMotion ? 1 : roomAt(t)) : 0;
+      L.fieldK += (op - L.fieldK) * (reduceMotion ? 1 : 1 - Math.exp(-dt / 0.6));
       if (fieldRef.current) {
         const base = [44 * u, 44 * u, 34 * u, 40 * u];
-        const [rR, rL, rU, rD] = L.fieldK.map((f, i) => base[i] + (fieldR[i] - base[i]) * f);
+        const [rR, rL, rU, rD] = base.map((b, i) => b + (fieldR[i] - b) * ROOM * L.fieldK);
         const y0 = headY;
         fieldRef.current.setAttribute('d',
           `M ${cx + rR} ${y0} A ${rR} ${rD} 0 0 1 ${cx} ${y0 + rD} A ${rL} ${rD} 0 0 1 ${cx - rL} ${y0} A ${rL} ${rU} 0 0 1 ${cx} ${y0 - rU} A ${rR} ${rU} 0 0 1 ${cx + rR} ${y0} Z`);
         fieldRef.current.style.opacity = String(lk.field);
       }
-      dirRefs.current.forEach((n, i) => {
-        if (!n) return;
-        const all = L.scene === 4 && t > 12.6 ? Math.max(0, 1 - (t - 12.6) / 1.8) : 1;
-        n.style.opacity = String(lk.field * L.fieldK[i] * 0.85 * all);
-      });
       if (starsRef.current) starsRef.current.style.opacity = String(lk.stars);
       bgRefs.current.forEach((n, i) => { if (n) n.style.opacity = String(lk.bg[i]); });
       haloRefs.current.forEach((n, i) => { if (n) n.style.opacity = String(lk.halo[i] * (i === 2 ? 0.7 + 0.3 * br.force : 1)); });
@@ -649,20 +647,6 @@ export default function Journey() {
               {THOUGHT[lang].tag}
             </text>
           </g>
-          {DIRS[lang].map((d, i) => {
-            const pos = [
-              { x: w - 10, y: headY, a: 'end' as const },
-              { x: 10, y: headY, a: 'start' as const },
-              { x: cx, y: Math.max(fontPx + 4, headY - fieldR[2] + fontPx), a: 'middle' as const },
-              { x: cx + 40 * u, y: rimY - fontPx * 0.8, a: 'start' as const },
-            ][i];
-            return (
-              <text key={d} ref={n => { dirRefs.current[i] = n; }} x={pos.x} y={pos.y} textAnchor={pos.a} dominantBaseline="middle"
-                style={{ fill: 'var(--axis-space-ink)', fontFamily: 'var(--font-sans)', fontSize: fontPx * 0.9, opacity: 0, letterSpacing: '0.05em' }}>
-                {d}
-              </text>
-            );
-          })}
           {SEEDS.map((s, i) => (
             <text key={i} ref={n => { wordRefs.current[i] = n; }} textAnchor="middle" dominantBaseline="middle"
               style={{ fill: 'var(--color-ink)', fontFamily: 'var(--font-sans)', fontSize: fontPx * s.size, opacity: 0, letterSpacing: '0.01em' }}>

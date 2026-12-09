@@ -39,7 +39,7 @@ canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1}
 <body>
 <div class="intro" id="intro">
   <div class="intro-t" id="it">Ο Νους που Τρέχει, ο Νους που Κλειδώνει</div>
-  <div class="intro-s" id="is">Διάσπαση → Γείωση → Αναπνοή → Παρουσία · Κλείδωμα → Σώμα → Χώρος</div>
+  <div class="intro-s" id="is">Διάσπαση → Λιγότερο φορτίο → Αναπνοή → Παρουσία · Κλείδωμα → Σώμα → Χώρος</div>
   <div class="intro-h" id="ih">πάτησε για να ξεκινήσεις</div>
 </div>
 <a class="back-link" href="index.html">←</a>
@@ -59,17 +59,17 @@ var lang='el',t=0,sb=0,gA=0;
 var ul=new URLSearchParams(location.search).get('lang');
 if(ul==='en'||ul==='el')lang=ul;
 function toggleLang(){lang=lang==='el'?'en':'el';document.getElementById('langBtn').textContent=lang==='el'?'EN':'ΕΛ';updUI();uiL();dotNames()}
-function uiL(){document.getElementById('it').textContent=lang==='el'?'Ο Νους που Τρέχει, ο Νους που Κλειδώνει':'The Racing Mind, the Locked-In Mind';document.getElementById('is').textContent=lang==='el'?'Διάσπαση → Γείωση → Αναπνοή → Παρουσία · Κλείδωμα → Σώμα → Χώρος':'Dispersion → Grounding → Breath → Presence · Locking in → Body → Space';document.getElementById('ih').textContent=lang==='el'?'πάτησε για να ξεκινήσεις':'click anywhere to begin'}
+function uiL(){document.getElementById('it').textContent=lang==='el'?'Ο Νους που Τρέχει, ο Νους που Κλειδώνει':'The Racing Mind, the Locked-In Mind';document.getElementById('is').textContent=lang==='el'?'Διάσπαση → Λιγότερο φορτίο → Αναπνοή → Παρουσία · Κλείδωμα → Σώμα → Χώρος':'Dispersion → Less to carry → Breath → Presence · Locking in → Body → Space';document.getElementById('ih').textContent=lang==='el'?'πάτησε για να ξεκινήσεις':'click anywhere to begin'}
 if(lang==='en'){uiL();document.getElementById('langBtn').textContent='ΕΛ'}
 var scenes=[
   {label:'Διάσπαση',label_en:'Dispersion',sci:'Οι σκέψεις γυρίζουν γύρω από το κεφάλι· το σώμα σχεδόν χάνεται.',sci_en:'Thoughts spin around the head; the body almost fades.',bg:[32,10,14]},
-  {label:'Γείωση',label_en:'Grounding',sci:'Το βάρος πέφτει στα πέλματα. Ο άξονας ανάβει και η δίνη χαμηλώνει.',sci_en:'The weight drops into the soles. The axis lights up and the spin slows.',bg:[12,14,24]},
-  {label:'Αναπνοή',label_en:'Breath',sci:'Μια αργή εκπνοή. Ο ρυθμός ηρεμεί.',sci_en:'A slow breath out. The rhythm settles.',bg:[10,16,20]},
+  {label:'Λιγότερο φορτίο',label_en:'Less to carry',sci:'Πρώτα λιγότερα ερεθίσματα, αν μπορείς. Μετά το βάρος στα πέλματα· ο άξονας ανάβει και η δίνη χαμηλώνει.',sci_en:'First less input, if you can. Then the weight in the soles; the axis lights up and the spin slows.',bg:[12,14,24]},
+  {label:'Αναπνοή',label_en:'Breath',sci:'Η ανάσα όπως είναι, ή μια λίγο πιο μακριά εκπνοή. Ο ρυθμός ηρεμεί.',sci_en:'The breath as it is, or a slightly longer breath out. The rhythm settles.',bg:[10,16,20]},
   {label:'Παρουσία',label_en:'Presence',sci:'Οι σκέψεις ησυχάζουν. Είσαι εδώ, στο σώμα.',sci_en:'The thoughts grow quiet. You are here, in the body.',bg:[8,20,16]},
   // The locked-in mind (Chapter 5): the tunnel of Chapter 3, then the body, then space.
   {label:'Κλείδωμα',label_en:'Locking in',sci:'Ένα τούνελ. Ο χρόνος και το σώμα χάνονται.',sci_en:'A tunnel. Time and the body disappear.',bg:[16,12,24],dur:9000},
   {label:'Σώμα',label_en:'Body',sci:'Το βάρος πέφτει και στηρίζεται. Ο άξονας ανάβει.',sci_en:'The weight drops and is held. The axis lights up.',bg:[12,14,22],dur:11000},
-  {label:'Χώρος',label_en:'Space',sci:'Η όραση ανοίγει στα πλάγια. Το τούνελ γίνεται χώρος.',sci_en:'Vision opens to the sides. The tunnel becomes space.',bg:[8,18,22],dur:14000}
+  {label:'Χώρος',label_en:'Space',sci:'Αν σου ταιριάζει, η όραση ανοίγει λίγο στα πλάγια. Αλλιώς, μένεις σε ένα σημείο.',sci_en:'If it suits you, vision opens a little to the sides. If not, you stay with one point.',bg:[8,18,22],dur:14000}
 ];
 var LAST=scenes.length-1;
 // One dot per scene, named for screen readers.

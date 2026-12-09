@@ -121,16 +121,16 @@ describe('the voice of the animations', () => {
     expect(markedClock({ ...T }, 1, 7, keys)).toBe(7);
   });
 
-  it('guides "The four stages" (Chapter 10): five scenes, 4-6 breaths, the marks the picture follows', () => {
+  it('guides "The four stages" (Chapter 10): five scenes, one settling breath and one optional 4-6, the marks the picture follows', () => {
     type Step = { say?: string; breath?: string; ms?: number; mark?: string };
     const g = (narration as unknown as Record<string, Record<string, Step[][]>>).journey;
     for (const lang of ['el', 'en']) {
       expect(g[lang]).toHaveLength(5);
       for (const scene of g[lang]) expect(scene.some(st => st.say)).toBe(true);
       const br = g[lang].flat().filter(st => st.breath);
-      expect(br.map(st => `${st.breath}${st.ms}`)).toEqual(['in4000', 'out6000', 'in4000', 'out6000', 'in4000', 'out6000']);
+      expect(br.map(st => `${st.breath}${st.ms}`)).toEqual(['in4000', 'out6000', 'in4000', 'out6000']);
       expect(g[lang][3].filter(st => st.mark).map(st => st.mark)).toEqual(['thought', 'label', 'return']);
-      expect(g[lang][4].filter(st => st.mark).map(st => st.mark)).toEqual(['right', 'left', 'up', 'down', 'all']);
+      expect(g[lang][4].filter(st => st.mark).map(st => st.mark)).toEqual(['anchor', 'room', 'enough']);
     }
   });
 });

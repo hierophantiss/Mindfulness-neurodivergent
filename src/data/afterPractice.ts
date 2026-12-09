@@ -41,8 +41,8 @@ export const SOS_ROUTE = '/practice/breath/sos-breath';
 // ── Where the answers lead ────────────────────────────────────────────────
 
 export const SECTIONS = {
-  barometer: { chapter: 8, section: 1, title: { el: 'Το Βαρόμετρο: Πριν από την Καταιγίδα', en: 'The Barometer: Before the Storm' } },
-  afterWave: { chapter: 8, section: 5, title: { el: 'Μετά το Κύμα', en: 'After the Wave' } },
+  barometer: { chapter: 8, section: 2, title: { el: 'Το Βαρόμετρο: Πριν από την Καταιγίδα', en: 'The Barometer: Before the Storm' } },
+  afterWave: { chapter: 8, section: 7, title: { el: 'Μετά το Κύμα', en: 'After the Wave' } },
   shutdown: { chapter: 6, section: 6, title: { el: 'Όταν το σύστημα σβήνει (ήπια ενεργοποίηση)', en: 'When the system shuts down (gentle activation)' } },
   winds: { chapter: 2, section: 5, title: { el: 'Οι Άνεμοι του Συναισθήματος', en: 'The Winds of Emotion' } },
   gusts: { chapter: 2, section: 6, title: { el: 'Ριπές, Συστήματα, Κλίμα', en: 'Gusts, Systems, Climate' } },
@@ -59,11 +59,11 @@ export const AXIS_CHAPTER: Record<Axis, { read: SectionLink; animation: SectionL
     animation: { chapter: 1, section: 2, title: { el: 'Η Βαρύτητα: Το Αναμφίβολο «Εδώ»', en: 'Gravity: The Undeniable "Here"' } },
   },
   breath: {
-    read: { chapter: 2, section: 3, title: { el: 'Οι Τρεις Ρυθμοί', en: 'The Three Rhythms' } },
+    read: { chapter: 2, section: 3, title: { el: 'Παρατήρηση και Προαιρετικός Ρυθμός', en: 'Observation and Optional Paced Breathing' } },
     animation: { chapter: 2, section: 2, title: { el: 'Η Πράξη της Παρατήρησης — Εσωτερική Αφή', en: 'The Act of Observation — Inner Touch' } },
   },
   attention: {
-    read: { chapter: 3, section: 3, title: { el: 'Η Τετραπλή Προσοχή', en: 'Fourfold Attention' } },
+    read: { chapter: 3, section: 3, title: { el: 'Πού Πηγαίνει η Προσοχή', en: 'Noticing Where Attention Goes' } },
     animation: { chapter: 3, section: 1, title: { el: 'Οι Τέσσερις Μορφές Προσοχής', en: 'The Four Forms of Attention' } },
   },
   space: {

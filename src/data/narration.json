@@ -273,9 +273,9 @@
   "samatha": {
     "el": [
       [
-        { "say": "Νιώσε τον άξονα της βαρύτητας, από το κεφάλι ως τα πέλματα." },
+        { "say": "Νιώσε τι σε στηρίζει: το κάθισμα, το πάτωμα." },
         { "pause": 900 },
-        { "say": "Γύρω σου, ένας κύκλος φροντίδας." },
+        { "say": "Διάλεξε ένα σημείο: ένα αντικείμενο, έναν ήχο, μια επαφή." },
         { "rest": 2200 }
       ],
       [
@@ -283,17 +283,17 @@
         { "rest": 1400 }
       ],
       [
-        { "say": "Η προσοχή πιάνεται πάνω της." },
+        { "say": "Η προσοχή πηγαίνει εκεί. Αυτό κάνει η προσοχή." },
         { "rest": 1600 }
       ],
       [
-        { "say": "Το βλέπεις, και γυρνάς απαλά στον άξονα." },
+        { "say": "Το προσέχεις, και γυρνάς απαλά στο σημείο σου." },
         { "rest": 2200 }
       ],
       [
-        { "say": "Τώρα η σκηνή ανοίγει." },
+        { "say": "Αν σου ταιριάζει, λίγος χώρος γύρω από το σημείο." },
         { "pause": 700 },
-        { "say": "Χωράνε όλα." },
+        { "say": "Το σημείο μένει." },
         { "rest": 2200 }
       ],
       [
@@ -305,17 +305,17 @@
         { "rest": 1600 }
       ],
       [
-        { "say": "Δεν είσαι αυτή η σκέψη." },
+        { "say": "Αν βοηθά, της δίνεις μια λέξη." },
         { "rest": 1800 }
       ],
       [
-        { "say": "Την αφήνεις, και διαλύεται στον χώρο." },
+        { "say": "Δεν χρειάζεται να φύγει. Γυρνάς στο σημείο σου." },
         { "rest": 2200 }
       ],
       [
-        { "say": "Ο άξονας." },
+        { "say": "Το σημείο σου." },
         { "pause": 700 },
-        { "say": "Ο κύκλος." },
+        { "say": "Η στήριξη." },
         { "pause": 700 },
         { "say": "Είσαι εδώ." },
         { "rest": 3000 }
@@ -323,9 +323,9 @@
     ],
     "en": [
       [
-        { "say": "Feel the axis of gravity, from your head to your soles." },
+        { "say": "Notice what supports you: the seat, the floor." },
         { "pause": 900 },
-        { "say": "Around you, a circle of care." },
+        { "say": "Choose one anchor: an object, a sound, a point of contact." },
         { "rest": 2200 }
       ],
       [
@@ -333,17 +333,17 @@
         { "rest": 1400 }
       ],
       [
-        { "say": "Attention gets caught on it." },
+        { "say": "Attention goes there. That is what attention does." },
         { "rest": 1600 }
       ],
       [
-        { "say": "You see it, and come gently back to the axis." },
+        { "say": "You notice, and come gently back to your anchor." },
         { "rest": 2200 }
       ],
       [
-        { "say": "Now the stage opens." },
+        { "say": "If it suits you, a little room around the anchor." },
         { "pause": 700 },
-        { "say": "Everything fits." },
+        { "say": "The anchor stays." },
         { "rest": 2200 }
       ],
       [
@@ -355,17 +355,17 @@
         { "rest": 1600 }
       ],
       [
-        { "say": "You are not this thought." },
+        { "say": "If it helps, you give it a word." },
         { "rest": 1800 }
       ],
       [
-        { "say": "You let it go, and it dissolves into space." },
+        { "say": "It does not have to leave. You come back to your anchor." },
         { "rest": 2200 }
       ],
       [
-        { "say": "The axis." },
+        { "say": "Your anchor." },
         { "pause": 700 },
-        { "say": "The circle." },
+        { "say": "The support." },
         { "pause": 700 },
         { "say": "You are here." },
         { "rest": 3000 }
@@ -443,17 +443,17 @@
         { "rest": 3000 }
       ],
       [
-        { "say": "Φέρε την προσοχή στα πέλματα." },
-        { "pause": 900 },
-        { "say": "Νιώσε το βάρος να πέφτει, τη γη να σε κρατά." },
+        { "say": "Πρώτα, λιγότερο φορτίο." },
+        { "pause": 800 },
+        { "say": "Αν μπορείς, χαμήλωσε τον ήχο, άφησε για λίγο την οθόνη, ή πήγαινε κάπου πιο ήσυχα." },
         { "pause": 1300 },
-        { "say": "Ο άξονας ανάβει, και η δίνη χαμηλώνει." },
+        { "say": "Μετά, το βάρος στα πέλματα. Ο άξονας ανάβει, και η δίνη χαμηλώνει." },
         { "rest": 3000 }
       ],
       [
-        { "say": "Τώρα η αναπνοή." },
+        { "say": "Τώρα η αναπνοή, αν βοηθά." },
         { "pause": 900 },
-        { "say": "Άφησε την εκπνοή να γίνει λίγο πιο μακριά από την εισπνοή." },
+        { "say": "Άφησέ την όπως είναι, ή άφησε την εκπνοή να γίνει λίγο πιο μακριά." },
         { "pause": 1500 },
         { "say": "Ο ρυθμός ηρεμεί." },
         { "rest": 3500 }
@@ -483,11 +483,11 @@
       [
         { "say": "Το βλέμμα μένει μπροστά." },
         { "pause": 900 },
-        { "say": "Χωρίς να κουνήσεις τα μάτια, άφησε την όραση να ανοίξει στα πλάγια." },
+        { "say": "Αν σου ταιριάζει, άφησε την όραση να ανοίξει λίγο στα πλάγια, χωρίς να κουνήσεις τα μάτια." },
         { "pause": 1300 },
         { "say": "Το τούνελ ανοίγει. Αυτό που σε τράβηξε είναι ακόμα εκεί, μέσα σε πιο μεγάλο χώρο." },
         { "pause": 1200 },
-        { "say": "Η προσοχή ελευθερώνεται μόνη της." },
+        { "say": "Αλλιώς, μένεις σε ένα σημείο. Κι αυτό αρκεί." },
         { "rest": 3500 }
       ]
     ],
@@ -499,17 +499,17 @@
         { "rest": 3000 }
       ],
       [
-        { "say": "Bring your attention to your soles." },
-        { "pause": 900 },
-        { "say": "Feel the weight dropping, the earth holding you." },
+        { "say": "First, less to carry." },
+        { "pause": 800 },
+        { "say": "If you can, lower the sound, put the screen down for a moment, or move somewhere quieter." },
         { "pause": 1300 },
-        { "say": "The axis lights up, and the spin slows." },
+        { "say": "Then the weight in your soles. The axis lights up, and the spin slows." },
         { "rest": 3000 }
       ],
       [
-        { "say": "Now the breath." },
+        { "say": "Now the breath, if it helps." },
         { "pause": 900 },
-        { "say": "Let the breath out become a little longer than the breath in." },
+        { "say": "Leave it as it is, or let the breath out become a little longer." },
         { "pause": 1500 },
         { "say": "The rhythm settles." },
         { "rest": 3500 }
@@ -539,11 +539,11 @@
       [
         { "say": "Your gaze stays forward." },
         { "pause": 900 },
-        { "say": "Without moving your eyes, let your vision open to the sides." },
+        { "say": "If it suits you, let your vision open a little to the sides, without moving your eyes." },
         { "pause": 1300 },
         { "say": "The tunnel opens. What pulled you is still there, inside a larger space." },
         { "pause": 1200 },
-        { "say": "Attention frees itself." },
+        { "say": "Or stay with one point. That is enough too." },
         { "rest": 3500 }
       ]
     ]
@@ -607,54 +607,53 @@
         { "rest": 2200 }
       ],
       [
-        { "say": "Νιώσε τα πέλματα στο έδαφος." },
+        { "say": "Βρες ένα σημείο όπου κάτι σε στηρίζει: η καρέκλα, το κρεβάτι, το πάτωμα." },
         { "pause": 900 },
-        { "say": "Άφησε το βάρος να βυθιστεί." },
+        { "say": "Άφησε το βάρος να ακουμπήσει εκεί." },
         { "pause": 1000 },
         { "breath": "in", "say": "Εισπνοή…", "ms": 4000 },
-        { "breath": "out", "say": "και με την εκπνοή, χαλάρωσε σαγόνι και ώμους…", "ms": 6000 },
+        { "breath": "out", "say": "και με την εκπνοή, αν σε βολεύει, μαλάκωσε σαγόνι και ώμους…", "ms": 6000 },
         { "say": "Η γη σε κρατά." },
         { "rest": 2400 }
       ],
       [
-        { "say": "Τώρα νιώσε τη διαδρομή του αέρα." },
-        { "pause": 1000 },
-        { "breath": "in", "say": "Μέσα από τη μύτη…", "ms": 4000 },
-        { "breath": "out", "say": "έξω αργά από το στόμα, σαν να φυσάς απαλά μια φλόγα…", "ms": 6000 },
-        { "breath": "in", "say": "Εισπνοή…", "ms": 4000 },
-        { "breath": "out", "say": "μακριά εκπνοή· η κοιλιά μαζεύεται απαλά…", "ms": 6000 },
+        { "say": "Τώρα η αναπνοή." },
+        { "pause": 900 },
+        { "say": "Άφησέ την να έρχεται και να φεύγει μόνη της." },
+        { "pause": 1500 },
+        { "say": "Πρόσεξε τον αέρα στα ρουθούνια, ή την κοιλιά να κινείται μαζί της." },
+        { "pause": 2000 },
+        { "say": "Αν θέλεις, ένας απαλός ρυθμός." },
+        { "pause": 600 },
+        { "breath": "in", "say": "Μέσα, στα τέσσερα…", "ms": 4000 },
+        { "breath": "out", "say": "κι έξω, λίγο πιο μακριά, στα έξι…", "ms": 6000 },
+        { "say": "Ή άφησε την αναπνοή στον εαυτό της. Και τα δύο είναι πρακτική." },
         { "rest": 2000 }
       ],
       [
-        { "say": "Άνοιξε τα μάτια σε ένα ήσυχο σημείο μπροστά σου." },
+        { "say": "Διάλεξε κάτι ήσυχο: ένα σημείο μπροστά σου, έναν ήχο, ή την επαφή με την καρέκλα." },
         { "pause": 900 },
-        { "say": "Απαλό, σταθερό βλέμμα." },
+        { "say": "Άφησε την προσοχή να ακουμπήσει εκεί." },
         { "pause": 1500 },
         { "say": "Έρχεται μια σκέψη.", "mark": "thought" },
         { "pause": 700 },
-        { "say": "Την αναγνωρίζεις…" },
+        { "say": "Την προσέχεις…" },
         { "pause": 500 },
-        { "say": "της δίνεις ταμπέλα: ανησυχία.", "mark": "label" },
+        { "say": "μια λέξη, αν βοηθά: ανησυχία.", "mark": "label" },
         { "pause": 1100 },
-        { "say": "Και επιστρέφεις απαλά στο σημείο.", "mark": "return" },
+        { "say": "Και γυρνάς απαλά.", "mark": "return" },
         { "rest": 3000 }
       ],
       [
-        { "say": "Μαλάκωσε το βλέμμα." },
-        { "pause": 900 },
-        { "say": "Χωρίς να κουνήσεις τα μάτια, άφησε την όραση να ανοίξει:" },
-        { "pause": 600 },
-        { "say": "δεξιά…", "mark": "right" },
-        { "pause": 1300 },
-        { "say": "αριστερά…", "mark": "left" },
-        { "pause": 1300 },
-        { "say": "πάνω…", "mark": "up" },
-        { "pause": 1300 },
-        { "say": "κάτω…", "mark": "down" },
-        { "pause": 1600 },
-        { "say": "Σώμα, αναπνοή, γη, ουρανός.", "mark": "all" },
-        { "pause": 900 },
-        { "say": "Όλα μαζί." },
+        { "say": "Κράτα την άγκυρά σου.", "mark": "anchor" },
+        { "pause": 1200 },
+        { "say": "Αν σε βολεύει, πρόσεξε λίγο δίπλα της.", "mark": "room" },
+        { "pause": 1800 },
+        { "say": "Λίγο περισσότερος χώρος. Δεν χρειάζεται να ανοίξεις προς όλες τις μεριές." },
+        { "pause": 1500 },
+        { "say": "Αν γίνει πολύ, γύρνα σε ένα πράγμα, ή σταμάτα.", "mark": "enough" },
+        { "pause": 1000 },
+        { "say": "Πρόσεξε κάτι κοντά σου. Ξέρεις πού βρίσκεσαι." },
         { "rest": 4000 }
       ]
     ],
@@ -670,54 +669,53 @@
         { "rest": 2200 }
       ],
       [
-        { "say": "Feel your feet on the ground." },
+        { "say": "Find one place where something supports you: the chair, the bed, the floor." },
         { "pause": 900 },
-        { "say": "Let the weight sink." },
+        { "say": "Let the weight rest there." },
         { "pause": 1000 },
         { "breath": "in", "say": "Breathe in…", "ms": 4000 },
-        { "breath": "out", "say": "and as you breathe out, soften your jaw and shoulders…", "ms": 6000 },
+        { "breath": "out", "say": "and as you breathe out, if it is comfortable, soften your jaw and shoulders…", "ms": 6000 },
         { "say": "The earth holds you." },
         { "rest": 2400 }
       ],
       [
-        { "say": "Now feel the path of the air." },
-        { "pause": 1000 },
-        { "breath": "in", "say": "In through the nose…", "ms": 4000 },
-        { "breath": "out", "say": "slowly out through the mouth, as if gently blowing on a flame…", "ms": 6000 },
-        { "breath": "in", "say": "Breathe in…", "ms": 4000 },
-        { "breath": "out", "say": "a long breath out; the belly draws in gently…", "ms": 6000 },
+        { "say": "Now the breath." },
+        { "pause": 900 },
+        { "say": "Let it come and go by itself." },
+        { "pause": 1500 },
+        { "say": "Notice the air at the nostrils, or the belly moving with it." },
+        { "pause": 2000 },
+        { "say": "If you like, a gentle rhythm." },
+        { "pause": 600 },
+        { "breath": "in", "say": "In, for four…", "ms": 4000 },
+        { "breath": "out", "say": "and out, a little longer, for six…", "ms": 6000 },
+        { "say": "Or leave the breath to itself. Both are the practice." },
         { "rest": 2000 }
       ],
       [
-        { "say": "Open your eyes onto a quiet point in front of you." },
+        { "say": "Choose something quiet: a point ahead, a sound, or the contact with the chair." },
         { "pause": 900 },
-        { "say": "A soft, steady gaze." },
+        { "say": "Let attention rest there." },
         { "pause": 1500 },
         { "say": "A thought comes.", "mark": "thought" },
         { "pause": 700 },
-        { "say": "You recognise it…" },
+        { "say": "You notice it…" },
         { "pause": 500 },
-        { "say": "you give it a label: worry.", "mark": "label" },
+        { "say": "a word, if it helps: worry.", "mark": "label" },
         { "pause": 1100 },
-        { "say": "And you come gently back to the point.", "mark": "return" },
+        { "say": "And you come back gently.", "mark": "return" },
         { "rest": 3000 }
       ],
       [
-        { "say": "Soften your gaze." },
-        { "pause": 900 },
-        { "say": "Without moving your eyes, let your vision open:" },
-        { "pause": 600 },
-        { "say": "right…", "mark": "right" },
-        { "pause": 1300 },
-        { "say": "left…", "mark": "left" },
-        { "pause": 1300 },
-        { "say": "up…", "mark": "up" },
-        { "pause": 1300 },
-        { "say": "down…", "mark": "down" },
-        { "pause": 1600 },
-        { "say": "Body, breath, earth, sky.", "mark": "all" },
-        { "pause": 900 },
-        { "say": "All together." },
+        { "say": "Keep your anchor.", "mark": "anchor" },
+        { "pause": 1200 },
+        { "say": "If it feels comfortable, notice a little beside it.", "mark": "room" },
+        { "pause": 1800 },
+        { "say": "A little more room. No need to open in every direction." },
+        { "pause": 1500 },
+        { "say": "If it is too much, come back to one thing, or stop.", "mark": "enough" },
+        { "pause": 1000 },
+        { "say": "Notice something near you. You know where you are." },
         { "rest": 4000 }
       ]
     ]

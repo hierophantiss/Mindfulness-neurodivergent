@@ -254,7 +254,7 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       msg: { el: 'Υπάρχει πολλή ενέργεια χωρίς κατεύθυνση, και ο νους τρέχει. Μπορείς να της δώσεις μία.', en: 'There is a lot of energy without direction, and the mind races. You can give it one.' },
       step: { el: 'Βάρος → Εκπνοή → Ταμπέλα → Χώρος. Αν το σώμα θέλει κίνηση, πάτα δυνατά στο πάτωμα τρεις φορές.', en: 'Weight → Exhale → Label → Space. If the body wants to move, press firmly into the floor three times.' },
       actions: [
-        { title: { el: 'Πρωτόκολλο · Κεφάλαιο 8', en: 'Protocol · Chapter 8' }, path: '/chapters/8' },
+        { title: { el: 'Διαδρομές · Κεφάλαιο 8', en: 'Routes · Chapter 8' }, path: '/chapters/8' },
         { title: { el: 'Λίκνισμα', en: 'Swaying' }, path: '/practice/body/mindful-swaying' },
       ],
     },

@@ -50,12 +50,12 @@ describe('"Close your eyes" is always a choice', () => {
     });
   }
 
-  it('the chapter 3 exercise and the body scan say "if you like"', () => {
+  it('the chapter 3 exercise says the eyes may stay open, in the book and the app', () => {
     const ch3 = (l: 'el' | 'en') => CHAPTERS_DATA[l].find(c => c.num === 3)!.exercise!.steps[0];
-    expect(ch3('el')).toContain('Κλείσε τα μάτια, αν θέλεις.');
-    expect(ch3('en')).toContain('Close your eyes if you like.');
-    expect(book('el')).toContain('Κλείσε τα μάτια, αν θέλεις.');
-    expect(book('en')).toContain('Close your eyes if you like.');
+    expect(ch3('el')).toContain('Τα μάτια μπορούν να μείνουν ανοιχτά');
+    expect(ch3('en')).toContain('Eyes may stay open');
+    expect(book('el')).toContain('Τα μάτια μπορούν να μείνουν ανοιχτά');
+    expect(book('en')).toContain('Eyes may stay open');
   });
 });
 

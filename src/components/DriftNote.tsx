@@ -2,7 +2,7 @@ import { DRIFT_NOTE } from '../data/safetyNotes';
 import { cn } from '../lib/utils';
 
 /** The book's note under the Space exercise (Chapter 4): the way back if opening
- *  feels like drifting away. One text, shown wherever Space is practised. */
+ *  feels like too much. One text, shown wherever Space is practised. */
 export function DriftNote({ lang, className }: { lang: 'el' | 'en'; className?: string }) {
   return (
     <div
