@@ -112,6 +112,38 @@ def check_voice(locale, voice):
         sys.exit(f'Voice {voice} not found for {locale}. Chirp 3 HD voices: {", ".join(chirp) or "none"}')
 
 
+# ---------------------------------------------------------------- what the voice hears
+# Marks the voice should not hear. The texts keep them (on screen, and in the
+# app's timing maps, whose hashes are of the text as the reader shows it): only
+# what is sent to the voice changes, here, for the book, the app's chapters and
+# the animations alike (speak and speak_ssml). Greek voices read a stray mark
+# out as an English word ("Το Αναμφίβολο «Εδώ»" ended in one).
+QUOTES = re.compile('[«»‹›“”„‟]')            # the words stay; ’ stays (it is an apostrophe)
+AND = {'el': 'και'}
+
+
+def voice_text(text, locale):
+    """Text as the voice should get it. Text that needs nothing is returned as it is (its cache entry stays)."""
+    lang = locale.split('-')[0]
+    s = QUOTES.sub('', text)
+    s = re.sub(r'([.!?;:…])\s*[·\u0387]', r'\1', s)    # "PNAS.· Fehmi": a full stop is enough
+    if lang in AND:
+        s = re.sub(r'\s+[&+]\s+', f' {AND[lang]} ', s)   # Γείωση & Βαρύτητα, Σώμα + Αναπνοή
+    if lang != 'el':
+        # The middle dot is Greek punctuation (ano teleia); elsewhere a list separator.
+        s = re.sub(r'\s*[·\u0387]\s*$', '.', s)
+        s = re.sub(r'\s*[·\u0387]\s*', ', ', s)
+    if s == text:
+        return text
+    return re.sub(r' {2,}', ' ', s)
+
+
+def voice_ssml(ssml, locale):
+    """voice_text for the words of an SSML document (its tags and their attributes stay)."""
+    from xml.sax.saxutils import escape, unescape
+    return re.sub(r'>([^<]+)<', lambda m: '>' + escape(voice_text(unescape(m.group(1)), locale)) + '<', ssml)
+
+
 # ---------------------------------------------------------------- audio pieces
 def chunks(text):
     """Split a segment at sentence ends so each request stays under the limit."""
@@ -151,6 +183,7 @@ def mock_frames(text, rate):
 
 
 def speak(text, rate, voice, locale, cache, mock):
+    text = voice_text(text, locale)
     key = hashlib.sha1(f'{"mock" if mock else voice}|{rate}|{text}'.encode()).hexdigest()
     path = cache / f'{key}.wav'
     if path.exists():
@@ -217,6 +250,7 @@ def paragraph_ssml(sentences):
 
 def speak_ssml(ssml, rate, voice, locale, cache, mock):
     """Speak SSML (cached like speak())."""
+    ssml = voice_ssml(ssml, locale)
     key = hashlib.sha1(f'{"mock" if mock else voice}|{rate}|ssml|{ssml}'.encode()).hexdigest()
     path = cache / f'{key}.wav'
     if path.exists():
