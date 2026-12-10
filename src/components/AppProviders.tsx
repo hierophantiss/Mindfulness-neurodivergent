@@ -1,5 +1,4 @@
 import React, { type ReactNode } from 'react';
-import { HelmetProvider } from 'react-helmet-async';
 import { TimeProvider } from '../contexts/TimeContext';
 import { LanguageProvider } from '../hooks/useLanguage';
 import { ThemeProvider } from '../hooks/useTheme';
@@ -18,8 +17,10 @@ type Provider = React.ComponentType<{ children: ReactNode }>;
  * (The router sits inside, in App.tsx: it is remounted on a language switch,
  * and these keep their state through that.)
  */
+// (No HelmetProvider: with React 19 it only passes its children through, and
+// <Helmet> needs none. The page heads, components/SEO.tsx, load their code only
+// when the head changes, so it is not part of the app's first piece.)
 const PROVIDERS: Provider[] = [
-  HelmetProvider as Provider, // page titles and descriptions
   TimeProvider,               // time of day (greeting, sky)
   LanguageProvider,           // Greek / English
   ThemeProvider,

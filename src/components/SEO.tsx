@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocation } from 'react-router-dom';
 import { SITE_URL, headTags, seoJsonPath, type SeoHead } from '../seo/head';
@@ -11,6 +10,16 @@ import { SITE_URL, headTags, seoJsonPath, type SeoHead } from '../seo/head';
 // app and search engines always see the same head.
 
 const cache = new Map<string, SeoHead | null>();
+
+// The piece that writes the head (react-helmet-async) is needed only once the
+// head changes: the first page of a visit keeps the head it came with. So it
+// loads then, together with the new head, and is kept.
+type HelmetModule = typeof import('react-helmet-async');
+let helmet: HelmetModule | null = null;
+function loadHelmet(): Promise<HelmetModule | null> {
+  if (helmet) return Promise.resolve(helmet);
+  return import('react-helmet-async').then((m) => (helmet = m)).catch(() => null);
+}
 
 async function loadHead(route: string): Promise<SeoHead | null> {
   if (cache.has(route)) return cache.get(route)!;
@@ -49,8 +58,8 @@ export const SEO: React.FC = () => {
   useEffect(() => {
     if (keepPrerendered) return;
     let alive = true;
-    loadHead(route).then(h => {
-      if (!alive || !h) return;
+    Promise.all([loadHead(route), loadHelmet()]).then(([h, writer]) => {
+      if (!alive || !h || !writer) return;
       // Only now, with the new head at hand, the old one goes.
       document.querySelectorAll('[data-seo="prerender"]').forEach(el => el.remove());
       setHead(h);
@@ -58,7 +67,8 @@ export const SEO: React.FC = () => {
     return () => { alive = false; };
   }, [route, keepPrerendered]);
 
-  if (keepPrerendered || !head || head.route !== route) return null;
+  if (keepPrerendered || !head || head.route !== route || !helmet) return null;
+  const { Helmet } = helmet;
 
   return (
     <Helmet>
