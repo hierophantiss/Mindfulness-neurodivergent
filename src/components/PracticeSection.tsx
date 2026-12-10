@@ -20,6 +20,7 @@ import TaiChiHero from "./TaiChiHero";
 import { PlayPauseOverlay } from "./PlayPauseOverlay";
 import { useBinauralAudio } from "../hooks/useBinauralAudio";
 import { vibrate } from "../lib/sound";
+import { useKeepAwake } from "../lib/keepAwake";
 import { keepRhythm } from "../lib/keepRhythm";
 
 // Breathing presets definitions
@@ -110,6 +111,8 @@ export default function PracticeSection() {
 
   const [elapsed, setElapsed] = useState<number>(0);
   const [totalCycles, setTotalCycles] = useState<number>(0);
+  // The screen stays on while the movement plays, not when paused or setting up (lib/keepAwake).
+  useKeepAwake(isPlaying && step === 'player');
   const requestRef = useRef<number | null>(null);
   const previousTimeRef = useRef<number | null>(null);
 

@@ -76,6 +76,7 @@ const KEYS: Record<string, Check> = {
   n_mindfulness_reduce_motion: flag,
   n_mindfulness_vibration: flag,
   n_mindfulness_bell: flag,
+  n_mindfulness_keep_awake: flag,
   n_mindfulness_program_days: object,
   mindfulness_lang: oneOf('el', 'en'),
   n_mindfulness_reminder_time: like(/^\d{2}:\d{2}$/),

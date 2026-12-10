@@ -14,6 +14,7 @@ import { BREATH_WAVE_SECONDS, type AmbientLayer } from '../contexts/AudioContext
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import MyMixEditor, { type MixSound } from '../components/MyMixEditor';
 import { MIX_ID, MIX_MAX, readMix, saveMix, type MixPart } from '../lib/myMix';
+import { useKeepAwake } from '../lib/keepAwake';
 
 type Layer = AmbientLayer;
 type Text = { el: string; en: string };
@@ -178,6 +179,10 @@ export default function Sanctuary() {
 
   const activeTrackDef = tracks.find(t => t.id === activeSound);
   const isBreathWave = activeTrackDef?.id === 'breath-wave';
+  // The screen stays on only while the breathing wave guides the breath on
+  // screen. The sounds (and the sleep timer) go on with the screen off, and
+  // «Σκοτάδι» is there to rest the eyes, so neither keeps it on (lib/keepAwake).
+  useKeepAwake(isPlaying && isBreathWave && !isDimmed);
 
   useEffect(() => {
     setGlobalVolume(volume);

@@ -7,6 +7,7 @@ import { useTime } from '../../contexts/TimeContext';
 import TaiChiHero from '../TaiChiHero';
 import { Earth, daylight, rimColour } from '../HomeEarth';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { no3D, wants3D } from '../../lib/can3D';
 import type { TaiChi3D } from '../../lib/taiChi3D';
 import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTiming, markedClock, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
@@ -144,6 +145,8 @@ export default function Journey() {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The screen stays on while the guided sequence plays (lib/keepAwake).
+  useKeepAwake(playing);
   const [started, setStarted] = useState(false);
   const [timing, setTiming] = useState<AnimTiming | null>(null);
   const [voiceOn, setVoiceOn] = useState(voicePreferred);

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { getAudio } from '../lib/chapterAudio';
+import { useKeepAwake } from '../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt } from '../lib/animVoice';
 
 // An animation that is a page of its own (public/animations/*.html), with a
@@ -22,6 +23,8 @@ export default function VoicedFrame({ src, title, voiceId }: { src: string; titl
   const [guiding, setGuiding] = useState(false);
   const [trouble, setTrouble] = useState(false);
   const [seen, setSeen] = useState(false);
+  // The screen stays on while the voice guides the animation (lib/keepAwake).
+  useKeepAwake(guiding);
 
   // The timing map (a few hundred bytes) is asked for the first time the animation is seen.
   useEffect(() => {

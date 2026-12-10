@@ -7,6 +7,7 @@ import { useTime } from '../../contexts/TimeContext';
 import TaiChiHero from '../TaiChiHero';
 import { Earth, daylight, rimColour } from '../HomeEarth';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, breathAt as voiceBreathAt, loadAnimTiming, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 import { type Drive, LIFT_MAX, OWN_OUTS, clamp01, driveAt, groundAt, pullOf, smooth } from './gravityVortex';
 
@@ -153,6 +154,8 @@ export default function GravityThoughts() {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The screen stays on while the guided sequence plays (lib/keepAwake).
+  useKeepAwake(playing);
   const [started, setStarted] = useState(false);
   // The voice: offered once its timing map has arrived (so not offline, and
   // not before the audio exists); off unless the person turned it on.

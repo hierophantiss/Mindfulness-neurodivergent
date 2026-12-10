@@ -23,6 +23,7 @@ import { useReward } from '../contexts/RewardContext';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { vibrate } from '../lib/sound';
+import { useKeepAwake } from '../lib/keepAwake';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
 import { continuesPrevious, phaseKind, phaseSecond, phaseVibration } from '../lib/breathPhase';
@@ -439,6 +440,11 @@ export default function PracticeBreath() {
     };
     demoFrame.current = requestAnimationFrame(frame);
   };
+
+  // The screen stays on while the breath runs (and while the stance or the slow
+  // cycle plays before it); on pause, at «Τέλος» or when the page is left, the
+  // phone may sleep again (lib/keepAwake).
+  useKeepAwake(running || !!prep || !!demo);
 
   const startSequence = (withAudio: boolean = audioEnabled, mode: 'binaural' | 'nature' = soundMode) => {
     stopDemo();

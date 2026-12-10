@@ -104,10 +104,12 @@ jobs:
 
       # Quick access without searching the app: the long-press shortcuts on its
       # icon (SOS · Small dose · Axis 1′) and a home-screen widget with the same
-      # three buttons. Their files are kept in native/android/ (text only: vector
-      # drawables, layout, strings, one Java class); the script copies them in
-      # and adds them to the manifest, or stops the run.
-      - name: Shortcuts and widget
+      # three buttons. And the app's own plugin that keeps the screen on while a
+      # practice runs (src/lib/keepAwake.ts; FLAG_KEEP_SCREEN_ON, no permission).
+      # Their files are kept in native/android/ (text only: vector drawables,
+      # layout, strings, two Java classes); the script copies them in, adds them
+      # to the manifest and registers the plugin in MainActivity, or stops the run.
+      - name: Shortcuts, widget and keep-awake
         run: node scripts/android-native.mjs
 
       - name: Version
@@ -118,9 +120,10 @@ jobs:
           # The Gradle download may be slow: a minute instead of ten seconds.
           sed -i -E 's/^networkTimeout=.*/networkTimeout=60000/' android/gradle/wrapper/gradle-wrapper.properties
           npx cap sync android
-          # Still there after the sync: the shortcuts, the widget, no backup.
+          # Still there after the sync: the shortcuts, the widget, no backup, the keep-awake plugin.
           m=android/app/src/main/AndroidManifest.xml
           grep -q 'android.app.shortcuts' "$m" && grep -q 'QuickAccessWidget' "$m" && grep -q 'android:allowBackup="false"' "$m"
+          grep -rq 'registerPlugin(KeepAwakePlugin.class)' android/app/src/main/java
 
       # R8 for release builds: unused Java code and resources out, names
       # shortened (Play asks for it: "DEX code optimisation", at least 25%).

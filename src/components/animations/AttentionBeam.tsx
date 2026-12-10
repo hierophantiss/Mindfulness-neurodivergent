@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from 'lucide
 import { useLanguage } from '../../hooks/useLanguage';
 import { useAccessibility } from '../../hooks/useAccessibility';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 
 // Chapter 3, "The four forms of attention", seen from straight above: the
@@ -147,6 +148,8 @@ export default function AttentionBeam() {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The screen stays on while the guided sequence plays (lib/keepAwake).
+  useKeepAwake(playing);
   const [started, setStarted] = useState(false);
   const [timing, setTiming] = useState<AnimTiming | null>(null);
   const [voiceOn, setVoiceOn] = useState(voicePreferred);

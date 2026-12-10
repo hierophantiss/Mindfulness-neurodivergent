@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { tick } from '../lib/sound';
+import { useKeepAwake } from '../lib/keepAwake';
 import { ArrowLeft, Play, Pause, Settings2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../hooks/useLanguage";
@@ -20,6 +21,8 @@ export default function PracticeSwaying() {
   const [tickCount, setTickCount] = useState(0); // 0 to 19
   const [showSettings, setShowSettings] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  // The screen stays on while the swaying runs (lib/keepAwake).
+  useKeepAwake(isPlaying);
   
   // 'silent': no sound at all, not even the beat's tick; 'none': only the tick.
   const [ambientLayer, setAmbientLayer] = useState<'silent'|'none'|'ocean'|'wind'|'binaural'>('none');

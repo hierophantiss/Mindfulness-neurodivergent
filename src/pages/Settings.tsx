@@ -9,7 +9,7 @@ import { useQuietCat } from '../hooks/useQuietCat';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { lastBackupDate } from '../lib/dataSafety';
 import { readErrors, clearErrors, errorReport } from '../lib/errorLog';
-import { Languages, Activity, LetterText, Trash2, Database, FileText, Download, Bug, ShieldCheck, Accessibility, MessageCircleHeart, CalendarClock, Star, Compass, HelpCircle, Vibrate, Bell, Cat } from 'lucide-react';
+import { Languages, Activity, LetterText, Trash2, Database, FileText, Download, Bug, ShieldCheck, Accessibility, MessageCircleHeart, CalendarClock, Star, Compass, HelpCircle, Vibrate, Bell, Cat, Smartphone } from 'lucide-react';
 import { openIcs, googleCalendarUrl } from '../lib/reminder';
 import { feedbackMailto } from '../lib/feedback';
 import { CONTACT_EMAIL } from '../lib/links';
@@ -20,12 +20,14 @@ import { createPortal } from 'react-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { cn } from '../lib/utils';
+import { useKeepAwakeSetting } from '../lib/keepAwake';
 
 export default function Settings() {
   const navigate = useNavigate();
   const { language, setLanguage } = useLanguage();
   const { reduceMotion, toggleReduceMotion, easyRead, toggleEasyRead, vibration, toggleVibration, bell, toggleBell } = useAccessibility();
   const [quietCat, toggleQuietCat] = useQuietCat();
+  const [keepAwake, toggleKeepAwake] = useKeepAwakeSetting();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   const onOff = (on: boolean) => (on ? { el: 'Ενεργό', en: 'On' } : { el: 'Ανενεργό', en: 'Off' });
@@ -247,6 +249,16 @@ export default function Settings() {
           action: toggleBell,
           pressed: bell,
           color: 'text-sign-gold'
+        },
+        {
+          id: 'keep-awake',
+          icon: Smartphone,
+          label: { el: 'Η οθόνη μένει ανοιχτή στις ασκήσεις', en: 'Keep the screen on during practices' },
+          hint: { el: 'Μόνο όσο τρέχει μια άσκηση· στην παύση και στο τέλος, το κινητό σβήνει την οθόνη όπως πάντα', en: 'Only while a practice runs; on pause and at the end, the phone turns the screen off as usual' },
+          value: onOff(keepAwake),
+          action: toggleKeepAwake,
+          pressed: keepAwake,
+          color: 'text-[var(--tint-blue-ink)]'
         },
         {
           id: 'quiet-cat',

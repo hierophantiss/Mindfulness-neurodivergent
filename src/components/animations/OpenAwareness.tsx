@@ -3,6 +3,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { PlayPauseOverlay } from '../PlayPauseOverlay';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt } from '../../lib/animVoice';
 
 // A voice can guide it (src/data/narration.json, "openawareness"), off until
@@ -60,6 +61,8 @@ export default function OpenAwareness() {
   const [guiding, setGuiding] = useState(false);
   const [voiceTrouble, setVoiceTrouble] = useState(false);
   const [seen, setSeen] = useState(false);
+  // The screen stays on while the scenes play on their own or the voice guides them (lib/keepAwake).
+  useKeepAwake(autoPlay || guiding);
 
   const goToScene = (i: number) => {
     if (i < 0 || i > 3 || i === curSceneRef.current || transRef.current) return;

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { getAudio } from '../lib/chapterAudio';
+import { useKeepAwake } from '../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt, sceneLength } from '../lib/animVoice';
 
 // "Awareness of attention" (Chapter 3): the page public/animations/samatha_attention.html,
@@ -35,6 +36,8 @@ export default function SamathaAnimation({ bare = false }: { bare?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [timing, setTiming] = useState<AnimTiming | null>(null);
   const [guiding, setGuiding] = useState(false);
+  // The screen stays on while the voice guides the animation (lib/keepAwake).
+  useKeepAwake(guiding);
   const [trouble, setTrouble] = useState(false);
   const [seen, setSeen] = useState(false);
 

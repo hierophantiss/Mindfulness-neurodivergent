@@ -5,6 +5,7 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { useAccessibility } from '../../hooks/useAccessibility';
 import TaiChiHero from '../TaiChiHero';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 
 // Chapter 6 (when the system shuts down), "The metronome of presence" (Mindful swaying). The same person,
@@ -79,6 +80,8 @@ export default function MindfulSwaying() {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The screen stays on while the guided sequence plays (lib/keepAwake).
+  useKeepAwake(playing);
   const [started, setStarted] = useState(false);
   const [timing, setTiming] = useState<AnimTiming | null>(null);
   const [voiceOn, setVoiceOn] = useState(voicePreferred);

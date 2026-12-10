@@ -7,6 +7,7 @@ import { useTime } from '../../contexts/TimeContext';
 import TaiChiHero from '../TaiChiHero';
 import { Earth, daylight, rimColour } from '../HomeEarth';
 import { getAudio } from '../../lib/chapterAudio';
+import { useKeepAwake } from '../../lib/keepAwake';
 import { type AnimTiming, animAudioUrl, loadAnimTiming, sceneAt, sceneLength, setVoicePreferred, voicePreferred } from '../../lib/animVoice';
 
 // Chapter 2, "Inner touch" (the act of observation). The same person as in
@@ -142,6 +143,8 @@ export default function InnerTouch() {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The screen stays on while the guided sequence plays (lib/keepAwake).
+  useKeepAwake(playing);
   const [started, setStarted] = useState(false);
   const [timing, setTiming] = useState<AnimTiming | null>(null);
   const [voiceOn, setVoiceOn] = useState(voicePreferred);

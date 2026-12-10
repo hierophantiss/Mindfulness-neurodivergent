@@ -8,6 +8,7 @@ import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { prepareSound, ringBell } from '../lib/sound';
+import { useKeepAwake } from '../lib/keepAwake';
 import { EvidenceLine } from '../components/EvidenceLine';
 import { ConceptText } from '../components/ConceptInfoOverlay';
 import AfterPractice from '../components/AfterPractice';
@@ -102,6 +103,8 @@ function Exercise() {
   const [elapsed, setElapsed] = useState(0);
   const sessionIdRef = useRef<number>(0);
   const done = elapsed >= total;
+  // The screen stays on while the timer runs, not when paused or done (lib/keepAwake).
+  useKeepAwake(running);
 
   useEffect(() => {
     setRunning(false);
