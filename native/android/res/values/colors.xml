@@ -25,4 +25,37 @@
     <color name="quick_sage_bg">#1e2a25</color>       <!-- tint-sage-bg -->
     <color name="quick_sage_line">#478fb8a0</color>   <!-- tint-sage-line: rgb(143 184 160 / 0.28) -->
     <color name="quick_sage_ink">#a9dcbc</color>      <!-- axis-body-ink -->
+
+    <!-- The widget: the rainbow infinity sign, left to right (the Tai Chi
+         figure's sign, the same rainbow as the app's infinity) -->
+    <color name="quick_rainbow_1">#ec4899</color>     <!-- sign-rainbow-1 -->
+    <color name="quick_rainbow_2">#8b5cf6</color>     <!-- sign-rainbow-2 -->
+    <color name="quick_rainbow_3">#3b82f6</color>     <!-- sign-rainbow-3 -->
+    <color name="quick_rainbow_4">#10b981</color>     <!-- sign-rainbow-4 -->
+    <color name="quick_rainbow_5">#f59e0b</color>     <!-- sign-rainbow-5 -->
+
+    <!-- The light on the earth's rim through the day (the home page's earth):
+         the sun's arc, and the Moon's halo at night -->
+    <color name="quick_rim_night">#b8c3e6</color>     <!-- earth-rim-night -->
+    <color name="quick_rim_dawn">#f2b97c</color>      <!-- earth-rim-dawn -->
+    <color name="quick_rim_day">#d3e6f7</color>       <!-- earth-rim-day -->
+    <color name="quick_rim_dusk">#ee9c7e</color>      <!-- earth-rim-dusk -->
+    <!-- The Moon's dark part (its lit part is quick_ink, the sun quick_gold_ink) -->
+    <color name="quick_moon_dark">#232838</color>     <!-- relief-top -->
+
+    <!-- The sky at 0, 6, 12 and 18 o'clock, top, middle and bottom: the
+         home page's sky (src/lib/skyClock.ts SKY_STEPS, not CSS variables;
+         a test keeps them the same). The widget blends them by the hour. -->
+    <color name="quick_sky_0_top">#03040e</color>     <!-- sky 0 top -->
+    <color name="quick_sky_0_mid">#080a1e</color>     <!-- sky 0 mid -->
+    <color name="quick_sky_0_bot">#161030</color>     <!-- sky 0 bot -->
+    <color name="quick_sky_6_top">#0a1329</color>     <!-- sky 6 top -->
+    <color name="quick_sky_6_mid">#3a2033</color>     <!-- sky 6 mid -->
+    <color name="quick_sky_6_bot">#994a28</color>     <!-- sky 6 bot -->
+    <color name="quick_sky_12_top">#0a1b33</color>    <!-- sky 12 top -->
+    <color name="quick_sky_12_mid">#152c4e</color>    <!-- sky 12 mid -->
+    <color name="quick_sky_12_bot">#1a3a6b</color>    <!-- sky 12 bot -->
+    <color name="quick_sky_18_top">#050a14</color>    <!-- sky 18 top -->
+    <color name="quick_sky_18_mid">#2b172a</color>    <!-- sky 18 mid -->
+    <color name="quick_sky_18_bot">#702621</color>    <!-- sky 18 bot -->
 </resources>

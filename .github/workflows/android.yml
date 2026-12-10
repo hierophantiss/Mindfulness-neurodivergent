@@ -103,12 +103,14 @@ jobs:
           npx @capacitor/assets generate --android
 
       # Quick access without searching the app: the long-press shortcuts on its
-      # icon (SOS · Small dose · Axis 1′) and a home-screen widget with the same
-      # three buttons. And the app's own plugin that keeps the screen on while a
-      # practice runs (src/lib/keepAwake.ts; FLAG_KEEP_SCREEN_ON, no permission).
-      # Their files are kept in native/android/ (text only: vector drawables,
-      # layout, strings, two Java classes); the script copies them in, adds them
-      # to the manifest and registers the plugin in MainActivity, or stops the run.
+      # icon (SOS · Small dose · Axis 1′) and a home-screen widget, the rainbow
+      # infinity sign (the time of day or the Moon · the guide cat with the last
+      # chapter · Small dose). And the app's own plugin that keeps the screen on
+      # while a practice runs (src/lib/keepAwake.ts; FLAG_KEEP_SCREEN_ON, no
+      # permission). Their files are kept in native/android/ (text only: vector
+      # drawables, layout, strings, Java classes); the script copies them in,
+      # with the app's own cat picture (public/cat-192.png), registers both
+      # plugins in MainActivity and adds them to the manifest, or stops the run.
       - name: Shortcuts, widget and keep-awake
         run: node scripts/android-native.mjs
 
@@ -120,9 +122,10 @@ jobs:
           # The Gradle download may be slow: a minute instead of ten seconds.
           sed -i -E 's/^networkTimeout=.*/networkTimeout=60000/' android/gradle/wrapper/gradle-wrapper.properties
           npx cap sync android
-          # Still there after the sync: the shortcuts, the widget, no backup, the keep-awake plugin.
+          # Still there after the sync: the shortcuts, the widget, its plugin, no backup, the keep-awake plugin.
           m=android/app/src/main/AndroidManifest.xml
           grep -q 'android.app.shortcuts' "$m" && grep -q 'QuickAccessWidget' "$m" && grep -q 'android:allowBackup="false"' "$m"
+          grep -rq 'registerPlugin(QuickWidgetPlugin.class)' android/app/src/main/java
           grep -rq 'registerPlugin(KeepAwakePlugin.class)' android/app/src/main/java
 
       # R8 for release builds: unused Java code and resources out, names
@@ -176,20 +179,37 @@ jobs:
           fi
 
       # The built app has them: the shortcuts on the launcher activity and the
-      # widget, in the manifest Gradle merged, and their resources.
+      # widget (with the clock, time zone and language broadcasts), in the
+      # manifest Gradle merged; their resources (R8 keeps what the code uses);
+      # the widget's classes and plugin; and no permission beyond Capacitor's
+      # own (the widget needs none: an inexact alarm, no location).
       - name: Check the shortcuts and widget in the APK
         run: |
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$aapt2" dump xmltree --file AndroidManifest.xml "$APK_FILE" > "$RUNNER_TEMP/manifest.txt"
           grep -E 'allowBackup|android.app.shortcuts|QuickAccessWidget|android.appwidget.provider|APPWIDGET_UPDATE' "$RUNNER_TEMP/manifest.txt" || true
-          for k in 'android.app.shortcuts' 'QuickAccessWidget' 'android.appwidget.provider' 'android.appwidget.action.APPWIDGET_UPDATE'; do
+          for k in 'android.app.shortcuts' 'QuickAccessWidget' 'android.appwidget.provider' 'android.appwidget.action.APPWIDGET_UPDATE' \
+                   'android.intent.action.TIME_SET' 'android.intent.action.TIMEZONE_CHANGED' 'android.intent.action.LOCALE_CHANGED'; do
             grep -q "$k" "$RUNNER_TEMP/manifest.txt" || { echo "::error::$k is not in the APK's manifest"; exit 1; }
           done
+          grep -E 'uses-permission' -A1 "$RUNNER_TEMP/manifest.txt" | grep -oE '"android\.permission\.[A-Z_]+"' | sort -u | tee "$RUNNER_TEMP/permissions.txt"
+          for p in SCHEDULE_EXACT_ALARM USE_EXACT_ALARM ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION; do
+            ! grep -q "$p" "$RUNNER_TEMP/permissions.txt" || { echo "::error::the app asks for $p"; exit 1; }
+          done
           "$aapt2" dump resources "$APK_FILE" > "$RUNNER_TEMP/resources.txt"
-          for r in xml/shortcuts xml/quick_widget_info layout/quick_widget drawable/quick_widget_preview string/quick_sos_short; do
+          for r in xml/shortcuts xml/quick_widget_info layout/quick_widget drawable/quick_widget_preview drawable/quick_cat \
+                   drawable/quick_glyph_dose id/quick_art id/quick_time id/quick_cat id/quick_dose \
+                   string/quick_sos_short string/quick_dose_short string/quick_cat_ask string/quick_cat_chapter string/quick_moon_lit \
+                   string/quick_moon_waning_crescent string/quick_day_dawn color/quick_rainbow_1 color/quick_sky_12_bot color/quick_moon_dark; do
             grep -q "$r" "$RUNNER_TEMP/resources.txt" || { echo "::error::$r is not in the APK"; exit 1; }
           done
-          grep -A3 'string/quick_axis_short' "$RUNNER_TEMP/resources.txt" || true
+          grep -A3 -E 'string/quick_cat_ask|string/quick_moon_waning_crescent' "$RUNNER_TEMP/resources.txt" || true
+          # The classes, kept by R8 (the plugins by Capacitor's own rules; the
+          # widget because the manifest names it).
+          unzip -p "$APK_FILE" 'classes*.dex' > "$RUNNER_TEMP/classes.dex"
+          for c in QuickAccessWidget QuickWidgetPlugin KeepAwakePlugin; do
+            grep -aq "$c" "$RUNNER_TEMP/classes.dex" || { echo "::error::$c is not in the APK's code"; exit 1; }
+          done
 
       # The package for Google Play (AAB), signed with the upload key: the
       # secrets UPLOAD_KEYSTORE (the keystore as base64), UPLOAD_KEYSTORE_PASSWORD,

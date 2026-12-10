@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { clearAll } from '../lib/storage';
+import { forgetWidget } from '../lib/quickWidget';
 
 // Deleting everything the app keeps on this device (Settings, the one place
 // for it). It says exactly what goes, offers a copy first, and asks for a
@@ -39,8 +40,10 @@ export default function DeleteAllDialog({ open, onClose, onKeepCopy }: Props) {
         'The sounds you chose and your mix',
       ];
 
-  const erase = () => {
+  const erase = async () => {
     clearAll();
+    // In the Android app, the home-screen widget's copy too (the last chapter).
+    await Promise.race([forgetWidget(), new Promise((r) => setTimeout(r, 1500))]);
     window.location.href = '/';
   };
 

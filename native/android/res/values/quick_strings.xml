@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The long-press shortcuts and the home-screen widget, in English (the
-     Greek is in values-el/). "Small doses", never "microdoses" in English. -->
+     Greek is in values-el/). The widget shows the language chosen in the app
+     (QuickAccessWidget.java picks these or the Greek). "Small doses", never
+     "microdoses" in English. The phases' names are the app's own
+     (src/lib/skyClock.ts: a test keeps them the same). -->
 <resources>
+    <!-- The shortcuts -->
     <string name="quick_sos_short">SOS</string>
     <string name="quick_sos_long">SOS · Immediate calm</string>
-    <string name="quick_sos_description">SOS: immediate calm, with a long exhale</string>
 
     <string name="quick_dose_short">Small dose</string>
     <string name="quick_dose_long">Small doses</string>
@@ -12,8 +15,33 @@
 
     <string name="quick_axis_short">Axis 1′</string>
     <string name="quick_axis_long">Axis · 1 minute</string>
-    <string name="quick_axis_description">Axis, one minute: gravity and the axis, first</string>
 
-    <string name="quick_widget_label">Quick access</string>
-    <string name="quick_widget_description">SOS, small doses and a minute for the axis, one tap away</string>
+    <!-- The widget -->
+    <string name="quick_widget_label">Mindfulness · infinity</string>
+    <string name="quick_widget_description">The phase of the day or of the Moon, small doses, and the guide cat with your last chapter</string>
+
+    <string name="quick_day_dawn">Dawn</string>
+    <string name="quick_day_morning">Morning</string>
+    <string name="quick_day_noon">Noon</string>
+    <string name="quick_day_afternoon">Afternoon</string>
+    <string name="quick_day_dusk">Dusk</string>
+
+    <string name="quick_moon_new">New Moon</string>
+    <string name="quick_moon_waxing_crescent">Waxing Crescent</string>
+    <string name="quick_moon_first_quarter">First Quarter</string>
+    <string name="quick_moon_waxing_gibbous">Waxing Gibbous</string>
+    <string name="quick_moon_full">Full Moon</string>
+    <string name="quick_moon_waning_gibbous">Waning Gibbous</string>
+    <string name="quick_moon_last_quarter">Last Quarter</string>
+    <string name="quick_moon_waning_crescent">Waning Crescent</string>
+    <string name="quick_moon_lit">%1$d%% illuminated</string>
+
+    <string name="quick_time_label">The time of day. Opens Home</string>
+    <string name="quick_time_day_description">%1$s: the sun on its way across the sky. Opens Home</string>
+    <string name="quick_time_night_description">%1$s, %2$d%% illuminated. Opens Home</string>
+
+    <string name="quick_cat_ask">How are you?</string>
+    <string name="quick_cat_ask_description">How are you? Opens the guide cat</string>
+    <string name="quick_cat_chapter">Ch. %1$d</string>
+    <string name="quick_cat_chapter_description">Continue Chapter %1$d, %2$s, where you left off</string>
 </resources>

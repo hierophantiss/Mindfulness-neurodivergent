@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget's preview in the widget picker before Android 12 (from 12 the
-     picker draws layout/quick_widget.xml itself): the same three buttons,
-     their labels as soft bars. A vector, so no picture file. -->
+<!-- The widget's preview in the widget picker: the rainbow infinity sign,
+     the Moon in the left loop, the drop of Small doses in the right one, the
+     cat where they cross, the words as soft bars. A vector (no picture file),
+     transparent around the sign like the widget itself. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="300dp" android:height="77dp"
-    android:viewportWidth="250" android:viewportHeight="64">
-    <path android:pathData="M20.5,0.5h209a20,20 0,0 1,20,20v23a20,20 0,0 1,-20,20h-209a20,20 0,0 1,-20,-20v-23a20,20 0,0 1,20,-20z"
-        android:fillColor="@color/quick_relief_bottom"
-        android:strokeColor="@color/quick_surface" android:strokeWidth="1" />
-    <path android:pathData="M20.5,6.5h46.33a14,14 0,0 1,14,14v23a14,14 0,0 1,-14,14h-46.33a14,14 0,0 1,-14,-14v-23a14,14 0,0 1,14,-14z"
-        android:fillColor="@color/quick_rose_bg"
-        android:strokeColor="@color/quick_rose_line" android:strokeWidth="1" />
-    <group android:translateX="32.27" android:translateY="13.00" android:scaleX="0.95" android:scaleY="0.95">
-        <path android:pathData="M12,4a8,8 0,1 1,0 16a8,8 0,1 1,0 -16z" android:strokeColor="@color/quick_rose_ink" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" />
-        <path android:pathData="M12,9.4a2.6,2.6 0,1 1,0 5.2a2.6,2.6 0,1 1,0 -5.2z" android:fillColor="@color/quick_rose_ink" />
-    </group>
-    <path android:pathData="M36.67,44h14" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.55" android:strokeWidth="4" android:strokeLineCap="round" />
-    <path android:pathData="M101.83,6.5h46.33a14,14 0,0 1,14,14v23a14,14 0,0 1,-14,14h-46.33a14,14 0,0 1,-14,-14v-23a14,14 0,0 1,14,-14z"
-        android:fillColor="@color/quick_sand_bg"
-        android:strokeColor="@color/quick_sand_line" android:strokeWidth="1" />
-    <group android:translateX="113.60" android:translateY="13.00" android:scaleX="0.95" android:scaleY="0.95">
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="300dp" android:height="125dp"
+    android:viewportWidth="250" android:viewportHeight="104">
+    <path android:pathData="M125.0,52.0 C108.4,35.3 91.9,8.0 62.9,8.0 C31.9,8.0 5.0,26.2 5.0,52.0 C5.0,77.8 31.9,96.0 62.9,96.0 C91.9,96.0 108.4,68.7 125.0,52.0Z" android:fillColor="@color/quick_sky_0_mid" />
+    <path android:pathData="M125.0,52.0 C141.6,35.3 158.1,8.0 187.1,8.0 C218.1,8.0 245.0,26.2 245.0,52.0 C245.0,77.8 218.1,96.0 187.1,96.0 C158.1,96.0 141.6,68.7 125.0,52.0Z" android:fillColor="@color/quick_relief_bottom" />
+    <path android:pathData="M125.0,52.0 C108.4,35.3 91.9,8.0 62.9,8.0 C31.9,8.0 5.0,26.2 5.0,52.0 C5.0,77.8 31.9,96.0 62.9,96.0 C91.9,96.0 108.4,68.7 125.0,52.0Z M125.0,52.0 C141.6,35.3 158.1,8.0 187.1,8.0 C218.1,8.0 245.0,26.2 245.0,52.0 C245.0,77.8 218.1,96.0 187.1,96.0 C158.1,96.0 141.6,68.7 125.0,52.0Z" android:strokeWidth="9" android:strokeColor="@color/quick_bg" android:strokeAlpha="0.55" android:strokeLineJoin="round" />
+    <path android:pathData="M125.0,52.0 C108.4,35.3 91.9,8.0 62.9,8.0 C31.9,8.0 5.0,26.2 5.0,52.0 C5.0,77.8 31.9,96.0 62.9,96.0 C91.9,96.0 108.4,68.7 125.0,52.0Z M125.0,52.0 C141.6,35.3 158.1,8.0 187.1,8.0 C218.1,8.0 245.0,26.2 245.0,52.0 C245.0,77.8 218.1,96.0 187.1,96.0 C158.1,96.0 141.6,68.7 125.0,52.0Z" android:strokeWidth="7" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="5" android:startY="0" android:endX="245" android:endY="0">
+                <item android:offset="0" android:color="@color/quick_rainbow_1" />
+                <item android:offset="0.25" android:color="@color/quick_rainbow_2" />
+                <item android:offset="0.5" android:color="@color/quick_rainbow_3" />
+                <item android:offset="0.75" android:color="@color/quick_rainbow_4" />
+                <item android:offset="1" android:color="@color/quick_rainbow_5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M58.793103448275865,41.0 a11,11 0 1,1 0,22 a11,11 0 1,1 0,-22z" android:fillColor="@color/quick_moon_dark" />
+    <path android:pathData="M58.793103448275865,41.0 a11,11 0 0,0 0,22 a6.050000000000001,11 0 0,1 0,-22z" android:fillColor="@color/quick_ink" />
+    <path android:pathData="M42.8,71.0h32" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.6" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M48.8,79.0h20" android:strokeColor="@color/quick_gold_ink" android:strokeAlpha="0.6" android:strokeWidth="3" android:strokeLineCap="round" />
+    <group android:translateX="179.2" android:translateY="36.0">
         <path android:pathData="M12,3s6,6.5 6,11a6,6 0,0 1,-12 0c0,-4.5 6,-11 6,-11z" android:strokeColor="@color/quick_gold_ink" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" />
     </group>
-    <path android:pathData="M110.00,44h30" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.55" android:strokeWidth="4" android:strokeLineCap="round" />
-    <path android:pathData="M183.17,6.5h46.33a14,14 0,0 1,14,14v23a14,14 0,0 1,-14,14h-46.33a14,14 0,0 1,-14,-14v-23a14,14 0,0 1,14,-14z"
-        android:fillColor="@color/quick_sage_bg"
-        android:strokeColor="@color/quick_sage_line" android:strokeWidth="1" />
-    <group android:translateX="194.93" android:translateY="13.00" android:scaleX="0.95" android:scaleY="0.95">
-        <path android:pathData="M12,6.6V17.2M4.5,20.4c5,-1.8 10,-1.8 15,0" android:strokeColor="@color/quick_sage_ink" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" />
-        <path android:pathData="M12,2.6a1.9,1.9 0,1 1,0 3.8a1.9,1.9 0,1 1,0 -3.8z" android:fillColor="@color/quick_sage_ink" />
-    </group>
-    <path android:pathData="M194.33,44h24" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.55" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M173.2,71.0h36" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.6" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M115.0,26.0h20a12,12 0,0 1,12,12v28a12,12 0,0 1,-12,12h-20a12,12 0,0 1,-12,-12v-28a12,12 0,0 1,12,-12z" android:fillColor="@color/quick_bg" android:strokeColor="@color/quick_relief_top" android:strokeWidth="1" />
+    <path android:pathData="M112.0,42.0 l2,-11 l7,6 a13,13 0,0 1,8,0 l7,-6 l2,11 a13,11 0,1 1,-26,0z" android:fillColor="@color/quick_ink" />
+    <path android:pathData="M111.0,69.0h28" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.6" android:strokeWidth="3" android:strokeLineCap="round" />
 </vector>

@@ -5,7 +5,7 @@ export type Block = { title: string; paras?: string[]; list?: string[]; after?: 
 export const T: Record<'el' | 'en', { title: string; updated: string; short: string; blocks: Block[]; crisisTitle: string; crisis: string[]; crisisAbroad: string; contactTitle: string; contact: string; back: string }> = {
   el: {
     title: 'Απόρρητο και όροι',
-    updated: 'Τελευταία ενημέρωση: 3 Δεκεμβρίου 2026',
+    updated: 'Τελευταία ενημέρωση: 7 Δεκεμβρίου 2026',
     short: 'Με λίγα λόγια: ό,τι κάνεις στην εφαρμογή μένει στη συσκευή σου. Η εφαρμογή δεν έχει λογαριασμό, δεν συλλέγει προσωπικά δεδομένα, δεν έχει διαφημίσεις ούτε παρακολούθηση.',
     blocks: [
       {
@@ -18,6 +18,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
           'τις απαντήσεις σου στο «Πώς νιώθεις τώρα;»,',
           'τις ρυθμίσεις σου (γλώσσα, εύκολη ανάγνωση, μείωση κίνησης, ταχύτητα ακρόασης),',
           'τα κεφάλαια που άκουσες, ώστε να παίζουν και χωρίς σύνδεση,',
+          'στην εφαρμογή Android, για το widget της αρχικής οθόνης: τη γλώσσα και ποιο κεφάλαιο άνοιξες τελευταίο (τον αριθμό και τον τίτλο του), ώστε η γάτα του widget να σε πάει εκεί,',
           'μια σύντομη σημείωση για τα τελευταία σφάλματα, αν συμβούν (Ρυθμίσεις → Διαγνωστικά). Δεν στέλνεται πουθενά μόνη της· τη στέλνεις εσύ με email, αν θέλεις.',
         ],
         after: [
@@ -42,7 +43,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
           'Ήχος: τα κεφάλαια και το ακουστικό βιβλίο έρχονται μέσα από τον ίδιο τον ιστότοπο.',
           'Ημερολόγιο: η υπενθύμιση (Ρυθμίσεις) είναι ένα αρχείο ημερολογίου που φτιάχνεται στη συσκευή και μπαίνει στο δικό σου ημερολόγιο. Αν διαλέξεις «Google Calendar», ανοίγει η σελίδα της Google με το γεγονός έτοιμο και ισχύει η δική της πολιτική απορρήτου.',
           'Email: αν γράψεις στον δημιουργό, το μήνυμα φεύγει από το δικό σου email και κρατιέται μόνο για να σου απαντήσει. Το «Τι θα άλλαζες;» προσθέτει στο τέλος μόνο το είδος της συσκευής (π.χ. Android) και αν η εφαρμογή είναι εγκατεστημένη· το βλέπεις πριν το στείλεις.',
-          'Η εφαρμογή Android: όλη η εφαρμογή είναι μέσα στο κινητό και δουλεύει χωρίς σύνδεση. Όταν υπάρχει σύνδεση, ρωτά μία φορά μόλις ανοίξει το GitHub αν υπάρχει νεότερη έκδοσή της και, αν ναι, την κατεβάζει. Δεν στέλνει τίποτα για σένα· ο ήχος των κεφαλαίων έρχεται από τον ιστότοπο, όπως παραπάνω. Το αρχείο της εφαρμογής, αν την κατεβάσεις από τη σελίδα «Εγκατάσταση», έρχεται κι αυτό από το GitHub.',
+          'Η εφαρμογή Android: όλη η εφαρμογή είναι μέσα στο κινητό και δουλεύει χωρίς σύνδεση. Όταν υπάρχει σύνδεση, ρωτά μία φορά μόλις ανοίξει το GitHub αν υπάρχει νεότερη έκδοσή της και, αν ναι, την κατεβάζει. Δεν στέλνει τίποτα για σένα· ο ήχος των κεφαλαίων έρχεται από τον ιστότοπο, όπως παραπάνω. Το αρχείο της εφαρμογής, αν την κατεβάσεις από τη σελίδα «Εγκατάσταση», έρχεται κι αυτό από το GitHub. Το widget της αρχικής οθόνης βρίσκει τη φάση της μέρας και της σελήνης μέσα στο κινητό, από την ώρα του· δεν ζητά τοποθεσία και δεν συνδέεται πουθενά.',
         ],
       },
       {
@@ -82,7 +83,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
   },
   en: {
     title: 'Privacy and terms',
-    updated: 'Last updated: 3 December 2026',
+    updated: 'Last updated: 7 December 2026',
     short: 'In short: whatever you do in the app stays on your device. The app has no account, collects no personal data, and has no ads and no tracking.',
     blocks: [
       {
@@ -95,6 +96,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
           'your answers to “How do you feel right now?”,',
           'your settings (language, easy reading, reduced motion, listening speed),',
           'the chapters you listened to, so they play offline too,',
+          'in the Android app, for the home-screen widget: the language and which chapter you opened last (its number and title), so the widget’s cat can take you there,',
           'a short note of the last errors, if any happen (Settings → Diagnostics). It is never sent anywhere on its own; you send it by email, if you like.',
         ],
         after: [
@@ -119,7 +121,7 @@ export const T: Record<'el' | 'en', { title: string; updated: string; short: str
           'Audio: the chapters and the audiobook come through the site itself.',
           'Calendar: the reminder (Settings) is a calendar file made on the device that goes into your own calendar. If you choose “Google Calendar”, Google’s page opens with the event ready and its own privacy policy applies.',
           'Email: if you write to the creator, the message goes from your own email and is kept only to reply to you. “What would you change?” adds at the end only the kind of device (e.g. Android) and whether the app is installed; you see it before sending.',
-          'The Android app: the whole app is on the phone and works without a connection. With a connection, it asks GitHub once after it opens whether there is a newer version and, if so, downloads it. It sends nothing about you; the chapters’ audio comes from the website, as above. The app’s file, if you download it from the Install page, also comes from GitHub.',
+          'The Android app: the whole app is on the phone and works without a connection. With a connection, it asks GitHub once after it opens whether there is a newer version and, if so, downloads it. It sends nothing about you; the chapters’ audio comes from the website, as above. The app’s file, if you download it from the Install page, also comes from GitHub. The home-screen widget works out the phase of the day and of the Moon on the phone, from its clock; it asks for no location and connects to nothing.',
         ],
       },
       {

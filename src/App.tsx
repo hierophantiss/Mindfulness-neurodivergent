@@ -37,6 +37,8 @@ const Settings = lazyRoute('Settings');
 const PrintWorkbook = lazyWithReload(() => import('./pages/PrintWorkbook'));
 // The Android app's shortcuts and widget open a page (lib/launchLink.ts); never on the website.
 const LaunchLinks = lazyWithReload(() => import('./components/LaunchLinks'));
+// …and its home-screen widget shows the last chapter opened, in the app's language (lib/quickWidget.ts).
+const WidgetSync = lazyWithReload(() => import('./components/WidgetSync'));
 
 // While a page's code loads: on the first page of a visit, the text it arrived
 // with (see lib/firstPaint.ts); afterwards, a quiet dot.
@@ -89,7 +91,7 @@ function AppContent() {
     // reads the corrected address (the shared state lives above it, in AppProviders).
     <Router key={basename} basename={basename}>
       <InteractiveBackground />
-      {isNative() && <Suspense fallback={null}><LaunchLinks /></Suspense>}
+      {isNative() && <Suspense fallback={null}><LaunchLinks /><WidgetSync /></Suspense>}
       <Suspense fallback={<FallbackLoader />}>
         <Routes>
           <Route path="/workbook/print" element={<PrintWorkbook />} />

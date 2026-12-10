@@ -4,7 +4,10 @@ import { useTime } from '../contexts/TimeContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { onSkyCover, skyCovered } from '../lib/skyCover';
 import { pageTurnLeft } from '../lib/pageTurn';
-import { skyStars, starsForScreen, discRadius, starAlpha, auroraStrength, skyGradient, daylight, type Star } from '../lib/nightSky';
+import { skyStars, starsForScreen, discRadius, starAlpha, auroraStrength, daylight, type Star } from '../lib/nightSky';
+// The sky's colours by the hour: shared with the Android widget and the page's
+// first picture (lib/skyClock.ts; index.html, kept in step by bootSky.test.ts).
+import { skyGradient } from '../lib/skyClock';
 
 // The sky follows the hour: blue by day, orange at dawn and dusk, dark at night
 // with an aurora. Stars are drawn at the screen's real resolution and do not

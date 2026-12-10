@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Οι συντομεύσεις (παρατεταμένο πάτημα στο εικονίδιο) και το widget της
-     αρχικής οθόνης, στα ελληνικά (τα αγγλικά στο values/). -->
+     αρχικής οθόνης, στα ελληνικά (τα αγγλικά στο values/). Το widget δείχνει
+     τη γλώσσα που διάλεξες στην εφαρμογή. Τα ονόματα των φάσεων είναι της
+     εφαρμογής (src/lib/skyClock.ts). -->
 <resources>
+    <!-- Οι συντομεύσεις -->
     <string name="quick_sos_short">SOS</string>
     <string name="quick_sos_long">SOS · Άμεση ηρέμηση</string>
-    <string name="quick_sos_description">SOS: άμεση ηρέμηση, με μακριά εκπνοή</string>
 
     <string name="quick_dose_short">Μικροδόση</string>
     <string name="quick_dose_long">Μικροδόσεις</string>
@@ -12,8 +14,33 @@
 
     <string name="quick_axis_short">Άξονας 1′</string>
     <string name="quick_axis_long">Άξονας · 1 λεπτό</string>
-    <string name="quick_axis_description">Άξονας, ένα λεπτό: πρώτα η βαρύτητα και ο άξονας</string>
 
-    <string name="quick_widget_label">Γρήγορη πρόσβαση</string>
-    <string name="quick_widget_description">SOS, μικροδόσεις και ένα λεπτό για τον άξονα, με ένα άγγιγμα</string>
+    <!-- Το widget -->
+    <string name="quick_widget_label">Mindfulness · άπειρο</string>
+    <string name="quick_widget_description">Η φάση της μέρας ή της σελήνης, οι μικροδόσεις και η γάτα-οδηγός με το τελευταίο σου κεφάλαιο</string>
+
+    <string name="quick_day_dawn">Αυγή</string>
+    <string name="quick_day_morning">Πρωί</string>
+    <string name="quick_day_noon">Μεσημέρι</string>
+    <string name="quick_day_afternoon">Απόγευμα</string>
+    <string name="quick_day_dusk">Σούρουπο</string>
+
+    <string name="quick_moon_new">Νέα Σελήνη</string>
+    <string name="quick_moon_waxing_crescent">Αύξων Μηνίσκος</string>
+    <string name="quick_moon_first_quarter">Πρώτο Τέταρτο</string>
+    <string name="quick_moon_waxing_gibbous">Αύξουσα Αμφίκυρτη</string>
+    <string name="quick_moon_full">Πανσέληνος</string>
+    <string name="quick_moon_waning_gibbous">Φθίνουσα Αμφίκυρτη</string>
+    <string name="quick_moon_last_quarter">Τελευταίο Τέταρτο</string>
+    <string name="quick_moon_waning_crescent">Φθίνων Μηνίσκος</string>
+    <string name="quick_moon_lit">%1$d%% φωτισμένη</string>
+
+    <string name="quick_time_label">Η ώρα της μέρας. Ανοίγει την Αρχική</string>
+    <string name="quick_time_day_description">%1$s: ο ήλιος στον δρόμο του στον ουρανό. Ανοίγει την Αρχική</string>
+    <string name="quick_time_night_description">%1$s, %2$d%% φωτισμένη. Ανοίγει την Αρχική</string>
+
+    <string name="quick_cat_ask">Πώς νιώθεις;</string>
+    <string name="quick_cat_ask_description">Πώς νιώθεις; Ανοίγει τη γάτα-οδηγό</string>
+    <string name="quick_cat_chapter">Κεφ. %1$d</string>
+    <string name="quick_cat_chapter_description">Συνέχισε το Κεφάλαιο %1$d, %2$s, από εκεί που σταμάτησες</string>
 </resources>

@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { skyGradient, daylight } from './nightSky';
+import { daylight } from './nightSky';
+import { skyGradient } from './skyClock';
 
 // index.html's one inline script: the sky of this hour while the app starts
 // (src/index.css, "The sky while the app starts").
