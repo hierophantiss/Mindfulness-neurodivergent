@@ -291,12 +291,16 @@ describe('the breathing guide: a glass of water', () => {
     return right.reduce((best, p) => Math.abs(p.y - y) < Math.abs(best.y - y) ? p : best).x - 170;
   };
 
-  it('the vase: one vessel from just above the nose down to the lap, narrow at the throat, widest at the belly', () => {
-    expect(VASE_TOP, 'its cap: above the nostrils (195), below the eyes (183)').toBeGreaterThan(183);
-    expect(VASE_TOP).toBeLessThan(190);
+  it('the vase: one vessel from the brows (the sinuses) down to the lap, a neck as wide as the nose, widest at the belly', () => {
+    expect(VASE_TOP, 'its top: between and just above the eyes (183), below the top of the face (165)').toBeGreaterThan(165);
+    expect(VASE_TOP).toBeLessThan(178);
     expect(VASE_BOTTOM, 'its floor: low over the lap, within the legs (to 378)').toBeGreaterThan(355);
     expect(VASE_BOTTOM).toBeLessThan(378);
-    expect(vaseWidthAt(204), 'a thin neck past the mouth').toBeLessThan(4);
+    // The neck, down over the nose, the mouth and the chin: about the nose's width (the nose is 6 wide), one channel.
+    for (const y of [180, 195, 204, 212]) {
+      expect(vaseWidthAt(y), `the neck at ${y}`).toBeGreaterThan(3.5);
+      expect(vaseWidthAt(y), `the neck at ${y}`).toBeLessThan(6.5);
+    }
     expect(vaseWidthAt(257), 'wider at the chest').toBeGreaterThan(vaseWidthAt(225));
     expect(vaseWidthAt(325), 'widest at the belly').toBeGreaterThan(vaseWidthAt(257));
     expect(Math.max(...vaseOutline().map(p => Math.abs(p.x - 170)))).toBeLessThan(52);

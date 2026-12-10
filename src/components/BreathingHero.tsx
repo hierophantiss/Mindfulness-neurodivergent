@@ -219,13 +219,14 @@ export function glassSurfaceY(level: number): number {
 // Dzogchen), one vessel from the nose down to the belly. Drawn in the figure's
 // own coordinates (MeditatorFigure: 340 × 420; the nose at x 170, y 195, the
 // sign on the chest at y 257, the hands at y 330–350, the legs to y 378).
-/** Its right half, top to bottom: [half-width, y]. A small rounded cap just above
- *  the nose (the sinuses, between the eyes and the nostrils), a thin neck down
- *  past the mouth and the chin, widening through the chest between the arms,
- *  widest at the belly, a round floor low over the lap. */
+/** Its right half, top to bottom: [half-width, y]. A soft rounded top between and
+ *  just above the eyes (the sinuses, at the brows, where the air arrives at the
+ *  face), a neck about as wide as the nose down over the nose, the mouth and the
+ *  chin, through the throat; widening through the chest between the arms, widest
+ *  at the belly, a round floor low over the lap. */
 const VASE_HALF: [number, number][] = [
-  [0, 185.5], [3.1, 187.4], [4.1, 190.6], [3.6, 195.6], [2.3, 200.5], [2.3, 207.5], [3.4, 213.5],
-  [8, 221], [17, 231], [27, 245], [35, 260], [42, 280], [47, 302], [49.5, 324], [48, 343],
+  [0, 170.5], [3.2, 171.7], [4.7, 174.6], [5.1, 179.5], [5.1, 190], [4.9, 198], [4.9, 206], [5.3, 213],
+  [8.2, 221], [17, 231], [27, 245], [35, 260], [42, 280], [47, 302], [49.5, 324], [48, 343],
   [41, 357], [28, 367], [12, 371.4], [0, 372.5],
 ];
 export const VASE_TOP = VASE_HALF[0][1];
@@ -233,6 +234,8 @@ export const VASE_BOTTOM = VASE_HALF[VASE_HALF.length - 1][1];
 const VASE_AXIS = 170;
 /** Where it is widest, and the middle the inner layers draw towards. */
 const VASE_MID = 300;
+/** Where the neck has opened into the chest (below the collar). */
+const VASE_NECK_END = 232;
 /** How soft the top of the light is as it rises and falls, in the figure's units. */
 const VASE_FEATHER = 16;
 /** The layers of the light, each a little narrower: their sum is a soft glow with no hard edge. */
@@ -287,12 +290,21 @@ const VaseLight = React.memo(function VaseLight() {
     <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
       <defs>
         <linearGradient id="breath-vase-fill" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
-          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.35" />
-          <stop offset="16%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.85" />
-          <stop offset="34%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
-          <stop offset="50%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
-          <stop offset="74%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="1" />
-          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="1" />
+          {/* Pale blue through the face and the throat, cyan in the chest, a soft gold in the belly (gentler: the hands read as hands) */}
+          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.75" />
+          <stop offset="6%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
+          <stop offset="24%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
+          <stop offset="40%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.9" />
+          <stop offset="55%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.8" />
+          <stop offset="78%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.5" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.5" />
+        </linearGradient>
+        {/* The neck, from the brows down through the throat: a little more light, so it reads through the face */}
+        <linearGradient id="breath-vase-neck" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_NECK_END}>
+          <stop offset="0%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.6" />
+          <stop offset="12%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
+          <stop offset="70%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0" />
         </linearGradient>
         <linearGradient id="breath-vase-line" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
           <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.2" />
@@ -307,7 +319,10 @@ const VaseLight = React.memo(function VaseLight() {
         </mask>
       </defs>
       <g mask="url(#breath-vase-sign)" fill="url(#breath-vase-fill)">
-        {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.06 + 0.07 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
+        {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.05 + 0.065 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
+        <g fill="url(#breath-vase-neck)">
+          {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity="0.12" />)}
+        </g>
       </g>
     </svg>
   );
