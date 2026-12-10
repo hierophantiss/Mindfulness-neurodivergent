@@ -87,3 +87,24 @@ export function auroraStrength(hour: number) {
   if (hour >= 12) return smooth(19.5, 21.5, hour);
   return 1 - smooth(3, 5, hour);
 }
+
+// Sky colours through the day: night (a deep violet-blue), dawn gold, noon blue, dusk gold.
+export const SKY_STEPS = [
+  { time: 0,  top: [3, 4, 14],    mid: [8, 10, 30],   bot: [22, 16, 48] },
+  { time: 6,  top: [10, 19, 41],  mid: [58, 32, 51],  bot: [153, 74, 40] },
+  { time: 12, top: [10, 27, 51],  mid: [21, 44, 78],  bot: [26, 58, 107] },
+  { time: 18, top: [5, 10, 20],   mid: [43, 23, 42],  bot: [112, 38, 33] },
+  { time: 24, top: [3, 4, 14],    mid: [8, 10, 30],   bot: [22, 16, 48] },
+];
+/** The sky's colours at this hour (0–24), as a CSS gradient. The page's first
+ *  picture, before the app (index.html), draws the same: a test keeps them in step. */
+export function skyGradient(hour: number) {
+  const mix = (c1: number[], c2: number[], f: number) =>
+    `rgb(${c1.map((v, i) => Math.round(v + (c2[i] - v) * f)).join(', ')})`;
+  let i = 0;
+  while (i < SKY_STEPS.length - 2 && hour > SKY_STEPS[i + 1].time) i++;
+  const a = SKY_STEPS[i], b = SKY_STEPS[i + 1];
+  const t = Math.min(1, Math.max(0, (hour - a.time) / (b.time - a.time)));
+  const f = t * t * (3 - 2 * t);
+  return `linear-gradient(to bottom, ${mix(a.top, b.top, f)} 0%, ${mix(a.mid, b.mid, f)} 50%, ${mix(a.bot, b.bot, f)} 100%)`;
+}

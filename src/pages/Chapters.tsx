@@ -5,7 +5,10 @@ import { ArrowRight, ChevronRight, Layers } from 'lucide-react';
 import { MeditatorFigure } from '../components/MeditatorFigure';
 import { axisOfChapter } from '../lib/axisOfChapter';
 import { ChapterIcon } from '../components/ChapterIcon';
-import { CHAPTERS_DATA } from '../data/chapters';
+// The list needs only the chapters' names, colours and pages, not their text
+// (the book's text is the largest piece of the app; it loads with a chapter).
+import { CHAPTER_OUTLINE } from '../data/chapterOutline';
+import { chapterFromOutline } from '../data/chapterOutlineOf';
 import { BOOK_NAME } from '../seo/head';
 import { useLanguage } from '../hooks/useLanguage';
 import { useProgress } from '../contexts/ProgressContext';
@@ -17,6 +20,11 @@ import { useCompanion } from '../hooks/useCompanion';
 import { chapterPages } from '../lib/chapterPages';
 import { savedPage } from '../lib/readingSpot';
 import type { Chapter } from '../data/types';
+
+const CHAPTERS: Record<'el' | 'en', Chapter[]> = {
+  el: CHAPTER_OUTLINE.el.map(chapterFromOutline),
+  en: CHAPTER_OUTLINE.en.map(chapterFromOutline),
+};
 
 /** A chapter of Parts 2 and 3: one row, the whole row a link, a quiet › at its
  *  end in the chapter's colour. Pressed it lights and sinks like a practice card. */
@@ -72,8 +80,8 @@ export default function Chapters() {
     return () => clearTimeout(timer);
   }, []);
 
-  const currentLang = language === 'en' && CHAPTERS_DATA['en'] ? 'en' : 'el';
-  const chapters = CHAPTERS_DATA[currentLang] || [];
+  const currentLang = language === 'en' ? 'en' : 'el';
+  const chapters = CHAPTERS[currentLang];
 
   const basisChapters = chapters.filter(c => c.num >= 1 && c.num <= 4);
   // The book's own shape: Part 1 (the four axes), Part 2 (in life), and the background.
@@ -85,7 +93,7 @@ export default function Chapters() {
       <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-32 max-w-5xl mx-auto w-full">
         
         <PageHeader
-          back="/dashboard"
+          back="/"
           // The book's own name, as on its cover (and the page's heading with "The book").
           eyebrow={BOOK_NAME[language === 'en' ? 'en' : 'el']}
           eyebrowInTitle

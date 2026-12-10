@@ -15,6 +15,8 @@ import { isUpdateWaiting, applyWaitingUpdate } from '../lib/appUpdate';
 import { lazyWithReload } from '../lib/lazyWithReload';
 import { useCompanion } from '../hooks/useCompanion';
 import { NotFoundContext } from '../lib/notFound';
+import { chunkForPath, prefetchLikelyAfter, prefetchOnIntent } from '../lib/routeChunks';
+import { markPageTurn } from '../lib/pageTurn';
 
 // Page titles and descriptions for search engines and sharing. Every page the
 // site serves already carries them (scripts/prerender.ts), so this piece loads
@@ -60,6 +62,16 @@ export default function Layout() {
     mainRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
   useEffect(() => { toTop(); }, [location.pathname, toTop]);
+
+  // The next places' code is fetched ahead, quietly (lib/routeChunks.ts), and
+  // the sky waits while the pages cross-fade (lib/pageTurn.ts).
+  useEffect(() => prefetchOnIntent(), []);
+  const shownOnce = React.useRef(false);
+  useEffect(() => {
+    if (shownOnce.current) markPageTurn();
+    shownOnce.current = true;
+    prefetchLikelyAfter(chunkForPath(location.pathname));
+  }, [location.pathname]);
 
   // Back on the home page is a calm moment to load a new version, if one waits.
   useEffect(() => {

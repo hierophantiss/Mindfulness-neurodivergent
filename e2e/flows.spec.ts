@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { asReturningVisitor } from './helpers';
+import { readFileSync } from 'node:fs';
 
 // The main things a person does, on a phone and on a computer.
 test.beforeEach(async ({ page }) => asReturningVisitor(page));
@@ -776,4 +777,65 @@ test.describe('help and rating', () => {
       }
     });
   }
+});
+
+test('moving between pages: the bottom bar stays on screen, and Home is one step', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'the bottom bar is the phone\'s');
+  await page.goto('/el/practice', { waitUntil: 'networkidle' });
+  // Every address the app passes through, and whether the bar ever left the screen.
+  await page.evaluate(() => {
+    const w = window as unknown as { __urls: string[]; __barGone: boolean };
+    w.__urls = []; w.__barGone = false;
+    for (const k of ['pushState', 'replaceState'] as const) {
+      const orig = history[k].bind(history);
+      history[k] = (s: unknown, t: string, u?: string | URL | null) => { if (u) w.__urls.push(String(u)); orig(s, t, u); };
+    }
+    const bar = () => document.querySelector('div[data-nosnippet].fixed.bottom-0');
+    new MutationObserver(() => {
+      const b = bar();
+      if (!b || b.getBoundingClientRect().height === 0) w.__barGone = true;
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+  });
+  const nav = page.locator('div[data-nosnippet].fixed.bottom-0');
+  await nav.getByRole('button', { name: 'Αρχική' }).click();
+  await expect(page).toHaveURL(/\/el\/?$/);
+  await expect(page.locator('h1').first()).toContainText('Ενσυνειδητότητα');
+  await nav.getByRole('button', { name: 'Ημερολόγιο' }).click();
+  await expect(page).toHaveURL(/\/el\/journal$/);
+  await expect(page.locator('h1').first()).toBeVisible();
+  const seen = await page.evaluate(() => {
+    const w = window as unknown as { __urls: string[]; __barGone: boolean };
+    return { urls: w.__urls, barGone: w.__barGone };
+  });
+  expect(seen.urls.filter(u => u.includes('dashboard')), 'no stop at /dashboard on the way home').toEqual([]);
+  expect(seen.barGone, 'the bottom bar never blinked out').toBe(false);
+});
+
+test('while the app starts: the sky, not the text for search engines (under the site\'s security policy)', async ({ page, browser }) => {
+  const csp = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.*)/)![1];
+  const refused: string[] = [];
+  page.on('console', (m) => { if (/Content Security Policy|Refused to/.test(m.text())) refused.push(m.text()); });
+  await page.route(/\/(el|en)$/, async (r) => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': csp } });
+  });
+  // The app's code held back for a moment, as on a slow start.
+  let release!: () => void;
+  const held = new Promise<void>((ok) => { release = ok; });
+  await page.route(/\/assets\/index-[^/]*\.js$/, async (r) => { await held; await r.continue(); });
+  await page.goto('/el', { waitUntil: 'commit' });
+  await expect(page.locator('html')).toHaveClass(/js-boot/);
+  const text = page.locator('[data-prerendered]');
+  await expect(text).toHaveCSS('visibility', 'hidden');
+  await expect(text).toHaveCSS('opacity', '0');
+  release();
+  await expect(page.locator('#main-content h1').first()).toBeVisible();
+  expect(refused).toEqual([]);
+
+  // Without scripts the text is there, as search engines read it.
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await ctx.newPage();
+  await plain.goto(page.url().replace(/\/el.*$/, '/en'));
+  await expect(plain.locator('[data-prerendered] h1')).toBeVisible();
+  await ctx.close();
 });

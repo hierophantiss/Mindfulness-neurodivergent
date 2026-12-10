@@ -187,6 +187,69 @@
 }
 /* Kept on screen while the first page loads (lib/firstPaint.ts): already shown, so no second fade. */
 .arriving-text [data-prerendered] { animation: none; }
+
+/* The sky while the app starts. With scripts on, the page's text for search
+   engines (and for browsers without scripts) is not shown: the app replaces
+   it in a moment, and the person sees the sky of this hour with its stars
+   (index.html sets the class and the colours before anything is drawn; the
+   app's own sky, InteractiveBackground, starts from the same picture). If the
+   app has not come after 4 seconds, the text shows after all. */
+:root {
+  --sky-star: rgb(238 242 255);  --sky-star-blue: rgb(200 220 255);
+  --sky-star-warm: rgb(255 236 214);  --sky-star-gold: rgb(255 222 176);
+  --sky-night-top: rgb(3 4 14);  --sky-night-mid: rgb(8 10 30);  --sky-night-bot: rgb(22 16 48);
+  --sky-dots:
+      radial-gradient(circle at 14% 71%, color-mix(in srgb, var(--sky-star-blue) 40%, transparent) 0 0.9px, transparent 1.50px),
+      radial-gradient(circle at 11% 10%, color-mix(in srgb, var(--sky-star) 40%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 62% 44%, color-mix(in srgb, var(--sky-star) 70%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 84% 40%, color-mix(in srgb, var(--sky-star) 70%, transparent) 0 0.55px, transparent 1.15px),
+      radial-gradient(circle at 86% 38%, color-mix(in srgb, var(--sky-star-blue) 70%, transparent) 0 0.55px, transparent 1.15px),
+      radial-gradient(circle at 16% 40%, color-mix(in srgb, var(--sky-star) 70%, transparent) 0 0.55px, transparent 1.15px),
+      radial-gradient(circle at 9% 63%, color-mix(in srgb, var(--sky-star) 70%, transparent) 0 0.9px, transparent 1.50px),
+      radial-gradient(circle at 75% 83%, color-mix(in srgb, var(--sky-star) 50%, transparent) 0 0.75px, transparent 1.35px),
+      radial-gradient(circle at 25% 90%, color-mix(in srgb, var(--sky-star) 85%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--sky-star-gold) 50%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 4% 81%, color-mix(in srgb, var(--sky-star-warm) 60%, transparent) 0 0.75px, transparent 1.35px),
+      radial-gradient(circle at 82% 61%, color-mix(in srgb, var(--sky-star-blue) 50%, transparent) 0 0.9px, transparent 1.50px),
+      radial-gradient(circle at 32% 81%, color-mix(in srgb, var(--sky-star-warm) 50%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--sky-star-blue) 85%, transparent) 0 0.65px, transparent 1.25px),
+      radial-gradient(circle at 13% 90%, color-mix(in srgb, var(--sky-star-warm) 70%, transparent) 0 0.55px, transparent 1.15px),
+      radial-gradient(circle at 17% 60%, color-mix(in srgb, var(--sky-star-gold) 70%, transparent) 0 0.75px, transparent 1.35px),
+      radial-gradient(circle at 33% 56%, var(--sky-star) 0 1.1px, color-mix(in srgb, var(--sky-star) 18%, transparent) 1.8px, transparent 5px),
+      radial-gradient(circle at 54% 70%, var(--sky-star-blue) 0 1.1px, color-mix(in srgb, var(--sky-star-blue) 18%, transparent) 1.8px, transparent 5px),
+      radial-gradient(circle at 69% 44%, var(--sky-star) 0 1.1px, color-mix(in srgb, var(--sky-star) 18%, transparent) 1.8px, transparent 5px),
+      radial-gradient(circle at 85% 61%, var(--sky-star-warm) 0 1.1px, color-mix(in srgb, var(--sky-star-warm) 18%, transparent) 1.8px, transparent 5px),
+      radial-gradient(circle at 47% 13%, var(--sky-star) 0 1.1px, color-mix(in srgb, var(--sky-star) 18%, transparent) 1.8px, transparent 5px);
+  --sky-dots-size: 285px 202px, 137px 400px, 253px 145px, 395px 249px, 173px 364px, 185px 335px, 239px 237px, 344px 167px, 368px 379px, 331px 425px, 356px 262px, 318px 320px, 208px 289px, 220px 274px, 304px 310px, 271px 216px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+.sky-dots {
+  background-image: var(--sky-dots);
+  background-size: var(--sky-dots-size);
+  background-repeat: repeat;
+}
+html.js-boot [data-prerendered] {
+  animation: boot-text 0.6s ease-out 4s both;
+}
+@keyframes boot-text {
+  from { opacity: 0; visibility: hidden; transform: translateY(4px); }
+  to { opacity: 1; visibility: visible; transform: translateY(0); }
+}
+html.js-boot:has([data-prerendered])::before,
+html.js-boot:has([data-prerendered])::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20; /* under the app's own sky (-10), which takes over */
+  pointer-events: none;
+}
+html.js-boot:has([data-prerendered])::before {
+  background: var(--boot-sky, linear-gradient(to bottom, var(--sky-night-top) 0%, var(--sky-night-mid) 50%, var(--sky-night-bot) 100%));
+}
+html.js-boot:has([data-prerendered])::after {
+  background-image: var(--sky-dots);
+  background-size: var(--sky-dots-size);
+  opacity: var(--boot-stars, 1);
+}
 [data-prerendered] h1 {
   font-family: var(--font-display);
   font-size: 28px;

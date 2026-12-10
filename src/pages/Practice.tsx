@@ -647,7 +647,7 @@ const axisInfo = {
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <PageHeader
         size="main"
-        back={'/dashboard'}
+        back={'/'}
         eyebrow={language === 'el' ? 'Οι ασκήσεις του βιβλίου' : 'The book\'s exercises'}
         title={<>{language === 'el' ? 'Πρακτική' : 'Practice'}</>}
         lead={language === 'el' 

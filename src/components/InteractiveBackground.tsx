@@ -3,7 +3,8 @@ import React, { useEffect, useRef } from 'react';
 import { useTime } from '../contexts/TimeContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { onSkyCover, skyCovered } from '../lib/skyCover';
-import { skyStars, starsForScreen, discRadius, starAlpha, auroraStrength, type Star } from '../lib/nightSky';
+import { pageTurnLeft } from '../lib/pageTurn';
+import { skyStars, starsForScreen, discRadius, starAlpha, auroraStrength, skyGradient, daylight, type Star } from '../lib/nightSky';
 
 // The sky follows the hour: blue by day, orange at dawn and dusk, dark at night
 // with an aurora. Stars are drawn at the screen's real resolution and do not
@@ -100,6 +101,10 @@ export function InteractiveBackground() {
   const lessons = progress.completedLessons?.length || 0;
 
   const starCanvas = useRef<HTMLCanvasElement>(null);
+  // The stars of the page's first picture (index.html, src/index.css): there
+  // until this sky's own stars come, then they fade into them.
+  const firstStars = useRef<HTMLDivElement>(null);
+  const [firstStarsAlpha] = React.useState(() => 1 - 0.85 * daylight(timeFloat));
   const auroraCanvas = useRef<HTMLCanvasElement>(null);
   const hourRef = useRef(timeFloat);
   const lessonsRef = useRef(lessons);
@@ -184,9 +189,17 @@ export function InteractiveBackground() {
     // the app in the background no frame comes, so the sky simply waits.
     // While a practice covers the whole screen with its own stage, nothing is drawn.
     const gaps: number[] = [];
+    let drawn = false;
     const loop = (ts: number) => {
+      // While the pages cross-fade, the sky (already there) waits for the fade to end.
+      const turning = drawn ? pageTurnLeft() : 0;
+      if (turning > 0) {
+        timer = window.setTimeout(() => { raf = requestAnimationFrame(loop); }, turning);
+        return;
+      }
       if (!skyCovered()) {
         draw(Date.now());
+        drawn = true;
         if (!slowSky) {
           // How long the frame after this picture took to come.
           requestAnimationFrame((next) => {
@@ -211,19 +224,31 @@ export function InteractiveBackground() {
     // Covered (a practice's stage, or a chapter being read): the stars fade out,
     // so nothing moves or sparkles behind the words. Uncovered again: the sky
     // as it is now, at once.
-    const offCover = onSkyCover(() => {
+    // (Uncovered by leaving the practice or the chapter: after the pages' cross-fade.)
+    let uncoverTimer = 0;
+    const onCover = () => {
+      clearTimeout(uncoverTimer);
       if (!started) return;
+      const left = skyCovered() ? 0 : pageTurnLeft();
+      if (left > 0) { uncoverTimer = window.setTimeout(onCover, left); return; }
       sc.style.opacity = skyCovered() ? '0' : '1';
-      if (!skyCovered()) draw(Date.now());
-    });
+      if (!skyCovered()) { draw(Date.now()); drawn = true; }
+    };
+    const offCover = onSkyCover(onCover);
     document.addEventListener('scroll', onScroll, { capture: true, passive: true });
     // (once more after the page has laid out its text)
     const settle = reduceMotion ? window.setTimeout(() => draw(Date.now()), 1200) : 0;
     // The sky starts once the page itself has loaded and the phone is idle, so it
     // never competes with the first words; it fades in over a second and a half.
+    let firstStarsTimer = 0;
     const start = () => {
       if (started) return;
       started = true;
+      const fs = firstStars.current;
+      if (fs) {
+        fs.style.opacity = '0';
+        firstStarsTimer = window.setTimeout(() => { fs.style.display = 'none'; }, reduceMotion ? 0 : 1600);
+      }
       sc.style.opacity = skyCovered() ? '0' : '1';
       if (reduceMotion) draw(Date.now());
       else raf = requestAnimationFrame(loop);
@@ -238,6 +263,8 @@ export function InteractiveBackground() {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       offCover();
+      clearTimeout(uncoverTimer);
+      clearTimeout(firstStarsTimer);
       window.removeEventListener('load', afterLoad);
       if (idle) (window as any).cancelIdleCallback?.(startTimer); else clearTimeout(startTimer);
       window.removeEventListener('resize', onResize);
@@ -254,6 +281,12 @@ export function InteractiveBackground() {
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-[#010204]">
       <div className="absolute inset-0" style={{ background: skyGradient(timeFloat) }} />
+      <div
+        ref={firstStars}
+        aria-hidden="true"
+        className="sky-dots absolute inset-0 z-[5]"
+        style={{ opacity: firstStarsAlpha, transition: reduceMotion ? 'none' : 'opacity 1.5s ease-out' }}
+      />
       <canvas
         ref={auroraCanvas}
         aria-hidden="true"
@@ -268,23 +301,4 @@ export function InteractiveBackground() {
       />
     </div>
   );
-}
-
-// Sky colours through the day: night (a deep violet-blue), dawn gold, noon blue, dusk gold.
-const SKY_STEPS = [
-  { time: 0,  top: [3, 4, 14],    mid: [8, 10, 30],   bot: [22, 16, 48] },
-  { time: 6,  top: [10, 19, 41],  mid: [58, 32, 51],  bot: [153, 74, 40] },
-  { time: 12, top: [10, 27, 51],  mid: [21, 44, 78],  bot: [26, 58, 107] },
-  { time: 18, top: [5, 10, 20],   mid: [43, 23, 42],  bot: [112, 38, 33] },
-  { time: 24, top: [3, 4, 14],    mid: [8, 10, 30],   bot: [22, 16, 48] },
-];
-function skyGradient(hour: number) {
-  const mix = (c1: number[], c2: number[], f: number) =>
-    `rgb(${c1.map((v, i) => Math.round(v + (c2[i] - v) * f)).join(', ')})`;
-  let i = 0;
-  while (i < SKY_STEPS.length - 2 && hour > SKY_STEPS[i + 1].time) i++;
-  const a = SKY_STEPS[i], b = SKY_STEPS[i + 1];
-  const t = Math.min(1, Math.max(0, (hour - a.time) / (b.time - a.time)));
-  const f = t * t * (3 - 2 * t);
-  return `linear-gradient(to bottom, ${mix(a.top, b.top, f)} 0%, ${mix(a.mid, b.mid, f)} 50%, ${mix(a.bot, b.bot, f)} 100%)`;
 }

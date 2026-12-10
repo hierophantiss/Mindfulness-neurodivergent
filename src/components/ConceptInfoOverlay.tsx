@@ -8,6 +8,7 @@ import type { KNOWLEDGE_CONCEPTS as Concepts } from '../data/concepts';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
+import { pageTurnLeft } from '../lib/pageTurn';
 
 // Where in the book each idea is explained (chapter, and the page in the app's
 // reader, 1-based). Without an entry: the first chapter the idea belongs to.
@@ -33,14 +34,18 @@ function loadConcepts() {
   loading ??= import('../data/concepts').then((m) => (loaded = m.KNOWLEDGE_CONCEPTS));
   return loading;
 }
-function useConcepts(want = true): ConceptMap | null {
+/** `now`: someone opened a window, so no waiting for the page's fade-in. */
+function useConcepts(want = true, now = false): ConceptMap | null {
   const [map, setMap] = useState<ConceptMap | null>(loaded);
   useEffect(() => {
     if (map || !want) return;
     let live = true;
-    loadConcepts().then((m) => live && setMap(m), () => {});
-    return () => { live = false; };
-  }, [map, want]);
+    // After the page's fade-in (lib/pageTurn.ts), so reading them does not hold it up.
+    const wait = window.setTimeout(() => {
+      loadConcepts().then((m) => live && setMap(m), () => {});
+    }, now || loaded || loading ? 0 : pageTurnLeft());
+    return () => { live = false; clearTimeout(wait); };
+  }, [map, want, now]);
   return map;
 }
 
@@ -104,7 +109,7 @@ export function ConceptInfoIcon({ conceptId, className = "w-6 h-6 ml-1" }: { con
 export function ConceptModal({ isOpen, onClose, conceptId }: { isOpen: boolean, onClose: () => void, conceptId: string }) {
   const { reduceMotion } = useAccessibility();
   const { language } = useLanguage();
-  const concepts = useConcepts(isOpen);
+  const concepts = useConcepts(isOpen, true);
   const concept = concepts?.[conceptId];
   // The trap starts when the window is really there (on a first tap the texts
   // may still be on their way for a moment).

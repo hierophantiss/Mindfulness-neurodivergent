@@ -31,7 +31,7 @@ export default function Program() {
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
       
       <PageHeader
-        back="/dashboard"
+        back="/"
         eyebrow={language === 'en' ? '8 weeks' : '8 εβδομάδες'}
         title={language === 'en' ? 'Program' : 'Πρόγραμμα'}
         lead={language === 'en' ? 'Eight weeks, one small step a day, at your own pace.' : 'Οκτώ εβδομάδες, ένα μικρό βήμα τη μέρα, με τον δικό σου ρυθμό.'}

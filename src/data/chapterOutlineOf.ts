@@ -1,10 +1,13 @@
 import type { Chapter } from './types';
 
-/** A chapter without its text: what the home page shows of it. */
+/** A chapter without its text: what the home page and the book's list show of it. */
 export interface ChapterOutline {
   num: number;
   title: string;
   sub: string;
+  /** Its colour, and its word («Εδώ», «Ενέργεια»), for the book's list. */
+  hex: string;
+  tag?: string;
   insight?: string;
   /** The first sentence of the chapter's summary (tldr): plain words, for the wide book card. */
   lead?: string;
@@ -26,6 +29,8 @@ export function chapterOutlineOf(c: Chapter): ChapterOutline {
     num: c.num,
     title: c.title,
     sub: c.sub,
+    hex: c.hex,
+    ...(c.tag ? { tag: c.tag } : {}),
     ...(c.insight ? { insight: c.insight } : {}),
     ...(c.tldr ? { lead: firstSentence(c.tldr) } : {}),
     sections: (c.theorySections ?? []).map(s => s.title),
@@ -45,7 +50,8 @@ export function chapterFromOutline(o: ChapterOutline): Chapter {
     insight: o.insight,
     tldr: o.lead,
     color: '',
-    hex: '',
+    hex: o.hex,
+    ...(o.tag ? { tag: o.tag } : {}),
     icon: '',
     summary: '',
     theorySections: o.sections.map(title => ({ title, paragraphs: [] })),

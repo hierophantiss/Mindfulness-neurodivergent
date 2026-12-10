@@ -13,12 +13,22 @@
 // in a <meta> tag and is left out.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const SITE = 'https://neurodivergent-mindfulness.org';
 
+const dir = process.argv[2] || 'dist';
+const file = join(dir, 'index.html');
+const html = readFileSync(file, 'utf8');
+
+// The page's own small scripts (index.html: the sky while the app starts) are
+// allowed by their hash, worked out here from the page itself.
+const inlineHashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map((m) => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+
 const APP_CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  ["script-src 'self'", ...inlineHashes].join(' '),
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob:",
@@ -32,9 +42,6 @@ const APP_CSP = [
   "form-action 'self'",
 ].join('; ');
 
-const dir = process.argv[2] || 'dist';
-const file = join(dir, 'index.html');
-const html = readFileSync(file, 'utf8');
 if (html.includes('http-equiv="Content-Security-Policy"')) {
   console.log('app-csp: already there');
 } else {

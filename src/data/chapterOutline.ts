@@ -8,6 +8,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 1,
       "title": "Σώμα",
       "sub": "Η Σταθερότητα του «Εδώ»",
+      "hex": "#7A9E7E",
+      "tag": "Εδώ",
       "insight": "Η βαρύτητα είναι πάντα εδώ. Το σώμα είναι πάντα εδώ. Αυτό είναι αρκετό για να ξεκινήσουμε.",
       "lead": "Το σώμα είναι το μοναδικό σημείο που είναι πάντα στο «Εδώ».",
       "sections": [
@@ -24,6 +26,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 2,
       "title": "Αναπνοή",
       "sub": "Ο Ρυθμός της Ζωής",
+      "hex": "#7FA9E4",
+      "tag": "Ενέργεια",
       "insight": "Πρώτα παρατηρώ, μετά ρυθμίζω απαλά· ο ρυθμός καλλιεργείται με την εξάσκηση. Μπορώ να μικρύνω το μέτρημα, να σταματήσω ή να πάω σε άλλη άγκυρα όποτε θέλω.",
       "lead": "Η αναπνοή είναι ο ρυθμός που σε συνοδεύει πάντα.",
       "sections": [
@@ -42,6 +46,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 3,
       "title": "Προσοχή",
       "sub": "Ο Φακός της Συνείδησης",
+      "hex": "#C8922A",
+      "tag": "Κατεύθυνση",
       "insight": "Η επιστροφή της προσοχής δεν είναι αποτυχία, είναι η ίδια η άσκηση. Κάθε «απαλή επιστροφή» είναι εξάσκηση, και με την επανάληψη η επιστροφή γίνεται πιο εύκολη.",
       "lead": "Η προσοχή είναι ο φακός: εστιάζει, ανοίγει, διασπάται, αγκυλώνεται.",
       "sections": [
@@ -58,6 +64,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 4,
       "title": "Χώρος",
       "sub": "Η Ανοιχτή Επίγνωση",
+      "hex": "#B5A7D0",
+      "tag": "Άνοιγμα",
       "insight": "Η προσοχή είναι το σημείο· η επίγνωση το πεδίο μέσα στο οποίο κινείται. Το τέταρτο βήμα μετατοπίζει το κέντρο από το σημείο στο πεδίο, από το εγωκεντρικό στο χωροκεντρικό, με το σώμα γειωμένο και παρόν. Σύντομες στιγμές, πολλές φορές.",
       "lead": "Τα τρία πρώτα κέντρα είναι κάτι που κάνεις· ο Χώρος είναι κάτι που ήδη υπάρχει.",
       "sections": [
@@ -79,6 +87,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 5,
       "title": "Ο Νευροδιαφορετικός Νους",
       "sub": "Άμυνα, Τρέξιμο, Μάσκα",
+      "hex": "#B07B1E",
+      "tag": "Μοτίβα",
       "insight": "Η άμυνα δεν φτιάχνει τις σκέψεις σου, τις επιλέγει. Δεν χαμηλώνει με επιχειρήματα, αλλά με σήματα ασφάλειας και με χρόνο. Και η μάσκα ήταν πάντα λειτουργία, ποτέ ταυτότητα.",
       "lead": "Ο νευροδιαφορετικός νους τρέχει ή κλειδώνει, και από κάτω υπάρχει μια ρύθμιση: η άμυνα.",
       "sections": [
@@ -94,6 +104,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 6,
       "title": "Στην Καθημερινή Ζωή",
       "sub": "Αυτορρύθμιση",
+      "hex": "#1A5F6E",
+      "tag": "Ρύθμιση",
       "insight": "Η επαφή είναι η βάση. Η γη σε κρατά χωρίς προσπάθειά σου, ο ουρανός ανοίγει χωρίς κατασκευή σου. Μπορείς να πατήσεις στο αληθινό, και να αφήσεις τη σκέψη να είναι καιρός, όχι πάτωμα.",
       "lead": "Η καθημερινή πρακτική λέγεται επαφή: ένα λεπτό νήμα προς τα πέλματα, την ανάσα και τον χώρο, κάτω από ό,τι κάνεις.",
       "sections": [
@@ -112,6 +124,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 7,
       "title": "Ο Νέος Οδηγός",
       "sub": "Αποφυγή και Αναβολή",
+      "hex": "#2E8B9A",
+      "tag": "Εκκίνηση",
       "insight": "Στη θέση του επείγοντος και του πανικού βάζεις το σώμα και την ενέργειά του, την αναπνοή και την πρόθεσή σου. Κρατάς την πράξη, αφήνεις την έκβαση, και κινείσαι ένα βήμα τη φορά. Την αποφυγή τη δουλεύεις με απαλότητα· την εκτελεστική δυσλειτουργία τη στηρίζεις και με εργαλεία έξω από σένα.",
       "lead": "Δεν περιμένεις το «θέλω».",
       "sections": [
@@ -131,6 +145,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 8,
       "title": "Όταν το Κύμα Ανεβαίνει",
       "sub": "Άγχος, Υπερφόρτωση",
+      "hex": "#C07050",
+      "tag": "Στήριξη",
       "insight": "Το κύμα είναι καιρός, όχι ετυμηγορία. Μείωσε ό,τι μπορείς, διάλεξε ό,τι βοηθά, και σταμάτα ό,τι προσθέτει ένταση. Και το λιμάνι ανήκει στην πρακτική.",
       "lead": "Πρώτα, λιγότερο φορτίο.",
       "sections": [
@@ -149,6 +165,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 9,
       "title": "Φύλλο Εργασίας της Παρουσίας",
       "sub": "Η Πρακτική της Παρουσίας",
+      "hex": "#1A5F6E",
+      "tag": "Εφαρμογή",
       "insight": "Τέσσερα κέντρα, τέσσερις ερωτήσεις. Δεν χρειάζεται να τα κάνεις όλα. Ένα, καλά, αρκεί.",
       "lead": "Η σύντομη εκδοχή της πρακτικής, για μέσα στη μέρα: τέσσερα κέντρα, τέσσερις ερωτήσεις.",
       "sections": [
@@ -164,6 +182,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 10,
       "title": "Τα Τέσσερα Στάδια",
       "sub": "Οδηγός Βήμα-Βήμα",
+      "hex": "#C8922A",
+      "tag": "Βήματα",
       "insight": "Γη, αναπνοή, σημείο, χώρος: μια σειρά να εξερευνήσεις, όχι σκάλα να ανέβεις. Πρώτα η γη, μετά ο ουρανός — και καμία υποχρέωση να ανοίξεις τον ουρανό σήμερα.",
       "lead": "Γη, αναπνοή, σημείο, χώρος: μια σειρά να εξερευνήσεις, όχι σκάλα να ανέβεις.",
       "sections": [
@@ -180,6 +200,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 11,
       "title": "Το Υπόβαθρο",
       "sub": "Επιστήμη και Σοφία",
+      "hex": "#B5A7D0",
+      "tag": "Βάθος",
       "insight": "Η μέθοδος σου ζητά να δοκιμάσεις και να παρατηρήσεις, όχι να πιστέψεις. Η έρευνα σε συγγενικές πρακτικές δίνει υπόβαθρο, όχι απόδειξη αυτής της συγκεκριμένης σύνθεσης. Οι στοχαστικές πηγές εξηγούν από πού ήρθαν οι πρακτικές και οι εικόνες της.",
       "lead": "Το «πώς» από τη νευροεπιστήμη και το «γιατί» από τη στοχαστική παράδοση.",
       "sections": [
@@ -200,6 +222,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 1,
       "title": "Body",
       "sub": "The Stability of \"Here\"",
+      "hex": "#7A9E7E",
+      "tag": "Here",
       "insight": "Gravity is always here. The body is always here. That is enough to begin.",
       "lead": "The body is the only place that is always \"Here\".",
       "sections": [
@@ -216,6 +240,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 2,
       "title": "Breath",
       "sub": "The Rhythm of Life",
+      "hex": "#7FA9E4",
+      "tag": "Energy",
       "insight": "I observe first, then gently regulate; the rhythm grows with practice. I can shorten the count, stop, or use another anchor at any time.",
       "lead": "The breath is the rhythm that is always with you.",
       "sections": [
@@ -234,6 +260,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 3,
       "title": "Attention",
       "sub": "The Lens of Consciousness",
+      "hex": "#C8922A",
+      "tag": "Direction",
       "insight": "Bringing attention back is not failure; it is the exercise itself. Every \"gentle return\" is practice, and with repetition the return becomes easier.",
       "lead": "Attention is the lens: it focuses, opens, scatters, gets stuck.",
       "sections": [
@@ -250,6 +278,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 4,
       "title": "Space",
       "sub": "Open Awareness",
+      "hex": "#B5A7D0",
+      "tag": "Opening",
       "insight": "Attention is the point; awareness the field in which it moves. The fourth step shifts the centre from the point to the field, from the egocentric to the spacecentric, with the body grounded and present. Short moments, many times.",
       "lead": "The first three centres are something you do; Space is something that already exists.",
       "sections": [
@@ -271,6 +301,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 5,
       "title": "The Neurodivergent Mind",
       "sub": "Defence, Racing, the Mask",
+      "hex": "#2E8B9A",
+      "tag": "Focusing",
       "insight": "Defence does not make your thoughts; it selects them. It does not come down through arguments, but through signals of safety and through time. And the mask was always a function, never an identity.",
       "lead": "The neurodivergent mind races or locks in, and underneath there is a setting: defence.",
       "sections": [
@@ -286,6 +318,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 6,
       "title": "Daily Life",
       "sub": "Self-Regulation",
+      "hex": "#1A5F6E",
+      "tag": "Regulation",
       "insight": "Contact is the base. The earth holds you without effort on your part; the sky opens without construction on your part. You can stand on what is real, and let thinking be weather, not floor.",
       "lead": "Daily practice is called contact: a fine thread to your soles, your breath and the space around you, running beneath whatever you do.",
       "sections": [
@@ -304,6 +338,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 7,
       "title": "The New Driver",
       "sub": "Avoidance and Procrastination",
+      "hex": "#2E8B9A",
+      "tag": "Starting",
       "insight": "In place of urgency and panic you put the body and its energy, the breath, and your intention. You keep the act, let go of the outcome, and move one step at a time. Avoidance you meet with gentleness; executive dysfunction you also support with tools outside yourself.",
       "lead": "You don't wait for the 'want'.",
       "sections": [
@@ -323,6 +359,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 8,
       "title": "When the Wave Rises",
       "sub": "Anxiety, Overload",
+      "hex": "#C07050",
+      "tag": "Support",
       "insight": "The wave is weather, not a verdict. Reduce what you can, choose what helps, and stop what adds strain. The harbour belongs to the practice too.",
       "lead": "First, less to carry.",
       "sections": [
@@ -341,6 +379,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 9,
       "title": "Presence Worksheet",
       "sub": "The Practice of Presence",
+      "hex": "#1A5F6E",
+      "tag": "Application",
       "insight": "Four centres, four questions. You do not need to do them all. One, done well, is enough.",
       "lead": "The short version of the practice, for inside the day: four centres, four questions.",
       "sections": [
@@ -356,6 +396,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 10,
       "title": "The Four Stages",
       "sub": "Step-by-Step Guide",
+      "hex": "#C8922A",
+      "tag": "Steps",
       "insight": "Earth, breath, point, space: an order to explore, not a ladder to climb. First the earth, then the sky — and no obligation to open the sky today.",
       "lead": "Earth, breath, point, space: an order to explore, not a ladder to climb.",
       "sections": [
@@ -372,6 +414,8 @@ export const CHAPTER_OUTLINE: Record<'el' | 'en', ChapterOutline[]> = {
       "num": 11,
       "title": "The Background",
       "sub": "Science and Wisdom",
+      "hex": "#B5A7D0",
+      "tag": "Roots",
       "insight": "The method asks you to try and observe, not to believe. Research on related practices offers background, not proof of this particular synthesis. The contemplative sources explain where its practices and images came from.",
       "lead": "The \"how\" from neuroscience and the \"why\" from contemplative tradition.",
       "sections": [

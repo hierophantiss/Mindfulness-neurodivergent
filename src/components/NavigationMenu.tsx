@@ -90,7 +90,9 @@ export default function NavigationMenu() {
   const zenReading = !missing && /^\/chapters\/\d+/.test(location.pathname);
 
   const mainNavItems = [
-    { path: '/dashboard', icon: <Home size={18} />, labelEn: 'Home', labelEl: 'Αρχική' },
+    // Home is "/" itself: "/dashboard" only redirects there, and the redirect
+    // would be a second page change (an empty page fading out) on the way home.
+    { path: '/', icon: <Home size={18} />, labelEn: 'Home', labelEl: 'Αρχική' },
     { path: '/chapters', icon: <BookOpen size={18} />, labelEn: 'Book', labelEl: 'Βιβλίο' },
     { path: '/practice', icon: <Activity size={18} />, labelEn: 'Practice', labelEl: 'Πρακτική' },
     { path: '/journal', icon: <QuillIcon size={18} />, labelEn: 'Journal', labelEl: 'Ημερολόγιο' },
@@ -189,12 +191,13 @@ export default function NavigationMenu() {
           {mainNavItems.map((item) => {
             // Home lives at "/" ("/dashboard" only redirects there).
             const isActive = location.pathname === item.path
-              || (item.path === '/dashboard' && location.pathname === '/')
+              || (item.path === '/' && location.pathname === '/dashboard')
               || (item.path !== '/' && location.pathname.startsWith(item.path));
             return (
               <motion.button
                 key={item.path}
                 onClick={() => handleNav(item.path)}
+                data-prefetch={item.path}
                 whileHover={{ y: -2, scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className={`flex flex-col items-center justify-center gap-1 transition-all duration-300 relative py-2 px-2 rounded-[18px] flex-1 ${
@@ -318,6 +321,7 @@ export default function NavigationMenu() {
                   <button
                     type="button"
                     onClick={() => handleNav('/faq')}
+                    data-prefetch="/faq"
                     className="flex items-center gap-3 min-h-[48px] text-left rounded-2xl hover:bg-white/[0.03] transition-colors"
                   >
                     <span className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-white/[0.05] text-zinc-300">
@@ -333,6 +337,7 @@ export default function NavigationMenu() {
                   <button
                     type="button"
                     onClick={() => handleNav('/methodology')}
+                    data-prefetch="/methodology"
                     className="flex items-center gap-3 min-h-[44px] text-left rounded-2xl hover:bg-white/[0.03] transition-colors"
                   >
                     <span className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-teal-500/10 text-teal-400">
@@ -476,6 +481,7 @@ export default function NavigationMenu() {
                 {/* Install: the page with the steps for every device, and the Microsoft Store */}
                 <button 
                   onClick={() => handleNav('/install')}
+                  data-prefetch="/install"
                   className="bg-teal-500/10 border border-teal-500/20 hover:bg-teal-500/20 rounded-3xl p-4 flex items-center justify-between transition-colors active:scale-[0.98]"
                 >
                     <div className="flex items-center gap-3">
@@ -506,16 +512,17 @@ export default function NavigationMenu() {
               {/* Settings, About and the Sanctuary's sounds: each with its name under it. */}
               <div className="flex justify-center gap-7 items-start px-6 pt-5 short:pt-3 border-t border-white/[0.08] pb-[calc(1.25rem+env(safe-area-inset-bottom))] short:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
                 {[
-                  { key: 'settings', label: language === 'el' ? 'Ρυθμίσεις' : 'Settings', onClick: () => handleNav('/settings'), icon: <Settings size={20} aria-hidden="true" /> },
-                  { key: 'about', label: language === 'el' ? 'Σχετικά' : 'About', onClick: () => handleNav('/about'), icon: <Info size={20} aria-hidden="true" /> },
+                  { key: 'settings', to: '/settings', label: language === 'el' ? 'Ρυθμίσεις' : 'Settings', onClick: () => handleNav('/settings'), icon: <Settings size={20} aria-hidden="true" /> },
+                  { key: 'about', to: '/about', label: language === 'el' ? 'Σχετικά' : 'About', onClick: () => handleNav('/about'), icon: <Info size={20} aria-hidden="true" /> },
                   // The sounds live in the Sanctuary: this opens it (it never plays anything by itself).
                   // While one plays: «Ήχοι · παίζει», and it still opens the Sanctuary.
-                  { key: 'sounds', label: language === 'el' ? (soundOn ? 'Ήχοι · παίζει' : 'Ήχοι') : (soundOn ? 'Sounds · playing' : 'Sounds'), on: soundOn, onClick: () => handleNav('/sanctuary'), icon: <Music size={20} aria-hidden="true" /> },
+                  { key: 'sounds', to: '/sanctuary', label: language === 'el' ? (soundOn ? 'Ήχοι · παίζει' : 'Ήχοι') : (soundOn ? 'Sounds · playing' : 'Sounds'), on: soundOn, onClick: () => handleNav('/sanctuary'), icon: <Music size={20} aria-hidden="true" /> },
                 ].map((b) => (
                   <button
                     key={b.key}
                     type="button"
                     onClick={b.onClick}
+                    data-prefetch={b.to}
                     className="group flex flex-col items-center gap-1.5 min-w-[64px] text-zinc-300 hover:text-ink transition-colors"
                   >
                     <span className={`w-12 h-12 rounded-full flex items-center justify-center border transition-colors ${'on' in b && b.on ? 'bg-teal-500/15 border-teal-500/35 text-teal-200' : 'bg-white/5 group-hover:bg-white/10 border-white/5'}`}>

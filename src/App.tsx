@@ -3,36 +3,37 @@ import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router
 import Layout from './components/Layout';
 import { AppProviders } from './components/AppProviders';
 import { lazyWithReload } from './lib/lazyWithReload';
+import { lazyRoute, QuietDot } from './lib/lazyRoute';
 import { useLanguage } from './hooks/useLanguage';
 import { arrivingText, dropArrivingText } from './lib/firstPaint';
 import { isNative } from './lib/native';
 
 const InteractiveBackground = lazyWithReload(() => import('./components/InteractiveBackground').then(m => ({ default: m.InteractiveBackground })));
-const Dashboard = lazyWithReload(() => import('./pages/Dashboard'));
-const Chapters = lazyWithReload(() => import('./pages/Chapters'));
+const Dashboard = lazyRoute('Dashboard');
+const Chapters = lazyRoute('Chapters');
 const NotFound = lazyWithReload(() => import('./pages/NotFound'));
-const ChapterDetail = lazyWithReload(() => import('./pages/ChapterDetail'));
-const Program = lazyWithReload(() => import('./pages/Program'));
-const ProgramWeek = lazyWithReload(() => import('./pages/ProgramWeek'));
-const Practice = lazyWithReload(() => import('./pages/Practice'));
-const PracticeMicrodoses = lazyWithReload(() => import('./pages/PracticeMicrodoses'));
-const BreathRoute = lazyWithReload(() => import('./pages/BreathRoute'));
-const PracticeSection = lazyWithReload(() => import('./components/PracticeSection'));
-const PracticeSwaying = lazyWithReload(() => import('./pages/PracticeSwaying'));
-const Journal = lazyWithReload(() => import('./pages/Journal'));
-const Faq = lazyWithReload(() => import('./pages/Faq'));
-const Privacy = lazyWithReload(() => import('./pages/Privacy'));
-const Accessibility = lazyWithReload(() => import('./pages/Accessibility'));
-const Cards = lazyWithReload(() => import('./pages/Cards'));
-const Install = lazyWithReload(() => import('./pages/Install'));
-const GenericExercise = lazyWithReload(() => import('./pages/GenericExercise'));
-const Method = lazyWithReload(() => import('./pages/Method'));
-const Methodology = lazyWithReload(() => import('./pages/Methodology'));
-const Glossary = lazyWithReload(() => import('./pages/Glossary'));
-const About = lazyWithReload(() => import('./pages/About'));
-const RabbitHole = lazyWithReload(() => import('./pages/RabbitHole'));
-const Sanctuary = lazyWithReload(() => import('./pages/Sanctuary'));
-const Settings = lazyWithReload(() => import('./pages/Settings'));
+const ChapterDetail = lazyRoute('ChapterDetail');
+const Program = lazyRoute('Program');
+const ProgramWeek = lazyRoute('ProgramWeek');
+const Practice = lazyRoute('Practice');
+const PracticeMicrodoses = lazyRoute('PracticeMicrodoses');
+const BreathRoute = lazyRoute('BreathRoute');
+const PracticeSection = lazyRoute('PracticeSection');
+const PracticeSwaying = lazyRoute('PracticeSwaying');
+const Journal = lazyRoute('Journal');
+const Faq = lazyRoute('Faq');
+const Privacy = lazyRoute('Privacy');
+const Accessibility = lazyRoute('Accessibility');
+const Cards = lazyRoute('Cards');
+const Install = lazyRoute('Install');
+const GenericExercise = lazyRoute('GenericExercise');
+const Method = lazyRoute('Method');
+const Methodology = lazyRoute('Methodology');
+const Glossary = lazyRoute('Glossary');
+const About = lazyRoute('About');
+const RabbitHole = lazyRoute('RabbitHole');
+const Sanctuary = lazyRoute('Sanctuary');
+const Settings = lazyRoute('Settings');
 const PrintWorkbook = lazyWithReload(() => import('./pages/PrintWorkbook'));
 // The Android app's shortcuts and widget open a page (lib/launchLink.ts); never on the website.
 const LaunchLinks = lazyWithReload(() => import('./components/LaunchLinks'));
@@ -42,11 +43,7 @@ const LaunchLinks = lazyWithReload(() => import('./components/LaunchLinks'));
 const FallbackLoader = () => {
   const arriving = arrivingText();
   if (arriving) return <div className="arriving-text" aria-busy="true" dangerouslySetInnerHTML={{ __html: arriving }} />;
-  return (
-    <div role="status" aria-label="Loading" className="flex items-center justify-center min-h-[50vh] bg-transparent">
-      <div className="w-3 h-3 rounded-full bg-indigo-400/50 animate-pulse"></div>
-    </div>
-  );
+  return <QuietDot />;
 };
 
 function FirstPageShown() {
