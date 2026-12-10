@@ -102,6 +102,10 @@
        exhale's word and water. */
     --breath-air-in: var(--axis-breath-ink);
     --breath-air-out: var(--breath-phase-exhale);
+    /* The vase inside the figure (the breath's way from the nose to the belly):
+       cool where the air comes in (--breath-air-in, --breath-phase-inhale),
+       this soft gold in the belly. */
+    --breath-vase-warm: #f5d98b;
 
     /* The seated meditator of the book's cover (MeditatorFigure): the four
        axes; the axis of gravity (its light and the line on the chest); the

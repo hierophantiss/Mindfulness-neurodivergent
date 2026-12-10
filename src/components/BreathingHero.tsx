@@ -215,6 +215,138 @@ export function glassSurfaceY(level: number): number {
   return C + R_GLASS - 2 * R_GLASS * level;
 }
 
+// ── The vase: the breath's way inside the body (as in the vase breathing of
+// Dzogchen), one vessel from the nose down to the belly. Drawn in the figure's
+// own coordinates (MeditatorFigure: 340 × 420; the nose at x 170, y 195, the
+// sign on the chest at y 257, the hands at y 330–350, the legs to y 378).
+/** Its right half, top to bottom: [half-width, y]. A small rounded cap just above
+ *  the nose (the sinuses, between the eyes and the nostrils), a thin neck down
+ *  past the mouth and the chin, widening through the chest between the arms,
+ *  widest at the belly, a round floor low over the lap. */
+const VASE_HALF: [number, number][] = [
+  [0, 185.5], [3.1, 187.4], [4.1, 190.6], [3.6, 195.6], [2.3, 200.5], [2.3, 207.5], [3.4, 213.5],
+  [8, 221], [17, 231], [27, 245], [35, 260], [42, 280], [47, 302], [49.5, 324], [48, 343],
+  [41, 357], [28, 367], [12, 371.4], [0, 372.5],
+];
+export const VASE_TOP = VASE_HALF[0][1];
+export const VASE_BOTTOM = VASE_HALF[VASE_HALF.length - 1][1];
+const VASE_AXIS = 170;
+/** Where it is widest, and the middle the inner layers draw towards. */
+const VASE_MID = 300;
+/** How soft the top of the light is as it rises and falls, in the figure's units. */
+const VASE_FEATHER = 16;
+/** The layers of the light, each a little narrower: their sum is a soft glow with no hard edge. */
+const VASE_LAYERS = 12;
+
+/** The vase's outline: `s` 1 is its own size, smaller draws it in towards its middle line. */
+export function vaseOutline(s = 1): P[] {
+  const pull = 1 - (1 - s) * 0.06; // a little shorter too, top and bottom
+  const right = VASE_HALF.map(([w, y]) => ({ x: VASE_AXIS + w * s, y: VASE_MID + (y - VASE_MID) * pull }));
+  const left = right.slice(1, -1).reverse().map(p => ({ x: 2 * VASE_AXIS - p.x, y: p.y }));
+  return [...right, ...left];
+}
+/** A smooth closed path through the points (Catmull-Rom, as cubic pieces). */
+function smoothClosed(pts: P[]): string {
+  const n = pts.length, f = (p: P) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
+  let d = `M ${f(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C ${f(c1)} ${f(c2)} ${f(p2)}`;
+  }
+  return `${d} Z`;
+}
+const VASE_PATHS = Array.from({ length: VASE_LAYERS }, (_, k) => smoothClosed(vaseOutline(1 - (k / (VASE_LAYERS - 1)) * 0.75)));
+
+/** The window over the vase's light, in the figure: from just above its cap (by the soft top) to its floor. */
+const VASE_BOX = { x: VASE_AXIS - 58, y: VASE_TOP - VASE_FEATHER, w: 116, h: VASE_BOTTOM - VASE_TOP + VASE_FEATHER };
+/** The same on the stage, in % of it (the hero is the 320 × 320 stage). */
+const pct = (v: number) => `${((v / 320) * 100).toFixed(3)}%`;
+const VASE_PLACE: React.CSSProperties = {
+  left: pct(FIG_X + VASE_BOX.x * FIG_S), top: pct(FIG_Y + VASE_BOX.y * FIG_S),
+  width: pct(VASE_BOX.w * FIG_S), height: pct(VASE_BOX.h * FIG_S),
+};
+/** How far down the window over the light has moved, 0..1 of its height: 1 empty, 0 full (the light reaches above the nose). */
+export function vaseShift(level: number): number {
+  return 1 - Math.max(0, Math.min(1, Number.isFinite(level) ? level : 0));
+}
+/** The window's soft top edge: clear above, full below. */
+const VASE_EDGE = `linear-gradient(to bottom, transparent 0%, var(--color-ink) ${((VASE_FEATHER / VASE_BOX.h) * 100).toFixed(2)}%)`;
+/** The sign on the chest, in the figure (MeditatorFigure draws it at y 205, moved down 52). */
+const SIGN_D = 'M 144 257 C 144 241 162 241 170 257 C 178 273 196 273 196 257 C 196 241 178 241 170 257 C 162 273 144 273 144 257 Z';
+
+/**
+ * The vase's light: it never changes, so it is painted once, in a layer of its own
+ * (only the window over it moves). Soft layers of light, each a little narrower,
+ * cool where the air comes in (the nose, the throat, the chest), warm in the
+ * belly; the sign on the chest is left out (its lines keep all their colour).
+ */
+const VaseLight = React.memo(function VaseLight() {
+  return (
+    <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+      <defs>
+        <linearGradient id="breath-vase-fill" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
+          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.35" />
+          <stop offset="16%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.85" />
+          <stop offset="34%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
+          <stop offset="50%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
+          <stop offset="74%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="1" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="1" />
+        </linearGradient>
+        <linearGradient id="breath-vase-line" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
+          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.2" />
+          <stop offset="20%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
+          <stop offset="85%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.8" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0" />
+        </linearGradient>
+        {/* Everything but the sign's lines (light shows, dark hides) */}
+        <mask id="breath-vase-sign" maskUnits="userSpaceOnUse" x={VASE_BOX.x - 10} y={VASE_BOX.y - 10} width={VASE_BOX.w + 20} height={VASE_BOX.h + 20}>
+          <rect x={VASE_BOX.x - 10} y={VASE_BOX.y - 10} width={VASE_BOX.w + 20} height={VASE_BOX.h + 20} style={{ fill: 'var(--color-ink)' }} />
+          <path d={SIGN_D} fill="none" style={{ stroke: 'var(--med-line)' }} strokeWidth="10" strokeLinejoin="round" />
+        </mask>
+      </defs>
+      <g mask="url(#breath-vase-sign)" fill="url(#breath-vase-fill)">
+        {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.06 + 0.07 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
+      </g>
+    </svg>
+  );
+});
+
+/** The thin line of light down the vase's middle (with the inhale only). */
+const VaseLine = React.memo(function VaseLine({ on, still }: { on: boolean; still: boolean }) {
+  return (
+    <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true"
+      data-testid="breath-vase-line" style={{ opacity: on ? 0.45 : 0, transition: still ? undefined : 'opacity 700ms ease' }}>
+      <line x1={VASE_AXIS} x2={VASE_AXIS} y1={VASE_TOP + 3} y2={VASE_BOTTOM - 6} stroke="url(#breath-vase-line)" strokeWidth="0.7"
+        strokeLinecap="round" mask="url(#breath-vase-sign)" />
+    </svg>
+  );
+});
+
+/**
+ * The vase: filled with light from the floor up as the breath comes in (the
+ * belly first, then the chest, the throat, up to the nose), emptied from the top
+ * down as it goes out; a hold keeps it. The light itself is still: a window with
+ * a soft top edge moves over it (down by `shift`, the light moved back up by the
+ * same, so it stays in place). Only transforms change from frame to frame, so the
+ * light is never painted again. The belly swells a little with the breath.
+ */
+function Vase({ level, inhale, still, quiet }: { level: number; inhale: boolean; still: boolean; quiet: boolean }) {
+  const shift = vaseShift(level) * 100;
+  const swell = still ? 1 : 1 + 0.05 * level;
+  return (
+    <div className="absolute pointer-events-none" data-testid="breath-vase" data-level={level.toFixed(3)}
+      style={{ ...VASE_PLACE, opacity: quiet ? 0.7 : 1, transform: `translateY(${shift.toFixed(3)}%)`, willChange: 'transform', maskImage: VASE_EDGE, WebkitMaskImage: VASE_EDGE }}>
+      <div className="absolute inset-0" data-testid="breath-vase-light"
+        style={{ transform: `translateY(${(-shift).toFixed(3)}%) scaleX(${swell.toFixed(4)})`, willChange: 'transform' }}>
+        <VaseLight />
+        <VaseLine on={inhale} still={still} />
+      </div>
+    </div>
+  );
+}
+
 /** The air's gradients, along each way it goes: faint where it comes from or fades out. */
 const AirDefs = React.memo(function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
   const o = EXHALE[via].from;
@@ -433,15 +565,24 @@ export function BreathingHero({
         />
       </div>
 
-      {/* The air over the hood and the face, to the nose and from it: in front of the figure (and its sign) */}
-      {airWay && (
+      {/* The vase inside the figure: over it, under the air */}
+      {!idle && <Vase level={level} inhale={isInhale} still={reduceMotion} quiet={quiet} />}
+
+      {/* In front of the figure: the vase's faint edge, and the air over the hood and the
+          face, to the nose and from it (over the figure and its sign) */}
+      {!idle && (
         <svg viewBox="0 0 320 320" className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" aria-hidden="true">
           <defs>
             <clipPath id="breath-airflow-front">{airClip(AIR_SPLIT, C + R_GLASS - AIR_SPLIT)}</clipPath>
           </defs>
-          <g opacity={quiet ? 0.7 : 1} clipPath="url(#breath-glass)">
-            <g clipPath="url(#breath-airflow-front)" data-testid="breath-air-front"><Air {...air} /></g>
-          </g>
+          {/* The vessel itself: only a breath of an edge */}
+          <path d={VASE_PATHS[0]} transform={`translate(${FIG_X} ${FIG_Y}) scale(${FIG_S})`} fill="none"
+            style={{ stroke: 'var(--breath-air-in)' }} strokeOpacity={quiet ? 0.07 : 0.1} strokeWidth="0.8" />
+          {airWay && (
+            <g opacity={quiet ? 0.7 : 1} clipPath="url(#breath-glass)">
+              <g clipPath="url(#breath-airflow-front)" data-testid="breath-air-front"><Air {...air} /></g>
+            </g>
+          )}
         </svg>
       )}
     </div>

@@ -103,6 +103,8 @@ test('the breath fills the glass with the inhale and empties it with the exhale 
   const mid = await level();
   expect(mid, 'half way through the inhale').toBeGreaterThan(0.3);
   expect(mid).toBeLessThan(0.7);
+  // The vase inside the figure fills with the same breath.
+  await expect(page.getByTestId('breath-vase')).toHaveAttribute('data-level', mid.toFixed(3));
   await page.clock.runFor(2_250);
   await expect(page.getByTestId('breath-phase-word')).toHaveText('Εισπνοή');
   expect(await level(), 'the end of the inhale: nearly full').toBeGreaterThan(0.9);
@@ -126,9 +128,13 @@ test('the air in the glass: in from above to the nose, out from the mouth in 4-6
   const hero = page.getByTestId('breath-glass').locator('xpath=ancestor::div[1]');
   await expect(hero.locator('path[d^="M144,205 C144,189"]')).toHaveCount(2);
   await expect(page.getByTestId('breath-air')).toHaveCount(0);
+  await expect(page.getByTestId('breath-vase')).toHaveCount(0);
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1_000);
   await page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first().click();
   await page.clock.runFor(1_500);
+  // The vase inside the figure, under the air; the sign on the chest stays as it was.
+  await expect(page.getByTestId('breath-vase')).toHaveCount(1);
+  await expect(hero.locator('path[d^="M144,205 C144,189"]')).toHaveCount(2);
   const air = page.getByTestId('breath-air');
   await expect(air).toHaveAttribute('data-way', 'in');
   await expect(air).toHaveAttribute('data-moving', 'true');

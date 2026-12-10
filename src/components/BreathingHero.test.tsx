@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, type Thread } from './BreathingHero';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, vaseOutline, vaseShift, VASE_TOP, VASE_BOTTOM, type Thread } from './BreathingHero';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
@@ -283,4 +283,80 @@ describe('the breathing guide: a glass of water', () => {
       expect(exhaleViaOf(p), p.id).toBe(says ? 'mouth' : 'nose');
     }
   });
+
+  // ── The vase inside the figure
+  /** The vase's half-width at height `y` (in the figure), from its outline. */
+  const vaseWidthAt = (y: number) => {
+    const right = vaseOutline().filter(p => p.x >= 170);
+    return right.reduce((best, p) => Math.abs(p.y - y) < Math.abs(best.y - y) ? p : best).x - 170;
+  };
+
+  it('the vase: one vessel from just above the nose down to the lap, narrow at the throat, widest at the belly', () => {
+    expect(VASE_TOP, 'its cap: above the nostrils (195), below the eyes (183)').toBeGreaterThan(183);
+    expect(VASE_TOP).toBeLessThan(190);
+    expect(VASE_BOTTOM, 'its floor: low over the lap, within the legs (to 378)').toBeGreaterThan(355);
+    expect(VASE_BOTTOM).toBeLessThan(378);
+    expect(vaseWidthAt(204), 'a thin neck past the mouth').toBeLessThan(4);
+    expect(vaseWidthAt(257), 'wider at the chest').toBeGreaterThan(vaseWidthAt(225));
+    expect(vaseWidthAt(325), 'widest at the belly').toBeGreaterThan(vaseWidthAt(257));
+    expect(Math.max(...vaseOutline().map(p => Math.abs(p.x - 170)))).toBeLessThan(52);
+    // Symmetric about the middle line.
+    const xs = vaseOutline().map(p => p.x - 170);
+    expect(Math.min(...xs)).toBeCloseTo(-Math.max(...xs), 6);
+  });
+
+  it('the inhale fills the vase from the belly up to the nose; the exhale empties it from the top down; a hold keeps it', () => {
+    expect(vaseShift(0)).toBe(1);
+    expect(vaseShift(1)).toBe(0);
+    expect(vaseShift(Number.NaN)).toBe(1);
+    /** How far down the window over the light is (in % of its height), and the light kept in place under it. */
+    const vaseAt = (phases: typeof fiveFive, i: number, x: number) => {
+      const level = glassAt(phases, i, x);
+      const vase = screen.getByTestId('breath-vase');
+      expect(vase.getAttribute('data-level')).toBe(level.toFixed(3));
+      const down = Number(/translateY\(([-\d.]+)%\)/.exec(vase.style.transform)![1]);
+      const back = Number(/translateY\(([-\d.]+)%\)/.exec(screen.getByTestId('breath-vase-light').style.transform)![1]);
+      expect(back).toBeCloseTo(-down, 6);
+      return down;
+    };
+    let prev = Infinity;
+    for (const x of [0.1, 0.4, 0.7, 0.95]) { const y = vaseAt(fiveFive, 0, x); expect(y, `inhale ${x}`).toBeLessThan(prev); prev = y; }
+    expect(prev, 'nearly full at the end of the inhale').toBeLessThan(10);
+    for (const x of [0.1, 0.4, 0.7, 0.95]) { const y = vaseAt(fiveFive, 1, x); expect(y, `exhale ${x}`).toBeGreaterThan(prev); prev = y; }
+    expect(vaseAt(box, 1, 0.2)).toBe(vaseAt(box, 1, 0.8));
+    // Its window has a soft top edge, and moves by a transform alone.
+    const vase = screen.getByTestId('breath-vase');
+    expect(vase.style.willChange).toBe('transform');
+  });
+
+  it('the vase leaves the sign on the chest alone, has no anatomy and no sparkles, and is not there before the start', () => {
+    glassAt(fiveFive, 1, 0.3);
+    const vase = screen.getByTestId('breath-vase');
+    expect(vase.querySelectorAll('circle').length).toBe(0);
+    // The light leaves out the sign's lines (the same figure-eight, at its place on the chest).
+    const hole = document.querySelector('#breath-vase-sign path')!;
+    expect(hole.getAttribute('d')).toMatch(/^M 144 257 C 144 241 162 241 170 257/);
+    expect(Number(hole.getAttribute('stroke-width'))).toBeGreaterThanOrEqual(8);
+    expect(vase.querySelector('[mask="url(#breath-vase-sign)"]')).not.toBeNull();
+    // The line down the middle only with the inhale.
+    expect(screen.getByTestId('breath-vase-line').style.opacity).toBe('0');
+    glassAt(fiveFive, 0, 0.5);
+    expect(screen.getByTestId('breath-vase-line').style.opacity).not.toBe('0');
+    cleanup();
+    render(<AccessibilityProvider><BreathingHero phaseIdx={-1} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={0.5} /></AccessibilityProvider>);
+    expect(screen.queryByTestId('breath-vase')).toBeNull();
+  });
+
+  it('the belly swells a little with the breath; with less motion it stays still', () => {
+    const scaleAt = (x: number) => {
+      glassAt(fiveFive, 0, x);
+      return Number(/scaleX\(([\d.]+)\)/.exec(screen.getByTestId('breath-vase-light').style.transform)![1]);
+    };
+    expect(scaleAt(0.9)).toBeGreaterThan(scaleAt(0.3));
+    expect(scaleAt(0.9)).toBeLessThan(1.08);
+    localStorage.setItem('n_mindfulness_reduce_motion', 'true');
+    expect(scaleAt(0.3)).toBe(1);
+    expect(scaleAt(0.9)).toBe(1);
+  });
 });
+
