@@ -75,14 +75,16 @@ describe('the book\'s safety notes, word for word', () => {
 });
 
 describe('the safety review (12/12/2026)', () => {
-  it('the long exhale: the belly draws in gently, without strain, in the book and the app chapters', () => {
-    const old = [/μη μαζεύεις την κοιλιά/, /δεν χρειάζεται να μαζεύεις την κοιλιά/, /ούτε να σφίξεις την κοιλιά/, /χωρίς να σφίγγεις την κοιλιά/,
-      /or draw the belly in/, /no tightening of the belly/, /or to tighten the belly/, /there is no need to draw the belly in\. The pause/];
+  // The author (12/12): the book does not change again. The belly on the long exhale is in the
+  // app's practice guides only; the book and its chapters in the app keep their own wording.
+  it('the long exhale: the belly draws in gently in the practice guides; the book keeps its wording', () => {
     for (const name of ['chapters.ts', 'workbook_el.md', 'workbook_en.md']) {
-      for (const re of old) expect(SOURCES[name], `${name}: ${re}`).not.toMatch(re);
+      expect(SOURCES[name], name).not.toContain('η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα');
+      expect(SOURCES[name], name).not.toContain('the belly draws in gently, without strain');
     }
-    for (const name of ['chapters.ts', 'workbook_el.md']) expect(SOURCES[name].split('η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα').length - 1, name).toBeGreaterThanOrEqual(4);
-    for (const name of ['chapters.ts', 'workbook_en.md']) expect(SOURCES[name].split('the belly draws in gently, without strain').length - 1, name).toBeGreaterThanOrEqual(4);
+    expect(SOURCES['workbook_en.md']).toContain('there is no need to draw the belly in');
+    expect(SOURCES['breathPatterns.ts']).toContain('η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα');
+    expect(SOURCES['breathPatterns.ts']).toContain('the belly draws in gently, without strain');
   });
 
   it('sky gazing in the Program: never at the sun', () => {
