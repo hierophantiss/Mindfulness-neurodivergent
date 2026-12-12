@@ -28,6 +28,9 @@ export interface MeditatorFigureProps {
   /** Small sizes: with `focus`, show only the lit part (no dimmed ones), and skip
    *  the blur filters (the card draws the glow, more cheaply). */
   small?: boolean;
+  /** Without the forearms and the hands resting in the lap: the breathing guide draws
+   *  them itself, one hand on the belly and one on the chest (BreathingHero `hands`). */
+  handsFree?: boolean;
 }
 
 /** The four axes' colours (index.css, --med-axis-*). */
@@ -82,7 +85,8 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
   focus,
   voice = false,
   ninja = false,
-  small = false
+  small = false,
+  handsFree = false
 }: MeditatorFigureProps) {
   const { reduceMotion } = useAccessibility();
   // This figure's own ids (useId gives e.g. «r1» or _r_1_: only letters, digits, - and _ stay, for url(#…)).
@@ -256,13 +260,16 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 578,1448 C 590,1462 594,1482 586,1500" fill="none" strokeWidth="8" />
 
               {/* Forearms, from the elbows down to the hands resting on the legs */}
+              {!handsFree && <>
               <path d="M 404,1260 C 428,1318 458,1378 496,1418 L 518,1496 C 436,1490 350,1462 300,1420 C 280,1380 268,1330 268,1290 C 320,1290 370,1276 404,1260 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} />
               <path d="M 936,1260 C 912,1318 882,1378 844,1418 L 822,1496 C 904,1490 990,1462 1040,1420 C 1060,1380 1072,1330 1072,1290 C 1020,1290 970,1276 936,1260 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} />
+              </>}
 
               {/* The body axis, in front of the hoodie, as on the cover */}
               <line x1="670" y1="718" x2="670" y2="1420" stroke="var(--med-gravity-line)" strokeWidth={focus === 'body' ? 22 : 9} style={{ opacity: Math.min(1, getOpacity('body') * 1.5) }} className="axis-layer" />
 
               {/* Hands resting together on the legs, palms joined */}
+              {!handsFree && <>
               <path d="M 494,1418 C 566,1398 640,1406 670,1434 L 670,1524 C 616,1540 556,1528 516,1496 Z" fill="var(--med-skin)" />
               <path d="M 846,1418 C 774,1398 700,1406 670,1434 L 670,1524 C 724,1540 784,1528 824,1496 Z" fill="var(--med-skin)" />
               {/* Where the palms meet, and the fingers */}
@@ -271,6 +278,7 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 768,1478 C 734,1490 700,1502 676,1512" fill="none" strokeWidth="7" opacity="0.6" />
               <path d="M 566,1410 C 606,1408 646,1416 664,1436" fill="none" strokeWidth="7" opacity="0.6" />
               <path d="M 774,1410 C 734,1408 694,1416 676,1436" fill="none" strokeWidth="7" opacity="0.6" />
+              </>}
 
               {/* The ninja's headband tails, flowing out behind the hood */}
               {ninja && (

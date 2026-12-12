@@ -21,6 +21,8 @@ interface BreathingHeroProps {
   paused?: boolean;
   /** Where the exhale leaves: the mouth where the practice says so, else the nose. */
   exhaleVia?: 'mouth' | 'nose';
+  /** One hand on the belly, one on the chest, rising with the breath (belly first). */
+  hands?: boolean;
 }
 
 /** The colour of each phase: its word, its step in the cycle, the water (index.css). */
@@ -362,6 +364,60 @@ function Vase({ level, inhale, still, quiet }: { level: number; inhale: boolean;
   );
 }
 
+/** How far each hand has risen, 0..1, as the vase fills: the belly first, then the chest
+ *  (from about the middle of the inhale); on the exhale they come down the same way back. */
+export function handsRise(level: number): { belly: number; chest: number } {
+  const l = Math.max(0, Math.min(1, Number.isFinite(level) ? level : 0));
+  const ease = (t: number) => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t)))) / 2;
+  return { belly: ease(l / 0.6), chest: ease((l - 0.45) / 0.55) };
+}
+/** How far up a hand goes at the top of the breath, in the figure's units (its picture is 340 wide). */
+const HAND_LIFT = { belly: 3.4, chest: 2.4 };
+/** The figure's own drawing: cover units, placed as MeditatorFigure places them. */
+const COVER = 'translate(0 52) translate(66.8 61) scale(0.154)';
+
+/**
+ * The two hands of «Χέρι στην Κοιλιά, Χέρι στο Στήθος»: the right forearm across to the
+ * belly, the left one up the side to the chest, beside the sign (never over it: the ∞
+ * stays whole). They rise a little as the vase fills, the belly hand first; with less
+ * motion they stay still. Drawn over the figure, under the vase's light.
+ */
+const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number; chest: number; quiet: boolean }) {
+  const line = { stroke: 'var(--med-line)', strokeWidth: 12, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+  return (
+    <div className={`absolute pointer-events-none transition-[filter] duration-1000 ${quiet ? 'brightness-[0.82] grayscale-[25%]' : ''}`}
+      style={{ left: '17%', top: '14.2%', width: '66%' }} data-testid="breath-hands">
+      <svg viewBox="0 0 340 420" width="100%" className="block h-auto overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="breath-hands-sleeve" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style={{ stopColor: 'var(--med-hoodie-top)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--med-hoodie-bottom)' }} />
+          </linearGradient>
+        </defs>
+        {/* On the belly: the forearm comes in from the elbow, the fingers point to the middle */}
+        <g data-testid="breath-hand-belly" data-rise={belly.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.belly * belly).toFixed(3)})`}>
+          {/* a little larger than the drawing's own, from the elbow, and up to the belly */}
+          <g transform={`${COVER} translate(300 1240) scale(1.2) translate(-300 -1300)`} {...line}>
+            <path d="M 404,1246 C 446,1250 494,1256 534,1262 L 536,1340 C 470,1352 382,1352 300,1342 C 278,1322 266,1300 268,1278 C 320,1268 370,1254 404,1246 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 522,1260 C 586,1238 664,1244 708,1268 C 734,1282 734,1318 708,1332 C 664,1352 586,1352 526,1338 Z" style={{ fill: 'var(--med-skin)' }} />
+            <path d="M 560,1262 C 592,1236 632,1230 654,1244" fill="none" strokeWidth="9" />
+            <path d="M 606,1296 C 640,1294 676,1296 704,1300" fill="none" strokeWidth="7" opacity="0.6" />
+          </g>
+        </g>
+        {/* On the chest: the forearm rises along the side; the hand rests beside the sign, on the heart's side */}
+        <g data-testid="breath-hand-chest" data-rise={chest.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.chest * chest).toFixed(3)})`}>
+          <g transform={`${COVER} translate(1000 1280) scale(1.15) translate(-1000 -1280)`} {...line}>
+            <path d="M 1070,1290 C 1066,1210 1044,1130 1016,1068 L 928,1050 C 930,1120 936,1200 936,1258 C 980,1274 1030,1284 1070,1290 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 928,1056 C 900,1004 872,948 872,912 C 872,886 902,876 922,890 C 952,918 994,990 1018,1070 Z" style={{ fill: 'var(--med-skin)' }} />
+            <path d="M 930,1036 C 908,1024 890,1006 884,986" fill="none" strokeWidth="9" />
+            <path d="M 952,1000 C 940,970 924,940 904,912" fill="none" strokeWidth="7" opacity="0.6" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+});
+
 /** The air's gradients, along each way it goes: faint where it comes from or fades out. */
 const AirDefs = React.memo(function AirDefs({ via }: { via: 'mouth' | 'nose' }) {
   const o = EXHALE[via].from;
@@ -483,6 +539,7 @@ export function BreathingHero({
   color: colorProp,
   paused = false,
   exhaleVia = 'nose',
+  hands = false,
 }: BreathingHeroProps) {
   const { reduceMotion } = useAccessibility();
   const idle = phaseIdx === -1 && !paused;
@@ -577,8 +634,15 @@ export function BreathingHero({
           durationMs={durationMs}
           hideBreathRing
           bare
+          handsFree={hands}
         />
       </div>
+
+      {/* One hand on the belly, one on the chest: they rise with the vase (still with less motion) */}
+      {hands && (() => {
+        const rise = reduceMotion || idle ? { belly: 0, chest: 0 } : handsRise(level);
+        return <Hands belly={rise.belly} chest={rise.chest} quiet={quiet} />;
+      })()}
 
       {/* The vase inside the figure: over it, under the air */}
       {!idle && <Vase level={level} inhale={isInhale} still={reduceMotion} quiet={quiet} />}

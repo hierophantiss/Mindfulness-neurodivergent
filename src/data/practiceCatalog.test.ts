@@ -403,3 +403,16 @@ describe('«Κλείδωμα» is hyperfocus, not numbness (Chapter 5)', () => {
     for (const d of CHECKIN_DETAILS.hypo!) for (const a of d.actions) expect(a.path, d.id).not.toMatch(/\/practice\/space\//);
   });
 });
+
+describe('hand on belly, hand on chest · 5-5 (the author\'s idea, 12/12)', () => {
+  it('is a 5-5 breath with no hold, offered for calm and numbness, not tension', () => {
+    const p = BREATH_PATTERNS.find(b => b.id === 'hands-belly-chest')!;
+    expect(p.hands).toBe(true);
+    expect(p.phases.map(ph => ph.dur)).toEqual([5000, 5000]);
+    expect(p.phases.some(ph => ph.armFrom === ph.armTo)).toBe(false);
+    expect(CHECKIN_TAGS['hands-belly-chest']).toEqual(['balanced', 'hypo']);
+    expect(PRACTICE_CATALOG.find(i => i.id === 'hands-belly-chest')!.path).toBe('/practice/breath/hands-belly-chest');
+    expect(p.desc.el).toContain('η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα');
+    expect(p.desc.en).toContain('the belly draws in gently, without strain');
+  });
+});

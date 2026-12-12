@@ -1013,6 +1013,7 @@ export default function PracticeBreath() {
                       color={phaseColor}
                       paused={!running && started}
                       exhaleVia={exhaleViaOf(pattern)}
+                      hands={!!pattern.hands}
                     />
                   )}</LiveTick>
                 </motion.div>

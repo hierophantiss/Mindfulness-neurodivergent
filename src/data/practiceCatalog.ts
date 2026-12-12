@@ -73,6 +73,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   // 4-7-8: only a variant of 4-2-7 (17/10); its 7-second hold is not a first step in tension.
   // In tension the breath is 4-6, without a hold, as in the book (ch. 8, Protocol 1):
   // holding the breath can raise the tension (12/11). 4-2-6-1 and 4-2-7-1 suit calm.
+  // Hand on belly, hand on chest (5-5, no hold): calm and numbness; tension's breath is 4-6.
+  'hands-belly-chest': [B, L],
   'breath-5-5': [B], 'breath-4-6': [H], '4-2-6-1': [B], '4-2-7-1': [B], '4-7-8': [], 'box-breathing': [L, B], 'sos-breath': [H],
   // Cyclic sighing: two inhales and a long exhale, no hold, so it is offered for tension beside 4-6 (30/11).
   'cyclic-sigh': [H],

@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, vaseOutline, vaseShift, VASE_TOP, VASE_BOTTOM, type Thread } from './BreathingHero';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, vaseOutline, vaseShift, handsRise, VASE_TOP, VASE_BOTTOM, type Thread } from './BreathingHero';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
@@ -364,3 +364,16 @@ describe('the breathing guide: a glass of water', () => {
   });
 });
 
+
+describe('hand on belly, hand on chest', () => {
+  it('the belly hand rises first, then the chest hand; both come back down', () => {
+    const early = handsRise(0.3);
+    expect(early.belly).toBeGreaterThan(0.3);
+    expect(early.chest).toBe(0);
+    const late = handsRise(0.8);
+    expect(late.belly).toBe(1);
+    expect(late.chest).toBeGreaterThan(0);
+    expect(handsRise(1)).toEqual({ belly: 1, chest: 1 });
+    expect(handsRise(0)).toEqual({ belly: 0, chest: 0 });
+  });
+});

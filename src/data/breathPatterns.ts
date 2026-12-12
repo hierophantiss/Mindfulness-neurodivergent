@@ -37,6 +37,9 @@ export interface BreathPattern {
   /** Where the exhale leaves (the air drawn in the practice's glass): through the mouth only where
    *  the practice's own text says so (4-6 «At the Peak», SOS, cyclic sighing); otherwise the nose. */
   exhaleVia?: 'mouth' | 'nose';
+  /** The figure sits with one hand on the belly and the other on the chest, and the hands
+   *  rise and fall with the breath (belly first, then chest): BreathingHero's `hands`. */
+  hands?: boolean;
 }
 
 /** Where a breath's exhale leaves: its own `exhaleVia`, else the nose. */
@@ -236,6 +239,48 @@ export const BREATH_PATTERNS: BreathPattern[] = [
       {
         label: { el: "Εκπνοή", en: "Exhale" },
         sub: { el: "πολύ μακριά εκπνοή (7s)", en: "very long exhale (7s)" },
+      },
+    ],
+  },
+  {
+    // The author's idea (12/12/2026): 5-5 with one hand on the belly and one on the chest,
+    // to feel the belly fill first, then the chest (the vase). No hold. Awaits his look.
+    id: "hands-belly-chest",
+    evidence: {
+      el: 'Συστηματική ανασκόπηση 15 μελετών για την αργή αναπνοή (κάτω από 10 ανάσες το λεπτό· το 5-5 είναι 6): συνδέθηκε με μεγαλύτερη μεταβλητότητα του καρδιακού ρυθμού, με αίσθημα χαλάρωσης και με λιγότερο άγχος.',
+      en: 'A systematic review of 15 studies on slow breathing (under 10 breaths a minute; 5-5 is 6): it was linked with higher heart rate variability, a sense of relaxation and less anxiety.',
+      ref: 'study-zaccaro',
+    },
+    axis: 'breath',
+    category: "breath",
+    hasBinaural: true,
+    hands: true,
+    title: { el: "5-5", en: "5-5" },
+    subtitle: { el: "Χέρι στην Κοιλιά, Χέρι στο Στήθος", en: "Hand on Belly, Hand on Chest" },
+    desc: {
+      el: "Το ένα χέρι στην κοιλιά, το άλλο στο στήθος. Εισπνοή 5: πρώτα ανεβαίνει το χέρι της κοιλιάς, μετά λίγο το χέρι του στήθους. Εκπνοή 5: η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα. Χωρίς παύση. Αν ζαλιστείς, γύρνα στη συνηθισμένη σου αναπνοή.",
+      en: "One hand on the belly, the other on the chest. Inhale 5: the belly hand rises first, then the chest hand a little. Exhale 5: the belly draws in gently, without strain. No pause. If you feel dizzy, return to your ordinary breathing.",
+    },
+    totalCycleDurationMs: 10000,
+    audioConfig: {
+      base: 200,
+      beat: 10,
+      pulse: 0,
+      ambientLayers: ['ocean', 'wind'],
+    },
+    skipIntro: true,
+    phases: [
+      { dur: 5000, armFrom: 0, armTo: 1 },
+      { dur: 5000, armFrom: 1, armTo: 0 },
+    ],
+    labels: [
+      {
+        label: { el: "Εισπνοή", en: "Inhale" },
+        sub: { el: "η κοιλιά, μετά το στήθος (5s)", en: "belly, then chest (5s)" },
+      },
+      {
+        label: { el: "Εκπνοή", en: "Exhale" },
+        sub: { el: "η κοιλιά μαζεύεται απαλά (5s)", en: "the belly draws in gently (5s)" },
       },
     ],
   },
