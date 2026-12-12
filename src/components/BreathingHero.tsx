@@ -375,6 +375,8 @@ export function handsRise(level: number): { belly: number; chest: number } {
 const HAND_LIFT = { belly: 5, chest: 3.2 };
 /** The figure's own drawing: cover units, placed as MeditatorFigure places them. */
 const COVER = 'translate(0 52) translate(66.8 61) scale(0.154)';
+/** Where the left hand rests: flat on the ∞, over the heart, the fingers across the chest. */
+const CHEST_HAND = 'translate(862 936) rotate(-90) scale(-1.05 1.05)';
 /**
  * One hand, its back seen from the front (the palm on the body), in the cover's units: the
  * wrist at 0,0 and the fingers up, the thumb on the left. About 290 long (the face is
@@ -403,9 +405,9 @@ function HandBack({ transform }: { transform: string }) {
  * The two hands of «Χέρι στην Κοιλιά, Χέρι στο Στήθος». The right arm: the elbow a little
  * out at the side, the sleeve across to the belly, the hand flat on it, the fingers
  * towards the middle, the thumb up towards the ribs. The left arm: the elbow out at the
- * side, the sleeve up and in, the hand flat on the chest just under the sign (never over
- * it: the ∞ stays whole), the fingers across towards the other side, the thumb up; the
- * palm on the chest, not on the shoulder (the author, 12/12). They rise a
+ * side, the sleeve up and in, the palm flat on the ∞, over the heart (only here may a hand
+ * cover the sign; its colours glow around the hand, so it is still felt), the fingers
+ * across towards the other side, the thumb up (the author, 12/12). They rise a
  * little as the vase fills, the belly hand first; with less motion they stay still. Drawn
  * over the figure, under the vase's light.
  */
@@ -420,6 +422,13 @@ const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number
             <stop offset="0%" style={{ stopColor: 'var(--med-hoodie-top)' }} />
             <stop offset="100%" style={{ stopColor: 'var(--med-hoodie-bottom)' }} />
           </linearGradient>
+          {/* The sign's colours, across the hand from the fingertips to the wrist, as on the ∞ */}
+          <linearGradient id="breath-hands-sign" x1="0%" y1="0%" x2="0%" y2="100%">
+            {[1, 2, 3, 4, 5, 6].map((n, i) => <stop key={n} offset={`${i * 20}%`} style={{ stopColor: `var(--med-sign-${n})` }} />)}
+          </linearGradient>
+          <filter id="breath-hands-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="26" />
+          </filter>
         </defs>
         {/* The right arm (on the viewer's left): the hand on the belly */}
         <g data-testid="breath-hand-belly" data-rise={belly.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.belly * belly).toFixed(3)})`}>
@@ -437,10 +446,12 @@ const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number
             <path d="M 1010,812 C 1060,830 1096,910 1114,1010 C 1130,1110 1160,1220 1176,1300 L 1080,1340 C 1040,1250 990,1130 950,980 C 944,940 940,900 938,862 C 960,840 984,822 1010,812 Z" fill="url(#breath-hands-sleeve)" stroke="none" />
             <path d="M 938,862 C 940,900 944,940 950,980 C 990,1130 1040,1250 1080,1340" fill="none" />
             <path d="M 1064,836 C 1090,884 1104,944 1114,1010 C 1130,1110 1160,1220 1176,1300" fill="none" />
-            <HandBack transform="translate(1010 1140) rotate(-90) scale(-1 1)" />
+            {/* the ∞ still felt under the palm: its colours glow around the hand */}
+            <path d={HAND_BACK} transform={CHEST_HAND} fill="url(#breath-hands-sign)" stroke="url(#breath-hands-sign)" strokeWidth="70" opacity="1" filter="url(#breath-hands-glow)" />
+            <HandBack transform={CHEST_HAND} />
             {/* the sleeve of the forearm, from the elbow at the side up and in to the wrist */}
-            <path d="M 1016,1078 C 1076,1092 1132,1154 1164,1234 C 1186,1290 1186,1354 1146,1386 C 1110,1406 1072,1394 1062,1360 C 1052,1304 1040,1244 1020,1200 Z" fill="url(#breath-hands-sleeve)" />
-            <path d="M 1036,1084 C 1042,1124 1044,1164 1040,1206" fill="none" strokeWidth="8" opacity="0.55" />
+            <path d="M 856,878 C 930,884 1010,930 1070,1010 C 1120,1080 1160,1180 1170,1260 C 1176,1320 1140,1360 1100,1362 C 1064,1364 1040,1340 1034,1310 C 1010,1210 960,1100 862,994 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 880,884 C 888,920 890,958 884,998" fill="none" strokeWidth="8" opacity="0.55" />
           </g>
         </g>
       </svg>
