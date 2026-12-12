@@ -402,9 +402,10 @@ function HandBack({ transform }: { transform: string }) {
 /**
  * The two hands of «Χέρι στην Κοιλιά, Χέρι στο Στήθος». The right arm: the elbow a little
  * out at the side, the sleeve across to the belly, the hand flat on it, the fingers
- * towards the middle, the thumb up towards the ribs. The left arm: the elbow out and down,
- * the sleeve up the side, the hand flat on the chest, the fingers up and a little in,
- * beside the sign (never over it: the ∞ stays whole), the thumb outwards. They rise a
+ * towards the middle, the thumb up towards the ribs. The left arm: the elbow out at the
+ * side, the sleeve up and in, the hand flat on the chest just under the sign (never over
+ * it: the ∞ stays whole), the fingers across towards the other side, the thumb up; the
+ * palm on the chest, not on the shoulder (the author, 12/12). They rise a
  * little as the vase fills, the belly hand first; with less motion they stay still. Drawn
  * over the figure, under the vase's light.
  */
@@ -423,21 +424,23 @@ const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number
         {/* The right arm (on the viewer's left): the hand on the belly */}
         <g data-testid="breath-hand-belly" data-rise={belly.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.belly * belly).toFixed(3)})`}>
           <g transform={COVER} {...line}>
-            <HandBack transform="translate(504 1252) rotate(90) scale(1.05)" />
+            <HandBack transform="translate(504 1295) rotate(90) scale(1.05)" />
             {/* the sleeve of the forearm, over the wrist; the elbow a little out of the body's line */}
-            <path d="M 518,1192 L 522,1310 C 444,1328 364,1366 316,1396 C 272,1402 238,1370 240,1334 C 242,1304 262,1286 290,1276 C 362,1246 440,1214 518,1192 Z" fill="url(#breath-hands-sleeve)" />
-            <path d="M 496,1200 C 504,1236 506,1272 502,1310" fill="none" strokeWidth="8" opacity="0.55" />
+            <path d="M 518,1235 L 522,1353 C 450,1362 370,1390 320,1410 C 276,1416 240,1390 240,1356 C 240,1326 262,1306 292,1296 C 364,1270 440,1250 518,1235 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 496,1243 C 504,1279 506,1315 502,1353" fill="none" strokeWidth="8" opacity="0.55" />
           </g>
         </g>
         {/* The left arm (on the viewer's right): the hand on the chest, beside the sign */}
         <g data-testid="breath-hand-chest" data-rise={chest.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.chest * chest).toFixed(3)})`}>
           <g transform={COVER} {...line}>
-            {/* the upper arm, from the shoulder a little outwards to the elbow */}
-            <path d="M 1004,812 C 1054,826 1090,900 1108,1000 C 1124,1090 1140,1200 1150,1290 L 1060,1330 C 1050,1200 1030,1000 1004,812 Z" fill="url(#breath-hands-sleeve)" />
-            <HandBack transform="translate(1050 1066) rotate(-28) scale(-1 1)" />
-            {/* the sleeve of the forearm, from the elbow up and in to the wrist */}
-            <path d="M 1006,1101 L 1104,1049 C 1124,1130 1140,1220 1150,1290 C 1156,1340 1128,1380 1088,1384 C 1052,1386 1026,1366 1018,1336 C 1012,1250 1010,1170 1006,1101 Z" fill="url(#breath-hands-sleeve)" />
-            <path d="M 1014,1120 C 1046,1104 1080,1086 1112,1068" fill="none" strokeWidth="8" opacity="0.55" />
+            {/* the upper arm, down from the shoulder and a little out to the elbow */}
+            <path d="M 1010,812 C 1060,830 1096,910 1114,1010 C 1130,1110 1160,1220 1176,1300 L 1080,1340 C 1040,1250 990,1130 950,980 C 944,940 940,900 938,862 C 960,840 984,822 1010,812 Z" fill="url(#breath-hands-sleeve)" stroke="none" />
+            <path d="M 938,862 C 940,900 944,940 950,980 C 990,1130 1040,1250 1080,1340" fill="none" />
+            <path d="M 1064,836 C 1090,884 1104,944 1114,1010 C 1130,1110 1160,1220 1176,1300" fill="none" />
+            <HandBack transform="translate(1010 1140) rotate(-90) scale(-1 1)" />
+            {/* the sleeve of the forearm, from the elbow at the side up and in to the wrist */}
+            <path d="M 1016,1078 C 1076,1092 1132,1154 1164,1234 C 1186,1290 1186,1354 1146,1386 C 1110,1406 1072,1394 1062,1360 C 1052,1304 1040,1244 1020,1200 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 1036,1084 C 1042,1124 1044,1164 1040,1206" fill="none" strokeWidth="8" opacity="0.55" />
           </g>
         </g>
       </svg>
