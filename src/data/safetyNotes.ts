@@ -24,3 +24,25 @@ export const DRIFT_NOTE: { title: T; body: T; close: T } = {
     en: 'You do not have to return to the exercise.',
   },
 };
+
+/**
+ * When to stop, in one line, under every short or guided practice outside Space (Space has the
+ * drift note above) and under the steps of the movements (the safety review, 12/12/2026).
+ */
+export const STOP_LINE: T = {
+  el: 'Αν κάτι γίνει πολύ (ζάλη, λίγος αέρας, απόσταση), σταμάτα. Άνοιξε τα μάτια, αν βοηθά, και νιώσε πού στηρίζεσαι. Δεν χρειάζεται να τελειώσεις.',
+  en: 'If something becomes too much (dizziness, too little air, feeling distant), stop. Open your eyes if it helps, and feel what is holding you. You do not need to finish.',
+};
+
+/**
+ * Beside a rhythm with a long pause (4 s or more: box breathing, 4-7-8, the activating flows).
+ * No health promise, only when to skip or ask.
+ */
+export const HEALTH_NOTE: T = {
+  el: 'Αν έχεις πρόβλημα στην καρδιά ή στην αναπνοή, ή είσαι έγκυος, παράλειψε ή μίκρυνε τις παύσεις· αν δεν είσαι σίγουρος/η, ρώτα τον γιατρό σου.',
+  en: 'If you have a heart or breathing condition, or are pregnant, skip or shorten the pauses; if you are unsure, ask your doctor.',
+};
+
+/** Whether a rhythm has a held pause of 4 s or more (the health note goes with it). */
+export const hasLongPause = (phases: { dur: number; armFrom: number; armTo: number }[]) =>
+  phases.some(ph => ph.armFrom === ph.armTo && ph.dur >= 4000);

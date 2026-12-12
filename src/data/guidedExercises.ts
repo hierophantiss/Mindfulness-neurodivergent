@@ -26,7 +26,7 @@ export interface GuidedExercise {
 export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
   // --- ΜΙΚΡΟΔΟΣΕΙΣ ΑΠΟ ΤΟ 8-ΕΒΔΟΜΑΔΟ ΠΡΟΓΡΑΜΜΑ ---
   'axis-pause': {
-    evidence: { en: 'The brain constantly computes gravity; attending to it can steady you', el: 'Ο εγκέφαλος υπολογίζει διαρκώς τη βαρύτητα· η προσοχή σε αυτήν μπορεί να σε σταθεροποιήσει', ref: 'study-mackrous' },
+    evidence: { en: 'The brain constantly computes gravity and the body\'s relation to the ground.', el: 'Ο εγκέφαλος υπολογίζει διαρκώς τη βαρύτητα και τη σχέση του σώματος με το έδαφος.', ref: 'study-mackrous' },
     axis: 'body',
     title: { el: '1 Δευτερόλεπτο (Βαρύτητα & Άξονας)', en: '1 Second Pause (Gravity & Axis)' },
     desc: { el: 'Κανείς δεν θα προσέξει τίποτα. Μια στιγμή επαφής με τη βαρύτητα.', en: 'No one will notice a thing. A moment of contact with gravity.' },
@@ -257,7 +257,7 @@ export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
   'gravity-surrender': {
     evidence: { en: 'Sensing the space around you can act as a cue of safety', el: 'Η αίσθηση του χώρου γύρω σου μπορεί να λειτουργεί ως σήμα ασφάλειας', ref: 'study-gibson' },
     axis: 'body',
-    title: { el: 'Παράδοση στη Βαρύτητα', en: 'Surrender to Gravity' },
+    title: { el: 'Αφήνεσαι στη Βαρύτητα', en: 'Resting into Gravity' },
     desc: { el: 'Άφησε το βάρος σου να πέσει προς τα κάτω. Η γείωση είναι η πρώτη πράξη χαλάρωσης.', en: 'Let your weight drop downwards. Grounding is the first act of relaxation.' },
     duration: 180, // 3 minutes
     color: 'rose',
@@ -373,7 +373,7 @@ export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
   'exhale-rhythm': {
     axis: 'breath',
     title: { el: 'Ο Ρυθμός της Εκπνοής', en: 'Exhale Rhythm' },
-    desc: { el: 'Δώσε έμφαση στη μακριά εκπνοή. Είναι το κλειδί για να έρθει η χαλάρωση.', en: 'Emphasize the long exhale. The key to activating relaxation.' },
+    desc: { el: 'Δώσε έμφαση στη μακριά εκπνοή.', en: 'Emphasize the long exhale.' },
     duration: 300, // 5 minutes
     color: 'cyan',
     instructions: {
@@ -381,15 +381,13 @@ export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
         "Εισπνοή 4 δευτερόλεπτα από μύτη.",
         "Εκπνοή 6-7 δευτερόλεπτα από το στόμα (σαν να φυσάς απαλά μια φλόγα).",
         "Επανάληψη. Ήρεμα, χωρίς υπερβολή.",
-        "Παρατήρησε: η καρδιά επιβραδύνει;",
-        "Άφησε την εκπνοή να λέει: «Είσαι ασφαλής. Μπορείς να αφεθείς»."
+        "Πρόσεξε πώς είναι το σώμα σου τώρα."
       ],
       en: [
         "Inhale for 4 seconds through the nose.",
         "Exhale for 6-7 seconds through the mouth (as if gently blowing on a flame).",
         "Repeat. Stay calm — do not overdo it.",
-        "Observe: does your heart slow down?",
-        "Let the exhale say: 'You are safe. You can let go'."
+        "Notice how your body is now."
       ]
     }
   },

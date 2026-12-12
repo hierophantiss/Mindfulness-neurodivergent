@@ -20,7 +20,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
   // Body (Axis 1)
   {
     id: 'axis-pause',
-    evidence: { en: 'The brain constantly computes gravity; attending to it can steady you', el: 'Ο εγκέφαλος υπολογίζει διαρκώς τη βαρύτητα· η προσοχή σε αυτήν μπορεί να σε σταθεροποιήσει', ref: 'study-mackrous' },
+    evidence: { en: 'The brain constantly computes gravity and the body\'s relation to the ground.', el: 'Ο εγκέφαλος υπολογίζει διαρκώς τη βαρύτητα και τη σχέση του σώματος με το έδαφος.', ref: 'study-mackrous' },
     axis: 'body',
     title: { el: '1 Δευτερόλεπτο (Άξονας)', en: '1 Second (Axis)' },
     type: 'body',
@@ -38,7 +38,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     type: 'body',
     dur: { el: '30 δευτ.', en: '30 sec' },
     maxSeconds: 30,
-    desc: { el: 'Άφησε την κοιλιά να χαλαρώσει εντελώς. Στέλνει άμεσο σήμα ασφάλειας στο νευρικό σύστημα.', en: 'Let your belly relax completely. Sends an immediate safety signal to the nervous system.' },
+    desc: { el: 'Άφησε την κοιλιά να χαλαρώσει εντελώς.', en: 'Let your belly relax completely.' },
     iconName: 'Anchor',
     link: '/practice/body/soft-belly'
   },
@@ -116,7 +116,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     type: 'body',
     dur: { el: '20 δευτ.', en: '20 sec' },
     maxSeconds: 20,
-    desc: { el: 'Άφησε το σώμα να γίνει λίγο πιο βαρύ, ένα χιλιοστό πιο κάτω, μέσα στο στήριγμα. Παράδοση.', en: 'Let the body grow a little heavier, one millimetre further into the support. Surrender.' },
+    desc: { el: 'Άφησε το σώμα να γίνει λίγο πιο βαρύ, ένα χιλιοστό πιο κάτω, μέσα στο στήριγμα.', en: 'Let the body grow a little heavier, one millimetre further into the support.' },
     iconName: 'Anchor',
     link: '/practice/body/gravity-sink'
   },
@@ -131,7 +131,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     // The 5-5 guide for one minute (data/shortBreath.ts).
     dur: { el: '1 λεπτό', en: '1 minute' },
     maxSeconds: 60,
-    desc: { el: 'Συμμετρία (5 εισπνοή - 5 εκπνοή). Ρυθμίζει το νευρικό σύστημα χωρίς εντοπισμό.', en: 'Symmetry (5 in - 5 out). Regulates the nervous system invisibly.' },
+    desc: { el: 'Συμμετρία: 5 εισπνοή, 5 εκπνοή.', en: 'Symmetry: 5 in, 5 out.' },
     iconName: 'Zap',
     link: shortBreathPath('rhythm-5-5')
   },

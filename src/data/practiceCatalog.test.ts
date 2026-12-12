@@ -69,9 +69,9 @@ describe('practice catalogue', () => {
     expect(getCheckinActions('hyper').some(a => a.path.endsWith('sos-breath'))).toBe(true);
   });
 
-  it('the second step has at most four choices, each with a step and real practices', () => {
+  it('the second step has at most four choices (five in tension), each with a step and real practices', () => {
     for (const [state, list] of Object.entries(CHECKIN_DETAILS)) {
-      expect(list!.length, state).toBeLessThanOrEqual(4);
+      expect(list!.length, state).toBeLessThanOrEqual(state === 'hyper' ? 5 : 4);
       for (const d of list!) {
         expect(d.step.el && d.step.en, d.id).toBeTruthy();
         for (const a of d.actions) if (a.path) expect(opensRealExercise(a.path), `${d.id} → ${a.path}`).toBe(true);
@@ -313,6 +313,17 @@ describe('tension: no practice that rests in or holds the breath (the author, 12
       .map(b => b.id);
     expect(held).toEqual([]);
   });
+
+  it('in tension, a pause of at most 1 s (before a sound, in a flow); nothing longer (the author, 12/12)', () => {
+    const long = forTag('hyper')
+      .map(i => ({ i, b: BREATH_PATTERNS.find(b => b.id === i.id || b.id === SHORT_BREATHS[i.id]?.pattern) }))
+      .filter(({ b }) => b && b.phases.some(ph => ph.armFrom === ph.armTo && ph.dur > 1000))
+      .map(({ i }) => i.id);
+    expect(long).toEqual([]);
+    // These stay in tension, with their 1 s pause.
+    for (const id of ['bhramari-humming', 'aum-resonance', 'taichi-fourfold']) expect(CHECKIN_TAGS[id], id).toContain('hyper');
+    expect(CHECKIN_TAGS['c-major-resonance']).not.toContain('hyper');
+  });
 });
 
 describe('numbness: the box rhythm stays (the author: a hold can help to breathe better there)', () => {
@@ -379,5 +390,16 @@ describe('calm: Space and Attention first, as the card says', () => {
     expect(reads[1].book).toBe(true);
     // Nothing read yet: chapter 1 (the page itself asks lib/readingSpot where you left off).
     expect(reads[1].path).toBe('/chapters/1');
+  });
+});
+
+describe('«Κλείδωμα» is hyperfocus, not numbness (Chapter 5)', () => {
+  it('is offered under tension, not numbness, with grounding first', () => {
+    expect(CHECKIN_DETAILS.hypo!.map(d => d.id)).not.toContain('hyperfocus');
+    const locked = CHECKIN_DETAILS.hyper!.find(d => d.id === 'hyperfocus')!;
+    expect(locked.actions[0].path).toBe('/practice/body/contact-observe');
+  });
+  it('numbness offers no open-space step', () => {
+    for (const d of CHECKIN_DETAILS.hypo!) for (const a of d.actions) expect(a.path, d.id).not.toMatch(/\/practice\/space\//);
   });
 });

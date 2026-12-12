@@ -85,6 +85,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
       el: [`Νιώσε ταυτόχρονα ${AXIS_LINE.el}, που σε κρατά όρθιο.`, 'Χωρίς να σφίγγεσαι. Συνέχισε τη μέρα σου.'],
       en: [`At the same time, feel ${AXIS_LINE.en}, holding you upright.`, 'Without tensing. Carry on with your day.'],
     },
+    // What the study found, no more (the safety review, 12/12).
+    evidence: MACKROUS_GROUND,
   },
   'soft-belly': {
     card: { el: 'Από τη βαρύτητα στην κοιλιά, με μία μακριά εκπνοή.', en: 'From gravity to the belly, with one long exhale.' },
@@ -196,12 +198,12 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     },
   },
   'gravity-surrender': {
-    title: { el: 'Παράδοση στη Βαρύτητα', en: 'Surrender to Gravity' },
+    title: { el: 'Αφήνεσαι στη Βαρύτητα', en: 'Resting into Gravity' },
     sub: { el: 'Άφησε το βάρος σου να πέσει. Η γείωση είναι η πρώτη πράξη χαλάρωσης.', en: 'Let your weight drop. Grounding is the first act of relaxation.' },
     setup: { el: 'Στάσου ή κάθισε.', en: 'Stand or sit.' },
     steps: {
-      el: ['Νιώσε τα πέλματα και τον [[άξονα|axis]].', 'Με κάθε εκπνοή άφησε το βάρος να βυθιστεί λίγο περισσότερο στη γη.', 'Νιώσε τη βαρύτητα να σε τραβά. Δεν αντιστέκεσαι.', 'Πρόσεξε: το σώμα γίνεται πιο σταθερό;'],
-      en: ['Feel your feet and your [[axis|axis]].', 'With each exhale, let the weight sink a little further into the ground.', 'Feel gravity drawing you down. You do not resist.', 'Notice: is the body growing steadier?'],
+      el: ['Νιώσε τα πέλματα και τον [[άξονα|axis]].', 'Με κάθε εκπνοή άφησε το βάρος να βυθιστεί λίγο περισσότερο στη γη.', 'Νιώσε τη βαρύτητα να σε κρατά. Δεν χρειάζεται να κρατάς εσύ.', 'Πρόσεξε: το σώμα γίνεται πιο σταθερό;'],
+      en: ['Feel your feet and your [[axis|axis]].', 'With each exhale, let the weight sink a little further into the ground.', 'Feel gravity holding you. You do not need to hold yourself up.', 'Notice: is the body growing steadier?'],
     },
     evidence: null,
   },
@@ -226,7 +228,7 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
 
   // ── Breath ────────────────────────────────────────────────────────
   'rhythm-5-5': {
-    card: { el: 'Πέντε δευτερόλεπτα μέσα, πέντε έξω. Ο ρυθμός της μεθόδου.', en: 'Five seconds in, five out. The method\'s rhythm.' },
+    card: { el: 'Πέντε δευτερόλεπτα μέσα, πέντε έξω. Ο καθημερινός ρυθμός του βιβλίου.', en: 'Five seconds in, five out. The book\'s everyday rhythm.' },
     title: { el: 'Ρυθμική Αναπνοή 5-5', en: 'Rhythmic Breathing 5-5' },
     sub: { el: 'Ίσος ρυθμός, χωρίς παύση.', en: 'An even rhythm, with no pause.' },
     steps: {
@@ -297,8 +299,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     title: { el: 'Ήχος Ωκεανού', en: 'Ocean Sound' },
     sub: { el: 'Η αναπνοή ακούγεται, κι αυτό σε βοηθά να τη μακρύνεις.', en: 'You can hear the breath, and that helps you lengthen it.' },
     steps: {
-      el: ['Κλείσε λίγο τον λαιμό, σαν να θολώνεις έναν καθρέφτη, αλλά με κλειστό στόμα.', 'Ανάπνεε από τη μύτη· ο αέρας κάνει έναν απαλό ψίθυρο, σαν κύμα.', 'Άφησε την εκπνοή να είναι λίγο πιο μακριά από την εισπνοή.'],
-      en: ['Narrow the throat a little, as if fogging a mirror, but with your mouth closed.', 'Breathe through the nose; the air makes a soft whisper, like a wave.', 'Let the exhale be a little longer than the inhale.'],
+      el: ['Κλείσε λίγο τον λαιμό, σαν να θολώνεις έναν καθρέφτη, αλλά με κλειστό στόμα.', 'Ανάπνεε από τη μύτη· ο αέρας κάνει έναν απαλό ψίθυρο, σαν κύμα.', 'Άφησε την εκπνοή να είναι λίγο πιο μακριά από την εισπνοή.', 'Αν ο ήχος σε σφίγγει ή σου λείπει αέρας, άφησέ τον και ανάπνεε απλά.'],
+      en: ['Narrow the throat a little, as if fogging a mirror, but with your mouth closed.', 'Breathe through the nose; the air makes a soft whisper, like a wave.', 'Let the exhale be a little longer than the inhale.', 'If the sound tightens you or you feel short of air, let it go and simply breathe.'],
     },
     evidence: null,
     seconds: 45,
@@ -314,6 +316,15 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     },
     evidence: null,
     seconds: 30,
+  },
+  // Reviewed with the safety review (12/12): the shared first step, and a way out.
+  'breath-observation': {
+    title: { el: 'Ακρόαση Αναπνοής', en: 'Breath Observation' },
+    sub: { el: 'Απλώς παρατήρησε την αναπνοή όπως ακριβώς είναι.', en: 'Simply observe the breath exactly as it is.' },
+    steps: {
+      el: ['Κλείσε τα μάτια, αν θέλεις, ή χαμήλωσε το βλέμμα.', 'Παρατήρησε την αναπνοή όπως ακριβώς είναι· μην την αλλάξεις.', 'Πού τη νιώθεις; Στη μύτη, στο στήθος, στην κοιλιά;', 'Αν η παρατήρηση σε αγχώνει, γύρνα στα πέλματα ή άνοιξε τα μάτια.'],
+      en: ['Close your eyes if you like, or lower your gaze.', 'Observe the breath exactly as it is; do not change it.', 'Where do you feel it? At the nose, in the chest, in the belly?', 'If observing makes you anxious, come back to your feet or open your eyes.'],
+    },
   },
   'belly-breathing': {
     title: { el: 'Αναπνοή Διαφράγματος', en: 'Diaphragmatic Breathing' },
@@ -435,7 +446,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
   'sound-focus': {
     title: { el: 'Εστίαση στον Ήχο', en: 'Focus on Sound' },
     sub: { el: 'Άκου τον χώρο γύρω σου χωρίς κριτική. Οι ήχοι έρχονται και φεύγουν.', en: 'Listen to the space around you without judgement. Sounds come and go.' },
-    setup: { el: 'Βρες μια άνετη στάση. Κλείσε τα μάτια, αν σε βοηθά.', en: 'Find a comfortable position. Close your eyes, if it helps.' },
+    // Offered in numbness: eyes open, the gaze soft (not a deep turn inwards).
+    setup: { el: 'Βρες μια άνετη στάση. Κράτα τα μάτια ανοιχτά, με το βλέμμα χαλαρό ή χαμηλωμένο.', en: 'Find a comfortable position. Keep your eyes open, your gaze soft or lowered.' },
     steps: {
       el: ['Άφησε την ακοή να ανοίξει προς όλες τις κατευθύνσεις, σαν μικρόφωνο που καταγράφει.', 'Πρόσεξε πρώτα τους πιο μακρινούς ήχους. Μην τους αναλύεις.', 'Μετά τους πιο κοντινούς, μέσα στο δωμάτιο.', 'Τέλος, άκουσε αν μπορείς την ίδια σου την αναπνοή.', 'Αν κάποιος ήχος σε ενοχλεί, γύρνα στη βαρύτητα.'],
       en: ['Let your hearing open in every direction, like a microphone that records.', 'First notice the most distant sounds. Do not analyse them.', 'Then the closer ones, inside the room.', 'Finally, listen for your own breath, if you can.', 'If a sound bothers you, return to gravity.'],
@@ -454,8 +466,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
     title: { el: 'Κλειστή Εστίαση (Σταθερό Σημείο)', en: 'Closed Focus (Fixed Point)' },
     sub: { el: 'Μάζεψε την προσοχή σε ένα μόνο σημείο.', en: 'Gather your attention on a single point.' },
     steps: {
-      el: ['Μείνε λίγο στην αναπνοή.', 'Άνοιξε τα μάτια και διάλεξε ένα σημείο μπροστά σου.', 'Κοίταξέ το με απαλό, σταθερό βλέμμα.', 'Αν η προσοχή φύγει, γύρνα απαλά. Η εστίαση δεν είναι ένταση· είναι ήσυχη επιμονή.'],
-      en: ['Stay with the breath for a little while.', 'Open your eyes and choose a point in front of you.', 'Look at it with a soft, steady gaze.', 'If your attention drifts, come back gently. Focus is not strain; it is quiet persistence.'],
+      el: ['Μείνε λίγο στην αναπνοή.', 'Διάλεξε ένα σημείο μπροστά σου.', 'Κοίταξέ το με απαλό, σταθερό βλέμμα.', 'Αν η προσοχή φύγει, γύρνα απαλά. Η εστίαση δεν είναι ένταση· είναι ήσυχη επιμονή.'],
+      en: ['Stay with the breath for a little while.', 'Choose a point in front of you.', 'Look at it with a soft, steady gaze.', 'If your attention drifts, come back gently. Focus is not strain; it is quiet persistence.'],
     },
     evidence: {
       el: 'Η υπερεστίαση είναι κατάσταση έντονης απορρόφησης, συχνή στη ΔΕΠΥ και στον αυτισμό· εδώ τη χρησιμοποιείς, δεν την πολεμάς.',

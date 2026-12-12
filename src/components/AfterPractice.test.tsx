@@ -51,7 +51,7 @@ describe('«Πώς είσαι τώρα;» after a practice', () => {
   it('tension after a breath practice: the body, SOS, and Chapter 8 for later', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Ένταση' }));
-    expect(screen.getByRole('link', { name: /Παράδοση στη Βαρύτητα/ }).getAttribute('href')).toBe('/practice/body/gravity-surrender');
+    expect(screen.getByRole('link', { name: /Αφήνεσαι στη Βαρύτητα/ }).getAttribute('href')).toBe('/practice/body/gravity-surrender');
     expect(screen.getByRole('link', { name: 'SOS' }).getAttribute('href')).toBe('/practice/breath/sos-breath');
     expect(screen.getByRole('link', { name: /Για αργότερα · Κεφάλαιο 8: Το Βαρόμετρο/ }).getAttribute('href')).toBe('/chapters/8?s=2');
   });

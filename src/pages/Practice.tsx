@@ -463,19 +463,20 @@ const axisInfo = {
     // "Ascetic Breath" is the Lotus flow at 5-5, which the Lotus card already holds.
     const filteredMovements = movementExercises.filter(p => p.id !== 'lotus-bloom-5-5');
     const flowOf = (id: string) => groundingExercises.find(p => p.id === id)!;
+    // The flows open at 5-5, the book's everyday rhythm, without pauses (the safety review, 12/12).
     const flowCards: BreathPattern[] = [
       {
-        ...flowOf('taichi-fourfold'),
+        ...flowOf('taichi-resonant'),
         title: { el: 'Ροή Τάι Τσι', en: 'Tai Chi Flow' },
         subtitle: { el: 'Τέσσερις ρυθμοί', en: 'Four rhythms' },
         desc: {
-          el: 'Τα χέρια ανεβαίνουν με την εισπνοή και κατεβαίνουν με την εκπνοή. Μέσα διαλέγεις ρυθμό: Τετραπλός Άξονας, Τετράγωνη, 5-5 ή Τονωτική.',
-          en: 'The arms rise with the inhale and sink with the exhale. Inside you choose the rhythm: Fourfold Axis, Box, 5-5 or Activating.',
+          el: 'Τα χέρια ανεβαίνουν με την εισπνοή και κατεβαίνουν με την εκπνοή. Μέσα διαλέγεις ρυθμό: 5-5, Με παύσεις, Τετράγωνη ή Τονωτική.',
+          en: 'The arms rise with the inhale and sink with the exhale. Inside you choose the rhythm: 5-5, With pauses, Box or Activating.',
         },
         stance: 'either',
       },
       {
-        ...flowOf('lotus-fourfold'),
+        ...flowOf('lotus-resonant'),
         title: { el: 'Λωτός', en: 'Lotus' },
         subtitle: { el: 'Τέσσερις ρυθμοί', en: 'Four rhythms' },
         desc: {

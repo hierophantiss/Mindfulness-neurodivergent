@@ -169,7 +169,9 @@ describe('"How are you now?": what it says', () => {
     }
 
     expect(afterPractice('hypo', { axis: 'space' }).drift).toBe(true);
-    for (const now of ['hyper', 'balanced', 'unsure'] as const) expect(afterPractice(now, { axis: 'space' }).drift).toBe(false);
+    // The note names overwhelm too: after Space, tension gets it as well.
+    expect(afterPractice('hyper', { axis: 'space' }).drift).toBe(true);
+    for (const now of ['balanced', 'unsure'] as const) expect(afterPractice(now, { axis: 'space' }).drift).toBe(false);
     expect(afterPractice('hypo', { axis: 'body' }).drift).toBe(false);
   });
 

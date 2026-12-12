@@ -10,7 +10,7 @@ import { MICRODOSES_EXERCISES } from './microdoses';
 import { BREATH_PATTERNS } from './breathPatterns';
 import { KNOWLEDGE_FAQ } from './faq';
 import { KNOWLEDGE_CONCEPTS } from './concepts';
-import { DRIFT_NOTE } from './safetyNotes';
+import { DRIFT_NOTE, STOP_LINE, HEALTH_NOTE, hasLongPause } from './safetyNotes';
 import { translations } from '../hooks/useLanguage';
 import narration from './narration.json';
 
@@ -71,5 +71,48 @@ describe('the book\'s safety notes, word for word', () => {
 
   it('the welcome says when to stop, as the note at the start of the book', () => {
     for (const l of ['el', 'en'] as const) expect(flat(book(l)), l).toContain(translations['onboarding.stop'][l]);
+  });
+});
+
+describe('the safety review (12/12/2026)', () => {
+  it('the long exhale: the belly draws in gently, without strain, in the book and the app chapters', () => {
+    const old = [/μη μαζεύεις την κοιλιά/, /δεν χρειάζεται να μαζεύεις την κοιλιά/, /ούτε να σφίξεις την κοιλιά/, /χωρίς να σφίγγεις την κοιλιά/,
+      /or draw the belly in/, /no tightening of the belly/, /or to tighten the belly/, /there is no need to draw the belly in\. The pause/];
+    for (const name of ['chapters.ts', 'workbook_el.md', 'workbook_en.md']) {
+      for (const re of old) expect(SOURCES[name], `${name}: ${re}`).not.toMatch(re);
+    }
+    for (const name of ['chapters.ts', 'workbook_el.md']) expect(SOURCES[name].split('η κοιλιά μαζεύεται απαλά, χωρίς ζόρισμα').length - 1, name).toBeGreaterThanOrEqual(4);
+    for (const name of ['chapters.ts', 'workbook_en.md']) expect(SOURCES[name].split('the belly draws in gently, without strain').length - 1, name).toBeGreaterThanOrEqual(4);
+  });
+
+  it('sky gazing in the Program: never at the sun', () => {
+    expect(SOURCES['course-el.ts']).toContain('ποτέ στον ήλιο');
+    expect(SOURCES['course-en.ts']).toContain('never at the sun');
+    expect(SOURCES['course-el.ts']).not.toMatch(/κοίταξε ψηλά στον ουρανό\.\"/);
+  });
+
+  it('4-2-7: if the pause tightens anything, skip it', () => {
+    const p = BREATH_PATTERNS.find(b => b.id === '4-2-7-1')!;
+    expect(p.desc.el).toContain('παράλειψέ την');
+    expect(p.desc.en).toContain('skip it');
+  });
+
+  it('one name for the rhythms: 4-2-6-1 and the flows\' pauses are variations, not "the method\'s rhythm"', () => {
+    for (const name of ['breathPatterns.ts', 'practiceTexts.ts', 'faq.ts']) {
+      expect(SOURCES[name], name).not.toMatch(/ρυθμός της μεθόδου|ρυθμός του Τετραπλού Άξονα|method's rhythm|Fourfold Axis rhythm/);
+    }
+  });
+
+  it('the health note goes with the long pauses (4 s or more), and only there', () => {
+    const withNote = BREATH_PATTERNS.filter(b => hasLongPause(b.phases)).map(b => b.id).sort();
+    expect(withNote).toEqual(expect.arrayContaining(['4-7-8', 'box-breathing', 'taichi-active', 'lotus-active']));
+    for (const id of ['breath-5-5', 'breath-4-6', '4-2-7-1', 'cyclic-sigh', 'sos-breath']) expect(withNote, id).not.toContain(id);
+    expect(HEALTH_NOTE.el).toMatch(/γιατρό/);
+    expect(HEALTH_NOTE.en).toMatch(/doctor/);
+  });
+
+  it('the shared stop line, in both languages', () => {
+    expect(STOP_LINE.el).toMatch(/σταμάτα/);
+    expect(STOP_LINE.en).toMatch(/stop/);
   });
 });

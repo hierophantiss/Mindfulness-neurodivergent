@@ -7,6 +7,7 @@ import { tryNow } from '../data/tryNow';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
 import NotFound from './NotFound';
 import { DriftNote } from '../components/DriftNote';
+import { HelpLinesNote } from '../components/HelpLinesNote';
 import { ReflectInJournal } from '../components/ReflectInJournal';
 import { chapterObjectives } from '../data/chapterObjectives';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Check, Zap, Sparkles, Music, Pause } from 'lucide-react';
@@ -732,6 +733,11 @@ export default function ChapterDetail() {
                   {curPage.section.paragraphs.map((par: string, p_idx: number) => (
                     <ZenParagraph key={p_idx} text={par} index={p_idx} readKey={`s${curPage.index}-p${p_idx}`} readState={rs(`s${curPage.index}-p${p_idx}`)} />
                   ))}
+
+                  {/* Chapter 8's Pocket Card: the helplines, as an element of the page (not read aloud). */}
+                  {chapter.num === 8 && /^(Η Κάρτα της Τσέπης|The Pocket Card)$/.test(curPage.section.title) && (
+                    <HelpLinesNote lang={currentLang} />
+                  )}
                   
                   {curPage.section.actionLink && (
                     <motion.div

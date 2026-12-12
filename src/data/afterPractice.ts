@@ -27,7 +27,8 @@ export type AfterAction =
   | { kind: 'journal' };
 
 export interface AfterRoute {
-  /** The book's note for drifting away (Space practice, then numbness): first of all. */
+  /** The book's note for drifting away (Space practice, then numbness or tension: it names
+   *  overwhelm too): first of all. */
   drift: boolean;
   /** What it says, in order: words of observation, never praise. */
   lines: T[];
@@ -76,7 +77,7 @@ export const AXIS_CHAPTER: Record<Axis, { read: SectionLink; animation: SectionL
 // breath, and a breath without a hold (4-6, as in Chapter 8; decision 12/11).
 export const PRACTICES = {
   longExhale: { to: '/practice/breath/breath-4-6', title: { el: 'Στην Κορύφωση · 4-6', en: 'At the Peak · 4-6' }, dur: { el: 'χωρίς παύση', en: 'no pause' }, axis: 'breath' },
-  gravity: { to: '/practice/body/gravity-surrender', title: { el: 'Παράδοση στη Βαρύτητα', en: 'Surrender to Gravity' }, dur: { el: '3 λεπτά', en: '3 min' }, axis: 'body' },
+  gravity: { to: '/practice/body/gravity-surrender', title: { el: 'Αφήνεσαι στη Βαρύτητα', en: 'Resting into Gravity' }, dur: { el: '3 λεπτά', en: '3 min' }, axis: 'body' },
   contact: { to: '/practice/body/contact-observe', title: { el: 'Παρατήρηση Επαφής (Γείωση)', en: 'Contact Observation (Grounding)' }, dur: { el: '2 λεπτά', en: '2 min' }, axis: 'body' },
   bodyGrounding: { to: '/practice/body/body-scan', title: { el: 'Μικρο-Γείωση Σώματος', en: 'Micro Body Grounding' }, dur: { el: '3 λεπτά', en: '3 min' }, axis: 'body' },
   swaying: { to: '/practice/swaying', title: { el: 'Λίκνισμα', en: 'Swaying' }, axis: 'body' },
@@ -184,7 +185,7 @@ export function afterPractice(now: CheckinChoice, ctx: AfterContext = {}): After
     secondary = [{ kind: 'chapter', link: SECTIONS.winds }];
   }
 
-  return { drift: axis === 'space' && now === 'hypo', lines, main, secondary: secondary.slice(0, 2) };
+  return { drift: axis === 'space' && (now === 'hypo' || now === 'hyper'), lines, main, secondary: secondary.slice(0, 2) };
 }
 
 /** The chapter's address, opened at the section (and «Άκου» starting from there). */

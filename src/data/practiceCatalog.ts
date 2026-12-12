@@ -40,9 +40,9 @@ export interface CatalogItem {
 
 const H: CheckinTag = 'hyper', L: CheckinTag = 'hypo', B: CheckinTag = 'balanced', U: CheckinTag = 'unsure';
 
-// In tension the method starts from the body and the breath (Chapter 8:
-// weight, long exhale, then a label, then space; Chapter 4: opening only on a
-// grounded body). So "Tension" offers body and breath practices; the ones that
+// In tension the method starts from the body and the breath (Chapter 8's
+// Pocket Card: less input, one anchor, choose, stop; Chapter 4: opening only on
+// a grounded body). So "Tension" offers body and breath practices; the ones that
 // turn attention outwards (a sound in the room, open awareness, watching
 // thoughts) are offered for calm or numbness. "Triple anchor" stays: it starts
 // from the soles and the breath.
@@ -85,8 +85,10 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   'taichi-fourfold': [B, H], 'taichi-box': [L, B], 'taichi-resonant': [B, H], 'taichi-active': [L],
   'lotus-fourfold': [B], 'lotus-box': [L, B], 'lotus-resonant': [B, H], 'lotus-active': [L],
   // voice
-  'bhramari-humming': [H], 'aum-resonance': [H, B, L], 'a-major-resonance': [B, L], 'c-major-resonance': [H],
-  'throat-chakra-humming': [B], 'om-pure-resonance': [B],
+  // In tension a pause of 1 s before the sound is fine (Bhramari, A-U-M); «ΟΥ» has 2 s, so it
+  // is not offered there (the author, 12/12).
+  'bhramari-humming': [H], 'aum-resonance': [H, B, L], 'a-major-resonance': [B, L], 'c-major-resonance': [],
+  'throat-resonance': [B], 'om-pure-resonance': [B],
   // guided exercises
   'body-scan': [H, B, U], 'grounding-scan': [H, U], 'sound-focus': [L], 'vertical-axis': [B, L],
   'gravity-surrender': [H], 'mindful-swaying': [H, L], 'mindful-walking': [L, H], 'belly-breathing': [H],

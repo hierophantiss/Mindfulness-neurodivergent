@@ -317,7 +317,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       }
 
       // ---- Vocal Humming Guide Tone ----
-      if (['bhramari-humming', 'aum-resonance', 'satanama-resonance', 'a-major-resonance', 'c-major-resonance', 'throat-chakra-humming', 'om-pure-resonance', 'om-resonance-throat'].includes(config.id ?? '')) {
+      if (['bhramari-humming', 'aum-resonance', 'satanama-resonance', 'a-major-resonance', 'c-major-resonance', 'throat-resonance', 'om-pure-resonance', 'om-resonance-throat'].includes(config.id ?? '')) {
         const vocalGain = ctx.createGain();
         vocalGain.gain.setValueAtTime(0, ctx.currentTime);
         vocalGain.connect(masterGain);
@@ -627,7 +627,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         if (n.vOsc3Gain) n.vOsc3Gain.gain.setTargetAtTime(0.02 + swell * 0.03, ctx.currentTime, 0.2); // Very little sizzle
         if (n.subGain) n.subGain.gain.setTargetAtTime(0.5 + swell * 0.2, ctx.currentTime, 0.2); // Very strong sub
 
-      } else if (exerciseId === 'throat-chakra-humming') {
+      } else if (exerciseId === 'throat-resonance') {
         const swell = Math.sin(armPos * Math.PI);
         n.formantF1.frequency.setTargetAtTime(600 + swell * 50, ctx.currentTime, 0.2);
         n.formantF2.frequency.setTargetAtTime(950 + swell * 100, ctx.currentTime, 0.2);

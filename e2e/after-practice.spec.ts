@@ -107,7 +107,7 @@ test('after cyclic sighing, as after any breath: in tension, the body next, then
   await finishPractice(page);
   await page.getByRole('button', { name: 'Ένταση', exact: true }).click();
   const answer = page.getByTestId('after-answer');
-  await expect(answer.getByRole('link', { name: /Παράδοση στη Βαρύτητα/ })).toHaveAttribute('href', '/el/practice/body/gravity-surrender');
+  await expect(answer.getByRole('link', { name: /Αφήνεσαι στη Βαρύτητα/ })).toHaveAttribute('href', '/el/practice/body/gravity-surrender');
   await expect(answer.getByRole('link', { name: 'SOS', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ηρεμία', exact: true }).click();
   await expect(answer.getByRole('link', { name: /^Διάβασε: Κεφάλαιο 2/ })).toHaveAttribute('href', '/el/chapters/2?s=3');

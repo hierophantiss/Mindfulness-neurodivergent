@@ -89,8 +89,8 @@ const STEPS: Record<string, Partial<Record<Kind, L>>> = {
       en: 'The long arms come down in a wide arc out to the sides; the palms push gently outwards, until the arms hang again.',
     },
     care: {
-      el: 'Αν πονούν οι ώμοι, σήκωσε τα χέρια μόνο ως εκεί που είναι άνετο.',
-      en: 'If your shoulders hurt, raise the arms only as far as is comfortable.',
+      el: 'Αν πονούν οι ώμοι, σήκωσε τα χέρια μόνο ως εκεί που είναι άνετο. Αν ζαλιστείς, κατέβασε τα χέρια και ανάπνεε απλά.',
+      en: 'If your shoulders hurt, raise the arms only as far as is comfortable. If you feel dizzy, lower your arms and simply breathe.',
     },
   },
   'tai-chi-tree': {

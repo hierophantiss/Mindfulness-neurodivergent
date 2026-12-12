@@ -235,7 +235,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Τι μοτίβο αναπνοής να χρησιμοποιήσω;',
-        a: 'Πρώτα παρατηρείς την αναπνοή όπως είναι· μετά τη ρυθμίζεις απαλά, με έναν ρυθμό που καλλιεργείται με τον καιρό (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: όταν ο άνεμος δυναμώνει· η λίγο μακρύτερη εκπνοή μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση· η παύση απαλή, ποτέ σφιγμένη.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (ο ρυθμός του Τετραπλού Άξονα), το 4-7-8 (το γνωστό μοτίβο του Andrew Weil, όχι το ίδιο με το 4-2-7) και η τετράγωνη αναπνοή. Ξεκίνα από αυτόν που σε βολεύει· αν το μέτρημα φέρει ζάλη, σφίξιμο ή περισσότερο άγχος, άφησέ το.',
+        a: 'Πρώτα παρατηρείς την αναπνοή όπως είναι· μετά τη ρυθμίζεις απαλά, με έναν ρυθμό που καλλιεργείται με τον καιρό (Κεφάλαιο 2):\n\n• 5-5: καθημερινά, σε ουδέτερη κατάσταση· ισορροπία και σταθεροποίηση.\n• 4-6: όταν ο άνεμος δυναμώνει· η λίγο μακρύτερη εκπνοή μπορεί να πει στο νευρικό σύστημα «είμαστε ασφαλείς».\n• 4-2-7: σε ήσυχη στιγμή, για βαθιά χαλάρωση· η παύση απαλή, ποτέ σφιγμένη.\n\nΣτην εφαρμογή υπάρχουν και το 4-2-6-1 (παραλλαγή με δύο μικρές παύσεις), το 4-7-8 (το γνωστό μοτίβο του Andrew Weil, όχι το ίδιο με το 4-2-7) και η τετράγωνη αναπνοή. Ξεκίνα από αυτόν που σε βολεύει· αν το μέτρημα φέρει ζάλη, σφίξιμο ή περισσότερο άγχος, άφησέ το.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'
@@ -277,7 +277,7 @@ export const KNOWLEDGE_FAQ: Faq = {
       },
       {
         q: 'Which breathing pattern should I use?',
-        a: 'First you observe the breath as it is; then you regulate it gently, with a rhythm cultivated over time (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: when the wind picks up; the slightly longer exhale can tell the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation; the pause soft, never strained.\n\nThe app also has 4-2-6-1 (the Fourfold Axis rhythm), 4-7-8 (the well-known pattern taught by Andrew Weil, not the same as 4-2-7) and box breathing. Begin with the one that feels comfortable; if the count brings dizziness, strain or more anxiety, let it go.',
+        a: 'First you observe the breath as it is; then you regulate it gently, with a rhythm cultivated over time (Chapter 2):\n\n• 5-5: every day, in a neutral state; balance and steadiness.\n• 4-6: when the wind picks up; the slightly longer exhale can tell the nervous system "we are safe".\n• 4-2-7: in a quiet moment, for deep relaxation; the pause soft, never strained.\n\nThe app also has 4-2-6-1 (a variation with two small pauses), 4-7-8 (the well-known pattern taught by Andrew Weil, not the same as 4-2-7) and box breathing. Begin with the one that feels comfortable; if the count brings dizziness, strain or more anxiety, let it go.',
         tags: ['breath', 'patterns', 'practical', '5-5', '4-6', '4-2-7', '4-2-6-1', '4-7-8'],
         depth: 1,
         relatedExercise: 'breath_exercise.html'

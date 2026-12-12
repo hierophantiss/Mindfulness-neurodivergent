@@ -160,10 +160,10 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     category: "breath",
     hasBinaural: true,
     title: { el: "4-2-6-1", en: "4-2-6-1" },
-    subtitle: { el: "Τετραπλός Άξονας", en: "Fourfold Axis" },
+    subtitle: { el: "Με δύο παύσεις", en: "With two pauses" },
     desc: {
-      el: "Ο ρυθμός του Τετραπλού Άξονα: εισπνοή 4, παύση 2, εκπνοή 6, παύση 1. Η εκπνοή είναι η μεγαλύτερη φάση· στην τελευταία παύση νιώσε το βάρος του σώματος. Αν οι παύσεις σε σφίγγουν, προτίμησε το 4-6.",
-      en: "The Fourfold Axis rhythm: inhale 4, pause 2, exhale 6, pause 1. The exhale is the longest phase; in the last pause, feel the weight of your body. If the pauses make you tense, choose 4-6 instead.",
+      el: "Παραλλαγή με δύο μικρές παύσεις: εισπνοή 4, παύση 2, εκπνοή 6, παύση 1. Η εκπνοή είναι η μεγαλύτερη φάση· στην τελευταία παύση νιώσε το βάρος του σώματος. Αν οι παύσεις σε σφίγγουν, προτίμησε το 4-6.",
+      en: "A variation with two small pauses: inhale 4, pause 2, exhale 6, pause 1. The exhale is the longest phase; in the last pause, feel the weight of your body. If the pauses make you tense, choose 4-6 instead.",
     },
     totalCycleDurationMs: 13000,
     audioConfig: {
@@ -208,8 +208,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     title: { el: "4-2-7", en: "4-2-7" },
     subtitle: { el: "Βαθιά Χαλάρωση", en: "Deep Relaxation" },
     desc: {
-      el: "Εισπνοή 4, παύση 2, εκπνοή 7. Σε ήσυχη στιγμή, για βαθιά χαλάρωση: παύση και πολύ μακριά εκπνοή, η πιο βαθιά από τις τρεις, στην εμπειρία. Δεν χρειάζεται να πιέσεις τον αέρα μέσα· το εργαλείο είναι η εκπνοή.",
-      en: "Inhale 4, pause 2, exhale 7. In a quiet moment, for deep relaxation: a pause and a very long exhale, the deepest of the three, in experience. You never need to force the air in; the exhale is the tool.",
+      el: "Εισπνοή 4, παύση 2, εκπνοή 7. Σε ήσυχη στιγμή, για βαθιά χαλάρωση: παύση και πολύ μακριά εκπνοή, η πιο βαθιά από τις τρεις, στην εμπειρία. Δεν χρειάζεται να πιέσεις τον αέρα μέσα· το εργαλείο είναι η εκπνοή. Αν η παύση σε σφίγγει, παράλειψέ την· γίνεται 4-6.",
+      en: "Inhale 4, pause 2, exhale 7. In a quiet moment, for deep relaxation: a pause and a very long exhale, the deepest of the three, in experience. You never need to force the air in; the exhale is the tool. If the pause makes you tense, skip it; it becomes 4-6.",
     },
     totalCycleDurationMs: 13000,
     audioConfig: {
@@ -538,7 +538,7 @@ export const BREATH_PATTERNS: BreathPattern[] = [
   },
   {
     id: "box-breathing",
-    evidence: { en: 'In a 4-week study, box breathing was one of the techniques that improved mood; breathing with a long exhale helped more', el: 'Σε μελέτη 4 εβδομάδων, η τετράγωνη αναπνοή ήταν μία από τις τεχνικές που βελτίωσαν τη διάθεση· η αναπνοή με μακριά εκπνοή βοήθησε περισσότερο', ref: 'study-balban' },
+    evidence: { en: 'In a 4-week study, box breathing was one of the techniques tested; the double inhale with a long exhale showed the largest gain in mood', el: 'Σε μελέτη 4 εβδομάδων, η τετράγωνη αναπνοή ήταν μία από τις τεχνικές που δοκιμάστηκαν· τη μεγαλύτερη βελτίωση στη διάθεση την είχε η διπλή εισπνοή με μακριά εκπνοή', ref: 'study-balban' },
     axis: 'breath',
     category: "breath",
     hasBinaural: true,
@@ -650,12 +650,12 @@ export const BREATH_PATTERNS: BreathPattern[] = [
   },
   {
     id: "taichi-fourfold",
-    evidence: { en: 'Moving with gravity helps the body find its balance', el: 'Η κίνηση μαζί με τη βαρύτητα βοηθά το σώμα να βρει την ισορροπία του', ref: 'study-mackrous' }, category: "grounding", visualizer: "taichi", hasBinaural: true,
+    evidence: { en: 'The brain constantly computes gravity and the body\'s relation to the ground.', el: 'Ο εγκέφαλος υπολογίζει διαρκώς τη βαρύτητα και τη σχέση του σώματος με το έδαφος.', ref: 'study-mackrous' }, category: "grounding", visualizer: "taichi", hasBinaural: true,
     axis: 'body',
     title: { el: "Ροή: Τετραπλός Άξονας", en: "Flow: Fourfold Axis" },
     subtitle: { el: "Γείωση & Σύνδεση", en: "Grounding & Connection" },
-    rhythmName: { el: "Τετραπλός Άξονας", en: "Fourfold Axis" },
-    desc: { el: "Ο ρυθμός της μεθόδου: εισπνοή 4,5, παύση 1, εκπνοή 5,5, παύση 1. Τα χέρια ανεβαίνουν με την εισπνοή και κατεβαίνουν με την εκπνοή· στις παύσεις νιώσε το βάρος.", en: "The method's rhythm: inhale 4.5, pause 1, exhale 5.5, pause 1. The arms rise with the inhale and sink with the exhale; in the pauses, feel your weight." },
+    rhythmName: { el: "Με παύσεις", en: "With pauses" },
+    desc: { el: "Εισπνοή 4,5, παύση 1, εκπνοή 5,5, παύση 1. Τα χέρια ανεβαίνουν με την εισπνοή και κατεβαίνουν με την εκπνοή· στις παύσεις νιώσε το βάρος.", en: "Inhale 4.5, pause 1, exhale 5.5, pause 1. The arms rise with the inhale and sink with the exhale; in the pauses, feel your weight." },
     totalCycleDurationMs: 12000, audioConfig: { base: 200, beat: 10, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4500, armFrom: 0, armTo: 1 }, { dur: 1000, armFrom: 1, armTo: 1 }, { dur: 5500, armFrom: 1, armTo: 0 }, { dur: 1000, armFrom: 0, armTo: 0 } ],
     labels: [
@@ -716,8 +716,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     axis: 'body',
     title: { el: "Λωτός: Τετραπλός Άξονας", en: "Lotus: Fourfold Axis" },
     subtitle: { el: "Γείωση & Σύνδεση", en: "Grounding & Connection" },
-    rhythmName: { el: "Τετραπλός Άξονας", en: "Fourfold Axis" },
-    desc: { el: "Ο ρυθμός της μεθόδου: εισπνοή 4,5, παύση 1, εκπνοή 5,5, παύση 1. Τα χέρια ανοίγουν σαν λωτός με την εισπνοή και κλείνουν στο στήθος με την εκπνοή.", en: "The method's rhythm: inhale 4.5, pause 1, exhale 5.5, pause 1. The arms open like a lotus with the inhale and close at the chest with the exhale." },
+    rhythmName: { el: "Με παύσεις", en: "With pauses" },
+    desc: { el: "Εισπνοή 4,5, παύση 1, εκπνοή 5,5, παύση 1. Τα χέρια ανοίγουν σαν λωτός με την εισπνοή και κλείνουν στο στήθος με την εκπνοή.", en: "Inhale 4.5, pause 1, exhale 5.5, pause 1. The arms open like a lotus with the inhale and close at the chest with the exhale." },
     totalCycleDurationMs: 12000, audioConfig: { base: 200, beat: 10, pulse: 0, ambientLayers: ['ocean', 'wind'] },
     phases: [ { dur: 4500, armFrom: 0, armTo: 1 }, { dur: 1000, armFrom: 1, armTo: 1 }, { dur: 5500, armFrom: 1, armTo: 0 }, { dur: 1000, armFrom: 0, armTo: 0 } ],
     labels: [
@@ -917,7 +917,8 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     ],
   },
   {
-    id: "throat-chakra-humming",
+    // Was "throat-chakra-humming" (the old address opens this one: BreathRoute, _redirects).
+    id: "throat-resonance",
     family: "resonance",
     familyOrder: 3,
     rhythmName: { el: "Λαιμός «ΧΑΜ»", en: "Throat “HAM”" },

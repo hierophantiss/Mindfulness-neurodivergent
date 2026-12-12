@@ -14,6 +14,8 @@ export default function BreathRoute() {
   if (id === 'delta') return <Navigate to="/sanctuary?track=sleep-delta" replace />;
   // "Om Throat Resonance" was folded into A-U-M.
   if (id === 'om-resonance-throat') return <Navigate to="/practice/breath/aum-resonance" replace />;
+  // "throat-chakra-humming" is now "throat-resonance" (a plainer address).
+  if (id === 'throat-chakra-humming') return <Navigate to="/practice/breath/throat-resonance" replace state={location.state} />;
   // The rhythmic small doses' old pages (e.g. rhythm-5-5) open their breathing guide, short;
   // the check-in's answer travels on with it (the after-practice question reads it).
   const dose = doseOfOldPage(id);

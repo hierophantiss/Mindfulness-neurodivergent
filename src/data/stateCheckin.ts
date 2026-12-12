@@ -237,9 +237,10 @@ export function readRecentCheckinState(): CheckinState | null {
 }
 
 // ── Second, optional step: "Say it more precisely" ──────────────────────
-// Only for tension and numbness, at most four each, one concrete step and
-// two practices. Shown only after the check-in has been used a few times,
-// so new users see the simple version first.
+// Only for tension and numbness, one concrete step and two practices; at most
+// four for numbness, five for tension (with «Κλείδωμα», hyperfocus). Shown only
+// after the check-in has been used a few times, so new users see the simple
+// version first.
 
 export interface CheckinDetail {
   id: string;
@@ -272,7 +273,8 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       id: 'anxiety',
       label: { el: 'Άγχος', en: 'Anxiety' },
       msg: { el: 'Υπάρχει πολλή ενέργεια χωρίς κατεύθυνση, και ο νους τρέχει. Μπορείς να της δώσεις μία.', en: 'There is a lot of energy without direction, and the mind races. You can give it one.' },
-      step: { el: 'Βάρος → Εκπνοή → Ταμπέλα → Χώρος. Αν το σώμα θέλει κίνηση, πάτα δυνατά στο πάτωμα τρεις φορές.', en: 'Weight → Exhale → Label → Space. If the body wants to move, press firmly into the floor three times.' },
+      // The Pocket Card of Chapter 8, as the book has it now.
+      step: { el: 'Λιγότερα ερεθίσματα — μία άγκυρα — διάλεξε — σταμάτα. Αν σε βολεύει, μια άνετη εκπνοή πιο μακριά από την εισπνοή, χωρίς παύση. Αν το σώμα θέλει κίνηση, πάτα δυνατά στο πάτωμα τρεις φορές.', en: 'Less input — one anchor — choose — stop. If it suits you, an easy exhale longer than the inhale, no pause. If the body wants to move, press firmly into the floor three times.' },
       actions: [
         { title: { el: 'Διαδρομές · Κεφάλαιο 8', en: 'Routes · Chapter 8' }, path: '/chapters/8' },
         { title: { el: 'Λίκνισμα', en: 'Swaying' }, path: '/practice/body/mindful-swaying' },
@@ -286,6 +288,18 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       actions: [
         { title: { el: 'Κεφάλαιο 5 · Νευροδιαφορετικός νους', en: 'Chapter 5 · Neurodivergent mind' }, path: '/chapters/5' },
         { title: { el: 'Η τεχνική της ταμπέλας', en: 'The labelling technique' }, path: '/practice/focus/labeling-technique' },
+      ],
+    },
+    {
+      // «Κλειδώνει»: hyperfocus on a special interest or a worry (Chapter 5), not a shutdown,
+      // so it is not under numbness. The book's tool for it: Body (grounding) + Space.
+      id: 'hyperfocus',
+      label: { el: 'Κλείδωμα', en: 'Locked in' },
+      msg: { el: 'Ο νους κλείδωσε σε ένα τούνελ. Δεν πειράζει, ήδη το πρόσεξες.', en: 'The mind locked into a tunnel. That is okay, you already noticed.' },
+      step: { el: 'Νιώσε τη βαρύτητα. Μετά, αν σε βολεύει, μαλάκωσε το βλέμμα και νιώσε τον χώρο γύρω σου.', en: 'Feel gravity. Then, if it suits you, soften your gaze and feel the space around you.' },
+      actions: [
+        CONTACT,
+        { title: { el: 'Ανοιχτό βλέμμα', en: 'Open gaze' }, path: '/practice/space/soft-eyes' },
       ],
     },
   ],
@@ -306,16 +320,6 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       msg: { el: 'Μερικές φορές το σύστημα χαμηλώνει για να προστατευτεί. Δεν φταις εσύ.', en: 'Sometimes the system turns down to protect itself. It is not your fault.' },
       step: { el: 'Ακούμπησε κάτι με υφή ή θερμοκρασία, όσο σου είναι άνετο. Νιώσε τη βαρύτητα.', en: 'Touch something with texture or temperature, as much as is comfortable. Feel gravity.' },
       actions: [CONTACT, { title: { el: 'Tai Chi · απαλή ροή', en: 'Tai Chi · gentle flow' }, path: '/practice/breath/tai-chi-cloud-hands' }],
-    },
-    {
-      id: 'hyperfocus',
-      label: { el: 'Κλείδωμα', en: 'Locked in' },
-      msg: { el: 'Ο νους κλείδωσε. Δεν πειράζει, ήδη το πρόσεξες.', en: 'The mind locked in. That is okay, you already noticed.' },
-      step: { el: 'Νιώσε τη βαρύτητα. Μετά μαλάκωσε το βλέμμα και νιώσε τον χώρο γύρω σου.', en: 'Feel gravity. Then soften your gaze and feel the space around you.' },
-      actions: [
-        { title: { el: 'Ανοιχτό βλέμμα', en: 'Open gaze' }, path: '/practice/space/soft-eyes' },
-        { title: { el: 'Εναλλάξ εστίαση', en: 'Alternating focus' }, path: '/practice/focus/alternate-focus' },
-      ],
     },
   ],
 };

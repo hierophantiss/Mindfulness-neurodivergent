@@ -29,6 +29,7 @@ import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { ConceptInfoIcon } from '../components/ConceptInfoOverlay';
 import { continuesPrevious, phaseKind, phaseSecond, phaseVibration } from '../lib/breathPhase';
 import { useCoversSky } from '../lib/skyCover';
+import { STOP_LINE, HEALTH_NOTE, hasLongPause } from '../data/safetyNotes';
 
 /** Before any breathing: the axis of gravity (Chapter 10, stage 1), then the breath. */
 const GRAVITY_FIRST = {
@@ -53,7 +54,7 @@ const OWN_DIZZY_LINE = /ζαλιστείς|feel dizzy/i;
 
 /** "How it is done", in view before starting (as in the other practices):
  *  for breathing practices it starts from the axis of gravity. */
-function HowTo({ text, language, gravityFirst = false, longExhale = false, chant = false, steps = null }: { text: string; language: string; gravityFirst?: boolean; longExhale?: boolean; chant?: boolean; steps?: Step[] | null }) {
+function HowTo({ text, language, gravityFirst = false, longExhale = false, chant = false, steps = null, longPause = false }: { text: string; language: string; gravityFirst?: boolean; longExhale?: boolean; chant?: boolean; steps?: Step[] | null; longPause?: boolean }) {
   const el = language === 'el';
   return (
     <section aria-labelledby="breath-howto-title" className="card-relief w-full max-w-md mx-auto rounded-[1.5rem] p-5 text-left">
@@ -103,10 +104,21 @@ function HowTo({ text, language, gravityFirst = false, longExhale = false, chant
           )}
         </ol>
       )}
-      {/* Safety, where it is read: in the practice itself (unless the practice's own words already say it). */}
-      {!steps && !OWN_DIZZY_LINE.test(text) && (
+      {/* Safety, where it is read: in the practice itself (unless the practice's own words already say it);
+          the movements, step by step, have the shared line on when to stop. */}
+      {steps ? (
+        <p className="mt-4 pt-3 border-t border-white/[0.08] text-[13px] leading-relaxed text-ink/70" data-testid="stop-line">
+          {el ? STOP_LINE.el : STOP_LINE.en}
+        </p>
+      ) : !OWN_DIZZY_LINE.test(text) && (
         <p className="mt-4 pt-3 border-t border-white/[0.08] text-[13px] leading-relaxed text-ink/70">
           {el ? 'Αν ζαλιστείς ή νιώσεις πίεση, σταμάτα και γύρνα στη φυσική σου ανάσα.' : 'If you feel dizzy or pressured, stop and return to your natural breath.'}
+        </p>
+      )}
+      {/* A long pause (4 s or more): when to skip it, or ask first. */}
+      {longPause && (
+        <p className="mt-2 text-[13px] leading-relaxed text-ink/70" data-testid="health-note">
+          {el ? HEALTH_NOTE.el : HEALTH_NOTE.en}
         </p>
       )}
     </section>
@@ -135,7 +147,7 @@ export default function PracticeBreath() {
     if (id && ALIASES[id]) navigate(`/practice/breath/${ALIASES[id]}`, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-  const currentPatternId = (id && ALIASES[id]) || id || '4-2-6-1';
+  const currentPatternId = (id && ALIASES[id]) || id || 'breath-5-5';
   const basePattern = BREATH_PATTERNS.find(p => p.id === currentPatternId) || BREATH_PATTERNS[0];
 
   // A rhythmic small dose opens this guide short (?dose=, data/shortBreath.ts): a few
@@ -655,13 +667,13 @@ export default function PracticeBreath() {
   };
   const stepsCard = !running && (
     basePattern.visualizer || basePattern.family ? (
-      <HowTo text={el ? basePattern.desc.el : basePattern.desc.en} language={language}
+      <HowTo longPause={hasLongPause(pattern.phases)} text={el ? basePattern.desc.el : basePattern.desc.en} language={language}
         gravityFirst={isVocal} longExhale={isVocal} chant={isVocal}
         steps={movementSteps(basePattern.visualizer || basePattern.id, basePattern.phases, lang)} />
     ) : isVocal ? (
-      <HowTo text={el ? basePattern.desc.el : basePattern.desc.en} language={language} gravityFirst longExhale chant />
+      <HowTo longPause={hasLongPause(pattern.phases)} text={el ? basePattern.desc.el : basePattern.desc.en} language={language} gravityFirst longExhale chant />
     ) : (basePattern.category === 'movement' || basePattern.category === 'breath') ? (
-      <HowTo text={el ? basePattern.desc.el : basePattern.desc.en} language={language} gravityFirst={basePattern.category === 'breath'}
+      <HowTo longPause={hasLongPause(pattern.phases)} text={el ? basePattern.desc.el : basePattern.desc.en} language={language} gravityFirst={basePattern.category === 'breath'}
         longExhale={basePattern.category === 'breath' && basePattern.phases.some(ph => ph.armFrom > ph.armTo && ph.dur >= 5000)}
         steps={basePattern.category === 'movement' ? movementSteps(basePattern.visualizer || basePattern.id, pattern.phases, lang) : null} />
     ) : null

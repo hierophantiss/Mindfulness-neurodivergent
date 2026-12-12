@@ -55,7 +55,7 @@ export const COURSE_EN: Course = {
             "Continue your day."
           ]
         },
-        "breathing": "<strong>Breath (5-5 rhythm)</strong><p><strong>Optional:</strong> You can begin 5-5 breathing (Inhale 5, Exhale 5) only if it feels comfortable.</p>",
+        "breathing": "<strong>Breath (5-5 rhythm)</strong><p>After observing it, regulate it gently with 5-5 (Inhale 5, Exhale 5), if it suits you.</p>",
         "reflection": "Did I feel more grounded when I noticed my soles?",
         "insight": "The ground is always there to support you."
       },
@@ -318,7 +318,7 @@ export const COURSE_EN: Course = {
             "[[Grounding|grounding]] in the body (10 seconds).",
             "Feel the breath passing through your throat.",
             "Begin with a 5-5 rhythm (Inhale 5, Exhale 5).",
-            "Then try 4-2-7 (Inhale 4, Pause 2, Exhale 7).",
+            "Then try 4-2-7 (Inhale 4, Pause 2, Exhale 7). If the pause makes you tense, skip it.",
             "See which rhythm calms you more."
           ]
         },
@@ -432,7 +432,7 @@ export const COURSE_EN: Course = {
           "steps": [
             "[[Grounding|grounding]] in the body (10 seconds).",
             "Bring your awareness to the throat.",
-            "Inhale 4 seconds, Pause 2.",
+            "Inhale 4 seconds, Pause 2 (if the pause makes you tense, skip it).",
             "Exhale 7 seconds, feeling the air in the throat."
           ]
         },
@@ -488,8 +488,8 @@ export const COURSE_EN: Course = {
             "Grounding (Body): Stand upright or sit comfortably. Feel [[gravity|gravity]], the contact with the ground.",
             "Awareness (Breath): Turn your attention to the inhale and exhale. Feel the air touching the nostrils.",
             "On the exhale: Let the belly draw gently inwards, as if letting all the tension out with the air.",
-            "Acceptance: Do not try to change the breath. Awareness is enough.",
-            "Regulation (optional): If you feel a lot of anxiety, move into the 4-6 rhythm, with the exhale leaving through the mouth."
+            "First, observe: let the breath be as it is and see it.",
+            "Then, gentle regulation: if you feel a lot of anxiety, 4-6 with no pause, the exhale through the mouth."
           ]
         },
         "breathing": "<strong>The exhale is the tool, not the inhale</strong><p>You never need to force the air in.</p>",
@@ -817,7 +817,7 @@ export const COURSE_EN: Course = {
           "steps": [
             "Feel [[gravity|gravity]] and the ground that supports you.",
             "Open your attention a little in the morning, at noon, and in the evening.",
-            "A few times a day, look up at the sky.",
+            "A few times a day, look up at the sky or the horizon — never at the sun.",
             "Let out a [[slow exhale|slow_exhale]], feeling the vast space."
           ]
         },
@@ -864,7 +864,7 @@ export const COURSE_EN: Course = {
         "title": "Our Daily Routine",
         "where": "Anywhere",
         "dur": "A few minutes",
-        "lesson": "<p>We consolidate our practice. Reading and practicing now means: Body, Breath, Space, Attention.</p><p>Sky-gazing. Open attention in the morning, at noon, and in the evening.</p>",
+        "lesson": "<p>We consolidate our practice. Reading and practicing now means: Body, Breath, Attention, Space.</p><p>Sky-gazing. Open attention in the morning, at noon, and in the evening.</p>",
         "exercise": {
           "title": "Sky-Gazing & 4 Centers:",
           "steps": [

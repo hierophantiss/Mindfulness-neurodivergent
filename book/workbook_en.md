@@ -308,7 +308,7 @@ The book and the app use three rhythms. Each suits a different moment; they are 
 
 *In the app you will also find the 4-7-8 variation, the well-known pattern taught by Andrew Weil; it is not the same as 4-2-7, though it too brings a long exhale after a pause.*
 
-Begin with the one that feels comfortable. There is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty, and there is no need to draw the belly in. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in.
+Begin with the one that feels comfortable. There is no number of rounds to complete. Breathe through the nose or mouth, as is comfortable. Do not force the lungs full or empty; on the long exhale the belly draws in gently, without strain. The pause in 4-2-7 is a gentle resting moment, never strained; if it tightens anything, leave it out. Shorten the count or return to ordinary breathing whenever you want. You never need to force the air in.
 
 ### When to Stop the Count
 
@@ -365,7 +365,7 @@ The breath teaches you to observe first, and to intervene only gently. That abil
 
 1. **One breath** *(1 breath)* — Observe a single inhale and exhale, without changing anything. Just see it as it is.
 2. **The air at the nostrils** *(30 seconds)* — Feel the cool stream on the inhale, the warmer one on the exhale. Only the point where the air touches.
-3. **Gentle rhythm** *(1 minute)* — After observing, if comfortable, an easy count of four in and six out, with no pause and no tightening of the belly. Shorten the count or stop at any time. This is gentle regulation; exercises 1 and 2 only observe.
+3. **Gentle rhythm** *(1 minute)* — After observing, if comfortable, an easy count of four in and six out, with no pause; on the long exhale the belly draws in gently, without strain. Shorten the count or stop at any time. This is gentle regulation; exercises 1 and 2 only observe.
 4. **Humming on the exhale** *(1–2 minutes)* — Take a quiet inhale and, on the exhale, make a soft "mmm". Feel the vibration. Stop if sound, vibration or following the exhale adds discomfort.
 
 > ★ **Key Point:** I observe first, then gently regulate; the rhythm grows with practice. I can shorten the count, stop, or use another anchor at any time.
@@ -844,7 +844,7 @@ If you catch an early sign, let it be permission to pause or change something. T
 ### Route 1 — When Anxiety Is Rising
 
 1. **Find one anchor, if useful.** Notice a point of support or something familiar near you. If body sensations intensify the anxiety, use an external object or tolerable sound. You do not need to scan for every tension.
-2. **Choose what to do with breathing.** Notice one ordinary breath without changing it. Then, if it feels comfortable, regulate it gently: an easy inhale for four counts and exhale for six, with no pause. You may also leave the breath entirely alone. Nose or mouth is your choice. Shorten the count or stop at any point; do not force the breath or draw the belly in. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop.
+2. **Choose what to do with breathing.** Notice one ordinary breath without changing it. Then, if it feels comfortable, regulate it gently: an easy inhale for four counts and exhale for six, with no pause. You may also leave the breath entirely alone. Nose or mouth is your choice. Shorten the count or stop at any point; do not force the breath; on the long exhale the belly draws in gently, without strain. There is no number of breaths to finish. If you feel dizzy, short of air or more anxious, leave the breath to itself and change anchors or stop.
 3. **Return without an argument.** If a scenario keeps pulling you in, a word such as "Worry" may help you return to your anchor. Naming is optional. You can leave the explanation for later without denying that there may be a real problem to address.
 4. **Choose one next support.** Stay with the anchor, move in a familiar way, reduce another demand, or contact someone. If a slightly wider view feels helpful, you may try it briefly. Opening awareness is not the required ending of this route.
 
@@ -968,7 +968,7 @@ Observe first; then, if it is comfortable, regulate gently. You can stop after e
 
 **Option A — Observe without changing.** Let the breath continue on its own. Notice air at the nostrils, movement at the ribs, or the belly moving with the breath. Air enters the lungs; the belly moves as you breathe. There is no need to draw the belly in, deepen the inhale, pause the breath or lengthen the exhale. One ordinary breath is enough.
 
-**Option B — Gentle regulation.** After observing, if it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely, or to tighten the belly. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.
+**Option B — Gentle regulation.** After observing, if it feels comfortable, choose one of the three from Chapter 2: 5-5 for an ordinary moment, 4-6 when tension rises, or 4-2-7 in a quiet moment, with its pause soft and optional, never strained. There is no need to fill or empty the lungs completely; on the long exhale the belly draws in gently, without strain. Breathe through the nose or mouth as comfortable. The count is a suggestion, not a target: shorten it or return to your ordinary rhythm whenever you need to. There is no set number of rounds.
 
 Regulation gently changes the breath; observation does not. You can stop after either. If counting adds pressure, or breathing feels strained, dizzying or short of air, stop the count and leave the breath to itself. You can return to an external anchor or end the practice.
 
