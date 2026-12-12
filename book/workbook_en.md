@@ -1090,7 +1090,7 @@ None of these lineages has endorsed this book, and none bears responsibility for
 ### Resources & Further Reading
 
 - Open Focus — https://openfocus.com/home/
-- Short Moments of Open Intelligence — https://www.holybooks.com/wp-content/uploads/Short-Moments-of-Open-Intelligence.pdf
+- Short Moments of Open Intelligence
 - Lama Lena — Dzogchen — https://lamalenateachings.com/
 - Merigar — International Dzogchen Community (Chögyal Namkhai Norbu) — https://www.merigar.it/en/dzogchen-community/
 - Sufism — https://sufi.gr/

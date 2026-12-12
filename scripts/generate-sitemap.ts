@@ -120,14 +120,15 @@ async function generate() {
   // microdose / practice exercises (source of truth: src/data/microdoses.ts)
   if (MICRODOSES_EXERCISES && MICRODOSES_EXERCISES.length) {
     MICRODOSES_EXERCISES.forEach((m: any) => {
-      if (m.link && m.link.startsWith('/practice/')) dynamicPaths.push(m.link);
+      // A rhythmic dose opens its breathing guide (?dose=…), already listed above.
+      if (m.link && m.link.startsWith('/practice/') && !m.link.includes('?')) dynamicPaths.push(m.link);
     });
   }
 
   // guided exercises the app links to (check-in, program) but no microdose opens:
   // without a page of their own they were served as 404 to search engines.
   const SEGMENT: Record<string, string> = { body: 'body', breath: 'breath', attention: 'focus', space: 'space' };
-  const openedByDose = new Set(MICRODOSES_EXERCISES.map((m: any) => m.link.split('/').pop()));
+  const openedByDose = new Set(MICRODOSES_EXERCISES.map((m: any) => m.link.split('?')[0].split('/').pop()));
   for (const [id, g] of Object.entries(GUIDED_EXERCISES) as [string, any][]) {
     if (openedByDose.has(id) || !g.axis || !SEGMENT[g.axis]) continue;
     dynamicPaths.push(`/practice/${SEGMENT[g.axis]}/${id}`);

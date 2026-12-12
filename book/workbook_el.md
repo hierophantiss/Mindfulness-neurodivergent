@@ -1483,7 +1483,7 @@ Network, DMN) συνδέεται με τη νοητική περιπλάνηση
 ### Πόροι & Συνέχεια
 
 - Open Focus — https://openfocus.com/home/
-- Short Moments of Open Intelligence — https://www.holybooks.com/wp-content/uploads/Short-Moments-of-Open-Intelligence.pdf
+- Short Moments of Open Intelligence
 - Lama Lena — Ντζόγκτσεν — https://lamalenateachings.com/
 - Merigar — Παγκόσμια Κοινότητα Ντζόγκτσεν (Chögyal Namkhai Norbu) — https://www.merigar.it/en/dzogchen-community/
 - Σουφισμός — https://sufi.gr/

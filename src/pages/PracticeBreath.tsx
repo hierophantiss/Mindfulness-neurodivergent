@@ -2,13 +2,14 @@ import { createPortal } from 'react-dom';
 import { readText } from '../lib/storage';
 import { MOVEMENT_HOWTO_INTRO, movementSteps, movementStance, phaseName, stanceName, type Step } from '../data/movementSteps';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import BreathCanvas, { PhaseLabel } from '../components/BreathCanvas';
 import { ArrowLeft, Play, Pause, Headphones, Check, Timer, Volume1, RotateCcw, Vibrate, VibrateOff } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { keepRhythm } from '../lib/keepRhythm';
 import { useBinauralAudio } from '../hooks/useBinauralAudio';
 import { BREATH_PATTERNS, breathName, exhaleViaOf } from '../data/breathPatterns';
+import { shortBreathFor, shortBreathCycles } from '../data/shortBreath';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { motion, AnimatePresence } from 'motion/react';
@@ -112,6 +113,13 @@ function HowTo({ text, language, gravityFirst = false, longExhale = false, chant
   );
 }
 
+/** About how long the short version runs, in words: "30 δευτ.", "1 λεπτό". */
+const shortLength = (seconds: number, el: boolean) => {
+  if (seconds < 60) return el ? `${seconds} δευτ.` : `${seconds} sec`;
+  const m = Math.round(seconds / 60);
+  return el ? `${m} λεπτ${m === 1 ? 'ό' : 'ά'}` : `${m} min`;
+};
+
 export default function PracticeBreath() {
   // Its dark stage covers the app's sky (on a computer too, Layout): the sky waits.
   useCoversSky();
@@ -129,6 +137,13 @@ export default function PracticeBreath() {
   }, [id]);
   const currentPatternId = (id && ALIASES[id]) || id || '4-2-6-1';
   const basePattern = BREATH_PATTERNS.find(p => p.id === currentPatternId) || BREATH_PATTERNS[0];
+
+  // A rhythmic small dose opens this guide short (?dose=, data/shortBreath.ts): a few
+  // breaths, then it ends by itself at the end of an exhale, as «Τέλος» does. It is
+  // logged under the dose's own id, so the check-in counts it as before.
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const short = shortBreathFor(searchParams.get('dose'), basePattern.id);
   
   const [rhythmOverride, setRhythmOverride] = useState<'default' | '5-5' | '4-6' | '4-2-7'>('default');
 
@@ -201,6 +216,8 @@ export default function PracticeBreath() {
   }, [basePattern, rhythmOverride, chosenRhythm]);
 
   const cycleSeconds = Math.round(pattern.totalCycleDurationMs / 1000);
+  /** The short version's breaths, in the rhythm in use (0: no limit). */
+  const shortCycles = short ? shortBreathCycles(short, pattern.totalCycleDurationMs) : 0;
 
   const [running, setRunning] = useState(false);
   // The phone only vibrates while the breath runs, never when the page just opens.
@@ -226,22 +243,30 @@ export default function PracticeBreath() {
   const sessionStartTimeRef = useRef<number | null>(null);
   const currentCyclesRef = useRef(cycles);
 
+  // The breaths of this session. «Τέλος» sets the count back to 0 as it stops the breath:
+  // the count the session reached is kept here until the next one starts, so the record
+  // says whether it was completed.
   useEffect(() => {
-    currentCyclesRef.current = cycles;
+    if (cycles > 0) currentCyclesRef.current = cycles;
   }, [cycles]);
+
+  // A short version is logged as its small dose (the check-in's usage counts follow ids).
+  const logItemId = short ? short.dose : currentPatternId;
+  const logCategory = short ? 'microdose' : (basePattern.category as any || 'breath');
 
   useEffect(() => {
     if (running) {
       if (!sessionStartTimeRef.current) {
         sessionStartTimeRef.current = Date.now();
+        currentCyclesRef.current = cycles;
       }
     } else {
       if (sessionStartTimeRef.current) {
         const duration = Math.round((Date.now() - sessionStartTimeRef.current) / 1000);
         if (duration >= 15) {
           logActivity({
-            category: basePattern.category as any || 'breath',
-            itemId: currentPatternId,
+            category: logCategory,
+            itemId: logItemId,
             durationSeconds: duration,
             completed: currentCyclesRef.current > 2,
             axis: basePattern.axis
@@ -250,7 +275,8 @@ export default function PracticeBreath() {
         sessionStartTimeRef.current = null;
       }
     }
-  }, [running, logActivity, currentPatternId, basePattern.category]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running, logActivity, logItemId, logCategory]);
 
   useEffect(() => {
     return () => {
@@ -259,8 +285,8 @@ export default function PracticeBreath() {
         const duration = Math.round((Date.now() - sessionStartTimeRef.current) / 1000);
         if (duration >= 15) {
           logActivity({
-            category: basePattern.category as any || 'breath',
-            itemId: currentPatternId,
+            category: logCategory,
+            itemId: logItemId,
             durationSeconds: duration,
             completed: currentCyclesRef.current > 2,
             axis: basePattern.axis
@@ -268,7 +294,8 @@ export default function PracticeBreath() {
         }
       }
     };
-  }, [logActivity, currentPatternId, basePattern.category]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [logActivity, logItemId, logCategory]);
 
   // Sleep Timer State
   const [showSleepTimer, setShowSleepTimer] = useState(false);
@@ -515,6 +542,12 @@ export default function PracticeBreath() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timerEnded]);
 
+  // The short version ends by itself once its last breath is out.
+  useEffect(() => {
+    if (shortCycles > 0 && running && cycles >= shortCycles) endPractice();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cycles]);
+
   // The sound window holds the keyboard while open; Escape closes it.
   const soundRef = useFocusTrap(showWarning, () => setShowWarning(false));
 
@@ -732,6 +765,22 @@ export default function PracticeBreath() {
             onAnswer={a => setSosStill(a === 'still')}
             className="w-full"
           />
+        </div>
+      )}
+      {/* The short version (a small dose): how long, and the way to the whole practice. */}
+      {short && !running && !finished && (
+        <div className="z-20 w-full max-w-sm mx-auto mb-3 px-4 desk:px-0 flex flex-col items-center gap-1 text-center" data-testid="breath-short">
+          <p className="text-[14px] leading-relaxed text-ink/85">
+            {el
+              ? `Σύντομη εκδοχή: ${shortCycles} ${shortCycles === 1 ? 'αναπνοή' : 'αναπνοές'}, περίπου ${shortLength(shortCycles * cycleSeconds, true)}. Κλείνει μόνη της.`
+              : `Short version: ${shortCycles} ${shortCycles === 1 ? 'breath' : 'breaths'}, about ${shortLength(shortCycles * cycleSeconds, false)}. It ends by itself.`}
+          </p>
+          <button
+            onClick={(e) => { e.stopPropagation(); navigate(`/practice/breath/${basePattern.id}`, { replace: true, state: location.state }); }}
+            className="btn-text !text-[13px] min-h-11"
+          >
+            {el ? 'Χωρίς όριο χρόνου' : 'No time limit'}
+          </button>
         </div>
       )}
       {!running && !finished && <EvidenceLine evidence={pattern.evidence} language={language} />}
@@ -1005,7 +1054,9 @@ export default function PracticeBreath() {
         <div className="absolute bottom-6 right-6 z-10 flex flex-col items-center pointer-events-none">
           {cycles > 0 && (
              <div className="flex flex-col items-center">
-               <span className="font-semibold text-2xl text-ink/90 leading-none drop-shadow-sm">{cycles}</span>
+               <span className="font-semibold text-2xl text-ink/90 leading-none drop-shadow-sm">
+                 {cycles}{shortCycles > 0 && <span className="text-[15px] font-normal text-ink/65"> / {shortCycles}</span>}
+               </span>
                <span className="text-[13px] font-sans mt-0.5 text-ink/70">{el ? 'Κύκλοι' : 'Cycles'}</span>
              </div>
           )}

@@ -7,7 +7,8 @@ const PAGES = [
   '/practice', '/practice?category=breath', '/practice?category=movement', '/practice?category=vocal', '/practice?axis=body',
   '/practice/microdoses', '/practice/grounding', '/practice/swaying',
   '/practice/breath/breath-5-5', '/practice/breath/sos-breath', '/practice/breath/tai-chi-cloud-hands', '/practice/breath/tai-chi-tree', '/practice/breath/bhramari-humming',
-  '/practice/breath/cyclic-sigh', '/practice/breath/cyclic-sigh-short',
+  // The rhythmic small doses open their breathing guide, short (src/data/shortBreath.ts).
+  '/practice/breath/cyclic-sigh', '/practice/breath/cyclic-sigh?dose=cyclic-sigh-short', '/practice/breath/4-2-7-1?dose=breath-4-2-7',
   '/sanctuary', '/program', '/program/week/1', '/journal', '/rabbithole', '/method', '/methodology', '/faq', '/settings', '/privacy', '/accessibility', '/cards', '/install', '/glossary', '/about',
 ];
 

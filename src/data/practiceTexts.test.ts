@@ -6,8 +6,11 @@ import { MICRODOSES_EXERCISES } from './microdoses';
 import { KNOWLEDGE_CONCEPTS } from './concepts';
 import { CHAPTER_TITLES } from './chapterTitles';
 import { CHAPTERS_DATA } from './chapters';
+import { SHORT_BREATHS } from './shortBreath';
 
 const offered = PRACTICE_CATALOG.filter(i => (i.kind === 'dose' || i.kind === 'guided') && i.tags.length > 0);
+// The rhythmic doses open their breathing guide, short (data/shortBreath.ts), not a page of steps.
+const hasPage = (id: string) => !SHORT_BREATHS[id];
 const pageOf = (id: string) => {
   const dose = MICRODOSES_EXERCISES.find(m => m.id === id);
   return GUIDED_EXERCISES[dose ? dose.link.split('/').pop()! : id];
@@ -17,12 +20,14 @@ describe('the short practices of "How do you feel"', () => {
   it('every practice the check-in offers has its reviewed text, and its own page', () => {
     for (const i of offered) {
       expect(PRACTICE_TEXTS[i.id], i.id).toBeTruthy();
+      if (!hasPage(i.id)) continue;
       expect(pageOf(i.id)?.instructions?.el?.length, i.id).toBeGreaterThan(1);
     }
   });
 
   it('every page starts from gravity (after the position, if there is one)', () => {
     for (const [id, t] of Object.entries(PRACTICE_TEXTS)) {
+      if (!hasPage(id)) continue;
       const steps = pageOf(id).instructions;
       for (const l of ['el', 'en'] as const) {
         expect(steps[l][t.setup ? 1 : 0], `${id} ${l}`).toBe(GRAVITY_STEP[l]);

@@ -10,6 +10,9 @@
 // In the steps, [[word|concept]] makes the word tappable: it opens the small
 // window that explains it, with a link to the chapter of the book.
 //
+// The rhythmic doses (5-5, 4-2-7, the sighs, the humming) open their breathing
+// guide, short (data/shortBreath.ts): only their card and title are shown.
+//
 // evidence: an object sets the "Why this works" line (only real research,
 // saying exactly what it found); null removes it; leaving it out keeps the
 // one the practice already had.
@@ -281,7 +284,8 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
   'breath-4-2-7': {
     card: { el: '4 μέσα, 2 παύση, 7 έξω. Η μακριά εκπνοή κάνει τη δουλειά.', en: '4 in, 2 pause, 7 out. The long exhale does the work.' },
     title: { el: 'Αναπνοή 4-2-7', en: 'Breathing 4-2-7' },
-    sub: { el: 'Ο ρυθμός του βιβλίου για την ένταση.', en: 'The book\'s rhythm for tension.' },
+    // As the book says (Chapter 2): in a quiet moment, never for tension, where 4-6 is the breath.
+    sub: { el: 'Σε ήσυχη στιγμή, για βαθιά χαλάρωση.', en: 'In a quiet moment, for deep relaxation.' },
     steps: {
       el: ['Εισπνοή από τη μύτη για 4.', 'Μια απαλή παύση για 2, χωρίς να σφίγγεις.', 'Εκπνοή αργά για 7· στο τέλος της [[μακριάς εκπνοής|slow_exhale]] μάζεψε απαλά την κοιλιά.', 'Επανάλαβε 3–4 φορές.'],
       en: ['Breathe in through the nose for 4.', 'A gentle pause for 2, without tightening.', 'Breathe out slowly for 7; at the end of the [[long exhale|slow_exhale]], gently draw the belly in.', 'Repeat 3–4 times.'],

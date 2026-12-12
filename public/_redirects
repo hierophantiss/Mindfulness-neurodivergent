@@ -49,6 +49,15 @@
 /en/rabbithole/polyvagal-middle-way      /en/rabbithole                         301
 /el/practice/space/metta-expansion       /el/practice/space/chest-space         301
 /en/practice/space/metta-expansion       /en/practice/space/chest-space         301
+# The rhythmic small doses open their breathing guide, short (src/data/shortBreath.ts).
+/el/practice/breath/rhythm-5-5           /el/practice/breath/breath-5-5?dose=rhythm-5-5                301
+/en/practice/breath/rhythm-5-5           /en/practice/breath/breath-5-5?dose=rhythm-5-5                301
+/el/practice/breath/breath-4-2-7         /el/practice/breath/4-2-7-1?dose=breath-4-2-7                 301
+/en/practice/breath/breath-4-2-7         /en/practice/breath/4-2-7-1?dose=breath-4-2-7                 301
+/el/practice/breath/cyclic-sigh-short    /el/practice/breath/cyclic-sigh?dose=cyclic-sigh-short        301
+/en/practice/breath/cyclic-sigh-short    /en/practice/breath/cyclic-sigh?dose=cyclic-sigh-short        301
+/el/practice/breath/vocal-vibration      /el/practice/breath/bhramari-humming?dose=humming-vibration   301
+/en/practice/breath/vocal-vibration      /en/practice/breath/bhramari-humming?dose=humming-vibration   301
 /favicon.svg                             /favicon.ico                           301
 # Old animation pages, now inside their chapters: the old link opens the chapter.
 /animations/gravity_thoughts.html      /el/chapters/1  301

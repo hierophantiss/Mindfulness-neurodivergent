@@ -13,6 +13,20 @@ export type CheckinTag = 'hyper' | 'hypo' | 'balanced' | 'unsure';
 export type PracticeKind = 'dose' | 'breath' | 'voice' | 'movement' | 'guided';
 type T = { el: string; en: string };
 
+/** One place in the check-in's suggestions: a kind of practice, or a kind on some axes only
+ *  (calm: Space and Attention first). */
+export type PracticeSlot = PracticeKind | { kind: PracticeKind; axes: Axis[] };
+
+export const slotKind = (s: PracticeSlot): PracticeKind => (typeof s === 'string' ? s : s.kind);
+export const fitsSlot = (i: CatalogItem, s: PracticeSlot) =>
+  typeof s === 'string' ? i.kind === s : i.kind === s.kind && s.axes.includes(i.axis);
+/** The same place, with another kind of practice (the time chosen: "seconds" or "minutes"). */
+export const withKind = (s: PracticeSlot, kind: PracticeKind): PracticeSlot =>
+  typeof s === 'string' ? kind : { ...s, kind };
+
+/** An address without its query (a short breathing guide: /practice/breath/breath-5-5?dose=rhythm-5-5). */
+export const pagePath = (path: string) => path.split('?')[0];
+
 export interface CatalogItem {
   id: string;
   kind: PracticeKind;
@@ -41,7 +55,9 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   'axis-pause': [H, B, U], 'soft-belly': [H], 'unlocked-knees': [H], 'contact-observe': [H, L, U],
   'shoulder-drop': [H], 'hand-weight': [H], 'pelvis-root': [H, B], 'jaw-release': [H], 'gravity-sink': [H],
   // microdoses — breath
-  'rhythm-5-5': [B, L], 'nostril-touch': [B], 'stealth-breath': [H, B], 'breath-path': [B],
+  // 5-5, 4-2-7, the sighs and the humming open their breathing guide, short (data/shortBreath.ts).
+  // The Invisible Breath rests in the pauses: for calm, not for tension (the author, 12/12).
+  'rhythm-5-5': [B, L], 'nostril-touch': [B], 'stealth-breath': [B], 'breath-path': [B],
   // breath-4-2-7 holds the breath: not offered in tension (12/11).
   'humming-vibration': [H], 'breath-4-2-7': [B], 'ocean-breath': [H],
   // The cyclic sigh, two or three times (no hold): for tension (30/11).
@@ -74,7 +90,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   // guided exercises
   'body-scan': [H, B, U], 'grounding-scan': [H, U], 'sound-focus': [L], 'vertical-axis': [B, L],
   'gravity-surrender': [H], 'mindful-swaying': [H, L], 'mindful-walking': [L, H], 'belly-breathing': [H],
-  'exhale-rhythm': [H], 'nadi-shodhana': [H, B], 'attention-observation': [B], 'fixed-point': [B],
+  // Alternate-nostril breathing: for calm, not a first step in tension (the author, 12/12).
+  'exhale-rhythm': [H], 'nadi-shodhana': [B], 'attention-observation': [B], 'fixed-point': [B],
   'labeling-technique': [B], 'samatha-micro': [B], 'sky-clouds': [B],
 };
 
@@ -108,7 +125,7 @@ function build(): CatalogItem[] {
   }
 
   // Guided exercises that a microdose card already opens are not listed twice.
-  const openedByDose = new Set(MICRODOSES_EXERCISES.map(m => m.link.split('/').pop()));
+  const openedByDose = new Set(MICRODOSES_EXERCISES.map(m => pagePath(m.link).split('/').pop()));
   for (const [id, g] of Object.entries(GUIDED_EXERCISES)) {
     if (openedByDose.has(id) || !g.axis) continue;
     const axis = g.axis as Axis;
@@ -138,15 +155,15 @@ export const dayOfYear = (date = new Date()) => {
   return Math.floor((date.getTime() - start.getTime()) / 86400000);
 };
 
-// One practice of each requested kind for this state, the same all day and
+// One practice for each place asked for, for this state, the same all day and
 // a different one tomorrow.
 export function pickForTag(
-  tag: CheckinTag, kinds: PracticeKind[], exclude: string[] = [], day = dayOfYear(), keep: (i: CatalogItem) => boolean = () => true,
+  tag: CheckinTag, kinds: PracticeSlot[], exclude: string[] = [], day = dayOfYear(), keep: (i: CatalogItem) => boolean = () => true,
 ): CatalogItem[] {
   const pool = forTag(tag).filter(i => !exclude.includes(i.path) && keep(i));
   const out: CatalogItem[] = [];
-  kinds.forEach((kind, k) => {
-    const ofKind = pool.filter(i => i.kind === kind && !out.includes(i));
+  kinds.forEach((slot, k) => {
+    const ofKind = pool.filter(i => fitsSlot(i, slot) && !out.includes(i));
     if (ofKind.length) out.push(ofKind[(day + k * 7) % ofKind.length]);
   });
   return out;
@@ -171,33 +188,40 @@ export function usageFromLogs(logs: { itemId?: string; timestamp: string; comple
 // A practice can be logged under its own id or under the id in its path
 // (a microdose that opens a guided exercise).
 const usesOf = (i: CatalogItem, counts: UsageCounts) => {
-  const pathId = i.path.split('/').pop() || '';
+  const pathId = pagePath(i.path).split('/').pop() || '';
   return (counts[i.id] || 0) + (pathId !== i.id ? counts[pathId] || 0 : 0);
 };
 
-// With history: first the practice done most for this state (the familiar
-// one), then ones not tried yet (gentle discovery). Without history: the
-// daily rotation.
+// With history: the practice done most for this state (the familiar one) keeps
+// its place, and the first place takes the familiar one of its own kind, so a
+// real practice still comes first; the other places go to ones not tried yet
+// (gentle discovery). Without history: the daily rotation.
 export function pickWithUsage(
-  tag: CheckinTag, kinds: PracticeKind[], counts: UsageCounts, exclude: string[] = [], day = dayOfYear(),
+  tag: CheckinTag, kinds: PracticeSlot[], counts: UsageCounts, exclude: string[] = [], day = dayOfYear(),
   keep: (i: CatalogItem) => boolean = () => true,
 ): CatalogItem[] {
   if (!kinds.length) return [];
   const pool = forTag(tag).filter(i => !exclude.includes(i.path) && keep(i));
-  const used = pool.filter(i => usesOf(i, counts) > 0).sort((a, b) => usesOf(b, counts) - usesOf(a, counts));
+  const byUse = (a: CatalogItem, b: CatalogItem) => usesOf(b, counts) - usesOf(a, counts);
+  const used = pool.filter(i => usesOf(i, counts) > 0).sort(byUse);
   if (!used.length) return pickForTag(tag, kinds, exclude, day, keep);
 
-  const out: CatalogItem[] = [used[0]];
-  const untried = pool.filter(i => usesOf(i, counts) === 0);
-  const otherKinds = kinds.filter(k => k !== used[0].kind);
-  const wanted = otherKinds.length ? otherKinds : kinds;
-  for (let k = 0; out.length < kinds.length && k < kinds.length * 2; k++) {
-    const kind = wanted[k % wanted.length];
-    let cands = untried.filter(i => i.kind === kind && !out.includes(i));
-    if (!cands.length) cands = untried.filter(i => !out.includes(i));
-    if (!cands.length) cands = pool.filter(i => !out.includes(i));
-    if (!cands.length) break;
-    out.push(cands[(day + k * 7) % cands.length]);
-  }
-  return out;
+  // The favourite's place: the first that fits it.
+  const favPlace = kinds.findIndex(s => fitsSlot(used[0], s));
+  const out: (CatalogItem | undefined)[] = kinds.map(() => undefined);
+  if (favPlace >= 0) out[favPlace] = used[0];
+  const taken = () => out.filter((i): i is CatalogItem => !!i);
+  kinds.forEach((slot, k) => {
+    if (out[k]) return;
+    const fits = pool.filter(i => fitsSlot(i, slot) && !taken().includes(i));
+    let pick: CatalogItem | undefined;
+    if (k === 0) pick = fits.filter(i => usesOf(i, counts) > 0).sort(byUse)[0];
+    if (!pick) {
+      const untried = fits.filter(i => usesOf(i, counts) === 0);
+      const cands = untried.length ? untried : fits;
+      if (cands.length) pick = cands[(day + k * 7) % cands.length];
+    }
+    out[k] = pick;
+  });
+  return taken();
 }

@@ -136,3 +136,18 @@ test('in English, numbness after Swaying: Humming, and Chapter 6 to listen first
   await page.goto('/en/chapters/6?s=6', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: 'When the system shuts down (gentle activation)' })).toBeVisible();
 });
+
+test('a rhythmic small dose opens its breathing guide, short: it ends by itself and counts as the dose', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install();
+  // The dose's old address opens the guide (on the site, public/_redirects sends it on).
+  await page.goto('/el/practice/breath/cyclic-sigh-short', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/el\/practice\/breath\/cyclic-sigh\?dose=cyclic-sigh-short$/);
+  await expect(page.getByTestId('breath-short')).toContainText('3 αναπνοές');
+  await page.getByRole('button', { name: /^Ξεκίνα/ }).first().click();
+  // No «Τέλος» tapped: three breaths, and it closes by itself.
+  for (let i = 0; i < 20 && !(await question(page).isVisible()); i++) await page.clock.runFor(3_000);
+  await expect(question(page)).toBeVisible();
+  const logs = await page.evaluate(() => JSON.parse(localStorage.getItem('neurodivergent_mindfulness_detailed_activity_logs') || '[]'));
+  expect(logs.at(-1)).toMatchObject({ itemId: 'cyclic-sigh-short', category: 'microdose', completed: true });
+});

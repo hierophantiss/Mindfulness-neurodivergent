@@ -700,7 +700,7 @@ export const COURSE_EN: Course = {
           "title": "Observing Thoughts:",
           "steps": [
             "[[Grounding|grounding]], [[axis|axis]], rhythmic breath.",
-            "Close your eyes or lower your gaze. Notice what appears: a thought, a sound, a sensation.",
+            "Close your eyes or lower your gaze, if you like. Notice what appears: a thought, a sound, a sensation.",
             "A thought comes. See it as an object.",
             "Do not hold it. See it cross the field of observation and leave.",
             "You remain the steady observer."
@@ -962,7 +962,7 @@ export const COURSE_EN: Course = {
         "exercise": {
           "title": "Widening the Space:",
           "steps": [
-            "Grounding: Sit comfortably. Close or lower your eyes. Feel the weight of your body and the rhythm of your breath.",
+            "Grounding: Sit comfortably. Close or lower your eyes, if you like. Feel the weight of your body and the rhythm of your breath.",
             "Focus: Settle on one point (an image, a sound or a sensation) for a few seconds.",
             "The question without an object: “Can I feel the space between my eyes?” Do not look for an answer; let the question loosen the grip.",
             "Widening: As when driving you open from the road to the surroundings and the mirrors, let your attention spread in every direction. The [[axis|axis]] of gravity stays the centre.",

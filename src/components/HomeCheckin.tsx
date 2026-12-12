@@ -13,10 +13,23 @@ import {
 } from '../data/stateCheckin';
 import { usageFromLogs } from '../data/practiceCatalog';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
+import { useCompanion } from '../hooks/useCompanion';
+import { useProgress } from '../contexts/ProgressContext';
+import { CHAPTER_OUTLINE } from '../data/chapterOutline';
+import { chapterFromOutline } from '../data/chapterOutlineOf';
+import { readingSpot } from '../lib/readingSpot';
+import type { Chapter } from '../data/types';
 
 import { CHECKIN_ICON as ICON, tint } from '../lib/checkinLook';
 import { takePendingFeeling } from '../lib/welcome';
 import { beforeState } from '../data/afterPractice';
+
+// "Continue the book" needs only each chapter's name and pages (the outline), not its text.
+let outline: Record<'el' | 'en', Chapter[]> | null = null;
+const outlineChapters = (lang: 'el' | 'en') => {
+  outline ??= { el: CHAPTER_OUTLINE.el.map(chapterFromOutline), en: CHAPTER_OUTLINE.en.map(chapterFromOutline) };
+  return outline[lang];
+};
 
 // "How do you feel right now?" — the four choices and the answer. On the home
 // page it opens inside its row (`embedded`: the row is the heading).
@@ -30,6 +43,8 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
   const [open, setOpen] = useState(false);
   const { logs } = useActivityTracker();
   const counts = useMemo(() => usageFromLogs(logs), [logs]);
+  const { companionData } = useCompanion();
+  const { progress } = useProgress();
   const [uses, setUses] = useState(readCheckinUses);
   const [detailOpen, setDetailOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -71,6 +86,14 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
   const opt = selected ? getCheckinOption(selected) : null;
 
   const actions = useMemo(() => (selected ? getCheckinActions(selected, counts, time || undefined) : []), [selected, counts, time]);
+  // One suggestion in front, ready to start with one tap; SOS stays in view, and so does
+  // reading (calm: the Rabbit Hole and the book), beside it rather than in its turn.
+  const sos = actions.find(a => a.path === SOS_PATH);
+  const reads = actions.filter(a => a.read);
+  const rest = actions.filter(a => a.path !== SOS_PATH && !a.read);
+  const main = rest.length ? rest[alt % rest.length] : undefined;
+  // "Continue the book": where the person left off, as the home page's book card (chapter 1 if nothing yet).
+  const bookHref = () => readingSpot(outlineChapters(lang), progress.completedChapters, companionData.chapterProgress, companionData.lastChapter).href;
   // The time choice, like the second step, appears only after a few uses.
   const showTime = selected !== null && selected !== 'unsure' && uses > DETAIL_AFTER_USES;
   const details = selected && selected !== 'unsure' && uses > DETAIL_AFTER_USES ? CHECKIN_DETAILS[selected] : undefined;
@@ -125,14 +148,16 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
               <p className="text-[15px] leading-relaxed text-ink/75">{opt.desc[lang]}</p>
             </div>
 
-            <div className="flex gap-4">
-              {opt.axes.map(axis => (
-                <span key={axis} className="flex items-center gap-1.5 text-[12px] text-ink/65">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: AXIS_COLOR[axis] }} />
-                  {AXIS_LABEL[axis][lang]}
+            {/* The axis of the suggestion in front, in its colour (it changes with «Άλλη πρόταση»):
+                in time you see which axis helps you when. */}
+            {main?.axis && (
+              <div className="flex gap-4" data-testid="checkin-axis">
+                <span className="flex items-center gap-1.5 text-[12px]" style={{ color: `var(--axis-${main.axis}-ink)` }}>
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: AXIS_COLOR[main.axis] }} aria-hidden="true" />
+                  {AXIS_LABEL[main.axis][lang]}
                 </span>
-              ))}
-            </div>
+              </div>
+            )}
 
             {showTime && (
               <div className="flex items-center gap-2 flex-wrap" role="group" aria-label={lang === 'el' ? 'Πόσο χρόνο έχεις;' : 'How much time do you have?'}>
@@ -153,68 +178,65 @@ export default function HomeCheckin({ embedded = false }: { embedded?: boolean }
               </div>
             )}
 
-            {(() => {
-              // One suggestion in front, ready to start with one tap; SOS stays in view.
-              const sos = actions.find(a => a.path === SOS_PATH);
-              const rest = actions.filter(a => a.path !== SOS_PATH);
-              const main = rest.length ? rest[alt % rest.length] : undefined;
-              return (
-                <div className="flex flex-col gap-2">
-                  {main && (
+            <div className="flex flex-col gap-2">
+              {main && (
+                <Link
+                  to={main.path}
+                  state={beforeState(opt.id)}
+                  style={{ backgroundColor: tint(opt.id, 'hi'), borderColor: tint(opt.id, 'line') }}
+                  className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl border text-ink/95 hover:brightness-110 transition-[filter,transform] active:scale-[0.98]"
+                >
+                  <span className="flex flex-col min-w-0">
+                    <span className="text-[12px] text-ink/70 whitespace-nowrap">{lang === 'el' ? 'Πρόταση για τώρα' : 'For right now'}</span>
+                    {/* "Deep relaxation · 4-2-7": the words, then the rhythm, never cut in two.
+                        A longer second part (a name, "Cyclic Sighing") may wrap, so it never runs under the time. */}
+                    <span className="text-[15px] leading-snug">
+                      {main.title[lang].split(' · ').map((part, i) =>
+                        i === 0 ? keepRhythm(part) : <span key={i} className={cn(part.length <= 12 && "whitespace-nowrap", "text-ink/70")}> · {keepRhythm(part)}</span>
+                      )}
+                    </span>
+                  </span>
+                  <span className="flex items-center gap-2 shrink-0">
+                    {main.dur && <span className="text-[12px] text-ink/70 whitespace-nowrap">{main.dur[lang]}</span>}
+                    <ArrowRight size={17} className="opacity-70" />
+                  </span>
+                </Link>
+              )}
+              {sos && (
+                <Link
+                  to={sos.path}
+                  state={beforeState(opt.id)}
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-[14px] bg-[var(--tint-rose-bg)] border-[var(--tint-rose-line)] text-[var(--tint-rose-ink)] hover:bg-[var(--tint-rose-hi)] transition-colors active:scale-[0.98]"
+                >
+                  <span className="min-w-0">{keepRhythm(sos.title[lang])}</span>
+                  <ArrowRight size={15} className="opacity-60" />
+                </Link>
+              )}
+              {reads.length > 0 && (
+                <div className="grid grid-cols-1 desk:grid-cols-2 gap-2">
+                  {reads.map(r => (
                     <Link
-                      to={main.path}
-                      state={beforeState(opt.id)}
-                      style={{ backgroundColor: tint(opt.id, 'hi'), borderColor: tint(opt.id, 'line') }}
-                      className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl border text-ink/95 hover:brightness-110 transition-[filter,transform] active:scale-[0.98]"
+                      key={r.path}
+                      to={r.book ? bookHref() : r.path}
+                      className="flex items-center justify-between gap-3 px-4 py-3 min-h-[44px] rounded-xl border text-[14px] bg-white/[0.05] border-white/[0.06] text-ink/80 hover:bg-white/[0.12] transition-colors active:scale-[0.98]"
                     >
-                      <span className="flex flex-col min-w-0">
-                        {/* The suggestion's axis, in its colour: in time you see which axis helps you when. */}
-                        <span className="text-[12px] text-ink/70 whitespace-nowrap">{lang === 'el' ? 'Πρόταση για τώρα' : 'For right now'}</span>
-                        {/* "Deep relaxation · 4-2-7": the words, then the rhythm, never cut in two.
-                            A longer second part (a name, "Cyclic Sighing") may wrap, so it never runs under the time. */}
-                        <span className="text-[15px] leading-snug">
-                          {main.title[lang].split(' · ').map((part, i) =>
-                            i === 0 ? keepRhythm(part) : <span key={i} className={cn(part.length <= 12 && "whitespace-nowrap", "text-ink/70")}> · {keepRhythm(part)}</span>
-                          )}
-                        </span>
-                      </span>
-                      <span className="flex items-center gap-2 shrink-0">
-                        <span className="flex flex-col items-end gap-1">
-                          {main.axis && (
-                            <span className="inline-flex items-center gap-1.5 text-[12px]" style={{ color: `var(--axis-${main.axis}-ink)` }}>
-                              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: AXIS_COLOR[main.axis] }} aria-hidden="true" />
-                              {AXIS_LABEL[main.axis][lang]}
-                            </span>
-                          )}
-                          {main.dur && <span className="text-[12px] text-ink/70">{main.dur[lang]}</span>}
-                        </span>
-                        <ArrowRight size={17} className="opacity-70" />
-                      </span>
+                      <span className="min-w-0 leading-snug">{r.title[lang]}</span>
+                      <ArrowRight size={15} className="opacity-60 shrink-0" />
                     </Link>
-                  )}
-                  {sos && (
-                    <Link
-                      to={sos.path}
-                      state={beforeState(opt.id)}
-                      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-[14px] bg-[var(--tint-rose-bg)] border-[var(--tint-rose-line)] text-[var(--tint-rose-ink)] hover:bg-[var(--tint-rose-hi)] transition-colors active:scale-[0.98]"
-                    >
-                      <span className="min-w-0">{keepRhythm(sos.title[lang])}</span>
-                      <ArrowRight size={15} className="opacity-60" />
-                    </Link>
-                  )}
-                  {rest.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setAlt(i => i + 1)}
-                      className="self-start flex items-center gap-1.5 px-3 min-h-[44px] text-[13px] text-ink/70 hover:text-ink/85 transition-colors"
-                    >
-                      <RefreshCw size={13} className="opacity-70" />
-                      {lang === 'el' ? 'Άλλη πρόταση' : 'Another suggestion'}
-                    </button>
-                  )}
+                  ))}
                 </div>
-              );
-            })()}
+              )}
+              {rest.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setAlt(i => i + 1)}
+                  className="self-start flex items-center gap-1.5 px-3 min-h-[44px] text-[13px] text-ink/70 hover:text-ink/85 transition-colors"
+                >
+                  <RefreshCw size={13} className="opacity-70" />
+                  {lang === 'el' ? 'Άλλη πρόταση' : 'Another suggestion'}
+                </button>
+              )}
+            </div>
 
             {details && (
               <div className="flex flex-col gap-3 pt-1">

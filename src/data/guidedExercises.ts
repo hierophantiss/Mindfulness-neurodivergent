@@ -3,6 +3,7 @@
 
 import { MICRODOSES_EXERCISES } from './microdoses';
 import { PRACTICE_TEXTS, GRAVITY_STEP } from './practiceTexts';
+import { SHORT_BREATHS } from './shortBreath';
 
 import type { Axis } from './types';
 import type { Bilingual } from './types-breath';
@@ -64,27 +65,6 @@ export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
         "With a natural exhale, just let them drop.",
         "Give their weight to gravity.",
         "Your axis remains tall, your shoulders heavily grounded."
-      ]
-    }
-  },
-  'rhythm-5-5': {
-    axis: 'breath',
-    title: { el: 'Ρυθμική Αναπνοή 5-5', en: 'Rhythmic Breath 5-5' },
-    desc: { el: 'Συμμετρία που βοηθά τον «αυτόματο πιλότο» να ησυχάσει.', en: 'Symmetry that helps the “autopilot” quieten.' },
-    duration: 120, // 2 mins
-    color: 'teal',
-    instructions: {
-      el: [
-        "Χωρίς να αλλάξεις κάτι άλλο, άρχισε να μετράς νοερά.",
-        "Εισπνοή για 5 δευτερόλεπτα.",
-        "Εκπνοή για 5 δευτερόλεπτα.",
-        "Νιώσε τον αέρα στα ρουθούνια. Επανέλαβε όσες φορές χρειάζεται."
-      ],
-      en: [
-        "Without changing anything else, start counting mentally.",
-        "Inhale for 5 seconds.",
-        "Exhale for 5 seconds.",
-        "Feel the air at your nostrils. Repeat as needed."
       ]
     }
   },
@@ -562,7 +542,10 @@ export const GUIDED_EXERCISES: Record<string, GuidedExercise> = {
 // of its link; one without a page of its own gets one here. Every practice
 // starts from gravity: that step is added here, the same for all, after the
 // position (if any).
+// The rhythmic doses have no page of their own: they open their breathing
+// guide, short (data/shortBreath.ts).
 for (const [id, t] of Object.entries(PRACTICE_TEXTS)) {
+  if (SHORT_BREATHS[id]) continue;
   const dose = MICRODOSES_EXERCISES.find(m => m.id === id);
   const pageId = dose ? dose.link.split('/').pop()! : id;
   const prev = GUIDED_EXERCISES[pageId];

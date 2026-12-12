@@ -672,7 +672,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     el: [
       {
         q: 'Πώς κάνω την πλήρη πρακτική;',
-        a: 'Στάδιο 1 — Γη: Κάθισε ή στάσου άνετα. Νιώσε τα σημεία επαφής και άφησε το βάρος να βυθιστεί.\nΣτάδιο 2 — Αναπνοή: Κλείσε ή μισόκλεισε τα μάτια, αν θέλεις. Νιώσε τη διαδρομή του αέρα.\nΣτάδιο 3 — Εστίαση: Άνοιξε τα μάτια σε ένα ήσυχο σημείο μπροστά σου. Ταμπέλα αν χρειαστεί, και επέστρεψε απαλά.\nΣτάδιο 4 — Χώρος: Μαλάκωσε το βλέμμα. Χωρίς να κουνήσεις τα μάτια, άφησε την όραση να ανοίξει: δεξιά, αριστερά, πάνω, κάτω.\n\nΑκόμα και 20 δευτερόλεπτα αρκούν.',
+        a: 'Στάδιο 1 — Γη: Ξεκίνα από ένα σημείο όπου συναντάς στήριξη: την πλάτη στην καρέκλα, το σώμα στο κρεβάτι ή τα πέλματα στο πάτωμα. Πρόσεξε την επαφή, χωρίς να προσπαθείς να τη δυναμώσεις.\nΣτάδιο 2 — Αναπνοή: Πρώτα παρατηρείς την αναπνοή όπως είναι· μετά, αν σε βολεύει, τη ρυθμίζεις απαλά με έναν από τους τρεις ρυθμούς του Κεφαλαίου 2. Μπορείς να σταματήσεις μετά από οποιοδήποτε από τα δύο.\nΣτάδιο 3 — Προσοχή: Διάλεξε κάτι που δεν σου ζητά πολλά: ένα αντικείμενο, έναν ήχο ή ένα σημείο επαφής. Όταν πιάσεις την προσοχή αλλού, γύρνα απαλά.\nΣτάδιο 4 — Χώρος: Κράτα το σημείο που διάλεξες και, αν σε βολεύει, πρόσεξε λίγο δίπλα του: τον χώρο γύρω από ένα αντικείμενο ή έναν κοντινό ήχο. Δεν χρειάζεται να ανοίξεις προς όλες τις κατευθύνσεις.\n\nΤα μάτια μπορούν να μείνουν ανοιχτά. Μπορείς να επαναλάβεις ένα στάδιο, να παραλείψεις ένα ή να τελειώσεις στο πρώτο σημείο επαφής· δεν υπάρχει ελάχιστος χρόνος. Για το άγχος ή την υπερφόρτωση, ξεκίνα καλύτερα από το Κεφάλαιο 8.',
         tags: ['stages', 'full-practice', 'practical', 'guide'],
         depth: 1,
         relatedExercise: 'journey.html'
@@ -693,7 +693,7 @@ export const KNOWLEDGE_FAQ: Faq = {
     en: [
       {
         q: 'How do I do the full practice?',
-        a: 'Stage 1 — Earth: Sit or stand comfortably. Feel the points of contact and let the weight sink.\nStage 2 — Breath: Close or half-close your eyes, if you like. Feel the path of the air.\nStage 3 — Focus: Open your eyes onto a quiet point in front of you. Label if needed, and come back gently.\nStage 4 — Space: Soften your gaze. Without moving your eyes, let your vision open: right, left, up, down.\n\nEven 20 seconds is enough.',
+        a: 'Stage 1 — Earth: Begin with one place where you meet support: your back against a chair, your body on a bed, or your feet on the floor. Notice contact without trying to make it stronger.\nStage 2 — Breath: Observe the breath as it is first; then, if it is comfortable, regulate it gently with one of the three rhythms from Chapter 2. You can stop after either.\nStage 3 — Attention: Choose something undemanding: an object, a sound, or a point of contact. When you notice your attention elsewhere, return gently.\nStage 4 — Space: Keep the point you chose and, if it feels comfortable, notice a little beside it: the area around an object, or one nearby sound. You do not need to widen in every direction.\n\nEyes may remain open. You can repeat a stage, skip one, or finish with the first point of contact; there is no minimum time. For anxiety or overload, begin with Chapter 8 instead.',
         tags: ['stages', 'full-practice', 'practical', 'guide'],
         depth: 1,
         relatedExercise: 'journey.html'

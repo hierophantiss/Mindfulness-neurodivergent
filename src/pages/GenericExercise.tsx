@@ -15,6 +15,7 @@ import AfterPractice from '../components/AfterPractice';
 import { DriftNote } from '../components/DriftNote';
 import { MICRODOSES_EXERCISES, type MicrodoseExercise } from '../data/microdoses';
 import { GUIDED_EXERCISES as EXERCISES, type GuidedExercise } from '../data/guidedExercises';
+import { SHORT_BREATHS } from '../data/shortBreath';
 import type { Bilingual } from '../data/types-breath';
 import NotFound from './NotFound';
 
@@ -63,9 +64,11 @@ const RENAMED: Record<string, string> = { 'metta-expansion': 'chest-space' };
 /** The places a practice's address names (see practiceCatalog's AXIS_SEGMENT). */
 const CATEGORIES = new Set(['body', 'breath', 'focus', 'space']);
 
-/** A microdose card links here by its own path (or its id, if there is no guided version of it). */
+/** A microdose card links here by its own path (or its id, if there is no guided version of it).
+ *  The rhythmic doses open their breathing guide instead (data/shortBreath.ts). */
 const microdoseFor = (id: string) =>
-  MICRODOSES_EXERCISES.find(m => m.link.split('/').pop() === id) ?? (!EXERCISES[id] ? MICRODOSES_EXERCISES.find(m => m.id === id) : undefined);
+  MICRODOSES_EXERCISES.find(m => m.link.split('/').pop() === id) ??
+  (!EXERCISES[id] && !SHORT_BREATHS[id] ? MICRODOSES_EXERCISES.find(m => m.id === id) : undefined);
 
 /** An address that names no exercise (/practice/breath/xxx, /practice/foo/bar) is an unknown page. */
 export default function GenericExercise() {

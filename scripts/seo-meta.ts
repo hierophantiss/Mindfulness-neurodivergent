@@ -271,9 +271,10 @@ export function allPractices(lang: Lang): { href: string; title: string }[] {
   add(`/${lang}/practice/swaying`, lang === 'el' ? 'Λίκνισμα' : 'Swaying');
   add(`/${lang}/practice/grounding`, lang === 'el' ? 'Γείωση με καθοδήγηση' : 'Guided grounding');
   add(`/${lang}/practice/microdoses`, lang === 'el' ? 'Μικροδόσεις' : 'Small doses');
-  for (const m of MICRODOSES_EXERCISES) add(`/${lang}${m.link}`, m.title[lang]);
+  // A rhythmic dose opens its breathing guide (?dose=…), already listed above.
+  for (const m of MICRODOSES_EXERCISES) if (!m.link.includes('?')) add(`/${lang}${m.link}`, m.title[lang]);
   const SEGMENT: Record<string, string> = { body: 'body', breath: 'breath', attention: 'focus', space: 'space' };
-  const openedByDose = new Set(MICRODOSES_EXERCISES.map(m => m.link.split('/').pop()));
+  const openedByDose = new Set(MICRODOSES_EXERCISES.map(m => m.link.split('?')[0].split('/').pop()));
   for (const [id, g] of Object.entries(GUIDED_EXERCISES) as [string, any][]) {
     if (openedByDose.has(id) || !g.axis || !SEGMENT[g.axis] || !g.title) continue;
     add(`/${lang}/practice/${SEGMENT[g.axis]}/${id}`, g.title[lang] ?? g.title.en);

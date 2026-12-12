@@ -6,13 +6,23 @@
 import type { Axis } from './types';
 import { deviceStorage } from '../lib/storage';
 import { CHECKIN_LABEL } from '../lib/checkinLook';
-import { PRACTICE_CATALOG, pickWithUsage, forTag, type CatalogItem, type PracticeKind, type UsageCounts } from './practiceCatalog';
+import {
+  PRACTICE_CATALOG, pickWithUsage, forTag, slotKind, withKind,
+  type CatalogItem, type PracticeSlot, type UsageCounts,
+} from './practiceCatalog';
+import { shortBreathPath } from './shortBreath';
 
 export type CheckinState = 'hyper' | 'hypo' | 'balanced';
 export type CheckinChoice = CheckinState | 'unsure';
 
 type T = { el: string; en: string };
-export type CheckinAction = { title: T; path: string; dur?: T; axis?: Axis };
+export type CheckinAction = {
+  title: T; path: string; dur?: T; axis?: Axis;
+  /** Reading, not a practice (the Rabbit Hole, the book): shown beside the suggestion, not in its turn. */
+  read?: boolean;
+  /** "Continue the book": the page opens where the person left off (lib/readingSpot); `path` is chapter 1. */
+  book?: boolean;
+};
 
 export interface CheckinOption {
   id: CheckinChoice;
@@ -20,8 +30,10 @@ export interface CheckinOption {
   hint: T;         // what it can feel like
   title: T;        // response heading
   desc: T;         // response text — an observation, never a diagnosis
-  axes: Axis[];
-  kinds: PracticeKind[];       // one practice of each kind, changing daily
+  /** One practice for each place, changing daily. A real practice first (a breathing guide,
+   *  Tai Chi, the voice, a guided exercise), small doses after it; in "a few seconds", all
+   *  small doses (the author, 12/12/2026). */
+  kinds: PracticeSlot[];
   /** One more practice after those (never the first suggestion), by its id in the practice catalogue;
    *  in "a few seconds", its short version. */
   extra?: { minutes: string; seconds: string };
@@ -50,7 +62,7 @@ export const CHECKIN_OPTIONS: CheckinOption[] = [
       el: 'Μοιάζει να υπάρχει ένταση. Βοηθάει να νιώσεις το βάρος σου και να αφήσεις την εκπνοή να γίνει πιο μακριά από την εισπνοή.',
       en: 'It sounds like there is tension. It helps to feel your weight and let the exhale grow longer than the inhale.',
     },
-    axes: ['body', 'breath'],
+    // Body and breath: the breath first (4-6 or the sighs, no hold), a small dose after it.
     kinds: ['breath', 'dose'],
     pinned: [{ title: { el: 'SOS', en: 'SOS' }, path: SOS_PATH }],
   },
@@ -63,9 +75,19 @@ export const CHECKIN_OPTIONS: CheckinOption[] = [
       el: 'Μοιάζει να υπάρχει ηρεμία. Είναι καλή στιγμή για μια πιο ανοιχτή πρακτική ή για λίγο διάβασμα.',
       en: 'It sounds like there is calm. It is a good moment for a more open practice, or for some reading.',
     },
-    axes: ['space'],
-    kinds: ['dose', 'movement'],
-    pinned: [{ title: { el: 'Η Κουνελότρυπα', en: 'The Rabbit Hole' }, path: '/rabbithole' }],
+    // As the card says: Space and Attention first, a guided practice and then a small dose;
+    // movement after them, and a breathing pattern last (it opens the guide).
+    kinds: [
+      { kind: 'guided', axes: ['space', 'attention'] },
+      { kind: 'dose', axes: ['space', 'attention'] },
+      'movement',
+      'breath',
+    ],
+    // "Or for some reading": both always in view, beside the suggestion.
+    pinned: [
+      { title: { el: 'Η Κουνελότρυπα', en: 'The Rabbit Hole' }, path: '/rabbithole', read: true },
+      { title: { el: 'Συνέχισε το βιβλίο', en: 'Continue the book' }, path: '/chapters/1', read: true, book: true },
+    ],
   },
   {
     id: 'hypo',
@@ -78,7 +100,6 @@ export const CHECKIN_OPTIONS: CheckinOption[] = [
     },
     // In shutdown, gentle activation and orienting outwards; not a deep turn
     // inwards or an open gaze into the distance, which can deepen disconnection.
-    axes: ['body', 'attention'],
     kinds: ['movement', 'voice', 'dose'],
     // Cyclic sighing, after the bodily suggestions (the author, 30/11).
     extra: { minutes: 'cyclic-sigh', seconds: 'cyclic-sigh-short' },
@@ -93,7 +114,6 @@ export const CHECKIN_OPTIONS: CheckinOption[] = [
       el: 'Συμβαίνει συχνά να μην είναι ξεκάθαρο τι νιώθεις. Βοηθάει μια σύντομη ματιά στο σώμα: πού ακουμπάει, πού σφίγγει, πού είναι ήσυχο. Μετά, αν θέλεις, ξαναδιάλεξε.',
       en: 'It is common not to be sure what you feel. A short look at the body helps: where it touches, where it is tight, where it is quiet. Then, if you like, choose again.',
     },
-    axes: ['body'],
     // Only one practice here: someone unsure of what they feel needs
     // one clear next step, not a choice.
     kinds: [],
@@ -128,10 +148,10 @@ export function getCheckinActions(id: CheckinChoice, counts: UsageCounts = {}, t
   let kinds = opt.kinds;
   let keep: (i: CatalogItem) => boolean = () => true;
   if (time === 'seconds') {
-    kinds = opt.kinds.map(() => 'dose' as PracticeKind);
+    kinds = opt.kinds.map(k => withKind(k, 'dose'));
     keep = i => i.kind === 'dose' && i.seconds <= 60;
   } else if (time === 'minutes') {
-    kinds = opt.kinds.map(k => (k === 'dose' ? 'guided' : k));
+    kinds = opt.kinds.map(k => (slotKind(k) === 'dose' ? withKind(k, 'guided') : k));
     keep = i => i.kind !== 'dose';
   }
   const extraId = opt.extra && (time === 'seconds' ? opt.extra.seconds : opt.extra.minutes);
@@ -276,7 +296,7 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       msg: { el: 'Η κούραση είναι σήμα. Σεβάσου το.', en: 'Tiredness is a signal. Respect it.' },
       step: { el: 'Αν θέλεις, τρεις αργές αναπνοές 5-5. Ή απλώς ξεκουράσου.', en: 'If you like, three slow 5-5 breaths. Or simply rest.' },
       actions: [
-        { title: { el: 'Αναπνοή 5-5', en: '5-5 breathing' }, path: '/practice/breath/rhythm-5-5' },
+        { title: { el: 'Αναπνοή 5-5', en: '5-5 breathing' }, path: shortBreathPath('rhythm-5-5') },
         { title: { el: 'Τίποτα, ξεκουράσου', en: 'Nothing, rest' }, path: '' },
       ],
     },

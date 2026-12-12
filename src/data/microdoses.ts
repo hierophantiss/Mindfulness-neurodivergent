@@ -1,5 +1,6 @@
 import { Axis } from './types';
 import { PRACTICE_TEXTS } from './practiceTexts';
+import { shortBreathPath } from './shortBreath';
 
 export interface MicrodoseExercise {
   axis: Axis;
@@ -10,6 +11,7 @@ export interface MicrodoseExercise {
   maxSeconds: number;
   desc: { el: string; en: string };
   iconName: 'Anchor' | 'Zap' | 'Focus' | 'Box';
+  /** Where the card opens. A rhythmic dose opens its breathing guide, short (`?dose=`, data/shortBreath.ts). */
   link: string;
   evidence?: { en: string; el: string; ref: string };
 }
@@ -126,11 +128,12 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     axis: 'breath',
     title: { el: 'Αναπνοή 5-5', en: 'Breath 5-5' },
     type: 'breath',
-    dur: { el: '1-2 λεπτά', en: '1-2 minutes' },
-    maxSeconds: 90,
+    // The 5-5 guide for one minute (data/shortBreath.ts).
+    dur: { el: '1 λεπτό', en: '1 minute' },
+    maxSeconds: 60,
     desc: { el: 'Συμμετρία (5 εισπνοή - 5 εκπνοή). Ρυθμίζει το νευρικό σύστημα χωρίς εντοπισμό.', en: 'Symmetry (5 in - 5 out). Regulates the nervous system invisibly.' },
     iconName: 'Zap',
-    link: '/practice/breath/rhythm-5-5'
+    link: shortBreathPath('rhythm-5-5')
   },
   {
     id: 'nostril-touch',
@@ -174,7 +177,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     maxSeconds: 60,
     desc: { el: 'Βγάλε έναν ανεπαίσθητο ήχο «Mmm» στην εκπνοή. Νιώσε τη δόνηση στο πρόσωπο και στο στήθος.', en: 'Make a subtle “Mmm” sound on the exhale. Feel the vibration in your face and chest.' },
     iconName: 'Zap',
-    link: '/practice/breath/vocal-vibration'
+    link: shortBreathPath('humming-vibration')
   },
   {
     id: 'breath-4-2-7',
@@ -185,7 +188,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     maxSeconds: 60,
     desc: { el: '4 εισπνοή, 2 παύση, 7 εκπνοή. Η μακριά εκπνοή βοηθά το σώμα να ηρεμήσει.', en: '4 in, 2 pause, 7 out. The long exhale helps the body settle.' },
     iconName: 'Zap',
-    link: '/practice/breath/breath-4-2-7'
+    link: shortBreathPath('breath-4-2-7')
   },
   {
     id: 'ocean-breath',
@@ -200,7 +203,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     link: '/practice/breath/ocean-breath'
   },
   {
-    // The cyclic sigh (breathPatterns: cyclic-sigh), two or three times: about 30 seconds.
+    // The cyclic sigh (breathPatterns: cyclic-sigh), three times in its guide: about 30 seconds.
     id: 'cyclic-sigh-short',
     axis: 'breath',
     title: { el: 'Δύο-Τρεις Αναστεναγμοί', en: 'Two or Three Sighs' },
@@ -209,7 +212,7 @@ export const MICRODOSES_EXERCISES: MicrodoseExercise[] = [
     maxSeconds: 30,
     desc: { el: 'Εισπνοή, μια μικρή δεύτερη εισπνοή από πάνω, και αργή εκπνοή από το στόμα. Δύο-τρεις φορές.', en: 'An inhale, a small second inhale on top, and a slow exhale through the mouth. Two or three times.' },
     iconName: 'Zap',
-    link: '/practice/breath/cyclic-sigh-short'
+    link: shortBreathPath('cyclic-sigh-short')
   },
 
   // Focus (Axis 3)
