@@ -324,6 +324,12 @@ describe('tension: no practice that rests in or holds the breath (the author, 12
     for (const id of ['bhramari-humming', 'aum-resonance', 'taichi-fourfold']) expect(CHECKIN_TAGS[id], id).toContain('hyper');
     expect(CHECKIN_TAGS['c-major-resonance']).not.toContain('hyper');
   });
+
+  it('«ΟΥ» (2 s pause) is offered for calm and numbness, not tension (the author, 12/12)', () => {
+    expect(CHECKIN_TAGS['c-major-resonance']).toEqual(['balanced', 'hypo']);
+    expect(forTag('balanced').map(i => i.id)).toContain('c-major-resonance');
+    expect(forTag('hypo').map(i => i.id)).toContain('c-major-resonance');
+  });
 });
 
 describe('numbness: the box rhythm stays (the author: a hold can help to breathe better there)', () => {

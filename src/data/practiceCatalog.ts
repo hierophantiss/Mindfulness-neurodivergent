@@ -88,8 +88,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   'lotus-fourfold': [B], 'lotus-box': [L, B], 'lotus-resonant': [B, H], 'lotus-active': [L],
   // voice
   // In tension a pause of 1 s before the sound is fine (Bhramari, A-U-M); «ΟΥ» has 2 s, so it
-  // is not offered there (the author, 12/12).
-  'bhramari-humming': [H], 'aum-resonance': [H, B, L], 'a-major-resonance': [B, L], 'c-major-resonance': [],
+  // is not offered there; it is offered for calm and numbness (the author, 12/12).
+  'bhramari-humming': [H], 'aum-resonance': [H, B, L], 'a-major-resonance': [B, L], 'c-major-resonance': [B, L],
   'throat-resonance': [B], 'om-pure-resonance': [B],
   // guided exercises
   'body-scan': [H, B, U], 'grounding-scan': [H, U], 'sound-focus': [L], 'vertical-axis': [B, L],
