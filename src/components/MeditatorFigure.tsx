@@ -251,13 +251,17 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 322,1392 C 271,1332 260,1212 260,1072 C 260,942 273,842 315,792 C 361,742 461,708 556,702" fill="none" />
               <path d="M 1018,1392 C 1069,1332 1080,1212 1080,1072 C 1080,942 1067,842 1025,792 C 979,742 879,708 784,702" fill="none" />
               <path d="M 404,860 C 388,970 384,1120 404,1260" fill="none" />
-              <path d="M 936,860 C 952,970 956,1120 936,1260" fill="none" />
+              {/* (handsFree: the left forearm comes up over this side, so its seam is not drawn) */}
+              {!handsFree && <path d="M 936,860 C 952,970 956,1120 936,1260" fill="none" />}
 
-              {/* The foot resting on the other leg */}
+              {/* The foot resting on the other leg (handsFree: the feet stay tucked in, so that
+                  nothing in the lap reads as a third hand) */}
+              {!handsFree && <>
               <path d="M 238,1412 C 262,1376 400,1384 520,1414 C 600,1434 662,1462 664,1490 C 662,1514 610,1512 560,1504 C 470,1490 330,1470 262,1448 C 236,1440 228,1426 238,1412 Z" fill="var(--med-skin-foot)" />
               {/* Toes */}
               <path d="M 612,1458 C 626,1472 630,1490 620,1506" fill="none" strokeWidth="8" />
               <path d="M 578,1448 C 590,1462 594,1482 586,1500" fill="none" strokeWidth="8" />
+              </>}
 
               {/* Forearms, from the elbows down to the hands resting on the legs */}
               {!handsFree && <>

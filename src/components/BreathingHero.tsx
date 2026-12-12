@@ -372,15 +372,41 @@ export function handsRise(level: number): { belly: number; chest: number } {
   return { belly: ease(l / 0.6), chest: ease((l - 0.45) / 0.55) };
 }
 /** How far up a hand goes at the top of the breath, in the figure's units (its picture is 340 wide). */
-const HAND_LIFT = { belly: 3.4, chest: 2.4 };
+const HAND_LIFT = { belly: 5, chest: 3.2 };
 /** The figure's own drawing: cover units, placed as MeditatorFigure places them. */
 const COVER = 'translate(0 52) translate(66.8 61) scale(0.154)';
+/**
+ * One hand, its back seen from the front (the palm on the body), in the cover's units: the
+ * wrist at 0,0 and the fingers up, the thumb on the left. About 290 long (the face is
+ * about 300 tall), 130 across the knuckles; the fingers together, the middle one the
+ * longest, the thumb resting a little open.
+ */
+const HAND_BACK = 'M -50,0 C -64,-20 -86,-52 -100,-86 C -110,-108 -114,-128 -104,-140 C -94,-150 -82,-142 -78,-130 C -73,-116 -68,-104 -62,-94 C -60,-112 -63,-136 -62,-160 C -62,-200 -62,-236 -60,-256 C -58,-274 -32,-276 -28,-258 C -27,-292 6,-294 6,-270 C 8,-286 38,-284 38,-262 C 42,-252 64,-246 66,-228 C 68,-200 70,-170 68,-140 C 66,-100 60,-60 52,-26 C 50,-16 50,-8 50,0 Z';
+/** Between the fingers, and the web of the thumb. */
+const HAND_CREASES = [
+  'M -28,-258 C -28,-226 -29,-196 -30,-166',
+  'M 6,-270 C 6,-232 6,-200 5,-168',
+  'M 38,-262 C 38,-228 38,-198 37,-166',
+  'M -62,-94 C -56,-78 -50,-64 -44,-52',
+];
+
+function HandBack({ transform }: { transform: string }) {
+  return (
+    <g transform={transform}>
+      <path d={HAND_BACK} style={{ fill: 'var(--med-skin)' }} />
+      {HAND_CREASES.map(d => <path key={d} d={d} fill="none" strokeWidth="7" opacity="0.55" />)}
+    </g>
+  );
+}
 
 /**
- * The two hands of «Χέρι στην Κοιλιά, Χέρι στο Στήθος»: the right forearm across to the
- * belly, the left one up the side to the chest, beside the sign (never over it: the ∞
- * stays whole). They rise a little as the vase fills, the belly hand first; with less
- * motion they stay still. Drawn over the figure, under the vase's light.
+ * The two hands of «Χέρι στην Κοιλιά, Χέρι στο Στήθος». The right arm: the elbow a little
+ * out at the side, the sleeve across to the belly, the hand flat on it, the fingers
+ * towards the middle, the thumb up towards the ribs. The left arm: the elbow out and down,
+ * the sleeve up the side, the hand flat on the chest, the fingers up and a little in,
+ * beside the sign (never over it: the ∞ stays whole), the thumb outwards. They rise a
+ * little as the vase fills, the belly hand first; with less motion they stay still. Drawn
+ * over the figure, under the vase's light.
  */
 const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number; chest: number; quiet: boolean }) {
   const line = { stroke: 'var(--med-line)', strokeWidth: 12, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
@@ -394,23 +420,24 @@ const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number
             <stop offset="100%" style={{ stopColor: 'var(--med-hoodie-bottom)' }} />
           </linearGradient>
         </defs>
-        {/* On the belly: the forearm comes in from the elbow, the fingers point to the middle */}
+        {/* The right arm (on the viewer's left): the hand on the belly */}
         <g data-testid="breath-hand-belly" data-rise={belly.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.belly * belly).toFixed(3)})`}>
-          {/* a little larger than the drawing's own, from the elbow, and up to the belly */}
-          <g transform={`${COVER} translate(300 1240) scale(1.2) translate(-300 -1300)`} {...line}>
-            <path d="M 404,1246 C 446,1250 494,1256 534,1262 L 536,1340 C 470,1352 382,1352 300,1342 C 278,1322 266,1300 268,1278 C 320,1268 370,1254 404,1246 Z" fill="url(#breath-hands-sleeve)" />
-            <path d="M 522,1260 C 586,1238 664,1244 708,1268 C 734,1282 734,1318 708,1332 C 664,1352 586,1352 526,1338 Z" style={{ fill: 'var(--med-skin)' }} />
-            <path d="M 560,1262 C 592,1236 632,1230 654,1244" fill="none" strokeWidth="9" />
-            <path d="M 606,1296 C 640,1294 676,1296 704,1300" fill="none" strokeWidth="7" opacity="0.6" />
+          <g transform={COVER} {...line}>
+            <HandBack transform="translate(504 1252) rotate(90) scale(1.05)" />
+            {/* the sleeve of the forearm, over the wrist; the elbow a little out of the body's line */}
+            <path d="M 518,1192 L 522,1310 C 444,1328 364,1366 316,1396 C 272,1402 238,1370 240,1334 C 242,1304 262,1286 290,1276 C 362,1246 440,1214 518,1192 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 496,1200 C 504,1236 506,1272 502,1310" fill="none" strokeWidth="8" opacity="0.55" />
           </g>
         </g>
-        {/* On the chest: the forearm rises along the side; the hand rests beside the sign, on the heart's side */}
+        {/* The left arm (on the viewer's right): the hand on the chest, beside the sign */}
         <g data-testid="breath-hand-chest" data-rise={chest.toFixed(3)} transform={`translate(0 ${(-HAND_LIFT.chest * chest).toFixed(3)})`}>
-          <g transform={`${COVER} translate(1000 1280) scale(1.15) translate(-1000 -1280)`} {...line}>
-            <path d="M 1070,1290 C 1066,1210 1044,1130 1016,1068 L 928,1050 C 930,1120 936,1200 936,1258 C 980,1274 1030,1284 1070,1290 Z" fill="url(#breath-hands-sleeve)" />
-            <path d="M 928,1056 C 900,1004 872,948 872,912 C 872,886 902,876 922,890 C 952,918 994,990 1018,1070 Z" style={{ fill: 'var(--med-skin)' }} />
-            <path d="M 930,1036 C 908,1024 890,1006 884,986" fill="none" strokeWidth="9" />
-            <path d="M 952,1000 C 940,970 924,940 904,912" fill="none" strokeWidth="7" opacity="0.6" />
+          <g transform={COVER} {...line}>
+            {/* the upper arm, from the shoulder a little outwards to the elbow */}
+            <path d="M 1004,812 C 1054,826 1090,900 1108,1000 C 1124,1090 1140,1200 1150,1290 L 1060,1330 C 1050,1200 1030,1000 1004,812 Z" fill="url(#breath-hands-sleeve)" />
+            <HandBack transform="translate(1050 1066) rotate(-28) scale(-1 1)" />
+            {/* the sleeve of the forearm, from the elbow up and in to the wrist */}
+            <path d="M 1006,1101 L 1104,1049 C 1124,1130 1140,1220 1150,1290 C 1156,1340 1128,1380 1088,1384 C 1052,1386 1026,1366 1018,1336 C 1012,1250 1010,1170 1006,1101 Z" fill="url(#breath-hands-sleeve)" />
+            <path d="M 1014,1120 C 1046,1104 1080,1086 1112,1068" fill="none" strokeWidth="8" opacity="0.55" />
           </g>
         </g>
       </svg>
