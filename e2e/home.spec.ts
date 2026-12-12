@@ -117,10 +117,12 @@ for (const lang of ['el', 'en'] as const) {
 }
 
 test('with a practice to continue, the two take turns by day, never both', async ({ page }) => {
+  // The fake clock first, so the seed's "ten days ago" counts from 7 December
+  // and not from the day the test runs.
+  await page.clock.setFixedTime(new Date('2026-12-07T10:00:00+02:00'));
   await seedFinished(page, 'cyclic-sigh');
   const row = page.getByTestId('home-under-book');
   // 7 December: the return's day.
-  await page.clock.setFixedTime(new Date('2026-12-07T10:00:00+02:00'));
   await page.goto('/en', { waitUntil: 'networkidle' });
   await expect(row.getByTestId('home-revisit')).toBeVisible();
   await expect(row.getByTestId('home-last-practice-title')).toHaveCount(0);
