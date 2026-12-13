@@ -5,7 +5,7 @@ import { openWelcome } from '../lib/welcome';
 import { useLanguage } from '../hooks/useLanguage';
 import { ABOUT } from '../data/about';
 import { AXIS_COLOR } from '../data/axisColor';
-import { MICROSOFT_STORE_URL, CONTACT_EMAIL } from '../lib/links';
+import { MICROSOFT_STORE_URL, GOOGLE_PLAY_URL, CONTACT_EMAIL } from '../lib/links';
 import { feedbackMailto } from '../lib/feedback';
 import { versionText } from '../lib/version';
 import { BOOK_NAME } from '../seo/head';
@@ -151,6 +151,7 @@ export default function About() {
           <Link to="/accessibility" className={textLink}>{el ? 'Προσβασιμότητα' : 'Accessibility'}</Link>
           <Link to="/install" className={textLink}>{el ? 'Πώς την εγκαθιστάς' : 'How to install it'}</Link>
           <a href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer" className={textLink}>Microsoft Store</a>
+          <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className={textLink}>Google Play</a>
         </p>
       </section>
 

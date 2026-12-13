@@ -5,8 +5,9 @@
 // Store app the phone's browser shows the page. In an Android browser it is a
 // plain link, which the Play Store takes over by itself.
 import { isNative } from './native';
+import { GOOGLE_PLAY_URL } from './links';
 
-export const PLAY_URL = 'https://play.google.com/store/apps/details?id=org.neurodivergent_mindfulness.app';
+export const PLAY_URL = GOOGLE_PLAY_URL;
 
 /** The link is only offered where the Play Store is: the Android app and Android browsers. */
 export function canRateOnPlay(): boolean {

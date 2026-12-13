@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Download, Share2, Check } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useInstallApp } from '../hooks/useInstallApp';
-import { MICROSOFT_STORE_URL } from '../lib/links';
+import { MICROSOFT_STORE_URL, GOOGLE_PLAY_URL } from '../lib/links';
+import { openPlayStore } from '../lib/rate';
 import { T, APK_FOR_ALL } from '../data/pages/install';
 
 // How to install the app, on every kind of device: the page to send to
@@ -23,7 +24,8 @@ function detectPlatform(): Platform {
   return 'other';
 }
 
-// The Android APK: offered when APK_FOR_ALL is on (data/pages/install.ts).
+// Android: Google Play first; the APK only as a small second link, when
+// APK_FOR_ALL is on (data/pages/install.ts).
 
 export default function Install() {
   const { language } = useLanguage();
@@ -65,7 +67,7 @@ export default function Install() {
       </div>
 
       {order.map((p, i) => {
-        const s = p === 'android' && APK_FOR_ALL ? t.sections.androidApk : t.sections[p];
+        const s = t.sections[p];
         const note = (s as { note?: string }).note;
         const first = i === 0;
         return (
@@ -87,22 +89,36 @@ export default function Install() {
                 <Download size={17} aria-hidden="true" /> {t.store}
               </a>
             )}
-            {p === 'android' && APK_FOR_ALL && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                {/* A plain link: the site's /download/android sends it on to the file. */}
+            {p === 'android' && (
+              <>
+                {/* As the Microsoft Store above. In the Android app the phone opens Play itself. */}
                 <a
-                  href={`/download/android?lang=${lang}`}
-                  className="btn-main"
+                  href={GOOGLE_PLAY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => { if (openPlayStore()) e.preventDefault(); }}
+                  className="btn-main self-start"
                 >
-                  <Download size={17} aria-hidden="true" /> {t.apk}
+                  <Download size={17} aria-hidden="true" /> {t.play}
                 </a>
-                {apkLater && (
-                  <p role="status" className="w-full text-[13.5px] text-ink/75">
-                    {lang === 'el' ? 'Το αρχείο δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο, ή εγκατάστησέ την από το Chrome, όπως λέει η σημείωση πιο κάτω.' : 'The file is not available right now. Try again shortly, or install it from Chrome, as the note below says.'}
-                  </p>
+                {APK_FOR_ALL && (
+                  <div className="flex flex-col gap-1 text-[13.5px] leading-relaxed text-ink/70">
+                    <p>
+                      {t.apkNo}{' '}
+                      {/* A plain link: the site's /download/android sends it on to the file.
+                          Small in the text; its padding keeps a 44px touch. */}
+                      <a
+                        href={`/download/android?lang=${lang}`}
+                        className="py-[15px] text-ink/85 underline decoration-white/30 underline-offset-[3px] hover:text-ink hover:decoration-white/60"
+                      >
+                        {t.apk}
+                      </a>
+                    </p>
+                    <p>{t.apkProtect}</p>
+                    {apkLater && <p role="status" className="text-ink/80">{t.apkLater}</p>}
+                  </div>
                 )}
-                <span className="text-[13px] text-ink/70">{t.apkSize}</span>
-              </div>
+              </>
             )}
             <ol className="flex flex-col gap-2 list-decimal pl-6 marker:text-ink/50">
               {s.steps.map(step => (
@@ -112,7 +128,7 @@ export default function Install() {
             {note && (
               <p className="text-[14px] leading-relaxed text-ink/70 border-l-2 border-white/15 pl-3">{note}</p>
             )}
-            {first && !installed && ((p === 'android' && !APK_FOR_ALL) || p === 'other' || p === 'mac' || p === 'windows') && (
+            {first && !installed && (p === 'other' || p === 'mac' || p === 'windows') && (
               <div className="flex flex-col gap-2">
                 <button
                   type="button"

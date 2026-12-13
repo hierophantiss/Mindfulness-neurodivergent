@@ -478,7 +478,7 @@ export default function NavigationMenu() {
                   </a>
                 </div>
 
-                {/* Install: the page with the steps for every device, and the Microsoft Store */}
+                {/* Install: the page with the steps for every device, Google Play and the Microsoft Store */}
                 <button 
                   onClick={() => handleNav('/install')}
                   data-prefetch="/install"

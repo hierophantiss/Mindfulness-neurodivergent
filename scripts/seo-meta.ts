@@ -25,7 +25,7 @@ import { T as INSTALL, APK_FOR_ALL } from '../src/data/pages/install';
 import { bookCards } from '../src/data/bookCards';
 import { GLOSSARY } from '../src/data/glossary';
 import { audioUrl } from '../src/lib/chapterAudio';
-import { MICROSOFT_STORE_URL, CONTACT_EMAIL } from '../src/lib/links';
+import { MICROSOFT_STORE_URL, GOOGLE_PLAY_URL, CONTACT_EMAIL } from '../src/lib/links';
 import {
   SITE_URL, SITE_NAME, BOOK_NAME, AUTHOR_NAME, AUTHOR_ID, BOOK_ID, WEBSITE_ID, APP_ID,
   withSiteName, type SeoHead, type Lang,
@@ -366,8 +366,8 @@ export function routeMeta(route: string): RouteMeta {
       applicationCategory: 'HealthApplication',
       applicationSubCategory: el ? 'Ενσυνειδητότητα' : 'Mindfulness',
       operatingSystem: 'Web, Windows, Android',
-      installUrl: MICROSOFT_STORE_URL,
-      sameAs: [MICROSOFT_STORE_URL],
+      installUrl: [MICROSOFT_STORE_URL, GOOGLE_PLAY_URL],
+      sameAs: [MICROSOFT_STORE_URL, GOOGLE_PLAY_URL],
       browserRequirements: 'Requires JavaScript',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       isAccessibleForFree: true,
@@ -837,15 +837,17 @@ export function routeMeta(route: string): RouteMeta {
     const t = INSTALL[L];
     const base = el ? 'Εγκατάσταση της εφαρμογής' : 'Install the app';
     const d = el
-      ? 'Εγκατάστησε τη δωρεάν εφαρμογή σε Windows (Microsoft Store), Android, iPhone, iPad ή Mac σε λίγα βήματα. Χωρίς λογαριασμό· λειτουργεί και χωρίς σύνδεση.'
-      : 'Install the free app on Windows (Microsoft Store), Android, iPhone, iPad or Mac in a few steps. No account; it works offline.';
-    const parts = [`<p>${escapeHtml(t.lead)}</p>`, `<p>${link(MICROSOFT_STORE_URL, t.store)}</p>`];
+      ? 'Εγκατάστησε τη δωρεάν εφαρμογή σε Windows (Microsoft Store), Android (Google Play), iPhone, iPad ή Mac σε λίγα βήματα. Χωρίς λογαριασμό· λειτουργεί και χωρίς σύνδεση.'
+      : 'Install the free app on Windows (Microsoft Store), Android (Google Play), iPhone, iPad or Mac in a few steps. No account; it works offline.';
+    const parts = [`<p>${escapeHtml(t.lead)}</p>`, `<p>${link(MICROSOFT_STORE_URL, t.store)} · ${link(GOOGLE_PLAY_URL, t.play)}</p>`];
     for (const key of ['windows', 'android', 'ios', 'mac', 'other'] as const) {
-      // Android: the APK, as on the page itself, once it is offered to everyone.
-      const apk = key === 'android' && APK_FOR_ALL;
-      const s = (apk ? t.sections.androidApk : t.sections[key]) as { name: string; intro: string; steps: string[]; note?: string };
+      const s = t.sections[key] as { name: string; intro: string; steps: string[]; note?: string };
       parts.push(`<h2>${escapeHtml(s.name)}</h2>`, `<p>${escapeHtml(s.intro)}</p>`);
-      if (apk) parts.push(`<p>${link(`/download/android?lang=${L}`, t.apk)} (${escapeHtml(t.apkSize)})</p>`);
+      // Android, as on the page itself: Google Play, and the APK as a second link.
+      if (key === 'android') {
+        parts.push(`<p>${link(GOOGLE_PLAY_URL, t.play)}</p>`);
+        if (APK_FOR_ALL) parts.push(`<p>${escapeHtml(t.apkNo)} ${link(`/download/android?lang=${L}`, t.apk)}</p>`);
+      }
       parts.push(ul(s.steps, true));
       if (s.note) parts.push(`<p>${escapeHtml(s.note)}</p>`);
     }

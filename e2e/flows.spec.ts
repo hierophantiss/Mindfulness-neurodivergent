@@ -423,12 +423,48 @@ test('SOS is one tap away', async ({ page }) => {
   await expect(page).toHaveURL(/sos-breath/);
 });
 
-test('the Install page offers the Android app as a file, in both languages and in its HTML', async ({ page, request }) => {
-  for (const [lang, name] of [['el', 'Κατέβασε την εφαρμογή'], ['en', 'Download the app']] as const) {
-    await page.goto(`/${lang}/install`, { waitUntil: 'networkidle' });
-    await expect(page.getByRole('link', { name })).toHaveAttribute('href', `/download/android?lang=${lang}`);
-    expect(await (await request.get(`/${lang}/install`)).text()).toContain(`href="/download/android?lang=${lang}"`);
-  }
+test.describe('the Install page sends Android to Google Play', () => {
+  // An Android phone, also in the "computer" run: its section comes first, as "your device".
+  test.use({ userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' });
+
+  test('a Play button as the main action, the APK as a quiet second link, in both languages and in the HTML', async ({ page, request }) => {
+    const PLAY = 'https://play.google.com/store/apps/details?id=org.neurodivergent_mindfulness.app';
+    const words = {
+      el: { yours: 'Η συσκευή σου', name: 'Κινητό ή tablet Android', play: 'Λήψη από το Google Play', apk: 'Κατέβασε το αρχείο (APK, περίπου 12 MB)' },
+      en: { yours: 'Your device', name: 'Android phone or tablet', play: 'Get it on Google Play', apk: 'Download the file (APK, about 12 MB)' },
+    } as const;
+    for (const lang of ['el', 'en'] as const) {
+      const w = words[lang];
+      await page.goto(`/${lang}/install`, { waitUntil: 'networkidle' });
+      await expect(page.locator('h2').first()).toHaveText(w.name);
+      const section = page.locator('section', { has: page.getByRole('heading', { level: 2, name: w.name }) });
+      await expect(section.getByText(w.yours)).toBeVisible();
+
+      const play = section.getByRole('link', { name: w.play });
+      await expect(play).toBeVisible();
+      await expect(play).toHaveAttribute('href', PLAY);
+      await expect(play).toHaveAttribute('target', '_blank');
+      await expect(play).toHaveClass(/btn-main/);
+      const playBox = (await play.boundingBox())!;
+      expect(playBox.height).toBeGreaterThanOrEqual(44);
+
+      const apk = section.getByRole('link', { name: w.apk });
+      await expect(apk).toBeVisible();
+      await expect(apk).toHaveAttribute('href', `/download/android?lang=${lang}`);
+      await expect(apk).not.toHaveClass(/btn-main|btn-soft/);
+      const apkBox = (await apk.boundingBox())!;
+      expect(apkBox.height).toBeGreaterThanOrEqual(44);
+      expect(apkBox.y + apkBox.height / 2).toBeGreaterThan(playBox.y + playBox.height);
+      const size = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
+      expect(await apk.evaluate(size)).toBeLessThan(await play.evaluate(size));
+      // Play Protect is explained beside the file, not in the main note.
+      await expect(section.locator('ol + p')).not.toContainText('Play Protect');
+
+      const html = await (await request.get(`/${lang}/install`)).text();
+      expect(html).toContain(`href="${PLAY}"`);
+      expect(html).toContain(`href="/download/android?lang=${lang}"`);
+    }
+  });
 });
 
 test('an unknown address answers 404 with a way home', async ({ page }) => {
