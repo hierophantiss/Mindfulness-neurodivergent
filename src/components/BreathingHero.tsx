@@ -276,43 +276,68 @@ const VASE_PLACE: React.CSSProperties = {
 export function vaseShift(level: number): number {
   return 1 - Math.max(0, Math.min(1, Number.isFinite(level) ? level : 0));
 }
+/**
+ * The internal pulse waves travelling through the vase's breath channel:
+ * downward from the sinuses into the belly on inhale (`way === 'in'`),
+ * upward from the belly toward the nose/mouth on exhale (`way === 'out'`),
+ * and absent on hold, pause, or phase turns. Zero `<circle>` elements — pure
+ * smooth wave coordinates in the figure's units.
+ */
+const VASE_PULSE_SPAN_TOP = VASE_TOP - 32;
+const VASE_PULSE_SPAN_BOT = VASE_BOTTOM + 32;
+export function vasePulseWaves(way: 'in' | 'out' | null, travel: number): { y: number; o: number }[] {
+  if (!way) return [];
+  const tr = Math.max(0, Math.min(1, Number.isFinite(travel) ? travel : 0));
+  const turn = Math.min(1, tr / 0.08, (1 - tr) / 0.08);
+  if (turn <= 0) return [];
+  const span = VASE_PULSE_SPAN_BOT - VASE_PULSE_SPAN_TOP;
+  return [0, 0.5].map((offset) => {
+    const u = (((tr * 1.45 + offset) % 1) + 1) % 1;
+    const y = way === 'in' ? VASE_PULSE_SPAN_TOP + u * span : VASE_PULSE_SPAN_BOT - u * span;
+    return { y, o: Math.sin(Math.PI * u) * turn };
+  });
+}
 /** The window's soft top edge: clear above, full below. */
 const VASE_EDGE = `linear-gradient(to bottom, transparent 0%, var(--color-ink) ${((VASE_FEATHER / VASE_BOX.h) * 100).toFixed(2)}%)`;
 /** The sign on the chest, in the figure (MeditatorFigure draws it at y 205, moved down 52). */
 const SIGN_D = 'M 144 257 C 144 241 162 241 170 257 C 178 273 196 273 196 257 C 196 241 178 241 170 257 C 162 273 144 273 144 257 Z';
 
 /**
- * The vase's light: it never changes, so it is painted once, in a layer of its own
- * (only the window over it moves). Soft layers of light, each a little narrower,
- * cool where the air comes in (the nose, the throat, the chest), warm in the
- * belly; the sign on the chest is left out (its lines keep all their colour).
+ * The vase's light: two pre-painted layers (inhale blue, exhale turquoise) that
+ * crossfade by opacity alone, without repainting the paths on each frame. A hold
+ * keeps the colour of the breath before it, still (the amber is the word's and the
+ * number's alone; the author, 15/12). Soft layers of light, each a little narrower,
+ * masked away from the chest's ∞ sign so its rainbow lines keep all their colour.
  */
-const VaseLight = React.memo(function VaseLight() {
+const VaseLight = React.memo(function VaseLight({ tint, still }: { tint: 'inhale' | 'exhale'; still: boolean }) {
+  const fade: React.CSSProperties = { transition: still ? undefined : 'opacity 700ms ease' };
   return (
     <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
       <defs>
         <linearGradient id="breath-vase-fill" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
           {/* Pale blue through the face and the throat, cyan in the chest, a soft gold in the belly (gentler: the hands read as hands) */}
-          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.75" />
+          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.78" />
           <stop offset="6%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
           <stop offset="24%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
-          <stop offset="40%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.9" />
-          <stop offset="55%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.8" />
-          <stop offset="78%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.5" />
-          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.5" />
+          <stop offset="42%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.92" />
+          <stop offset="58%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.82" />
+          <stop offset="80%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.54" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.54" />
         </linearGradient>
         {/* The neck, from the brows down through the throat: a little more light, so it reads through the face */}
         <linearGradient id="breath-vase-neck" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_NECK_END}>
-          <stop offset="0%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.6" />
+          <stop offset="0%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.65" />
           <stop offset="12%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
           <stop offset="70%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="1" />
           <stop offset="100%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="breath-vase-line" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
-          <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.2" />
-          <stop offset="20%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="1" />
-          <stop offset="85%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.8" />
-          <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0" />
+        {/* Exhale: clear turquoise releasing upward from belly through throat and nose/mouth */}
+        <linearGradient id="breath-vase-exhale" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
+          <stop offset="0%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0.82" />
+          <stop offset="18%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="1" />
+          <stop offset="52%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.88" />
+          <stop offset="82%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.62" />
+          <stop offset="100%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.48" />
         </linearGradient>
         {/* Everything but the sign's lines (light shows, dark hides) */}
         <mask id="breath-vase-sign" maskUnits="userSpaceOnUse" x={VASE_BOX.x - 10} y={VASE_BOX.y - 10} width={VASE_BOX.w + 20} height={VASE_BOX.h + 20}>
@@ -320,47 +345,120 @@ const VaseLight = React.memo(function VaseLight() {
           <path d={SIGN_D} fill="none" style={{ stroke: 'var(--med-line)' }} strokeWidth="10" strokeLinejoin="round" />
         </mask>
       </defs>
-      <g mask="url(#breath-vase-sign)" fill="url(#breath-vase-fill)">
-        {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.05 + 0.065 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
-        <g fill="url(#breath-vase-neck)">
-          {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity="0.12" />)}
+      <g mask="url(#breath-vase-sign)">
+        <g data-testid="breath-vase-fill-inhale" fill="url(#breath-vase-fill)" style={{ ...fade, opacity: tint === 'inhale' ? 1 : 0 }}>
+          {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.05 + 0.065 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
+          <g fill="url(#breath-vase-neck)">
+            {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity="0.14" />)}
+          </g>
+        </g>
+        <g data-testid="breath-vase-fill-exhale" fill="url(#breath-vase-exhale)" style={{ ...fade, opacity: tint === 'exhale' ? 1 : 0 }}>
+          {VASE_PATHS.map((d, k) => <path key={k} d={d} fillOpacity={(0.05 + 0.065 * (k / (VASE_LAYERS - 1))).toFixed(3)} />)}
         </g>
       </g>
     </svg>
   );
 });
 
-/** The thin line of light down the vase's middle (with the inhale only). */
-const VaseLine = React.memo(function VaseLine({ on, still }: { on: boolean; still: boolean }) {
+/**
+ * The internal breath stream down and up the vase's central channel: always
+ * visible along the nose-throat-chest-belly axis during inhale (blue downward
+ * waves) and exhale (turquoise upward waves), clipped gently to the vase's own
+ * contour and kept off the ∞ heart sign. Still during hold, pause, or less motion.
+ */
+const VaseFlow = React.memo(function VaseFlow({
+  phase, moving, travel, still, quiet, swell,
+}: {
+  phase: 'inhale' | 'hold' | 'exhale'; moving: boolean; travel: number; still: boolean; quiet: boolean; swell: number;
+}) {
+  const activeWay = phase === 'inhale' ? 'in' : phase === 'exhale' ? 'out' : null;
+  const on = activeWay !== null;
+  const waves = on && moving && !still && !quiet ? vasePulseWaves(activeWay, travel) : [];
+  const lineOpacity = !on ? 0 : quiet ? 0.32 : still ? 0.55 : moving ? 0.85 : 0.4;
   return (
-    <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true"
-      data-testid="breath-vase-line" style={{ opacity: on ? 0.45 : 0, transition: still ? undefined : 'opacity 700ms ease' }}>
-      <line x1={VASE_AXIS} x2={VASE_AXIS} y1={VASE_TOP + 3} y2={VASE_BOTTOM - 6} stroke="url(#breath-vase-line)" strokeWidth="0.7"
-        strokeLinecap="round" mask="url(#breath-vase-sign)" />
-    </svg>
+    <div className="absolute pointer-events-none"
+      style={{ ...VASE_PLACE, transform: `scaleX(${swell.toFixed(4)})`, willChange: 'transform' }}>
+      <svg viewBox={`${VASE_BOX.x} ${VASE_BOX.y} ${VASE_BOX.w} ${VASE_BOX.h}`} className="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true"
+        data-testid="breath-vase-line" data-way={activeWay ?? 'hold'} style={{ opacity: lineOpacity, transition: still ? undefined : 'opacity 700ms ease' }}>
+        <defs>
+          <clipPath id="breath-vase-flow-clip" clipPathUnits="userSpaceOnUse">
+            <path d={VASE_PATHS[0]} />
+          </clipPath>
+          <mask id="breath-vase-flow-sign" maskUnits="userSpaceOnUse" x={VASE_BOX.x - 10} y={VASE_BOX.y - 10} width={VASE_BOX.w + 20} height={VASE_BOX.h + 20}>
+            <rect x={VASE_BOX.x - 10} y={VASE_BOX.y - 10} width={VASE_BOX.w + 20} height={VASE_BOX.h + 20} style={{ fill: 'var(--color-ink)' }} />
+            <path d={SIGN_D} fill="none" style={{ stroke: 'var(--med-line)' }} strokeWidth="10" strokeLinejoin="round" />
+          </mask>
+          <linearGradient id="breath-vase-line-in" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
+            <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0.25" />
+            <stop offset="18%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.95" />
+            <stop offset="78%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.7" />
+            <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="breath-vase-line-out" gradientUnits="userSpaceOnUse" x1="0" y1={VASE_TOP} x2="0" y2={VASE_BOTTOM}>
+            <stop offset="0%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0.35" />
+            <stop offset="18%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0.95" />
+            <stop offset="82%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.65" />
+            <stop offset="100%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="breath-vase-wave-in" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style={{ stopColor: 'var(--breath-air-in)' }} stopOpacity="0" />
+            <stop offset="30%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.38" />
+            <stop offset="56%" style={{ stopColor: 'var(--breath-phase-inhale)' }} stopOpacity="0.95" />
+            <stop offset="82%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0.32" />
+            <stop offset="100%" style={{ stopColor: 'var(--breath-vase-warm)' }} stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="breath-vase-wave-out" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0" />
+            <stop offset="26%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0.38" />
+            <stop offset="48%" style={{ stopColor: 'var(--breath-phase-exhale)' }} stopOpacity="0.95" />
+            <stop offset="78%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0.32" />
+            <stop offset="100%" style={{ stopColor: 'var(--breath-air-out)' }} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <g clipPath="url(#breath-vase-flow-clip)" mask="url(#breath-vase-flow-sign)">
+          <line x1={VASE_AXIS} x2={VASE_AXIS} y1={VASE_TOP + 3} y2={VASE_BOTTOM - 6}
+            stroke={activeWay === 'out' ? 'url(#breath-vase-line-out)' : 'url(#breath-vase-line-in)'}
+            strokeWidth="0.9" strokeLinecap="round" strokeOpacity="0.52" />
+          {waves.map((w, i) => {
+            const grad = activeWay === 'out' ? 'url(#breath-vase-wave-out)' : 'url(#breath-vase-wave-in)';
+            return (
+              <g key={i} data-testid="breath-vase-wave" transform={`translate(0 ${w.y.toFixed(2)})`} opacity={w.o.toFixed(3)}>
+                <rect x={VASE_AXIS - 52} y={-42} width={104} height={84} fill={grad} fillOpacity="0.32" />
+                <rect x={VASE_AXIS - 2.4} y={-32} width={4.8} height={64} rx={2.4} fill={grad} fillOpacity="0.72" />
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+    </div>
   );
 });
 
 /**
  * The vase: filled with light from the floor up as the breath comes in (the
  * belly first, then the chest, the throat, up to the nose), emptied from the top
- * down as it goes out; a hold keeps it. The light itself is still: a window with
- * a soft top edge moves over it (down by `shift`, the light moved back up by the
- * same, so it stays in place). Only transforms change from frame to frame, so the
- * light is never painted again. The belly swells a little with the breath.
+ * down as it goes out; a hold keeps it, still, in the colour of the breath before it. Alongside it,
+ * a continuous axial light channel glides downward during inhale and upward
+ * during exhale so the breath's internal path stays legible from nose to belly.
  */
-function Vase({ level, inhale, still, quiet }: { level: number; inhale: boolean; still: boolean; quiet: boolean }) {
+function Vase({
+  level, phase, tint, moving, travel, still, quiet,
+}: {
+  level: number; phase: 'inhale' | 'hold' | 'exhale'; tint: 'inhale' | 'exhale'; moving: boolean; travel: number; still: boolean; quiet: boolean;
+}) {
   const shift = vaseShift(level) * 100;
   const swell = still ? 1 : 1 + 0.05 * level;
   return (
-    <div className="absolute pointer-events-none" data-testid="breath-vase" data-level={level.toFixed(3)}
-      style={{ ...VASE_PLACE, opacity: quiet ? 0.7 : 1, transform: `translateY(${shift.toFixed(3)}%)`, willChange: 'transform', maskImage: VASE_EDGE, WebkitMaskImage: VASE_EDGE }}>
-      <div className="absolute inset-0" data-testid="breath-vase-light"
-        style={{ transform: `translateY(${(-shift).toFixed(3)}%) scaleX(${swell.toFixed(4)})`, willChange: 'transform' }}>
-        <VaseLight />
-        <VaseLine on={inhale} still={still} />
+    <>
+      <div className="absolute pointer-events-none" data-testid="breath-vase" data-level={level.toFixed(3)} data-phase={phase}
+        style={{ ...VASE_PLACE, opacity: quiet ? 0.7 : 1, transform: `translateY(${shift.toFixed(3)}%)`, willChange: 'transform', maskImage: VASE_EDGE, WebkitMaskImage: VASE_EDGE }}>
+        <div className="absolute inset-0" data-testid="breath-vase-light"
+          style={{ transform: `translateY(${(-shift).toFixed(3)}%) scaleX(${swell.toFixed(4)})`, willChange: 'transform' }}>
+          <VaseLight tint={tint} still={still} />
+        </div>
       </div>
-    </div>
+      <VaseFlow phase={phase} moving={moving} travel={travel} still={still} quiet={quiet} swell={swell} />
+    </>
   );
 }
 
@@ -686,7 +784,12 @@ export function BreathingHero({
       })()}
 
       {/* The vase inside the figure: over it, under the air */}
-      {!idle && <Vase level={level} inhale={isInhale} still={reduceMotion} quiet={quiet} />}
+      {!idle && (() => {
+        const vasePhase: 'inhale' | 'hold' | 'exhale' = isInhale ? 'inhale' : isExhale ? 'exhale' : level > 0.5 ? 'hold' : 'exhale';
+        // A hold keeps the colour of the breath before it: blue when full, turquoise when empty.
+        const vaseTint: 'inhale' | 'exhale' = isInhale ? 'inhale' : isExhale ? 'exhale' : level > 0.5 ? 'inhale' : 'exhale';
+        return <Vase level={level} phase={vasePhase} tint={vaseTint} moving={air.moving} travel={air.travel} still={reduceMotion} quiet={quiet} />;
+      })()}
 
       {/* In front of the figure: the vase's faint edge, and the air over the hood and the
           face, to the nose and from it (over the figure and its sign) */}

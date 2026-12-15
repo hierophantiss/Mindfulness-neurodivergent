@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AccessibilityProvider } from '../hooks/useAccessibility';
-import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, vaseOutline, vaseShift, handsRise, VASE_TOP, VASE_BOTTOM, type Thread } from './BreathingHero';
+import { BreathingHero, PHASE_COLORS, glassLevel, glassSurfaceY, AIR_NOSE, AIR_MOUTH, INHALE_THREADS, exhaleThreads, threadPoint, airLights, strandShimmer, vaseOutline, vaseShift, vasePulseWaves, handsRise, VASE_TOP, VASE_BOTTOM, type Thread } from './BreathingHero';
 import { armPosAt, phaseSecond } from '../lib/breathPhase';
 import { BREATH_PATTERNS, SIGH_3_1_6, exhaleViaOf } from '../data/breathPatterns';
 
@@ -342,13 +342,50 @@ describe('the breathing guide: a glass of water', () => {
     expect(hole.getAttribute('d')).toMatch(/^M 144 257 C 144 241 162 241 170 257/);
     expect(Number(hole.getAttribute('stroke-width'))).toBeGreaterThanOrEqual(8);
     expect(vase.querySelector('[mask="url(#breath-vase-sign)"]')).not.toBeNull();
-    // The line down the middle only with the inhale.
-    expect(screen.getByTestId('breath-vase-line').style.opacity).toBe('0');
-    glassAt(fiveFive, 0, 0.5);
+    // Bidirectional central breath stream: downward on inhale, upward on exhale, still/hidden on hold.
+    expect(screen.getByTestId('breath-vase-line').getAttribute('data-way')).toBe('out');
     expect(screen.getByTestId('breath-vase-line').style.opacity).not.toBe('0');
+    expect(document.querySelectorAll('[data-testid="breath-vase-wave"]').length).toBe(2);
+    glassAt(fiveFive, 0, 0.5);
+    expect(screen.getByTestId('breath-vase-line').getAttribute('data-way')).toBe('in');
+    expect(screen.getByTestId('breath-vase-line').style.opacity).not.toBe('0');
+    expect(document.querySelectorAll('[data-testid="breath-vase-wave"]').length).toBe(2);
+    glassAt(box, 1, 0.5);
+    expect(screen.getByTestId('breath-vase-line').style.opacity).toBe('0');
+    expect(document.querySelectorAll('[data-testid="breath-vase-wave"]').length).toBe(0);
     cleanup();
     render(<AccessibilityProvider><BreathingHero phaseIdx={-1} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={0.5} /></AccessibilityProvider>);
     expect(screen.queryByTestId('breath-vase')).toBeNull();
+  });
+
+  it('the vase changes colour smoothly by phase and sends a pulse wave down on inhale and up on exhale', () => {
+    const downA = vasePulseWaves('in', 0.2), downB = vasePulseWaves('in', 0.45);
+    expect(downA[0].y).toBeLessThan(downB[0].y);
+    const upA = vasePulseWaves('out', 0.2), upB = vasePulseWaves('out', 0.45);
+    expect(upA[0].y).toBeGreaterThan(upB[0].y);
+    expect(vasePulseWaves(null, 0.5)).toEqual([]);
+    expect(vasePulseWaves('in', 0)).toEqual([]);
+    expect(vasePulseWaves('out', 1)).toEqual([]);
+    expect(vasePulseWaves('in', 0.4).every(w => w.o >= 0 && w.o <= 1)).toBe(true);
+
+    glassAt(box, 0, 0.5);
+    expect(screen.getByTestId('breath-vase-fill-inhale').style.opacity).toBe('1');
+    expect(screen.getByTestId('breath-vase-fill-exhale').style.opacity).toBe('0');
+    // A hold keeps the colour of the breath before it, and no amber in the vase.
+    glassAt(box, 1, 0.5);
+    expect(screen.getByTestId('breath-vase-fill-inhale').style.opacity).toBe('1');
+    expect(screen.getByTestId('breath-vase-fill-exhale').style.opacity).toBe('0');
+    expect(screen.queryByTestId('breath-vase-fill-hold')).toBeNull();
+    expect(document.querySelector('#breath-vase-hold')).toBeNull();
+    glassAt(box, 2, 0.5);
+    expect(screen.getByTestId('breath-vase-fill-exhale').style.opacity).toBe('1');
+    expect(screen.getByTestId('breath-vase-fill-inhale').style.opacity).toBe('0');
+    glassAt(box, 3, 0.5);
+    expect(screen.getByTestId('breath-vase-fill-exhale').style.opacity).toBe('1');
+
+    localStorage.setItem('n_mindfulness_reduce_motion', 'true');
+    glassAt(fiveFive, 0, 0.5);
+    expect(document.querySelectorAll('[data-testid="breath-vase-wave"]').length).toBe(0);
   });
 
   it('the belly swells a little with the breath; with less motion it stays still', () => {
