@@ -28,6 +28,13 @@ export const KNOWLEDGE_FAQ: Faq = {
         relatedChapter: 5
       },
       {
+        q: 'Δεν μπορώ να κάτσω ακίνητος/η. Γίνεται να κάνω ενσυνειδητότητα;',
+        a: 'Ναι. Δεν χρειάζεται να μείνεις ακίνητος/η ούτε να αδειάσεις το μυαλό σου. Μπορείς να ξεκινήσεις με κίνηση: Λίκνισμα, Τάι Τσι ή μια μικρή δόση λίγων δευτερολέπτων. Νιώσε το βάρος σου να στηρίζεται καθώς κινείσαι. Σταμάτα όποτε θέλεις.',
+        tags: ['method', 'basics', 'adhd', 'movement', 'nd-specific'],
+        depth: 1,
+        relatedPage: '/practice?category=movement'
+      },
+      {
         q: 'Είναι θεραπεία;',
         a: 'Όχι. Είναι οδηγός ενσυνειδητότητας και αυτορρύθμισης. Δεν είναι θεραπεία, ιατρική συμβουλή, διάγνωση ή ιατρική συσκευή, και δεν αντικαθιστά επαγγελματία υγείας ή φαρμακευτική αγωγή. Δεν σου ζητά να επεξεργαστείς το τραύμα· μένει στη ρύθμιση. Η στήριξη ενός θεραπευτή μπορεί να αποδειχθεί πολύτιμη. Αν χρειάζεσαι βοήθεια τώρα: 112.',
         tags: ['method', 'safety'],
@@ -74,6 +81,13 @@ export const KNOWLEDGE_FAQ: Faq = {
         tags: ['method', 'audience', 'adhd', 'autism', 'trauma'],
         depth: 1,
         relatedChapter: 5
+      },
+      {
+        q: 'I can’t sit still. Can I still practise mindfulness?',
+        a: 'Yes. You do not need to stay still or empty your mind. You can start with movement: Swaying, Tai Chi, or a small dose of a few seconds. Feel your weight being supported as you move. Stop whenever you want.',
+        tags: ['method', 'basics', 'adhd', 'movement', 'nd-specific'],
+        depth: 1,
+        relatedPage: '/practice?category=movement'
       },
       {
         q: 'Is it therapy?',
@@ -601,6 +615,13 @@ export const KNOWLEDGE_FAQ: Faq = {
         depth: 1
       },
       {
+        q: 'Τι κάνω όταν «κλείνω» από υπερφόρτωση (shutdown);',
+        a: 'Δεν χρειάζεται να κάνεις άσκηση. Πρώτα λιγότερα ερεθίσματα: χαμήλωσε ήχο ή φως, σταμάτα όσες απαιτήσεις μπορείς. Αν σε βολεύει, βρες ένα σημείο που στηρίζει το σώμα σου. Η αναπνοή μένει όπως είναι, χωρίς μέτρημα. Το λιγότερο αρκεί. Δες και το Κεφάλαιο 8.',
+        tags: ['crisis', 'overload', 'shutdown', 'nd-specific', 'practical'],
+        depth: 1,
+        relatedChapter: 8
+      },
+      {
         q: 'Ποια είναι τα πρώτα σημάδια;',
         a: 'Τα πρώτα σήματα εμφανίζονται στο σώμα πριν τη σκέψη: σφίξιμο στο σαγόνι, ένταση στους ώμους, πίεση στο στήθος, ρηχή αναπνοή. Αναγνώρισε τα δικά σου — αυτά είναι ο πρώιμος δείκτης. Όσο νωρίτερα τα πιάνεις, τόσο ευκολότερα τα διαχειρίζεσαι.',
         tags: ['crisis', 'signals', 'body', 'self-awareness'],
@@ -619,6 +640,13 @@ export const KNOWLEDGE_FAQ: Faq = {
         a: 'The overload route (Chapter 8):\n1. Less input: lower sound or light, pause demands, move somewhere quieter if you can.\n2. A smaller practice: one tolerable point.\n3. Breath unforced: no count needed.\n4. Less is enough: widening is an option, not the aim.\n\nIf it is too intense, tap SOS.',
         tags: ['crisis', 'overload', 'protocol', 'practical', 'sos'],
         depth: 1
+      },
+      {
+        q: 'What do I do when I shut down from overload?',
+        a: 'You do not need to do an exercise. Less input first: lower sound or light, and pause the demands you can. If it feels all right, find one point that supports your body. Let the breath be as it is, with no counting. Less is enough. See also Chapter 8.',
+        tags: ['crisis', 'overload', 'shutdown', 'nd-specific', 'practical'],
+        depth: 1,
+        relatedChapter: 8
       },
       {
         q: 'What are the early warning signs?',

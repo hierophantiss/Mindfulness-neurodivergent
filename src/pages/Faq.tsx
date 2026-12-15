@@ -8,6 +8,7 @@ import { CHAPTER_TITLES } from '../data/chapterTitles';
 // The names of the pages an answer can point to.
 const PAGE_NAME: Record<string, { el: string; en: string }> = {
   '/methodology': { el: 'Επιστημονική Θεμελίωση', en: 'Evidence & Methodology' },
+  '/practice?category=movement': { el: 'Κίνηση και Τάι Τσι', en: 'Movement and Tai Chi' },
 };
 
 export default function Faq() {
