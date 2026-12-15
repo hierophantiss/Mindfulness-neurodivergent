@@ -17,7 +17,7 @@
 
     <!-- Το widget -->
     <string name="quick_widget_label">Mindfulness · άπειρο</string>
-    <string name="quick_widget_description">Η φάση της μέρας ή της σελήνης, οι μικροδόσεις και η γάτα-οδηγός που ρωτά πώς είσαι</string>
+    <string name="quick_widget_description">Η φάση της μέρας ή της σελήνης, οι μικροδόσεις και η γάτα-οδηγός με το τελευταίο σου κεφάλαιο</string>
 
     <string name="quick_day_dawn">Αυγή</string>
     <string name="quick_day_morning">Πρωί</string>
@@ -39,12 +39,11 @@
     <string name="quick_time_day_description">%1$s: ο ήλιος στον δρόμο του στον ουρανό. Ανοίγει την Αρχική</string>
     <string name="quick_time_night_description">%1$s, %2$d%% φωτισμένη. Ανοίγει την Αρχική</string>
 
-    <string name="quick_cat_ask">Πώς είσαι;</string>
-    <string name="quick_cat_ask_description">Πώς είσαι; Ανοίγει το «Πώς νιώθεις τώρα;» στην Αρχική</string>
-    <string name="quick_cat_sheet_description">Πώς είσαι; Ανοίγει τη γάτα-οδηγό</string>
+    <string name="quick_cat_checkin_description">Η γάτα-οδηγός. Ανοίγει το «Πώς νιώθεις τώρα;» στην Αρχική</string>
+    <string name="quick_cat_sheet_description">Ανοίγει τη γάτα-οδηγό στην Αρχική</string>
+    <string name="quick_cat_resume_description">Η γάτα-οδηγός. Συνέχισε το κεφάλαιο από εκεί που σταμάτησες</string>
     <!-- Η προεπισκόπηση στη λίστα των widget (layout/quick_widget_preview.xml): ένα δείγμα σελήνης -->
     <string name="quick_preview_lit" formatted="false">36% φωτισμένη</string>
 
-    <string name="quick_cat_chapter">Κεφ. %1$d</string>
-    <string name="quick_cat_chapter_description">Συνέχισε το Κεφάλαιο %1$d, %2$s, από εκεί που σταμάτησες</string>
+    <string name="quick_cat_chapter_description">Η γάτα-οδηγός. Συνέχισε το Κεφάλαιο %1$d, %2$s, από εκεί που σταμάτησες</string>
 </resources>

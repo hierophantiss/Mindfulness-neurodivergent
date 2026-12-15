@@ -3,8 +3,8 @@
      the rainbow infinity sign, drawn whole as one picture at the widget's
      size (WidgetArt.java), transparent outside the card. Over it, three touch
      areas in the sign's proportions (3 : 2 : 3): the time (left loop) → Home,
-     the cat in its medallion (where the loops cross) → «Πώς νιώθεις τώρα;»
-     on Home, Small dose (right loop). Each says what it shows and opens to a
+     the cat in its medallion (where the loops cross, no words) → the last
+     chapter where the person left off, Small dose (right loop). Each says what it shows and opens to a
      screen reader (set in code, in the app's language). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
@@ -41,7 +41,7 @@
             android:minWidth="48dp"
             android:minHeight="48dp"
             android:focusable="true"
-            android:contentDescription="@string/quick_cat_ask_description" />
+            android:contentDescription="@string/quick_cat_resume_description" />
 
         <FrameLayout
             android:id="@+id/quick_dose"

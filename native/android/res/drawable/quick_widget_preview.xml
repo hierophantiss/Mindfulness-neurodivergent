@@ -181,5 +181,4 @@
     <path android:pathData="M173.3,98.5 L176.7,98.5 L175,100.2Z" android:fillColor="@color/quick_rose_dot" android:strokeColor="@color/quick_rose_dot" android:strokeWidth="0.9" android:strokeLineJoin="round" />
     <path android:pathData="M175,100.2 L175,101.4 C174.5,103.2 171.5,103.5 170.8,101.6 M175,101.4 C175.5,103.2 178.5,103.5 179.2,101.6" android:strokeColor="@color/quick_moon_grey" android:strokeWidth="0.9" android:strokeLineCap="round" android:strokeLineJoin="round" />
     <path android:pathData="M163.4,97 L151.3,94.9 M186.6,97 L198.7,94.9 M162.9,98.8 L150.4,99.1 M187.1,98.8 L199.6,99.1 M163.4,100.7 L151.8,103.2 M186.6,100.7 L198.2,103.2" android:strokeColor="@color/quick_fur_shade" android:strokeAlpha="0.9" android:strokeWidth="0.6" android:strokeLineCap="round" />
-    <path android:pathData="M153,128.8 h44" android:strokeColor="@color/quick_ink" android:strokeAlpha="0.7" android:strokeWidth="5.5" android:strokeLineCap="round" />
 </vector>

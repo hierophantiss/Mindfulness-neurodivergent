@@ -85,7 +85,7 @@ test('the widget’s cat before any chapter: Home with the cat’s sheet open, o
   expect(await page.evaluate(() => location.pathname)).toMatch(/^\/(el)?\/?$/);
 });
 
-test('the widget’s cat: Home with «Πώς νιώθεις τώρα;» in view and focused', async ({ page }) => {
+test('a link to «Πώς νιώθεις τώρα;»: Home with it in view and focused', async ({ page }) => {
   await asAndroidApp(page, `${SITE}/?open=checkin`);
   await page.goto('/');
   await expect.poll(() => page.evaluate(() => document.activeElement?.id), { timeout: 15_000 }).toBe('home-checkin-title');
