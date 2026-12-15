@@ -10,7 +10,7 @@ package __PACKAGE__;
 //                by day the sky of the hour with the sun on its arc;
 //   the middle — a round glass medallion with the guide cat's face (the white
 //                cat with the rainbow infinity over its eyes, as in the app),
-//                and its line under it («Πώς είσαι;»);
+//                and no words: the cat alone;
 //   right loop — a glass drop, gold above and teal below, with a small play
 //                sign: Small dose.
 // Everything is drawn here, in code (no picture files: AGENTS.md), with the
@@ -50,8 +50,6 @@ final class WidgetArt {
         String timeTitle;    // «Πρωί» / «Αύξων Μηνίσκος»
         String timeSub;      // «36% φωτισμένη», or "" by day
         String doseLabel;    // «Μικροδόση»
-        String catLine1;     // «Πώς είσαι;» (or «Κεφ. 3»)
-        String catLine2;     // "" (or the chapter's name)
         float cornerPx;      // the launcher's corner radius in the bitmap's pixels, or 0 for our own
     }
 
@@ -161,38 +159,12 @@ final class WidgetArt {
         // 4. The ribbon, with its glow.
         drawRibbon(c, cv, left, right, band);
 
-        // 5. The medallion where the loops cross, and its line under it.
-        float labelSize = clamp(bh * 0.07f, 9 * dp, 12.5f * dp);
-        TextPaint label = textPaint(c, labelSize, R.color.quick_ink, true, dp);
-        boolean two = s.catLine2 != null && !s.catLine2.isEmpty();
-        float lineH = labelSize * 1.22f;
+        // 5. The medallion where the loops cross, the cat in it (no words under it).
         float mr = Math.min(bh * 0.215f, bw * 0.095f);
-        float mcx = m.x(CROSS_U), mcy = m.y(CROSS_V) - (two ? lineH * 0.35f : 0);
-        float gap = Math.max(2 * dp, mr * 0.08f);
-        float textBottom = card.bottom - pad * 0.6f;
-        float wanted = mcy + mr + gap + lineH * (two ? 2 : 1);
-        if (wanted > textBottom) mr = Math.max(14 * dp, mr - (wanted - textBottom));
+        float mcx = m.x(CROSS_U), mcy = m.y(CROSS_V);
         drawMedallion(c, cv, mcx, mcy, mr, dp);
         drawCat(c, cv, mcx, mcy, mr * 0.78f, dp);
-        float ty = Math.min(mcy + mr + gap, textBottom - lineH * (two ? 2 : 1));
-        float labelW = Math.min(Math.max(mr * 3.4f, 96 * dp), (rcx - lcx) * 0.9f);
-        float usedW;
-        if (two) {
-            TextPaint gold = textPaint(c, labelSize, R.color.quick_gold_ink, true, dp);
-            String l1 = fit(gold, s.catLine1, labelW, labelSize, 8 * dp);
-            drawCentred(cv, gold, l1, mcx, ty, lineH);
-            TextPaint small = textPaint(c, labelSize * 0.9f, R.color.quick_ink, false, dp);
-            String l2 = fit(small, s.catLine2, labelW, labelSize * 0.9f, 8 * dp);
-            drawCentred(cv, small, l2, mcx, ty + lineH, lineH);
-            usedW = Math.max(gold.measureText(l1), small.measureText(l2));
-        } else {
-            String l1 = fit(label, s.catLine1, labelW, labelSize, 8 * dp);
-            drawCentred(cv, label, l1, mcx, ty, lineH);
-            usedW = label.measureText(l1);
-        }
-        // The loops' words keep clear of the medallion's line.
-        RectF avoid = new RectF(mcx - usedW / 2 - 4 * dp, ty, mcx + usedW / 2 + 4 * dp, ty + lineH * (two ? 2 : 1));
-        // ... and of the medallion itself (a circle, with a little air).
+        // The loops' words keep clear of it (a circle, with a little air).
         float[] medal = { mcx, mcy, mr + 4 * dp };
 
         // 6. The loops' content: an icon with its words, in the room each loop has.
@@ -201,9 +173,9 @@ final class WidgetArt {
             ? (cvs, x, y, size) -> drawMoon(c, cvs, x, y, size / 2, s.elongation, dp)
             : (cvs, x, y, size) -> drawSun(c, cvs, x, y, size, SkyClock.sunOnArc(s.hour), rim(c, dayPhase), dp);
         if (s.night) drawStars(c, cv, lcx, cy, rx, ry, dp);
-        drawBlock(c, cv, lcx, cy, rx, ry, avoid, medal, timeIcon, s.timeTitle, s.timeSub, titleSize, dp);
+        drawBlock(c, cv, lcx, cy, rx, ry, medal, timeIcon, s.timeTitle, s.timeSub, titleSize, dp);
         Icon doseIcon = (cvs, x, y, size) -> drawDrop(c, cvs, x, y, size, dp);
-        drawBlock(c, cv, rcx, cy, rx, ry, avoid, medal, doseIcon, s.doseLabel, "", titleSize, dp);
+        drawBlock(c, cv, rcx, cy, rx, ry, medal, doseIcon, s.doseLabel, "", titleSize, dp);
         return bmp;
     }
 
@@ -362,16 +334,13 @@ final class WidgetArt {
      * height. When the loop is low and wide (a short widget), the icon goes
      * beside the words.
      */
-    private static void drawBlock(Context c, Canvas cv, float cx, float cy, float rx, float ry, RectF avoid, float[] medal, Icon icon,
+    private static void drawBlock(Context c, Canvas cv, float cx, float cy, float rx, float ry, float[] medal, Icon icon,
                                   String title, String sub, float titleSize, float dp) {
         TextPaint tp = textPaint(c, titleSize, R.color.quick_ink, true, dp);
         float subSize = titleSize * 0.82f;
-        // Half the room a line has: the loop's width at its height, and clear of `avoid` beside it.
+        // The room a line has: the loop's width at its height, clear of the medallion.
         Room room = (y, h) -> {
             float half = chord(rx, ry, cy, y, h);
-            if (y < avoid.bottom && y + h > avoid.top) {
-                half = Math.min(half, cx < avoid.left ? avoid.left - cx : cx > avoid.right ? cx - avoid.right : half);
-            }
             // The medallion's width at the line's nearest point to its centre.
             float dy = Math.max(0, Math.max(medal[1] - (y + h), y - medal[1]));
             if (dy < medal[2]) {

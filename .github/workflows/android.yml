@@ -105,7 +105,7 @@ jobs:
       # Quick access without searching the app: the long-press shortcuts on its
       # icon (SOS · Small dose · Axis 1′) and a home-screen widget, the rainbow
       # infinity sign on a glass card (the time of day or the Moon · the guide
-      # cat asking «Πώς είσαι;» · Small dose), drawn in code. And the app's own
+      # cat with the last chapter · Small dose), drawn in code. And the app's own
       # plugin that keeps the screen on while a practice runs
       # (src/lib/keepAwake.ts; FLAG_KEEP_SCREEN_ON, no permission). Their files
       # are kept in native/android/ (text only: vector drawables, layouts,
@@ -200,11 +200,11 @@ jobs:
           for r in xml/shortcuts xml/quick_widget_info layout/quick_widget layout/quick_widget_preview drawable/quick_widget_preview \
                    drawable/quick_preview_bg drawable/quick_preview_cat drawable/quick_preview_moon drawable/quick_preview_drop \
                    drawable/quick_glyph_dose id/quick_art id/quick_time id/quick_cat id/quick_dose \
-                   string/quick_sos_short string/quick_dose_short string/quick_cat_ask string/quick_cat_chapter string/quick_moon_lit \
+                   string/quick_sos_short string/quick_dose_short string/quick_cat_resume_description string/quick_cat_chapter_description string/quick_moon_lit \
                    string/quick_moon_waning_crescent string/quick_day_dawn color/quick_band_1 color/quick_band_6 color/quick_sky_12_bot color/quick_moon_dark; do
             grep -q "$r" "$RUNNER_TEMP/resources.txt" || { echo "::error::$r is not in the APK"; exit 1; }
           done
-          grep -A3 -E 'string/quick_cat_ask|string/quick_moon_waning_crescent' "$RUNNER_TEMP/resources.txt" || true
+          grep -A3 -E 'string/quick_cat_resume_description|string/quick_moon_waning_crescent' "$RUNNER_TEMP/resources.txt" || true
           # The classes, kept by R8 (the plugins by Capacitor's own rules; the
           # widget because the manifest names it).
           unzip -p "$APK_FILE" 'classes*.dex' > "$RUNNER_TEMP/classes.dex"

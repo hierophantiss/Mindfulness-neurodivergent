@@ -5,13 +5,12 @@ package __PACKAGE__;
 //                day, the Moon's phase and lit share by night (SkyClock.java,
 //                the app's own hours) → opens Home, where the same sky is;
 //   right loop — Small dose → the list of small doses;
-//   the middle — the guide cat in its glass medallion, «Πώς είσαι;» under it:
-//                a tap opens Home at «Πώς νιώθεις τώρα;» (the check-in, in
-//                view and focused: /?open=checkin, src/lib/launchLink.ts).
-//                One switch, CAT_OPENS_CHECKIN, turns it back to the last
-//                chapter opened (the app hands it over: QuickWidgetPlugin.java,
-//                «Κεφ. 3 · Προσοχή» under the cat, opening where the person
-//                left off; before any chapter, the cat's sheet).
+//   the middle — the guide cat in its glass medallion, no words under it: a
+//                tap opens the last chapter opened (the app hands it over:
+//                QuickWidgetPlugin.java) where the person left off; before
+//                any chapter, Home with the cat's sheet. A screen reader says
+//                which. One switch, CAT_OPENS_CHECKIN, would make it open
+//                Home's «Πώς νιώθεις τώρα;» instead (/?open=checkin).
 // In the language chosen in the app (else the phone's).
 //
 // A tap opens the app with the site's address of the page, without /el or
@@ -56,11 +55,11 @@ public class QuickAccessWidget extends AppWidgetProvider {
     static final String CHECKIN = "/?open=checkin";
 
     /**
-     * What the cat in the middle opens. true: Home's «Πώς νιώθεις τώρα;»
-     * («Πώς είσαι;» under the cat). false: the last chapter opened, where the
-     * person left off (as before 12/2026; before any chapter, the cat's sheet).
+     * What the cat in the middle opens. false (the author's choice, 12/2026):
+     * the last chapter opened, where the person left off (before any chapter,
+     * the cat's sheet). true: Home's «Πώς νιώθεις τώρα;».
      */
-    static final boolean CAT_OPENS_CHECKIN = true;
+    static final boolean CAT_OPENS_CHECKIN = false;
 
     private static final String TICK = ".QUICK_WIDGET_TICK";
 
@@ -177,18 +176,12 @@ public class QuickAccessWidget extends AppWidgetProvider {
         String title = prefs.getString("en".equals(lang) ? QuickWidgetPlugin.TITLE_EN : QuickWidgetPlugin.TITLE_EL, "");
         String catPath, catSaid;
         if (CAT_OPENS_CHECKIN) {
-            s.catLine1 = res.getString(R.string.quick_cat_ask);
-            s.catLine2 = "";
             catPath = CHECKIN;
-            catSaid = res.getString(R.string.quick_cat_ask_description);
+            catSaid = res.getString(R.string.quick_cat_checkin_description);
         } else if (chapter > 0 && chapter < 100) {
-            s.catLine1 = res.getString(R.string.quick_cat_chapter, chapter);
-            s.catLine2 = title == null ? "" : title;
             catPath = CHAPTER + chapter;
-            catSaid = res.getString(R.string.quick_cat_chapter_description, chapter, s.catLine2);
+            catSaid = res.getString(R.string.quick_cat_chapter_description, chapter, title == null ? "" : title);
         } else {
-            s.catLine1 = res.getString(R.string.quick_cat_ask);
-            s.catLine2 = "";
             catPath = CAT_SHEET;
             catSaid = res.getString(R.string.quick_cat_sheet_description);
         }

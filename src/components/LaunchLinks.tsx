@@ -8,9 +8,10 @@ import { useAccessibility } from '../hooks/useAccessibility';
  * Inside the Android app only (App.tsx loads it there): a shortcut on the
  * app's icon or the home-screen widget opens the app at its page
  * (lib/launchLink.ts). Inside the router, so the page opens under the
- * language the person chose. The widget's cat opens Home with «Πώς νιώθεις
- * τώρα;» in view and focused (`/?open=checkin`); by the widget's switch it
- * can open Home with the cat's sheet instead (`/?open=cat`), once.
+ * language the person chose. The widget's cat, before any chapter has been
+ * opened, opens Home with the cat's sheet (`/?open=cat`), once. A link to
+ * `/?open=checkin` opens Home with «Πώς νιώθεις τώρα;» in view and focused
+ * (the widget's cat, if its switch is turned to it).
  */
 export default function LaunchLinks() {
   const navigate = useNavigate();

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The widget in the widget picker (Android 12 and later: previewLayout in
      xml/quick_widget_info.xml): the glass card with the rainbow infinity, the
-     Moon in the left loop, the cat in its medallion where the loops cross,
+     Moon in the left loop, the cat in its medallion where the loops cross
+     (no words under it),
      the drop of Small dose in the right loop, with the real words in the
      phone's language. Vector drawables only (no picture files); the widget
      itself is drawn in code (WidgetArt.java). -->
@@ -84,29 +85,10 @@
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <ImageView
+        android:layout_width="62dp"
+        android:layout_height="62dp"
         android:layout_gravity="center"
-        android:paddingTop="16dp"
-        android:gravity="center_horizontal"
-        android:orientation="vertical">
-
-        <ImageView
-            android:layout_width="62dp"
-            android:layout_height="62dp"
-            android:src="@drawable/quick_preview_cat"
-            android:importantForAccessibility="no" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/quick_cat_ask"
-            android:textColor="@color/quick_ink"
-            android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:shadowColor="@color/quick_bg"
-            android:shadowRadius="4" />
-    </LinearLayout>
+        android:src="@drawable/quick_preview_cat"
+        android:importantForAccessibility="no" />
 </FrameLayout>

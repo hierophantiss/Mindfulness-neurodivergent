@@ -332,15 +332,21 @@ describe('the Android shortcuts and widget (native/android/)', () => {
     expect(new Set(codes).size).toBe(3);
   });
 
-  it('the cat opens «Πώς νιώθεις τώρα;», behind one switch (false: the last chapter, as before)', () => {
-    expect(widget.match(/static final boolean CAT_OPENS_CHECKIN = (true|false);/)?.[1]).toBe('true');
-    expect(widget).toMatch(/if \(CAT_OPENS_CHECKIN\) \{[\s\S]*?catPath = CHECKIN;[\s\S]*?\} else if \(chapter > 0/);
+  it('the cat, with no words under it, opens the last chapter (the switch is off)', () => {
+    expect(widget.match(/static final boolean CAT_OPENS_CHECKIN = (true|false);/)?.[1]).toBe('false');
+    expect(widget).toMatch(/\} else if \(chapter > 0 && chapter < 100\) \{\s*catPath = CHAPTER \+ chapter;/);
+    // Nothing is drawn under the cat: the picture has no words for it.
+    const art = read('java/WidgetArt.java');
+    expect(art).not.toMatch(/catLine/);
+    expect(widget).not.toMatch(/catLine|quick_cat_ask\b|quick_cat_chapter\b/);
+    expect(read('res/layout/quick_widget_preview.xml')).not.toMatch(/quick_cat/);
+    // A screen reader still hears where it goes, in Greek and in English.
     const el = read('res/values-el/quick_strings.xml');
     const en = read('res/values/quick_strings.xml');
-    expect(el).toContain('<string name="quick_cat_ask">Πώς είσαι;</string>');
-    expect(en).toContain('<string name="quick_cat_ask">How are you?</string>');
-    expect(el).toContain('«Πώς νιώθεις τώρα;»');
-    expect(en).toContain('“How do you feel right now?”');
+    expect(el).toContain('<string name="quick_cat_resume_description">Η γάτα-οδηγός. Συνέχισε το κεφάλαιο από εκεί που σταμάτησες</string>');
+    expect(en).toContain('<string name="quick_cat_resume_description">The guide cat. Continue the chapter where you left off</string>');
+    expect(read('res/layout/quick_widget.xml')).toContain('android:contentDescription="@string/quick_cat_resume_description"');
+    expect(widget).toContain('R.string.quick_cat_chapter_description, chapter,');
   });
 
   it('the widget is drawn in code: no picture file, the picker’s preview in vectors', () => {

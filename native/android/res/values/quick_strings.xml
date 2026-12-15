@@ -18,7 +18,7 @@
 
     <!-- The widget -->
     <string name="quick_widget_label">Mindfulness · infinity</string>
-    <string name="quick_widget_description">The phase of the day or of the Moon, small doses, and the guide cat asking how you are</string>
+    <string name="quick_widget_description">The phase of the day or of the Moon, small doses, and the guide cat with your last chapter</string>
 
     <string name="quick_day_dawn">Dawn</string>
     <string name="quick_day_morning">Morning</string>
@@ -40,12 +40,11 @@
     <string name="quick_time_day_description">%1$s: the sun on its way across the sky. Opens Home</string>
     <string name="quick_time_night_description">%1$s, %2$d%% illuminated. Opens Home</string>
 
-    <string name="quick_cat_ask">How are you?</string>
-    <string name="quick_cat_ask_description">How are you? Opens “How do you feel right now?” on Home</string>
-    <string name="quick_cat_sheet_description">How are you? Opens the guide cat</string>
+    <string name="quick_cat_checkin_description">The guide cat. Opens “How do you feel right now?” on Home</string>
+    <string name="quick_cat_sheet_description">Opens the guide cat on Home</string>
+    <string name="quick_cat_resume_description">The guide cat. Continue the chapter where you left off</string>
     <!-- The widget picker's preview (layout/quick_widget_preview.xml): a sample Moon -->
     <string name="quick_preview_lit" formatted="false">36% illuminated</string>
 
-    <string name="quick_cat_chapter">Ch. %1$d</string>
-    <string name="quick_cat_chapter_description">Continue Chapter %1$d, %2$s, where you left off</string>
+    <string name="quick_cat_chapter_description">The guide cat. Continue Chapter %1$d, %2$s, where you left off</string>
 </resources>

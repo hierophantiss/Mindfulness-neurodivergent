@@ -1,8 +1,8 @@
 // The Android app opened at a page: from a long-press shortcut on its icon
 // (SOS, Small dose, Axis 1′) or from the home-screen widget (native/android/:
-// the time of day → Home, Small dose, the cat → Home at «Πώς νιώθεις τώρα;»:
-// `/?open=checkin`; or, by its switch, the last chapter, or Home with the
-// cat's sheet open: `/?open=cat`). Each one opens the app with the site's own address of
+// the time of day → Home, Small dose, the cat → the last chapter, or Home with
+// the cat's sheet open: `/?open=cat`; by the widget's switch, Home at
+// «Πώς νιώθεις τώρα;»: `/?open=checkin`). Each one opens the app with the site's own address of
 // that page, without /el or /en, so the page shows in the language the person
 // chose in the app. Only addresses of this site, and only the app's own
 // sections, are followed; anything else is ignored and the app opens as usual.
@@ -49,7 +49,7 @@ export interface LaunchTarget {
   to: string;
   /** Home with the cat's sheet open (`/?open=cat`). */
   cat: boolean;
-  /** Home with «Πώς νιώθεις τώρα;» in view and focused (`/?open=checkin`, the widget's cat). */
+  /** Home with «Πώς νιώθεις τώρα;» in view and focused (`/?open=checkin`). */
   checkin: boolean;
 }
 
