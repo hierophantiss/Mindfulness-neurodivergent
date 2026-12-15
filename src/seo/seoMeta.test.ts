@@ -75,6 +75,13 @@ describe('the head of every page (scripts/seo-meta.ts)', () => {
     }
   });
 
+  it('keeps the home page description short enough for a search result (≤160 characters)', () => {
+    for (const r of ['/', '/el', '/en']) {
+      const d = routeMeta(r).head.description;
+      expect([...d].length, `${r}: ${d}`).toBeLessThanOrEqual(160);
+    }
+  });
+
   it('keeps the private pages out of search engines', () => {
     for (const r of ['/el/dashboard', '/en/journal', '/el/settings']) expect(routeMeta(r).head.noindex, r).toBe(true);
     expect(routeMeta('/el/chapters/1').head.noindex).toBeFalsy();

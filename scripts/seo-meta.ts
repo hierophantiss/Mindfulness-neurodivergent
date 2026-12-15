@@ -315,9 +315,10 @@ export function routeMeta(route: string): RouteMeta {
   const n = METHODOLOGY_DATA[L].pillars.length;
 
   // ── Home ──
+  // The search result's snippet: at most 160 characters, so it is not cut off.
   const homeDescription = el
-    ? 'Δωρεάν εφαρμογή ενσυνειδητότητας για ΔΕΠΥ & αυτισμό, με φροντίδα για όσους ζουν με τραύμα: αναπνοές, Τάι Τσι & Qigong, binaural, βιβλίο 11 κεφαλαίων που διαβάζεις ή ακούς, και ακουστικό βιβλίο. Από νευροδιαφορετικό άτομο, χωρίς λογαριασμό και παρακολούθηση.'
-    : 'Free, trauma-informed mindfulness app for ADHD & autism: breathing, Tai Chi & Qigong, binaural sounds, and an 11-chapter workbook you can read or listen to, plus an audiobook. Made by a neurodivergent person; no account, no tracking.';
+    ? 'Δωρεάν εφαρμογή και βιβλίο ενσυνειδητότητας για ενήλικες με ΔΕΠΥ, αυτισμό ή τραύμα: αναπνοές, Τάι Τσι, ήχοι. Χωρίς λογαριασμό, διαφημίσεις, παρακολούθηση.'
+    : 'Free mindfulness app and book for adults with ADHD, autism or trauma: breathing, Tai Chi, calming sounds. No account, no ads, no tracking.';
   if (clean === '/' || clean === '/dashboard') {
     const homeIntro = el
       ? `${DEFINITION.el} Η εφαρμογή, χτισμένη γύρω από αυτόν, είναι δωρεάν, χωρίς παρακολούθηση, για γείωση, ρύθμιση και ανοιχτή επίγνωση, φτιαγμένη από νευροδιαφορετικό άτομο για νευροδιαφορετικούς νους.`
