@@ -92,7 +92,7 @@ function excerpt(paragraphs: string[], max = 155): string {
   const text = paragraphs.join(' ').trim();
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:—–-]\s*$/, '') + '…';
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/\s*[,;:·—–-]\s*$/, '') + '…';
 }
 
 const p = (s: string) => toPlainParagraphs(s).map(x => `<p>${escapeHtml(x)}</p>`).join('\n      ');
@@ -353,7 +353,7 @@ export function routeMeta(route: string): RouteMeta {
       sections.map(([href, name, text]) => `<li>${link(href, name)}: ${escapeHtml(text)}</li>`).join('\n      ') +
       `\n      </ul>\n      ` + extras.map(x => `<p>${escapeHtml(x)}</p>`).join('\n      ') +
       `\n      <p>${escapeHtml(el ? 'Το βιβλίο για λήψη:' : 'The book to download:')} ${books}</p>` +
-      `\n      <p>${link(`/${lang}/install`, el ? 'Εγκατάσταση της εφαρμογής' : 'Install the app')} · ${link(`/${lang}/cards`, el ? 'Κάρτες' : 'Cards')} · ${link(`/${lang}/accessibility`, el ? 'Προσβασιμότητα' : 'Accessibility')} · ${link(`/${lang}/privacy`, el ? 'Απόρρητο' : 'Privacy')}</p>`;
+      `\n      <p>${link(`/${lang}/install`, el ? 'Εγκατάσταση της εφαρμογής' : 'Install the app')} · ${link(`/${lang}/cards`, el ? 'Κάρτες' : 'Cards')} · ${link(`/${lang}/glossary`, el ? 'Γλωσσάρι' : 'Glossary')} · ${link(`/${lang}/about`, el ? 'Σχετικά' : 'About')} · ${link(`/${lang}/accessibility`, el ? 'Προσβασιμότητα' : 'Accessibility')} · ${link(`/${lang}/privacy`, el ? 'Απόρρητο' : 'Privacy')}</p>`;
     const app = {
       '@type': ['WebApplication', 'SoftwareApplication'],
       '@id': APP_ID,
@@ -773,7 +773,7 @@ export function routeMeta(route: string): RouteMeta {
     const g = GLOSSARY[L];
     const name = el ? 'Γλωσσάρι' : 'Glossary';
     const base = el ? 'Γλωσσάρι του Τετραπλού Άξονα' : 'Glossary of the Fourfold Axis';
-    const d = excerpt([g.intro, ...g.terms.map(t => t.term)], 158);
+    const d = excerpt([`${g.intro} ${g.terms.map(t => t.term).join(' · ')}`], 158);
     const chapterWord = el ? 'Κεφ.' : 'Ch.';
     const where = (t: typeof g.terms[number]) => t.chapters.length
       ? `${chapterWord} ${t.chapters.map(n => link(`/${lang}/chapters/${n}`, String(n))).join(', ')}`

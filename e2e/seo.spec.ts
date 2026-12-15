@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 import { CHAPTERS_DATA } from '../src/data/chapters';
+import { BREATH_PATTERNS } from '../src/data/breathPatterns';
 import { rabbitholeContent } from '../src/data/rabbitholeContent';
 
 // What search engines see once the app has run: a fresh visit, no service
@@ -104,6 +106,10 @@ test('llms.txt and llms-full.txt are served; robots.txt shuts no crawler out', a
   const text = await llms.text();
   expect(text).toContain('A Mindfulness Guide for Neurodivergents');
   expect(text).toContain('CC BY-NC-ND 4.0');
+  expect(text).toContain('https://play.google.com/store/apps/details?id=org.neurodivergent_mindfulness.app');
+  for (const b of BREATH_PATTERNS.filter(x => x.id !== 'lotus-bloom-5-5')) {
+    for (const l of ['el', 'en']) expect(text, b.id).toContain(`/${l}/practice/breath/${b.id})`);
+  }
   const full = await request.get('/llms-full.txt');
   expect(full.status()).toBe(200);
   expect((await full.text()).length).toBeGreaterThan(100_000);
@@ -118,4 +124,16 @@ test('every practice and every week has a real link on its list page', async ({ 
   expect(practice).toContain('href="/en/practice/breath/tai-chi-cloud-hands"');
   const program = await (await request.get('/el/program')).text();
   for (let w = 1; w <= 8; w++) expect(program).toContain(`href="/el/program/week/${w}"`);
+});
+
+test('the home page links to About and the Glossary; their short addresses lead somewhere', async ({ request }) => {
+  for (const l of ['el', 'en']) {
+    const home = await (await request.get(`/${l}`)).text();
+    for (const p of ['about', 'glossary']) expect(home).toContain(`href="/${l}/${p}"`);
+  }
+  // The root page's links carry no language: each needs its line in _redirects.
+  const redirects = readFileSync('public/_redirects', 'utf8');
+  for (const p of ['about', 'glossary', 'method', 'faq', 'cards', 'install']) {
+    expect(redirects).toMatch(new RegExp(`^/${p}\\s+/el/${p}\\s+301$`, 'm'));
+  }
 });

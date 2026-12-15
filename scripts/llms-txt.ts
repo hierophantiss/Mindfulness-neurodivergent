@@ -12,8 +12,9 @@ import { ABOUT, DEFINITION } from '../src/data/about';
 import { T as PRIVACY } from '../src/data/pages/privacy';
 import { CHAPTERS_DATA } from '../src/data/chapters';
 import { METHODOLOGY_DATA } from '../src/data/methodology';
+import { GOOGLE_PLAY_URL, MICROSOFT_STORE_URL } from '../src/lib/links';
 import { SITE_URL, SITE_NAME, BOOK_NAME, AUTHOR_NAME } from '../src/seo/head';
-import { routeMeta, LICENSE_URL, ARCHIVE_BOOK_URL, ARCHIVE_AUDIOBOOK_URL } from './seo-meta';
+import { routeMeta, allPractices, LICENSE_URL, ARCHIVE_BOOK_URL, ARCHIVE_AUDIOBOOK_URL } from './seo-meta';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -43,9 +44,12 @@ const page = (route: string) => {
 function pages(lang: L): string[] {
   const out = [`/${lang}`, `/${lang}/about`, `/${lang}/method`, `/${lang}/glossary`, `/${lang}/chapters`];
   for (const c of CHAPTERS_DATA[lang]) out.push(`/${lang}/chapters/${c.num}`);
-  out.push(`/${lang}/cards`, `/${lang}/program`, `/${lang}/practice`, `/${lang}/faq`, `/${lang}/methodology`, `/${lang}/rabbithole`, `/${lang}/install`, `/${lang}/privacy`, `/${lang}/accessibility`);
+  out.push(`/${lang}/cards`, `/${lang}/program`, `/${lang}/practice`, `/${lang}/sanctuary`, `/${lang}/faq`, `/${lang}/methodology`, `/${lang}/rabbithole`, `/${lang}/install`, `/${lang}/privacy`, `/${lang}/accessibility`);
   return out.map(page);
 }
+
+/** Every practice page, so that a new exercise is listed here by itself. */
+const practices = (lang: L) => allPractices(lang).map(x => `- [${x.title}](${SITE_URL}${x.href})`);
 
 const notStudied = {
   en: `Parts of the method draw on ${METHODOLOGY_DATA.en.pillars.length} published studies, each with what it found and what it did not show. The method as a whole has not been studied yet.`,
@@ -87,9 +91,19 @@ ${about('en').join('\n\n')}
 ${files.join('\n')}
 - [The whole book as plain text, both languages](${SITE_URL}/llms-full.txt)
 
+## The app
+
+- [On the web](${SITE_URL}/en)
+- [Google Play (Android)](${GOOGLE_PLAY_URL})
+- [Microsoft Store (Windows)](${MICROSOFT_STORE_URL})
+
 ## Key pages (English)
 
 ${pages('en').join('\n')}
+
+## Practices (English)
+
+${practices('en').join('\n')}
 
 ## Ελληνικά
 
@@ -98,6 +112,10 @@ ${about('el').join('\n\n')}
 ### Κύριες σελίδες
 
 ${pages('el').join('\n')}
+
+### Πρακτικές
+
+${practices('el').join('\n')}
 `;
 
 const header = (l: L) => `# ${BOOK_NAME[l]}
