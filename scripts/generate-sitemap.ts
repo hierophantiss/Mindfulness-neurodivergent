@@ -13,38 +13,46 @@ import { COURSE_EN as courseContentEn } from '../src/data/course-en';
 import { MICRODOSES_EXERCISES } from '../src/data/microdoses';
 import { GUIDED_EXERCISES } from '../src/data/guidedExercises';
 import { rabbitholeContent } from '../src/data/rabbitholeContent';
+import { readLastmods, pickLastmod } from './sitemap-lastmod';
 
 const BASE_URL = 'https://neurodivergent-mindfulness.org';
 
 // ── When each page last changed (<lastmod>) ─────────────────────────
-// From git: the last commit that touched the files a page is made from.
-// In a shallow clone (Cloudflare's own build may be one) every file looks as
-// old as the one commit there, so then each page keeps the date already in the
-// committed sitemap, made with full history; only a page new to it gets the
-// build's date.
+// From git: the last commit that touched the files a page is made from. The
+// committed sitemap keeps the dates of a build with full history, and of the
+// two the newer one wins (scripts/sitemap-lastmod.ts). In a shallow clone
+// (Cloudflare's own build may be one) a commit at the clone's edge says nothing:
+// every older file seems to have changed there, so its date is not used; a
+// change inside the clone's history still counts. Only a page new to the
+// sitemap, that git cannot date, gets the build's date.
 const BUILD_DATE = new Date().toISOString();
 const COMMITTED_LASTMOD = (() => {
-  const dates = new Map<string, string>();
+  try { return readLastmods(fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8')); }
+  catch { return new Map<string, string>(); /* no sitemap yet */ }
+})();
+const git = (args: string[]) => execFileSync('git', args, { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
+// The commits at the edge of a shallow clone (none in a full one).
+const SHALLOW_EDGE = (() => {
   try {
-    const xml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
-    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) dates.set(m[1], m[2]);
-  } catch { /* no sitemap yet */ }
-  return dates;
+    const file = path.resolve(ROOT_DIR, git(['rev-parse', '--git-path', 'shallow']));
+    return new Set(fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split(/\s+/).filter(Boolean) : []);
+  } catch { return new Set<string>(); }
 })();
-const IS_SHALLOW = (() => {
-  try { return execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT_DIR, encoding: 'utf8' }).trim() !== 'false'; }
-  catch { return true; }
-})();
-const lastChangeCache = new Map<string, string>();
-function lastChange(files: string[], loc: string): string {
-  if (IS_SHALLOW) return COMMITTED_LASTMOD.get(loc) ?? BUILD_DATE;
+const gitDateCache = new Map<string, string | undefined>();
+function gitDate(files: string[]): string | undefined {
   const key = files.join('|');
-  if (!lastChangeCache.has(key)) {
-    let date = '';
-    try { date = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: ROOT_DIR, encoding: 'utf8' }).trim(); } catch { /* not a git checkout */ }
-    lastChangeCache.set(key, date || BUILD_DATE);
+  if (!gitDateCache.has(key)) {
+    let date: string | undefined;
+    try {
+      const [hash, iso] = git(['log', '-1', '--format=%H %cI', '--', ...files]).split(' ');
+      if (hash && iso && !SHALLOW_EDGE.has(hash)) date = iso;
+    } catch { /* not a git checkout */ }
+    gitDateCache.set(key, date);
   }
-  return lastChangeCache.get(key)!;
+  return gitDateCache.get(key);
+}
+function lastChange(files: string[], loc: string): string {
+  return pickLastmod(gitDate(files), COMMITTED_LASTMOD.get(loc), BUILD_DATE);
 }
 
 /** The source files a page is made from (its words and its component). */
