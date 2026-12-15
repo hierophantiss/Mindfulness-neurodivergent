@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget: the rainbow infinity sign. 4×2 to start (the
-     sign is about 2.5 times as wide as it is high); it can be made as low as
-     one row (the sign then stretches wider, its loops side by side) and as
-     narrow as about three columns, never so small that the touch areas fall
-     under 48dp. Redrawn by QuickAccessWidget's own alarm; once an hour here
-     is only the fallback. Its preview in the widget picker is a vector
-     drawable (no picture file). -->
+<!-- The home-screen widget: the glass card with the rainbow infinity sign.
+     4×2 to start (the sign is about twice as wide as it is high); it can be
+     made as low as one row (the sign then stretches wider, the Moon and the
+     drop beside their words) and as narrow as about three columns, never so
+     small that the touch areas fall under 48dp. Redrawn by QuickAccessWidget's
+     own alarm; once an hour here is only the fallback. Its preview in the
+     widget picker: a layout of vector drawables with the real words
+     (previewLayout, Android 12 and later), or one vector drawable before that
+     (previewImage); no picture files. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
     android:minHeight="110dp"
@@ -17,5 +19,6 @@
     android:updatePeriodMillis="3600000"
     android:widgetCategory="home_screen"
     android:initialLayout="@layout/quick_widget"
+    android:previewLayout="@layout/quick_widget_preview"
     android:previewImage="@drawable/quick_widget_preview"
     android:description="@string/quick_widget_description" />
