@@ -5,10 +5,13 @@ package __PACKAGE__;
 //                day, the Moon's phase and lit share by night (SkyClock.java,
 //                the app's own hours) → opens Home, where the same sky is;
 //   right loop — Small dose → the list of small doses;
-//   the middle — the guide cat: under it the last chapter opened (the app
-//                hands it over: QuickWidgetPlugin.java), and a tap opens that
-//                chapter where the person left off; before any chapter,
-//                «Πώς νιώθεις;» and a tap opens Home with the cat's sheet.
+//   the middle — the guide cat in its glass medallion, «Πώς είσαι;» under it:
+//                a tap opens Home at «Πώς νιώθεις τώρα;» (the check-in, in
+//                view and focused: /?open=checkin, src/lib/launchLink.ts).
+//                One switch, CAT_OPENS_CHECKIN, turns it back to the last
+//                chapter opened (the app hands it over: QuickWidgetPlugin.java,
+//                «Κεφ. 3 · Προσοχή» under the cat, opening where the person
+//                left off; before any chapter, the cat's sheet).
 // In the language chosen in the app (else the phone's).
 //
 // A tap opens the app with the site's address of the page, without /el or
@@ -36,6 +39,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 import java.util.Locale;
@@ -49,6 +53,14 @@ public class QuickAccessWidget extends AppWidgetProvider {
     static final String SMALL_DOSE = "/practice/microdoses";
     static final String CAT_SHEET = "/?open=cat";
     static final String CHAPTER = "/chapters/";
+    static final String CHECKIN = "/?open=checkin";
+
+    /**
+     * What the cat in the middle opens. true: Home's «Πώς νιώθεις τώρα;»
+     * («Πώς είσαι;» under the cat). false: the last chapter opened, where the
+     * person left off (as before 12/2026; before any chapter, the cat's sheet).
+     */
+    static final boolean CAT_OPENS_CHECKIN = true;
 
     private static final String TICK = ".QUICK_WIDGET_TICK";
 
@@ -164,7 +176,12 @@ public class QuickAccessWidget extends AppWidgetProvider {
         int chapter = prefs.getInt(QuickWidgetPlugin.CHAPTER, 0);
         String title = prefs.getString("en".equals(lang) ? QuickWidgetPlugin.TITLE_EN : QuickWidgetPlugin.TITLE_EL, "");
         String catPath, catSaid;
-        if (chapter > 0 && chapter < 100) {
+        if (CAT_OPENS_CHECKIN) {
+            s.catLine1 = res.getString(R.string.quick_cat_ask);
+            s.catLine2 = "";
+            catPath = CHECKIN;
+            catSaid = res.getString(R.string.quick_cat_ask_description);
+        } else if (chapter > 0 && chapter < 100) {
             s.catLine1 = res.getString(R.string.quick_cat_chapter, chapter);
             s.catLine2 = title == null ? "" : title;
             catPath = CHAPTER + chapter;
@@ -173,15 +190,25 @@ public class QuickAccessWidget extends AppWidgetProvider {
             s.catLine1 = res.getString(R.string.quick_cat_ask);
             s.catLine2 = "";
             catPath = CAT_SHEET;
-            catSaid = res.getString(R.string.quick_cat_ask_description);
+            catSaid = res.getString(R.string.quick_cat_sheet_description);
         }
 
         int[] dp = sizeDp(context, manager, id);
         float density = context.getResources().getDisplayMetrics().density;
-        // At most about 2.5 MB of picture (RemoteViews carry it to the launcher).
-        float scale = density;
-        while (dp[0] * scale * dp[1] * scale * 4 > 2_500_000 && scale > 1) scale -= 0.25f;
-        Bitmap art = WidgetArt.draw(context, Math.round(dp[0] * scale), Math.round(dp[1] * scale), scale, s);
+        // At most about 2.5 MB of picture (RemoteViews carry it to the launcher,
+        // far under Android's limit for a widget's pictures), never above 3× and
+        // never for more than a large widget's size: one picture, redrawn in place.
+        float big = Math.min(1f, Math.min(600f / dp[0], 400f / dp[1]));
+        float wDp = dp[0] * big, hDp = dp[1] * big;
+        float scale = Math.min(density, 3f);
+        while (wDp * scale * hDp * scale * 4 > 2_500_000 && scale > 1) scale -= 0.25f;
+        // The card's corners as round as the launcher's own (Android 12 and later).
+        float cornerDp = 20;
+        if (Build.VERSION.SDK_INT >= 31) {
+            cornerDp = context.getResources().getDimension(android.R.dimen.system_app_widget_background_radius) / density;
+        }
+        s.cornerPx = cornerDp * scale;
+        Bitmap art = WidgetArt.draw(context, Math.round(wDp * scale), Math.round(hDp * scale), scale, s);
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.quick_widget);
         views.setImageViewBitmap(R.id.quick_art, art);

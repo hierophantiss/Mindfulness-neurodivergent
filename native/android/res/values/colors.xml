@@ -26,22 +26,47 @@
     <color name="quick_sage_line">#478fb8a0</color>   <!-- tint-sage-line: rgb(143 184 160 / 0.28) -->
     <color name="quick_sage_ink">#a9dcbc</color>      <!-- axis-body-ink -->
 
-    <!-- The widget: the rainbow infinity sign, left to right (the Tai Chi
-         figure's sign, the same rainbow as the app's infinity) -->
-    <color name="quick_rainbow_1">#ec4899</color>     <!-- sign-rainbow-1 -->
-    <color name="quick_rainbow_2">#8b5cf6</color>     <!-- sign-rainbow-2 -->
-    <color name="quick_rainbow_3">#3b82f6</color>     <!-- sign-rainbow-3 -->
-    <color name="quick_rainbow_4">#10b981</color>     <!-- sign-rainbow-4 -->
-    <color name="quick_rainbow_5">#f59e0b</color>     <!-- sign-rainbow-5 -->
+    <!-- The widget (WidgetArt.java): the rainbow infinity sign, six bands
+         from the outside of each loop to its inside, red, orange, yellow,
+         green, blue, violet (the rainbow of the sign on the meditator's
+         chest, with the yellow of the Tai Chi figure's axis) -->
+    <color name="quick_band_1">#ef4444</color>        <!-- med-sign-1 -->
+    <color name="quick_band_2">#f97316</color>        <!-- med-sign-2 -->
+    <color name="quick_band_3">#facc15</color>        <!-- tc-axis -->
+    <color name="quick_band_4">#22c55e</color>        <!-- med-sign-3 -->
+    <color name="quick_band_5">#3b82f6</color>        <!-- med-sign-5 -->
+    <color name="quick_band_6">#8b5cf6</color>        <!-- med-sign-6 -->
 
-    <!-- The light on the earth's rim through the day (the home page's earth):
-         the sun's arc, and the Moon's halo at night -->
-    <color name="quick_rim_night">#b8c3e6</color>     <!-- earth-rim-night -->
+    <!-- The night in the left loop: the night sky, deepened with violet -->
+    <color name="quick_lav_bg">#2e2949</color>        <!-- tint-lav-bg -->
+    <color name="quick_nebula">#8270cd</color>        <!-- tc3d-nebula -->
+    <color name="quick_star_blue">#7fa9e4</color>     <!-- tint-blue-mark -->
+
+    <!-- The Moon: its lit part cream to pale gold, its dark part grey -->
+    <color name="quick_moon_light">#fff1d6</color>    <!-- tc3d-key-light -->
+    <color name="quick_gold_top">#f0d397</color>      <!-- gold-top -->
+    <color name="quick_gold_bottom">#d9b06a</color>   <!-- gold-bottom -->
+    <color name="quick_moon_grey">#71717a</color>     <!-- color-text-muted -->
+    <color name="quick_moon_dark">#232838</color>     <!-- relief-top -->
+
+    <!-- The sun by day, and the light on the earth's rim through the day
+         (the home page's earth): the sun's glow and its arc -->
+    <color name="quick_sun_light">#fef08a</color>     <!-- med-gravity-light -->
+    <color name="quick_sun">#f5c451</color>           <!-- med-gold -->
+    <color name="quick_sun_deep">#e8a13a</color>      <!-- med-gold-deep -->
     <color name="quick_rim_dawn">#f2b97c</color>      <!-- earth-rim-dawn -->
     <color name="quick_rim_day">#d3e6f7</color>       <!-- earth-rim-day -->
     <color name="quick_rim_dusk">#ee9c7e</color>      <!-- earth-rim-dusk -->
-    <!-- The Moon's dark part (its lit part is quick_ink, the sun quick_gold_ink) -->
-    <color name="quick_moon_dark">#232838</color>     <!-- relief-top -->
+
+    <!-- Small dose: the glass drop, gold above, teal below -->
+    <color name="quick_teal">#5eead4</color>          <!-- breath-phase-exhale -->
+    <color name="quick_teal_deep">#14b8a6</color>     <!-- med-sign-4 -->
+
+    <!-- The guide cat: white fur (soft, never pure white), the nose -->
+    <color name="quick_fur_light">#eef4fc</color>     <!-- color-teal-50 -->
+    <color name="quick_fur">#dbe7f8</color>           <!-- color-teal-100 -->
+    <color name="quick_fur_shade">#c4d8f5</color>     <!-- color-teal-200 -->
+    <color name="quick_rose_dot">#e2a3ad</color>      <!-- tint-rose-dot -->
 
     <!-- The sky at 0, 6, 12 and 18 o'clock, top, middle and bottom: the
          home page's sky (src/lib/skyClock.ts SKY_STEPS, not CSS variables;

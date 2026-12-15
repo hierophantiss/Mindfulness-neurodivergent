@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget (QuickAccessWidget.java): the rainbow infinity
-     sign, drawn whole as one picture at the widget's size (WidgetArt.java),
-     transparent outside the sign. Over it, three touch areas in the sign's
-     proportions (3 : 2 : 3): the time (left loop) → Home, the cat (where the
-     loops cross) → the last chapter or the cat's sheet, Small dose (right
-     loop). Each says what it shows and opens to a screen reader (set in code,
-     in the app's language). -->
+<!-- The home-screen widget (QuickAccessWidget.java): a dark glass card with
+     the rainbow infinity sign, drawn whole as one picture at the widget's
+     size (WidgetArt.java), transparent outside the card. Over it, three touch
+     areas in the sign's proportions (3 : 2 : 3): the time (left loop) → Home,
+     the cat in its medallion (where the loops cross) → «Πώς νιώθεις τώρα;»
+     on Home, Small dose (right loop). Each says what it shows and opens to a
+     screen reader (set in code, in the app's language). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"

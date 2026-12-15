@@ -1,7 +1,8 @@
 // The Android app opened at a page: from a long-press shortcut on its icon
 // (SOS, Small dose, Axis 1′) or from the home-screen widget (native/android/:
-// the time of day → Home, Small dose, the cat → the last chapter, or Home with
-// the cat's sheet open: `/?open=cat`). Each one opens the app with the site's own address of
+// the time of day → Home, Small dose, the cat → Home at «Πώς νιώθεις τώρα;»:
+// `/?open=checkin`; or, by its switch, the last chapter, or Home with the
+// cat's sheet open: `/?open=cat`). Each one opens the app with the site's own address of
 // that page, without /el or /en, so the page shows in the language the person
 // chose in the app. Only addresses of this site, and only the app's own
 // sections, are followed; anything else is ignored and the app opens as usual.
@@ -44,10 +45,36 @@ export function launchPath(url: unknown): string | null {
   return (path || '/') + query;
 }
 
-/** Where a launch path goes, and whether the cat's sheet opens there (`/?open=cat`, the widget's cat). */
-export function launchTarget(path: string): { to: string; cat: boolean } {
-  if (/^\/\?(.*&)?open=cat(&|$)/.test(path)) return { to: '/', cat: true };
-  return { to: path, cat: false };
+export interface LaunchTarget {
+  to: string;
+  /** Home with the cat's sheet open (`/?open=cat`). */
+  cat: boolean;
+  /** Home with «Πώς νιώθεις τώρα;» in view and focused (`/?open=checkin`, the widget's cat). */
+  checkin: boolean;
+}
+
+/** Where a launch path goes, and what opens there. */
+export function launchTarget(path: string): LaunchTarget {
+  if (/^\/\?(.*&)?open=cat(&|$)/.test(path)) return { to: '/', cat: true, checkin: false };
+  if (/^\/\?(.*&)?open=checkin(&|$)/.test(path)) return { to: '/', cat: false, checkin: true };
+  return { to: path, cat: false, checkin: false };
+}
+
+/** The heading of Home's «Πώς νιώθεις τώρα;» (pages/Dashboard.tsx). */
+export const CHECKIN_TITLE_ID = 'home-checkin-title';
+
+/**
+ * Home's «Πώς νιώθεις τώρα;» brought into view and its heading focused (so a
+ * screen reader says it, and the four answers come next). False while it is
+ * not on the page yet (Home still loading): the caller tries again.
+ */
+export function revealCheckin(doc: Document = document, smooth = false): boolean {
+  const title = doc.getElementById(CHECKIN_TITLE_ID);
+  if (!title) return false;
+  const section = title.closest('section') ?? title;
+  section.scrollIntoView?.({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+  title.focus({ preventScroll: true });
+  return true;
 }
 
 /** The address the app was started with, once handled: not again after a reload of the page. */

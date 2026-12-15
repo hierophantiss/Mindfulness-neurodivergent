@@ -1,6 +1,7 @@
 // The Android app's quick access: the long-press shortcuts on its icon
 // (SOS · Small dose · Axis 1′) and the home-screen widget, the rainbow
-// infinity sign (the time of day or the Moon · the guide cat · Small dose);
+// infinity sign on a glass card (the time of day or the Moon · the guide cat ·
+// Small dose);
 // and the app's own small plugin that keeps the screen on while a practice
 // runs (src/lib/keepAwake.ts). Their files are kept in native/android/ (text
 // only: vector drawables, layouts, strings, Java classes); the Android project
@@ -10,9 +11,9 @@
 //   node scripts/android-native.mjs [android]
 //
 // - native/android/res/** is copied into app/src/main/res/ (a file already
-//   there is never overwritten: the run stops instead), and the guide cat's
-//   picture, the app's own public/cat-192.png, as drawable-nodpi/quick_cat.png
-//   (copied here, in CI, never kept in native/: no binary files in the repo);
+//   there is never overwritten: the run stops instead); the widget draws all
+//   of its picture in code, the guide cat too (WidgetArt.java), so no picture
+//   file is copied;
 // - the Java classes (the widget's, its plugin, the keep-awake plugin) go
 //   beside MainActivity, in the app's own package, and MainActivity registers
 //   both plugins (QuickWidgetPlugin: the app tells the widget its language and
@@ -60,10 +61,6 @@ function copyTree(from, to) {
   }
 }
 copyTree(join(src, 'res'), join(main, 'res'));
-const catFile = join(main, 'res/drawable-nodpi/quick_cat.png');
-if (existsSync(catFile)) fail('res/drawable-nodpi/quick_cat.png is already there');
-mkdirSync(dirname(catFile), { recursive: true });
-cpSync('public/cat-192.png', catFile);
 
 // 2. The shortcuts open this app's own activity.
 const shortcutsFile = join(main, 'res/xml/shortcuts.xml');
@@ -146,7 +143,7 @@ const checks = [
     const a = readFileSync(activityFile, 'utf8'), at = a.indexOf(`registerPlugin(${p}.class);`);
     return [at >= 0 && at < a.indexOf('super.onCreate'), `${p} registered in MainActivity`];
   }),
-  [existsSync(catFile), 'the cat for the widget'],
+  [existsSync(join(main, 'res/layout/quick_widget_preview.xml')), 'the widget picker\'s preview'],
   [(out.match(/<uses-permission/g) || []).length === (manifestBefore.match(/<uses-permission/g) || []).length, 'no new permission'],
 ];
 for (const [ok, what] of checks) if (!ok) fail(`missing: ${what}`);

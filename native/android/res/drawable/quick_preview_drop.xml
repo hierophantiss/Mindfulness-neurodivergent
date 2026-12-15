@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The preview's glass drop of Small dose (layout/quick_widget_preview.xml).
+     Made from the same geometry and colours as WidgetArt.java (no picture
+     files); the widget itself is drawn in code at its real size. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M24,6 C25.9,11.7 36.5,19.3 36.5,31.1 A12.5,12.5 0 0,1 11.5,31.1 C11.5,19.3 22.1,11.7 24,6Z" android:fillAlpha="0.9" android:strokeAlpha="0.8" android:strokeWidth="0.8">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="6" android:endX="0" android:endY="44">
+                <item android:offset="0" android:color="@color/quick_gold_top" />
+                <item android:offset="0.4" android:color="@color/quick_gold_bottom" />
+                <item android:offset="0.8" android:color="@color/quick_teal" />
+                <item android:offset="1" android:color="@color/quick_teal_deep" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="0" android:startY="6" android:endX="0" android:endY="44">
+                <item android:offset="0" android:color="@color/quick_gold_top" />
+                <item android:offset="1" android:color="@color/quick_teal" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M21.3,14 Q15.3,22 15.6,29.9" android:strokeColor="@color/quick_fur_light" android:strokeAlpha="0.5" android:strokeWidth="1.9" android:strokeLineCap="round" />
+    <path android:pathData="M21.3,26.1 L29.3,30.7 L21.3,35.3Z" android:fillColor="@color/quick_gold_top" android:fillAlpha="0.3" android:strokeColor="@color/quick_gold_top" android:strokeAlpha="0.3" android:strokeWidth="4.1" android:strokeLineJoin="round" />
+    <path android:pathData="M21.3,26.1 L29.3,30.7 L21.3,35.3Z" android:fillColor="@color/quick_moon_light" android:strokeColor="@color/quick_moon_light" android:strokeWidth="1.6" android:strokeLineJoin="round" />
+</vector>

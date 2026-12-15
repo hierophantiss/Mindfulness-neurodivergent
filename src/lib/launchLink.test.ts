@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetLaunchForTests, launchPath, launchTarget, listenForLaunchLinks, type AppLike } from './launchLink';
+import { CHECKIN_TITLE_ID, forgetLaunchForTests, launchPath, launchTarget, listenForLaunchLinks, revealCheckin, type AppLike } from './launchLink';
 import { BREATH_PATTERNS } from '../data/breathPatterns';
 import { GUIDED_EXERCISES } from '../data/guidedExercises';
 
@@ -263,11 +263,47 @@ describe("listenForLaunchLinks with Capacitor's own App plugin", () => {
 
 describe('launchTarget: the widget’s cat', () => {
   it('opens Home with the cat’s sheet for /?open=cat, and any other page as it is', () => {
-    expect(launchTarget(launchPath(`${SITE}/?open=cat`)!)).toEqual({ to: '/', cat: true });
-    expect(launchTarget(launchPath(`${SITE}/el?open=cat`)!)).toEqual({ to: '/', cat: true });
-    expect(launchTarget('/chapters/3')).toEqual({ to: '/chapters/3', cat: false });
-    expect(launchTarget('/practice?category=movement')).toEqual({ to: '/practice?category=movement', cat: false });
-    expect(launchTarget('/practice?open=cat')).toEqual({ to: '/practice?open=cat', cat: false });
+    expect(launchTarget(launchPath(`${SITE}/?open=cat`)!)).toEqual({ to: '/', cat: true, checkin: false });
+    expect(launchTarget(launchPath(`${SITE}/el?open=cat`)!)).toEqual({ to: '/', cat: true, checkin: false });
+    expect(launchTarget('/chapters/3')).toEqual({ to: '/chapters/3', cat: false, checkin: false });
+    expect(launchTarget('/practice?category=movement')).toEqual({ to: '/practice?category=movement', cat: false, checkin: false });
+    expect(launchTarget('/practice?open=cat')).toEqual({ to: '/practice?open=cat', cat: false, checkin: false });
+  });
+
+  it('opens Home at «Πώς νιώθεις τώρα;» for /?open=checkin, in either language', () => {
+    for (const url of [`${SITE}/?open=checkin`, `${SITE}/el?open=checkin`, `${SITE}/en/?open=checkin`, `${SITE}/el/?x=1&open=checkin`]) {
+      expect(launchTarget(launchPath(url)!), url).toEqual({ to: '/', cat: false, checkin: true });
+    }
+    // Only on Home, and only that word.
+    expect(launchTarget('/practice?open=checkin')).toEqual({ to: '/practice?open=checkin', cat: false, checkin: false });
+    expect(launchTarget('/?open=checkins')).toEqual({ to: '/?open=checkins', cat: false, checkin: false });
+  });
+});
+
+describe('revealCheckin: «Πώς νιώθεις τώρα;» in view and focused', () => {
+  afterEach(() => { document.body.innerHTML = ''; });
+
+  it('waits for Home: false while the heading is not there', () => {
+    expect(revealCheckin(document)).toBe(false);
+  });
+
+  it('scrolls its section into view and focuses the heading, in Greek or English', () => {
+    for (const words of ['Πώς νιώθεις τώρα;', 'How do you feel right now?']) {
+      document.body.innerHTML = `<main><section id="s" aria-labelledby="${CHECKIN_TITLE_ID}"><h2 id="${CHECKIN_TITLE_ID}" tabindex="-1">${words}</h2><div role="group"></div></section></main>`;
+      const section = document.getElementById('s')!;
+      const scroll = vi.fn();
+      section.scrollIntoView = scroll;
+      expect(revealCheckin(document)).toBe(true);
+      expect(scroll).toHaveBeenCalledWith({ block: 'center', behavior: 'auto' });
+      expect(document.activeElement?.id).toBe(CHECKIN_TITLE_ID);
+      expect(document.activeElement?.textContent).toBe(words);
+    }
+  });
+
+  it('is the heading Home really has', () => {
+    const home = readFileSync('src/pages/Dashboard.tsx', 'utf8');
+    expect(home).toContain(`<h2 id="${CHECKIN_TITLE_ID}" tabIndex={-1}`);
+    expect(home).toMatch(/el \? 'Πώς νιώθεις τώρα;' : 'How do you feel right now\?'/);
   });
 });
 
@@ -282,10 +318,10 @@ describe('the Android shortcuts and widget (native/android/)', () => {
     expect(shortcutUrls.map(launchPath)).toEqual(['/practice/breath/sos-breath', '/practice/microdoses', '/practice/body/axis-pause']);
   });
 
-  it('the widget opens Home, Small doses, a chapter, or Home with the cat’s sheet — all pages the app follows', () => {
-    expect(widgetPaths).toEqual({ HOME: '/', SMALL_DOSE: '/practice/microdoses', CAT_SHEET: '/?open=cat', CHAPTER: '/chapters/' });
+  it('the widget opens Home, Small doses, «Πώς νιώθεις τώρα;», a chapter, or Home with the cat’s sheet — all pages the app follows', () => {
+    expect(widgetPaths).toEqual({ HOME: '/', SMALL_DOSE: '/practice/microdoses', CAT_SHEET: '/?open=cat', CHAPTER: '/chapters/', CHECKIN: '/?open=checkin' });
     expect(widget).toContain('"https://neurodivergent-mindfulness.org"');
-    for (const path of ['/', '/practice/microdoses', '/?open=cat', '/chapters/3', '/chapters/11']) {
+    for (const path of ['/', '/practice/microdoses', '/?open=cat', '/?open=checkin', '/chapters/3', '/chapters/11']) {
       expect(launchPath(`${SITE}${path}`), path).toBe(path);
     }
     // No SOS on the widget any more (it stays in the shortcuts).
@@ -294,6 +330,30 @@ describe('the Android shortcuts and widget (native/android/)', () => {
     const codes = [...widget.matchAll(/open\(context, (\d+), /g)].map((m) => m[1]);
     expect(codes).toHaveLength(3);
     expect(new Set(codes).size).toBe(3);
+  });
+
+  it('the cat opens «Πώς νιώθεις τώρα;», behind one switch (false: the last chapter, as before)', () => {
+    expect(widget.match(/static final boolean CAT_OPENS_CHECKIN = (true|false);/)?.[1]).toBe('true');
+    expect(widget).toMatch(/if \(CAT_OPENS_CHECKIN\) \{[\s\S]*?catPath = CHECKIN;[\s\S]*?\} else if \(chapter > 0/);
+    const el = read('res/values-el/quick_strings.xml');
+    const en = read('res/values/quick_strings.xml');
+    expect(el).toContain('<string name="quick_cat_ask">Πώς είσαι;</string>');
+    expect(en).toContain('<string name="quick_cat_ask">How are you?</string>');
+    expect(el).toContain('«Πώς νιώθεις τώρα;»');
+    expect(en).toContain('“How do you feel right now?”');
+  });
+
+  it('the widget is drawn in code: no picture file, the picker’s preview in vectors', () => {
+    const script = readFileSync('scripts/android-native.mjs', 'utf8');
+    expect(script).not.toMatch(/cat-192|\.png'/);
+    const info = read('res/xml/quick_widget_info.xml');
+    expect(info).toContain('android:previewLayout="@layout/quick_widget_preview"');
+    expect(info).toContain('android:previewImage="@drawable/quick_widget_preview"');
+    const preview = read('res/layout/quick_widget_preview.xml');
+    for (const d of [...preview.matchAll(/@drawable\/(\w+)/g)].map((m) => m[1])) {
+      expect(read(`res/drawable/${d}.xml`), d).toMatch(/^<\?xml[\s\S]*<vector /);
+    }
+    expect(read('java/WidgetArt.java')).not.toMatch(/BitmapFactory|decodeResource|getDrawable/);
   });
 
   it('those pages exist: the SOS breath and the 1-minute axis practice', () => {
