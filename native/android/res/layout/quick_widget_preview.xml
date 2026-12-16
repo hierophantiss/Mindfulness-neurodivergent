@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The widget in the widget picker (Android 12 and later: previewLayout in
-     xml/quick_widget_info.xml): the glass card with the rainbow infinity, the
-     Moon in the left loop, the cat in its medallion where the loops cross
-     (no words under it),
-     the drop of Small dose in the right loop, with the real words in the
-     phone's language. Vector drawables only (no picture files); the widget
+     xml/quick_widget_info.xml): the rainbow infinity with no card around it,
+     the Moon in the left loop, the cat in its medallion where the loops cross
+     (no words under it), the drop of Small dose in the right loop (each in
+     the middle of its loop's hole), with the real words in the phone's
+     language. Vector drawables only (no picture files); the widget
      itself is drawn in code (WidgetArt.java). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -21,7 +21,8 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:paddingStart="18dp"
-            android:paddingEnd="22dp"
+            android:paddingEnd="23dp"
+            android:paddingTop="6dp"
             android:gravity="center"
             android:orientation="vertical">
 
@@ -60,8 +61,9 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:paddingStart="22dp"
-            android:paddingEnd="18dp"
+            android:paddingStart="28dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="10dp"
             android:gravity="center"
             android:orientation="vertical">
 

@@ -7,6 +7,14 @@
     android:width="64dp" android:height="64dp"
     android:viewportWidth="64" android:viewportHeight="64">
     <path android:pathData="M0.8,33.8 a31.2,31.2 0 1,1 62.4,0 a31.2,31.2 0 1,1 -62.4,0Z" android:fillColor="@color/quick_bg" android:fillAlpha="0.3" />
+    <path android:pathData="M2,32 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0Z" android:fillAlpha="0.9">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="2" android:endX="0" android:endY="62">
+                <item android:offset="0" android:color="@color/quick_surface" />
+                <item android:offset="1" android:color="@color/quick_bg" />
+            </gradient>
+        </aapt:attr>
+    </path>
     <path android:pathData="M2,32 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0Z" android:fillAlpha="0.8" android:strokeAlpha="0.4" android:strokeWidth="0.8">
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="32" android:centerY="21.5" android:gradientRadius="42">

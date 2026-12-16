@@ -38,7 +38,6 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 import java.util.Locale;
@@ -195,12 +194,6 @@ public class QuickAccessWidget extends AppWidgetProvider {
         float wDp = dp[0] * big, hDp = dp[1] * big;
         float scale = Math.min(density, 3f);
         while (wDp * scale * hDp * scale * 4 > 2_500_000 && scale > 1) scale -= 0.25f;
-        // The card's corners as round as the launcher's own (Android 12 and later).
-        float cornerDp = 20;
-        if (Build.VERSION.SDK_INT >= 31) {
-            cornerDp = context.getResources().getDimension(android.R.dimen.system_app_widget_background_radius) / density;
-        }
-        s.cornerPx = cornerDp * scale;
         Bitmap art = WidgetArt.draw(context, Math.round(wDp * scale), Math.round(hDp * scale), scale, s);
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.quick_widget);

@@ -1,9 +1,16 @@
 package __PACKAGE__;
 
-// The widget's picture, drawn whole into one Bitmap at the widget's size: a
-// dark glass card, and on it the rainbow infinity sign (the neurodiversity
-// lemniscate, the app's sign) as a ribbon of six parallel bands, red outside
-// to violet inside, with a soft glow.
+// The widget's picture, drawn whole into one Bitmap at the widget's size: no
+// card (the wallpaper shows around it), only the rainbow infinity sign (the
+// neurodiversity lemniscate, the app's sign) with a soft glow, its two loops
+// filled, so the words in them read on light and dark wallpapers alike.
+//   the sign   — a typographic infinity, traced from the author's reference
+//                drawing: slightly egg-shaped loops, the stroke thin around
+//                them and swelling through the crossing, where the stroke from
+//                upper left to lower right is the thick one, like a broad
+//                pen's. It is filled with six parallel bands, red outside to
+//                violet inside, each as wide as a sixth of the stroke where it
+//                is, so they thicken with it;
 //   left loop  — the time: by night a deep night-purple sky with a few stars
 //                and the Moon in its real phase (the terminator from the
 //                Moon's elongation, SkyClock.java), its name and lit share;
@@ -18,10 +25,13 @@ package __PACKAGE__;
 // text is drawn too, in the system's sans; each touch area says it in words
 // to a screen reader (QuickAccessWidget.java).
 //
-// The sign's geometry is in its own units (120 × 66, the curve from x 2 to
-// 118, y 4 to 62, crossing at 60, 33), stretched to the card within a range
-// of proportions. The touch areas (layout/quick_widget.xml, 3 : 2 : 3 across)
-// fall on the two loops and the medallion.
+// The sign is kept as its centre line (28 points of a closed Catmull-Rom
+// curve, through the crossing twice) and the stroke's half width at each
+// point, in its own units (its outline 194.84 × 100). It is stretched to the
+// widget within a range of proportions; the stroke keeps its own widths, so
+// a wider widget makes the loops wider, not the stroke. The touch areas
+// (layout/quick_widget.xml, 3 : 2 : 3 across) fall on the two loops and the
+// medallion.
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -50,16 +60,46 @@ final class WidgetArt {
         String timeTitle;    // «Πρωί» / «Αύξων Μηνίσκος»
         String timeSub;      // «36% φωτισμένη», or "" by day
         String doseLabel;    // «Μικροδόση»
-        float cornerPx;      // the launcher's corner radius in the bitmap's pixels, or 0 for our own
     }
 
-    /** The widest and narrowest the sign may be drawn (width : height of its curve). */
-    static final float ASPECT_MIN = 2.0f;
+    /** The widest and narrowest the sign may be drawn (width : height of its outline). */
+    static final float ASPECT_MIN = 1.95f;
     static final float ASPECT_MAX = 4.4f;
 
-    // Where things are, in the sign's own units.
+    /**
+     * The sign's centre line, traced from the author's drawing: x, y and the
+     * stroke's half width, 14 points for each loop. Point 0 is the crossing on
+     * the thin stroke (going up into the right loop, round it clockwise), point
+     * 14 the crossing again on the thick stroke (going up into the left loop,
+     * round it the other way, back to point 0).
+     */
+    private static final float[] SIGN = {
+        97.44f, 50.04f, 5.47f,  107.89f, 33.04f, 5.34f,
+        120.83f, 17.91f, 5.19f,  137.71f, 7.49f, 4.99f,
+        157.32f, 4.91f, 4.52f,  175.34f, 12.83f, 4.07f,
+        187.08f, 28.73f, 3.75f,  191.24f, 48.14f, 3.58f,
+        188.37f, 67.75f, 3.66f,  177.29f, 84.14f, 4.92f,
+        159.72f, 93.01f, 6.02f,  140.11f, 90.89f, 7.37f,
+        123.30f, 80.37f, 8.91f,  109.78f, 65.72f, 9.82f,
+        97.44f, 50.04f, 9.93f,  85.14f, 34.33f, 9.80f,
+        71.55f, 19.76f, 8.93f,  54.81f, 9.17f, 7.35f,
+        35.19f, 7.01f, 6.05f,  17.71f, 15.97f, 4.89f,
+        6.77f, 32.44f, 4.03f,  3.68f, 52.01f, 3.64f,
+        7.88f, 71.40f, 3.73f,  19.53f, 87.36f, 4.09f,
+        37.59f, 95.11f, 4.51f,  57.19f, 92.55f, 4.99f,
+        74.07f, 82.16f, 5.22f,  86.98f, 67.02f, 5.31f,
+    };
+    private static final int SIGN_SPLIT = 14;           // the second pass through the crossing
+    private static final int STEPS = 12;                // samples per span of the curve
+    private static final float CROSS_U = 97.44f, CROSS_V = 50.04f;
+    // Each loop's room, the largest ellipse in its hole: its centre, and its width : height.
+    private static final float[] LEFT_ROOM = { 42.29f, 53.61f, 0.937f };
+    private static final float[] RIGHT_ROOM = { 152.81f, 46.65f, 0.924f };
+    /** The thinnest the stroke's half width may be drawn, in dp (low widgets), so the six bands still show. */
+    private static final float MIN_HALF = 2.6f;
+
+    // The cat's mask keeps the earlier, plain lemniscate (lemniscate() below), in these units.
     private static final float U0 = 2, U1 = 118, V0 = 4, V1 = 62;
-    private static final float LEFT_CX = 31, RIGHT_CX = 89, CROSS_U = 60, CROSS_V = 33;
 
     private static int color(Context c, int id) {
         return c.getColor(id);
@@ -114,146 +154,103 @@ final class WidgetArt {
         h = Math.max(1, h);
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
-        // Transparent outside the card: the bitmap starts clear.
+        // No card: the bitmap starts clear, and stays so around the sign.
 
-        // 1. The card: dark glass, a light edge, lit a little from above.
-        float edgeW = Math.max(1, 0.8f * dp);
-        RectF card = new RectF(edgeW / 2, edgeW / 2, w - edgeW / 2, h - edgeW / 2);
-        float corner = s.cornerPx > 0 ? s.cornerPx : 20 * dp;
-        corner = Math.min(corner, Math.min(card.width(), card.height()) * 0.25f);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setShader(new LinearGradient(0, card.top, 0, card.bottom,
-            alpha(color(c, R.color.quick_surface), 0.93f), alpha(color(c, R.color.quick_bg), 0.95f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
-        p.setShader(new RadialGradient(card.left + card.width() * 0.3f, card.top, card.width() * 0.6f,
-            alpha(color(c, R.color.quick_ink), 0.05f), alpha(color(c, R.color.quick_ink), 0f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(edgeW);
-        p.setShader(new LinearGradient(0, card.top, 0, card.bottom,
-            alpha(color(c, R.color.quick_ink), 0.16f), alpha(color(c, R.color.quick_ink), 0.06f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
+        // 1. The sign's box: the widget less a margin for the glow.
+        float pad = Math.max(5 * dp, Math.min(h, w / 2.2f) * 0.045f);
+        float margin = pad + 3 * dp;
+        float avW = w - 2 * margin, avH = h - 2 * margin;
+        if (avW / avH > ASPECT_MAX) avW = avH * ASPECT_MAX;
+        else if (avW / avH < ASPECT_MIN) avH = avW / ASPECT_MIN;
+        Sign sign = new Sign((w - avW) / 2, (h - avH) / 2, avW, avH, MIN_HALF * dp);
 
-        // 2. The sign's box: the card less its margin and the ribbon's half width and glow.
-        float pad = Math.max(5 * dp, Math.min(card.height(), card.width() / 2.2f) * 0.045f);
-        float avH = card.height() - 2 * pad;
-        float band = clamp(avH * 0.09f, 5.5f * dp, 19 * dp);          // the whole ribbon, six bands
-        float inset = pad + band / 2 + band * 0.25f;
-        float bw = w - 2 * inset, bh = h - 2 * inset;
-        if (bw / bh > ASPECT_MAX) bw = bh * ASPECT_MAX;
-        else if (bw / bh < ASPECT_MIN) bh = bw / ASPECT_MIN;
-        float ix = (w - bw) / 2, iy = (h - bh) / 2;
-        Mapper m = new Mapper(ix, iy, bw / (U1 - U0), bh / (V1 - V0));
-        Path left = m.leftLoop(), right = m.rightLoop();
+        // The loops' rooms: the largest ellipse in each hole, less a little air.
+        float[] lr = sign.room(Sign.LEFT, LEFT_ROOM, 2 * dp), rr = sign.room(Sign.RIGHT, RIGHT_ROOM, 2 * dp);
 
-        // The loops' rooms, as ellipses inside the ribbon.
-        float lcx = m.x(LEFT_CX), rcx = m.x(RIGHT_CX), cy = m.y(CROSS_V);
-        float rx = (m.x(LEFT_CX) - m.x(U0)) - band / 2 - 2 * dp;
-        float ry = (m.y(CROSS_V) - m.y(V0)) - band / 2 - 2 * dp;
-
-        // 3. The loops' insides.
+        // 2. The loops' insides, filled to the middle of the stroke (the bands cover the rest).
         int dayPhase = SkyClock.dayPhase(s.hour);
-        drawLeftSky(c, cv, left, lcx, cy, rx, ry, s, dayPhase);
-        drawRightInside(c, cv, right, rcx, cy, rx, ry);
+        drawLeftSky(c, cv, sign.loop(Sign.LEFT, 0.5f), lr[0], lr[1], lr[2], lr[3], s, dayPhase);
+        drawRightInside(c, cv, sign.loop(Sign.RIGHT, 0.5f), rr[0], rr[1], rr[2], rr[3]);
 
-        // 4. The ribbon, with its glow.
-        drawRibbon(c, cv, left, right, band);
+        // 3. The ribbon, with its glow.
+        drawRibbon(c, cv, sign, dp);
 
-        // 5. The medallion where the loops cross, the cat in it (no words under it).
-        float mr = Math.min(bh * 0.215f, bw * 0.095f);
-        float mcx = m.x(CROSS_U), mcy = m.y(CROSS_V);
+        // 4. The medallion where the loops cross, the cat in it (no words under it).
+        float mr = Math.min(avH * 0.19f, avW * 0.09f);
+        float mcx = sign.px(CROSS_U), mcy = sign.py(CROSS_V);
         drawMedallion(c, cv, mcx, mcy, mr, dp);
         drawCat(c, cv, mcx, mcy, mr * 0.78f, dp);
         // The loops' words keep clear of it (a circle, with a little air).
         float[] medal = { mcx, mcy, mr + 4 * dp };
 
-        // 6. The loops' content: an icon with its words, in the room each loop has.
-        float titleSize = clamp(ry * 0.2f, 9.5f * dp, 16 * dp);
+        // 5. The loops' content: an icon with its words, in the room each loop has.
+        float titleSize = clamp(Math.min(lr[3], rr[3]) * 0.2f, 9.5f * dp, 16 * dp);
         Icon timeIcon = s.night
             ? (cvs, x, y, size) -> drawMoon(c, cvs, x, y, size / 2, s.elongation, dp)
             : (cvs, x, y, size) -> drawSun(c, cvs, x, y, size, SkyClock.sunOnArc(s.hour), rim(c, dayPhase), dp);
-        if (s.night) drawStars(c, cv, lcx, cy, rx, ry, dp);
-        drawBlock(c, cv, lcx, cy, rx, ry, medal, timeIcon, s.timeTitle, s.timeSub, titleSize, dp);
+        if (s.night) drawStars(c, cv, lr[0], lr[1], lr[2], lr[3], dp);
+        drawBlock(c, cv, lr[0], lr[1], lr[2], lr[3], sign.chord(Sign.LEFT, lr[0], 4 * dp), medal, timeIcon, s.timeTitle, s.timeSub, titleSize, dp);
         Icon doseIcon = (cvs, x, y, size) -> drawDrop(c, cvs, x, y, size, dp);
-        drawBlock(c, cv, rcx, cy, rx, ry, medal, doseIcon, s.doseLabel, "", titleSize, dp);
+        drawBlock(c, cv, rr[0], rr[1], rr[2], rr[3], sign.chord(Sign.RIGHT, rr[0], 4 * dp), medal, doseIcon, s.doseLabel, "", titleSize, dp);
         return bmp;
     }
 
     // ---- The ribbon ----
 
     /**
-     * Six parallel bands along each loop, red on the outside to violet on the
-     * inside: each loop's stroke, the outer half clipped to outside the loop
-     * (red, orange, yellow) and the inner half to inside it (violet, blue,
-     * green), so the bands stay parallel all the way round. A soft glow under
-     * it, warm outside and violet inside.
+     * Six parallel bands along the stroke, red on the outside of each loop to
+     * violet on the inside, each a sixth of the stroke's width where it is.
+     * Drawn in four pieces, the thin stroke's halves first and the thick
+     * stroke's over them, so the thick stroke runs whole through the crossing
+     * (the bands turn about there, under the medallion). A soft glow under it,
+     * warm outside and violet inside.
      */
-    private static void drawRibbon(Context c, Canvas cv, Path left, Path right, float band) {
+    private static void drawRibbon(Context c, Canvas cv, Sign g, float dp) {
         int[] col = bands(c);
-        float b = band / 6;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeJoin(Paint.Join.ROUND);
-        p.setStrokeCap(Paint.Cap.ROUND);
 
-        Path both = new Path();
-        both.addPath(left);
-        both.addPath(right);
-        Path outsideBoth = new Path(both);
+        Path ink = new Path();
+        for (int[] piece : g.pieces) ink.addPath(g.strip(piece, 0, 1, true));
+        Path left = g.loop(Sign.LEFT, 0.5f), right = g.loop(Sign.RIGHT, 0.5f);
+        Path outsideBoth = new Path(left);
+        outsideBoth.addPath(right);
         outsideBoth.setFillType(Path.FillType.INVERSE_WINDING);
 
         // The glow: outside the loops in the red, inside them in the violet.
         Paint glow = new Paint(p);
-        glow.setMaskFilter(new BlurMaskFilter(band * 0.75f, BlurMaskFilter.Blur.NORMAL));
-        glow.setStrokeWidth(band * 1.15f);
+        glow.setMaskFilter(new BlurMaskFilter(g.meanHalf * 1.7f, BlurMaskFilter.Blur.NORMAL));
         cv.save();
         cv.clipPath(outsideBoth);
         glow.setColor(alpha(col[0], 0.42f));
-        cv.drawPath(both, glow);
+        cv.drawPath(ink, glow);
         cv.restore();
         for (Path loop : new Path[] { left, right }) {
             cv.save();
             cv.clipPath(loop);
             glow.setColor(alpha(col[5], 0.42f));
-            cv.drawPath(loop, glow);
+            cv.drawPath(ink, glow);
             cv.restore();
         }
 
-        int seamColour = alpha(color(c, R.color.quick_bg), 0.35f);
-        float seam = Math.max(0.6f, b * 0.14f);
-        for (Path loop : new Path[] { left, right }) {
-            Path outside = new Path(loop);
-            outside.setFillType(Path.FillType.INVERSE_WINDING);
-            // Each half: its widest band first, then a fine dark seam and the next band over it.
-            for (int half = 0; half < 2; half++) {
-                cv.save();
-                cv.clipPath(half == 0 ? outside : loop);
-                for (int k = 0; k < 3; k++) {
-                    float width = (6 - 2 * k) * b;
-                    if (k > 0) {
-                        p.setColor(seamColour);
-                        p.setStrokeWidth(width + seam);
-                        cv.drawPath(loop, p);
-                        width -= seam;
-                    }
-                    p.setColor(half == 0 ? col[k] : col[5 - k]);
-                    p.setStrokeWidth(width);
-                    cv.drawPath(loop, p);
-                }
-                cv.restore();
+        // The bands, each a little under the next (no gap shows between them), and a fine dark seam between them.
+        Paint seam = new Paint(p);
+        seam.setStyle(Paint.Style.STROKE);
+        seam.setStrokeJoin(Paint.Join.ROUND);
+        seam.setColor(alpha(color(c, R.color.quick_bg), 0.35f));
+        seam.setStrokeWidth(Math.max(0.6f, g.thinHalf / 3 * 0.14f));
+        for (int[] piece : g.pieces) {
+            for (int k = 0; k < 6; k++) {
+                p.setColor(col[k]);
+                cv.drawPath(g.strip(piece, k / 6f, k == 5 ? 1 : (k + 1) / 6f + 0.03f, false), p);
             }
-            // The seam between the yellow and the green, along the curve itself.
-            p.setColor(seamColour);
-            p.setStrokeWidth(seam);
-            cv.drawPath(loop, p);
+            for (int k = 1; k < 6; k++) cv.drawPath(g.edge(piece, k / 6f), seam);
         }
 
         // A soft light along the middle of the ribbon, as on glass tubes.
         Paint shine = new Paint(p);
         shine.setColor(alpha(color(c, R.color.quick_ink), 0.10f));
-        shine.setStrokeWidth(b * 0.6f);
-        shine.setMaskFilter(new BlurMaskFilter(Math.max(0.5f, b * 0.4f), BlurMaskFilter.Blur.NORMAL));
-        cv.drawPath(both, shine);
+        shine.setMaskFilter(new BlurMaskFilter(Math.max(0.5f, g.thinHalf / 3 * 0.4f), BlurMaskFilter.Blur.NORMAL));
+        for (int[] piece : g.pieces) cv.drawPath(g.strip(piece, 0.46f, 0.54f, true), shine);
     }
 
     // ---- The loops' insides ----
@@ -328,19 +325,23 @@ final class WidgetArt {
 
     private interface Room { float width(float top, float lineH); }
 
+    /** Where a line from y0 to y1 meets the loop's hole on either side of its middle: left, right. */
+    private interface Chord { float[] span(float y0, float y1); }
+
     /**
      * The icon above its title and the smaller gold line, centred in the
      * loop's room (an ellipse); each line as wide as the loop is at its
      * height. When the loop is low and wide (a short widget), the icon goes
      * beside the words.
      */
-    private static void drawBlock(Context c, Canvas cv, float cx, float cy, float rx, float ry, float[] medal, Icon icon,
+    private static void drawBlock(Context c, Canvas cv, float cx, float cy, float rx, float ry, Chord chord, float[] medal, Icon icon,
                                   String title, String sub, float titleSize, float dp) {
         TextPaint tp = textPaint(c, titleSize, R.color.quick_ink, true, dp);
         float subSize = titleSize * 0.82f;
         // The room a line has: the loop's width at its height, clear of the medallion.
         Room room = (y, h) -> {
-            float half = chord(rx, ry, cy, y, h);
+            float[] lr = chord.span(y, y + h);
+            float half = Math.max(0, Math.min(cx - lr[0], lr[1] - cx));
             // The medallion's width at the line's nearest point to its centre.
             float dy = Math.max(0, Math.max(medal[1] - (y + h), y - medal[1]));
             if (dy < medal[2]) {
@@ -378,16 +379,21 @@ final class WidgetArt {
             }
             if (hasSub) drawCentred(cv, sp, fit(sp, sub, room.width(y, sh), subSize, minSize), cx, y, sh);
         } else {
-            // Side by side: the icon on the left, the words on the right, both centred on the loop.
+            // Side by side: the icon on the left, the words on the right.
             float iconH = Math.min(ry * 1.25f, rx * 0.5f);
             float gap = 5 * dp;
             float textH = lh + sh;
-            // (Beside the icon the words are not centred on the loop: only the loop's own width counts here.)
-            float textW = Math.min(chord(rx, ry, cy, cy - textH / 2, textH) * 2, rx * 2) - iconH - gap;
+            // Beside the icon the words need not be centred on the loop: the whole width of the hole
+            // at their height counts, clear of the medallion.
+            float[] lr = chord.span(cy - textH / 2, cy + textH / 2);
+            float left = lr[0], right = lr[1];
+            if (medal[0] > cx) right = Math.min(right, medal[0] - medal[2]);
+            else left = Math.max(left, medal[0] + medal[2]);
+            float textW = right - left - iconH - gap;
             String t = fit(tp, title, textW, titleSize, minSize);
             String s2 = hasSub ? fit(sp, sub, textW, subSize, minSize) : "";
             float widest = Math.max(tp.measureText(t), hasSub ? sp.measureText(s2) : 0);
-            float x = cx - (iconH + gap + widest) / 2;
+            float x = left + Math.max(0, (right - left) - (iconH + gap + widest)) / 2;
             icon.draw(cv, x + iconH / 2, cy, iconH);
             float tx = x + iconH + gap;
             float y = cy - textH / 2;
@@ -396,12 +402,6 @@ final class WidgetArt {
             drawLine(cv, tp, t, tx, y, lh);
             if (hasSub) drawLine(cv, sp, s2, tx, y + lh, sh);
         }
-    }
-
-    /** Half the width of the ellipse (rx, ry) about cy, at the narrower end of a line from y to y + lineH. */
-    private static float chord(float rx, float ry, float cy, float y, float lineH) {
-        float d = Math.max(Math.abs(y - cy), Math.abs(y + lineH - cy)) / ry;
-        return (float) (rx * Math.sqrt(Math.max(0.04, 1 - d * d))) * 0.92f;
     }
 
     // ---- The Moon ----
@@ -613,6 +613,9 @@ final class WidgetArt {
         cv.drawCircle(cx, cy + r * 0.06f, r * 1.02f, p);
         p.setMaskFilter(null);
         p.setColor(Color.BLACK); // opaque, so the shader's own alphas hold
+        // Its own dark under the glass (there is no card now), so it looks the same on any wallpaper.
+        p.setShader(new LinearGradient(0, cy - r, 0, cy + r, alpha(surface, 0.84f), alpha(bg, 0.88f), Shader.TileMode.CLAMP));
+        cv.drawCircle(cx, cy, r, p);
         p.setShader(new RadialGradient(cx, cy - r * 0.35f, r * 1.4f,
             new int[] { alpha(color(c, R.color.quick_relief_top), 0.70f), alpha(color(c, R.color.quick_relief_top), 0.55f), alpha(surface, 0.72f) },
             new float[] { 0f, 0.55f, 1f }, Shader.TileMode.CLAMP));
@@ -750,7 +753,7 @@ final class WidgetArt {
         }
     }
 
-    /** The sign's curve (the same as the widget's own) in a box of half-width hw and half-height hh about (cx, cy). */
+    /** A plain lemniscate (the cat's mask, as in the app) in a box of half-width hw and half-height hh about (cx, cy). */
     static Path lemniscate(float cx, float cy, float hw, float hh) {
         Mapper m = new Mapper(cx - hw, cy - hh, 2 * hw / (U1 - U0), 2 * hh / (V1 - V0));
         Path p = m.leftLoop();
@@ -829,7 +832,178 @@ final class WidgetArt {
         return Math.max(lo, Math.min(hi, v));
     }
 
-    /** The sign's units to the bitmap's pixels, and its two loops as paths. */
+    /**
+     * The sign at its size: its centre line sampled (STEPS to a span), the
+     * stroke's half width and the normal at each sample, and from them the
+     * bands' edges. A place across the stroke is f, 0 on the loop's outside
+     * edge to 1 on its inside edge.
+     */
+    private static final class Sign {
+        static final int RIGHT = 0, LEFT = 1;
+        // The sign's extent in its own units: its centre line's, and the stroke's half width there.
+        private static final float CX0, CX1, CY0, CY1, HL, HR, HT, HB, THIN;
+        static {
+            float[] e = { Float.MAX_VALUE, -Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, 0, 0, 0, 0, Float.MAX_VALUE };
+            float[] q = new float[6];
+            int k = SIGN.length / 3;
+            for (int i = 0; i < k; i++) {
+                for (int j = 0; j < STEPS; j++) {
+                    at(i, j / (float) STEPS, q);
+                    if (q[0] < e[0]) { e[0] = q[0]; e[4] = q[2]; }
+                    if (q[0] > e[1]) { e[1] = q[0]; e[5] = q[2]; }
+                    if (q[1] < e[2]) { e[2] = q[1]; e[6] = q[2]; }
+                    if (q[1] > e[3]) { e[3] = q[1]; e[7] = q[2]; }
+                    e[8] = Math.min(e[8], q[2]);
+                }
+            }
+            CX0 = e[0]; CX1 = e[1]; CY0 = e[2]; CY1 = e[3]; HL = e[4]; HR = e[5]; HT = e[6]; HB = e[7]; THIN = e[8];
+        }
+
+        /** The curve in its own units at span i, t in 0…1: x, y, half width, and dx, dy. */
+        private static void at(int i, float t, float[] out) {
+            int k = SIGN.length / 3;
+            int i0 = (i - 1 + k) % k, i1 = i, i2 = (i + 1) % k, i3 = (i + 2) % k;
+            float t2 = t * t, t3 = t2 * t;
+            for (int d = 0; d < 3; d++) {
+                float p0 = SIGN[i0 * 3 + d], p1 = SIGN[i1 * 3 + d], p2 = SIGN[i2 * 3 + d], p3 = SIGN[i3 * 3 + d];
+                float a = 2 * p0 - 5 * p1 + 4 * p2 - p3, b = -p0 + 3 * p1 - 3 * p2 + p3;
+                out[d] = 0.5f * (2 * p1 + (p2 - p0) * t + a * t2 + b * t3);
+                if (d < 2) out[3 + d] = 0.5f * ((p2 - p0) + 2 * a * t + 3 * b * t2);
+            }
+        }
+
+        final float ox, oy, sx, sy;
+        final int n, split;
+        final float[] x, y, hw, nx, ny;
+        final float[] outward = new float[2];
+        final float thinHalf, meanHalf;
+        /**
+         * {loop, from, to, own from, own to}: the thin stroke's two halves, then the thick stroke's,
+         * each filled a sample over the next (its own part, without that, for the lines along it).
+         */
+        final int[][] pieces;
+
+        Sign(float bx, float by, float bw, float bh, float minHalf) {
+            // The stroke keeps its own proportions (its height's scale), never thinner than minHalf.
+            float sw = bh / (CY1 - CY0 + HT + HB);
+            if (THIN * sw < minHalf) sw = minHalf / THIN;
+            sy = (bh - (HT + HB) * sw) / (CY1 - CY0);
+            sx = (bw - (HL + HR) * sw) / (CX1 - CX0);
+            ox = bx + HL * sw - CX0 * sx;
+            oy = by + HT * sw - CY0 * sy;
+            int k = SIGN.length / 3;
+            n = k * STEPS;
+            split = SIGN_SPLIT * STEPS;
+            x = new float[n]; y = new float[n]; hw = new float[n]; nx = new float[n]; ny = new float[n];
+            float[] q = new float[6];
+            float sum = 0;
+            for (int i = 0; i < k; i++) {
+                for (int j = 0; j < STEPS; j++) {
+                    int m = i * STEPS + j;
+                    at(i, j / (float) STEPS, q);
+                    x[m] = ox + q[0] * sx;
+                    y[m] = oy + q[1] * sy;
+                    hw[m] = q[2] * sw;
+                    float dx = q[3] * sx, dy = q[4] * sy, l = (float) Math.hypot(dx, dy);
+                    nx[m] = -dy / l;
+                    ny[m] = dx / l;
+                    sum += hw[m];
+                }
+            }
+            thinHalf = THIN * sw;
+            meanHalf = sum / n;
+            // Which side of each loop is its outside: the one away from the loop's middle.
+            for (int loop = 0; loop < 2; loop++) {
+                int from = loop == RIGHT ? 0 : split, to = loop == RIGHT ? split : n;
+                float area = 0;
+                for (int i = from; i < to; i++) {
+                    int j = i + 1 < to ? i + 1 : from;
+                    area += x[i] * y[j] - x[j] * y[i];
+                }
+                // Positive area (y down: clockwise on the screen): the outside is to the left of the way.
+                outward[loop] = area > 0 ? -1 : 1;
+            }
+            int half = split / 2;
+            pieces = new int[][] {
+                { RIGHT, 0, half + 1, 0, half }, { LEFT, split + half - 1, n, split + half, n },
+                { RIGHT, half - 1, split, half, split }, { LEFT, split, split + half + 1, split, split + half },
+            };
+        }
+
+        float px(float u) { return ox + u * sx; }
+        float py(float v) { return oy + v * sy; }
+
+        private float ex(int loop, int i, float f) { i %= n; return x[i] + outward[loop] * nx[i] * hw[i] * (1 - 2 * f); }
+        private float ey(int loop, int i, float f) { i %= n; return y[i] + outward[loop] * ny[i] * hw[i] * (1 - 2 * f); }
+
+        /** The stroke of a piece between f0 and f1 (only its own part, if `own`). */
+        Path strip(int[] piece, float f0, float f1, boolean own) {
+            Path p = new Path();
+            int loop = piece[0], a = piece[own ? 3 : 1], b = piece[own ? 4 : 2];
+            p.moveTo(ex(loop, a, f0), ey(loop, a, f0));
+            for (int i = a + 1; i <= b; i++) p.lineTo(ex(loop, i, f0), ey(loop, i, f0));
+            for (int i = b; i >= a; i--) p.lineTo(ex(loop, i, f1), ey(loop, i, f1));
+            p.close();
+            return p;
+        }
+
+        /** One line along a piece's own part, at f. */
+        Path edge(int[] piece, float f) {
+            Path p = new Path();
+            int loop = piece[0];
+            p.moveTo(ex(loop, piece[3], f), ey(loop, piece[3], f));
+            for (int i = piece[3] + 1; i <= piece[4]; i++) p.lineTo(ex(loop, i, f), ey(loop, i, f));
+            return p;
+        }
+
+        /** A loop all round, at f (0.5: its middle). */
+        Path loop(int loop, float f) {
+            int from = loop == RIGHT ? 0 : split, to = loop == RIGHT ? split : n;
+            Path p = new Path();
+            p.moveTo(ex(loop, from, f), ey(loop, from, f));
+            for (int i = from + 1; i < to; i++) p.lineTo(ex(loop, i, f), ey(loop, i, f));
+            p.close();
+            return p;
+        }
+
+        /**
+         * Where the hole's sides are, left and right of x = cx, for a line from y0 to y1 (the nearest
+         * at its top, middle and bottom), each less `air`.
+         */
+        Chord chord(int loop, float cx, float air) {
+            int from = loop == RIGHT ? 0 : split, to = loop == RIGHT ? split : n;
+            return (y0, y1) -> {
+                float l = Float.MAX_VALUE, r = Float.MAX_VALUE;
+                for (int s = 0; s < 3; s++) {
+                    float yy = y0 + (y1 - y0) * s / 2f;
+                    for (int i = from; i < to; i++) {
+                        float ya = ey(loop, i, 1), yb = ey(loop, i + 1, 1);
+                        if ((ya - yy) * (yb - yy) > 0 || ya == yb) continue;
+                        float xa = ex(loop, i, 1), xb = ex(loop, i + 1, 1);
+                        float xx = xa + (xb - xa) * (yy - ya) / (yb - ya);
+                        if (xx < cx) l = Math.min(l, cx - xx); else r = Math.min(r, xx - cx);
+                    }
+                }
+                if (l == Float.MAX_VALUE) l = air;
+                if (r == Float.MAX_VALUE) r = air;
+                return new float[] { cx - l + air, cx + r - air };
+            };
+        }
+
+        /** The largest ellipse of the given centre and proportion inside the loop's hole, less `air`: cx, cy, rx, ry. */
+        float[] room(int loop, float[] spec, float air) {
+            float cx = px(spec[0]), cy = py(spec[1]), ax = spec[2] * sx, ay = sy;
+            int from = loop == RIGHT ? 0 : split, to = loop == RIGHT ? split : n;
+            float r = Float.MAX_VALUE;
+            for (int i = from; i <= to; i++) {
+                float dx = (ex(loop, i, 1) - cx) / ax, dy = (ey(loop, i, 1) - cy) / ay;
+                r = Math.min(r, (float) Math.sqrt(dx * dx + dy * dy));
+            }
+            return new float[] { cx, cy, Math.max(1, ax * r - air), Math.max(1, ay * r - air) };
+        }
+    }
+
+    /** The plain lemniscate's units to pixels, and its two loops as paths (the cat's mask). */
     private static final class Mapper {
         final float ix, iy, sx, sy;
         Mapper(float ix, float iy, float sx, float sy) { this.ix = ix; this.iy = iy; this.sx = sx; this.sy = sy; }
@@ -838,7 +1012,7 @@ final class WidgetArt {
 
         private void cubic(Path p, float... k) { p.cubicTo(x(k[0]), y(k[1]), x(k[2]), y(k[3]), x(k[4]), y(k[5])); }
 
-        // The loops cross at (60, 33), the band passing through diagonally, as a lemniscate does.
+        // The loops cross at (60, 33), the line passing through diagonally, as a lemniscate does.
         Path leftLoop() {
             Path p = new Path();
             p.moveTo(x(60), y(33));
