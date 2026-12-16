@@ -1,14 +1,16 @@
 package __PACKAGE__;
 
-// The widget's picture, drawn whole into one Bitmap at the widget's size: a
-// dark glass card, and on it the rainbow infinity sign (the neurodiversity
-// lemniscate, the app's sign) as a ribbon of six parallel bands, red outside
-// to violet inside, with a soft glow.
+// The widget's picture, drawn whole into one Bitmap at the widget's size: the
+// rainbow infinity sign (the neurodiversity lemniscate, the app's sign) as a
+// ribbon of six parallel bands, red outside to violet inside, with a soft
+// glow, straight on the wallpaper: no card, the bitmap clear around the sign.
+// Each loop's inside is filled, opaque, so its words read on any wallpaper,
+// light or dark.
 //   left loop  — the time: by night a deep night-purple sky with a few stars
 //                and the Moon in its real phase (the terminator from the
 //                Moon's elongation, SkyClock.java), its name and lit share;
 //                by day the sky of the hour with the sun on its arc;
-//   the middle — a round glass medallion with the guide cat's face (the white
+//   the middle — a round dark medallion with the guide cat's face (the white
 //                cat with the rainbow infinity over its eyes, as in the app),
 //                and no words: the cat alone;
 //   right loop — a glass drop, gold above and teal below, with a small play
@@ -19,8 +21,9 @@ package __PACKAGE__;
 // to a screen reader (QuickAccessWidget.java).
 //
 // The sign's geometry is in its own units (120 × 66, the curve from x 2 to
-// 118, y 4 to 62, crossing at 60, 33), stretched to the card within a range
-// of proportions. The touch areas (layout/quick_widget.xml, 3 : 2 : 3 across)
+// 118, y 4 to 62, crossing at 60, 33), stretched to the widget within a range
+// of proportions, with room around it for the glow to fade out before the
+// bitmap's edge. The touch areas (layout/quick_widget.xml, 3 : 2 : 3 across)
 // fall on the two loops and the medallion.
 
 import android.content.Context;
@@ -50,12 +53,14 @@ final class WidgetArt {
         String timeTitle;    // «Πρωί» / «Αύξων Μηνίσκος»
         String timeSub;      // «36% φωτισμένη», or "" by day
         String doseLabel;    // «Μικροδόση»
-        float cornerPx;      // the launcher's corner radius in the bitmap's pixels, or 0 for our own
     }
 
     /** The widest and narrowest the sign may be drawn (width : height of its curve). */
     static final float ASPECT_MIN = 2.0f;
-    static final float ASPECT_MAX = 4.4f;
+    static final float ASPECT_MAX = 5.2f;
+
+    /** How far from the curve the ribbon's outer glow reaches, in ribbon widths (its half width, then the blur). */
+    private static final float GLOW_REACH = 1.32f;
 
     // Where things are, in the sign's own units.
     private static final float U0 = 2, U1 = 118, V0 = 4, V1 = 62;
@@ -114,31 +119,12 @@ final class WidgetArt {
         h = Math.max(1, h);
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(bmp);
-        // Transparent outside the card: the bitmap starts clear.
+        // No card: the bitmap starts clear, and stays clear around the sign.
 
-        // 1. The card: dark glass, a light edge, lit a little from above.
-        float edgeW = Math.max(1, 0.8f * dp);
-        RectF card = new RectF(edgeW / 2, edgeW / 2, w - edgeW / 2, h - edgeW / 2);
-        float corner = s.cornerPx > 0 ? s.cornerPx : 20 * dp;
-        corner = Math.min(corner, Math.min(card.width(), card.height()) * 0.25f);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setShader(new LinearGradient(0, card.top, 0, card.bottom,
-            alpha(color(c, R.color.quick_surface), 0.93f), alpha(color(c, R.color.quick_bg), 0.95f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
-        p.setShader(new RadialGradient(card.left + card.width() * 0.3f, card.top, card.width() * 0.6f,
-            alpha(color(c, R.color.quick_ink), 0.05f), alpha(color(c, R.color.quick_ink), 0f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(edgeW);
-        p.setShader(new LinearGradient(0, card.top, 0, card.bottom,
-            alpha(color(c, R.color.quick_ink), 0.16f), alpha(color(c, R.color.quick_ink), 0.06f), Shader.TileMode.CLAMP));
-        cv.drawRoundRect(card, corner, corner, p);
-
-        // 2. The sign's box: the card less its margin and the ribbon's half width and glow.
-        float pad = Math.max(5 * dp, Math.min(card.height(), card.width() / 2.2f) * 0.045f);
-        float avH = card.height() - 2 * pad;
-        float band = clamp(avH * 0.09f, 5.5f * dp, 19 * dp);          // the whole ribbon, six bands
-        float inset = pad + band / 2 + band * 0.25f;
+        // 1. The sign's box: the widget less the ribbon's half width and its
+        // glow (GLOW_REACH bands from the curve, where the glow has faded out).
+        float band = clamp(Math.min(h, w / 2.2f) * 0.082f, 5.5f * dp, 19 * dp);   // the whole ribbon, six bands
+        float inset = band * GLOW_REACH + 1 * dp;
         float bw = w - 2 * inset, bh = h - 2 * inset;
         if (bw / bh > ASPECT_MAX) bw = bh * ASPECT_MAX;
         else if (bw / bh < ASPECT_MIN) bh = bw / ASPECT_MIN;
@@ -151,15 +137,15 @@ final class WidgetArt {
         float rx = (m.x(LEFT_CX) - m.x(U0)) - band / 2 - 2 * dp;
         float ry = (m.y(CROSS_V) - m.y(V0)) - band / 2 - 2 * dp;
 
-        // 3. The loops' insides.
+        // 2. The loops' insides, opaque: the words' ground on any wallpaper.
         int dayPhase = SkyClock.dayPhase(s.hour);
         drawLeftSky(c, cv, left, lcx, cy, rx, ry, s, dayPhase);
         drawRightInside(c, cv, right, rcx, cy, rx, ry);
 
-        // 4. The ribbon, with its glow.
+        // 3. The ribbon, with its glow.
         drawRibbon(c, cv, left, right, band);
 
-        // 5. The medallion where the loops cross, the cat in it (no words under it).
+        // 4. The medallion where the loops cross, the cat in it (no words under it).
         float mr = Math.min(bh * 0.215f, bw * 0.095f);
         float mcx = m.x(CROSS_U), mcy = m.y(CROSS_V);
         drawMedallion(c, cv, mcx, mcy, mr, dp);
@@ -167,7 +153,7 @@ final class WidgetArt {
         // The loops' words keep clear of it (a circle, with a little air).
         float[] medal = { mcx, mcy, mr + 4 * dp };
 
-        // 6. The loops' content: an icon with its words, in the room each loop has.
+        // 5. The loops' content: an icon with its words, in the room each loop has.
         float titleSize = clamp(ry * 0.2f, 9.5f * dp, 16 * dp);
         Icon timeIcon = s.night
             ? (cvs, x, y, size) -> drawMoon(c, cvs, x, y, size / 2, s.elongation, dp)
@@ -204,8 +190,9 @@ final class WidgetArt {
 
         // The glow: outside the loops in the red, inside them in the violet.
         Paint glow = new Paint(p);
-        glow.setMaskFilter(new BlurMaskFilter(band * 0.75f, BlurMaskFilter.Blur.NORMAL));
-        glow.setStrokeWidth(band * 1.15f);
+        // (Blur radius 0.62, stroke 1.1: about 1 % left at GLOW_REACH, so no edge shows on a light wallpaper.)
+        glow.setMaskFilter(new BlurMaskFilter(band * 0.62f, BlurMaskFilter.Blur.NORMAL));
+        glow.setStrokeWidth(band * 1.1f);
         cv.save();
         cv.clipPath(outsideBoth);
         glow.setColor(alpha(col[0], 0.42f));
@@ -277,7 +264,7 @@ final class WidgetArt {
         cv.drawPath(loop, p);
     }
 
-    /** The right loop: the card's own dark, a little deeper, with a faint light where the drop is. */
+    /** The right loop: the app's dark, opaque, with a faint light where the drop is. */
     private static void drawRightInside(Context c, Canvas cv, Path loop, float cx, float cy, float rx, float ry) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setShader(new LinearGradient(0, cy - ry, 0, cy + ry,
@@ -604,7 +591,11 @@ final class WidgetArt {
 
     // ---- The medallion and the cat ----
 
-    /** A round glass medallion: a shadow under it, the ribbon showing faintly through, a light rim. */
+    /**
+     * A round medallion, dark and opaque (it covers the crossing, where the
+     * wallpaper shows between the loops, so the white cat stands out on any
+     * wallpaper): a soft shadow under it, a light rim, glass light on its top.
+     */
     private static void drawMedallion(Context c, Canvas cv, float cx, float cy, float r, float dp) {
         int bg = color(c, R.color.quick_bg), surface = color(c, R.color.quick_surface), ink = color(c, R.color.quick_ink);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -614,7 +605,7 @@ final class WidgetArt {
         p.setMaskFilter(null);
         p.setColor(Color.BLACK); // opaque, so the shader's own alphas hold
         p.setShader(new RadialGradient(cx, cy - r * 0.35f, r * 1.4f,
-            new int[] { alpha(color(c, R.color.quick_relief_top), 0.70f), alpha(color(c, R.color.quick_relief_top), 0.55f), alpha(surface, 0.72f) },
+            new int[] { color(c, R.color.quick_relief_top), color(c, R.color.quick_relief_bottom), surface },
             new float[] { 0f, 0.55f, 1f }, Shader.TileMode.CLAMP));
         cv.drawCircle(cx, cy, r, p);
         p.setShader(null);

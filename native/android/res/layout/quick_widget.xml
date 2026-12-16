@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget (QuickAccessWidget.java): a dark glass card with
-     the rainbow infinity sign, drawn whole as one picture at the widget's
-     size (WidgetArt.java), transparent outside the card. Over it, three touch
+<!-- The home-screen widget (QuickAccessWidget.java): the rainbow infinity
+     sign straight on the wallpaper, no card, drawn whole as one picture at
+     the widget's size (WidgetArt.java), its loops filled and the picture clear
+     around them; the root's own background is transparent. Over it, three touch
      areas in the sign's proportions (3 : 2 : 3): the time (left loop) → Home,
      the cat in its medallion (where the loops cross, no words) → the last
      chapter where the person left off, Small dose (right loop). Each says what it shows and opens to a

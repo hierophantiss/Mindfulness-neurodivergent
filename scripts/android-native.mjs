@@ -1,7 +1,7 @@
 // The Android app's quick access: the long-press shortcuts on its icon
 // (SOS · Small dose · Axis 1′) and the home-screen widget, the rainbow
-// infinity sign on a glass card (the time of day or the Moon · the guide cat ·
-// Small dose);
+// infinity sign straight on the wallpaper, no card (the time of day or the
+// Moon · the guide cat · Small dose);
 // and the app's own small plugin that keeps the screen on while a practice
 // runs (src/lib/keepAwake.ts). Their files are kept in native/android/ (text
 // only: vector drawables, layouts, strings, Java classes); the Android project
