@@ -123,8 +123,22 @@
     --med-skin: #dcaa7b;  --med-skin-foot: #d9a777;  --med-skin-shade: #c9966a;
     --med-line: #141a15;  --med-shadow: #0c121e;
 
-    /* The relief material of the cards (see .card-relief below): a solid
-       surface lit from above. */
+    /* The cards' frosted glass: solid (no star shows through, no blur
+       needed), tinted by the sky of this hour. lib/cardGlass.ts sets these
+       on <html> from the sky's colours mixed with --color-surface, each
+       minute; until then, the night's. -hi is its lit top, -low its lower edge. */
+    --card-glass-bg: rgb(22 25 46);  --card-glass-hi: rgb(37 39 58);  --card-glass-low: rgb(17 20 36);
+    /* The light on the glass: a soft sheen from the upper left, fading, and a
+       little depth at the foot; its edge, brighter along the top. */
+    --glass-sheen: linear-gradient(160deg, rgb(255 255 255 / 0.065) 0%, rgb(255 255 255 / 0.015) 55%, rgb(0 0 0 / 0.08) 100%);
+    --glass-body: linear-gradient(180deg, var(--card-glass-hi) 0%, var(--card-glass-bg) 42%, var(--card-glass-low) 100%);
+    --glass-edge: rgb(255 255 255 / 0.08);  --glass-edge-top: rgb(255 255 255 / 0.17);
+    /* The pale rose of SOS, washed over the glass. */
+    --tint-rose-wash: rgb(240 194 200 / 0.08);
+
+    /* The relief material at night, as the Android widget draws it
+       (native/android/res/values/colors.xml mirrors it). The app's own cards
+       (.card-relief below) are the glass of the hour, --card-glass-*. */
     --relief-top: #232838;  --relief-mid: #191c29;  --relief-bottom: #151823;
     --relief-group-top: #1f2333;  --relief-group-bottom: #171a26;
     --gold-top: #f0d397;  --gold-bottom: #d9b06a;
@@ -285,9 +299,23 @@ html.js-boot:has([data-prerendered])::after {
   text-underline-offset: 3px;
 }
 
+/* The glass's tint moves with the sky, softly (a new tint comes each
+   minute; the change is too small to see, except when the app opens at a
+   new hour, after the first tint has been put on: html.glass-ready). */
+@property --card-glass-bg { syntax: '<color>'; inherits: true; initial-value: rgb(22 25 46); }
+@property --card-glass-hi { syntax: '<color>'; inherits: true; initial-value: rgb(37 39 58); }
+@property --card-glass-low { syntax: '<color>'; inherits: true; initial-value: rgb(17 20 36); }
+html.glass-ready:not(.reduce-motion) {
+  transition: --card-glass-bg 1.6s ease, --card-glass-hi 1.6s ease, --card-glass-low 1.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.glass-ready { transition: none; }
+}
+
 /* Cards: the relief material, for the whole app. A solid surface lit from
-   above, a fine bevel and a deep soft shadow; text on it reads the same at
-   every hour of the sky. .card-relief is a card on its own, .card-relief-group
+   above (the glass of the hour, --card-glass-*: no star shows through), a
+   fine bevel and a deep soft shadow; text on it reads the same at every
+   hour of the sky. .card-relief is a card on its own, .card-relief-group
    a card that holds rows (divided by .relief-divide), .icon-relief the small
    round icon of a row, .btn-gold the one main action, .track-inset a progress
    track. */
@@ -297,7 +325,7 @@ html.js-boot:has([data-prerendered])::after {
     border-radius: 24px;
     background:
       radial-gradient(260px 200px at 90px 0, rgb(255 255 255 / 0.05), transparent 70%),
-      linear-gradient(180deg, var(--relief-top) 0%, var(--relief-mid) 55%, var(--relief-bottom) 100%);
+      linear-gradient(180deg, var(--card-glass-hi) 0%, var(--card-glass-bg) 55%, var(--card-glass-low) 100%);
     border: 1px solid rgb(255 255 255 / 0.05);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 -2px 0 rgb(0 0 0 / 0.35),
       0 2px 4px rgb(0 0 0 / 0.35), 0 22px 44px -16px rgb(0 0 0 / 0.75);
@@ -306,7 +334,7 @@ html.js-boot:has([data-prerendered])::after {
   .card-relief-group {
     overflow: hidden;
     border-radius: 22px;
-    background: linear-gradient(180deg, var(--relief-group-top) 0%, var(--relief-group-bottom) 100%);
+    background: linear-gradient(180deg, var(--card-glass-hi) 0%, var(--card-glass-low) 100%);
     border: 1px solid rgb(255 255 255 / 0.05);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 36px -16px rgb(0 0 0 / 0.7);
   }
@@ -371,45 +399,48 @@ html.js-boot:has([data-prerendered])::after {
     color: var(--color-bg);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1px 0 rgb(120 80 20 / 0.35), 0 10px 24px -10px rgb(230 194 126 / 0.55);
   }
-  /* Glass: the cards of the home page and the bottom bar. Made with colour, a
-     light top edge and an inner sheen, not with a real blur (backdrop-filter),
-     which is the heaviest thing a phone can draw over the moving sky: it looks
-     almost the same and costs almost nothing, also on old phones. .glass-gold
-     adds the soft gold glow of the one main card; .glass-chosen is a chosen
-     tile. */
+  /* Glass: the cards of the home page. Frosted, not clear: a solid body in
+     the sky's tint of this hour (--card-glass-*, lib/cardGlass.ts), so no
+     star shows through and the words read calmly; the glass is in its light
+     edge, a sheen from above and a soft shadow, not in a real blur
+     (backdrop-filter), the heaviest thing a phone can draw over the moving
+     sky. .glass-gold adds the soft gold glow of the one main card;
+     .glass-chosen is a chosen tile. */
   .glass {
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0.025) 60%),
-      rgb(18 22 38 / 0.42);
-    border: 1px solid rgb(255 255 255 / 0.09);
-    border-top-color: rgb(255 255 255 / 0.20);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 18px 34px -22px rgb(0 0 0 / 0.8);
+    background: var(--glass-sheen), var(--glass-body);
+    background-color: var(--card-glass-bg);
+    border: 1px solid var(--glass-edge);
+    border-top-color: var(--glass-edge-top);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 18px 34px -20px rgb(0 0 0 / 0.8);
   }
   /* The same glass, only on a computer (a section that is bare on the phone). */
   @media (min-width: 1024px) {
     .desk-glass {
-      background:
-        linear-gradient(160deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0.025) 60%),
-        rgb(18 22 38 / 0.42);
-      border: 1px solid rgb(255 255 255 / 0.09);
-      border-top-color: rgb(255 255 255 / 0.20);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 18px 34px -22px rgb(0 0 0 / 0.8);
+      background: var(--glass-sheen), var(--glass-body);
+      background-color: var(--card-glass-bg);
+      border: 1px solid var(--glass-edge);
+      border-top-color: var(--glass-edge-top);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 18px 34px -20px rgb(0 0 0 / 0.8);
     }
   }
   .glass-gold {
-    background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0.03) 55%, rgb(255 255 255 / 0.05) 100%),
-      rgb(18 22 38 / 0.42);
-    border-top-color: rgb(255 255 255 / 0.24);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px rgb(230 194 126 / 0.10),
+    background: var(--glass-sheen), var(--glass-body);
+    background-color: var(--card-glass-bg);
+    border-top-color: rgb(255 255 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.11), 0 0 0 1px rgb(230 194 126 / 0.10),
       0 0 28px -8px rgb(230 194 126 / 0.20), 0 24px 44px -26px rgb(0 0 0 / 0.8);
   }
   .glass-chosen {
     background:
-      linear-gradient(160deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04)),
-      rgb(26 30 48 / 0.55);
+      linear-gradient(160deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.03)),
+      linear-gradient(180deg, var(--card-glass-hi), var(--card-glass-bg));
+    background-color: var(--card-glass-hi);
     border-color: rgb(230 194 126 / 0.62);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 22px -6px rgb(230 194 126 / 0.45);
+  }
+  /* SOS on the sky: the pale rose over the glass. */
+  .chip-rose {
+    background: linear-gradient(var(--tint-rose-wash), var(--tint-rose-wash)), var(--card-glass-bg);
   }
   .font-display { font-family: var(--font-display); font-weight: 400; }
   /* The book on the home page: two pages open, the spine between them, the
@@ -419,24 +450,22 @@ html.js-boot:has([data-prerendered])::after {
     border-top-color: rgb(255 255 255 / 0.18);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
-  .home-book-left { background: linear-gradient(90deg, rgb(44 40 56 / 0.94) 0%, rgb(42 38 54 / 0.94) 82%, rgb(29 26 39 / 0.97) 100%); border-right: 0; }
-  .home-book-right { background: linear-gradient(90deg, rgb(29 26 39 / 0.97) 0%, rgb(42 38 54 / 0.94) 18%, rgb(44 40 56 / 0.94) 100%); border-left: 0; }
+  /* Its pages are the cards' glass (solid, in the sky's tint), darker toward the spine. */
+  .home-book-left { background: var(--glass-sheen), linear-gradient(90deg, var(--card-glass-hi) 0%, var(--card-glass-bg) 82%, var(--card-glass-low) 100%); border-right: 0; }
+  .home-book-right { background: var(--glass-sheen), linear-gradient(90deg, var(--card-glass-low) 0%, var(--card-glass-bg) 18%, var(--card-glass-hi) 100%); border-left: 0; }
   .home-book-spine { background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.25)); }
   .home-book-edge {
-    background: repeating-linear-gradient(180deg, rgb(232 227 217 / 0.16) 0 1px, rgb(40 36 50) 1px 3px);
+    background: repeating-linear-gradient(180deg, rgb(232 227 217 / 0.16) 0 1px, transparent 1px 3px), var(--card-glass-low);
     box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.75);
   }
   .home-book-ribbon {
     background: linear-gradient(180deg, var(--gold-top), var(--gold-bottom));
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
   }
-  /* The lighter card of the home page: the same light from above, half the
-     shadow and a little of the sky showing through. */
+  /* The lighter card of the home page: the same glass, half the shadow. */
   .card-soft {
     border-radius: 20px;
-    background: linear-gradient(180deg, rgb(35 40 56 / 0.80), rgb(21 24 35 / 0.84));
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: var(--glass-sheen), var(--glass-body);
     border: 1px solid rgb(255 255 255 / 0.06);
     border-top-color: rgb(255 255 255 / 0.12);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 28px -16px rgb(0 0 0 / 0.6);
@@ -448,10 +477,8 @@ html.js-boot:has([data-prerendered])::after {
   }
   /* A quiet pill on the sky (the four answers of "How do you feel"). */
   .pill-sky {
-    background: rgb(16 18 26 / 0.38);
+    background: var(--card-glass-bg);
     border: 1px solid rgb(232 227 217 / 0.14);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
   /* Home, "More": on the phone a list, everything visible (nothing cut off,
      nothing behind a swipe); on a computer, three columns of cards. */
@@ -464,12 +491,10 @@ html.js-boot:has([data-prerendered])::after {
     .shelf-list.glass { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
     .shelf-list > * + * { border-top: 0; }
     .shelf-list > * {
-      background:
-        linear-gradient(160deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0.025) 60%),
-        rgb(18 22 38 / 0.42);
-      border: 1px solid rgb(255 255 255 / 0.09);
-      border-top-color: rgb(255 255 255 / 0.20);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 18px 34px -22px rgb(0 0 0 / 0.8);
+      background: var(--glass-sheen), var(--glass-body);
+      border: 1px solid var(--glass-edge);
+      border-top-color: var(--glass-edge-top);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 18px 34px -20px rgb(0 0 0 / 0.8);
     }
   }
   /* The window of an animation inside a page (a chapter, a day of the

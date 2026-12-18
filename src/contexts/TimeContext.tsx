@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useLayoutEffect } from 'react';
+import { applyCardGlass } from '../lib/cardGlass';
 
 type TimeContextType = {
   hour: number;
@@ -27,6 +28,14 @@ export function TimeProvider({ children }: { children: React.ReactNode }) {
       setTimeFloat(hour);
     }
   }, [isCustomTime, hour]);
+
+  // The cards' glass takes the sky's tint of this hour (lib/cardGlass.ts):
+  // before the first picture, then softly with each new minute.
+  useLayoutEffect(() => {
+    applyCardGlass(timeFloat);
+    const id = requestAnimationFrame(() => document.documentElement.classList.add('glass-ready'));
+    return () => cancelAnimationFrame(id);
+  }, [timeFloat]);
 
   return (
     <TimeContext.Provider value={{ hour, timeFloat, setHour, isCustomTime, setIsCustomTime }}>

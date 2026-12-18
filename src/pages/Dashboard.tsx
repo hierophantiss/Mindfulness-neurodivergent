@@ -282,7 +282,7 @@ export default function Dashboard() {
             title={el ? 'Άμεση Ηρέμηση' : 'Immediate Calm'}
           >
             {/* "SOS" alone could read as an emergency call: it says it is a way to calm down now. */}
-            <span className="flex items-center justify-center gap-1 h-9 px-3 rounded-full bg-[rgb(240_194_200/0.08)] border border-[rgb(240_194_200/0.36)] text-[var(--tint-rose-ink)] text-[13px] font-medium whitespace-nowrap">
+            <span className="flex items-center justify-center gap-1 h-9 px-3 rounded-full chip-rose border border-[rgb(240_194_200/0.36)] text-[var(--tint-rose-ink)] text-[13px] font-medium whitespace-nowrap">
               <span className="tracking-[0.08em]">SOS</span>
               <span className="font-normal max-[339px]:hidden">{el ? 'ηρεμία' : 'calm'}</span>
             </span>
@@ -366,7 +366,7 @@ export default function Dashboard() {
                 The practice's name is never cut to a few letters: it flows on (two lines at most), and when
                 the two do not fit side by side, «What you have read» moves to its own line, on the right. */}
             {(lastPractice || hasRead) && (
-              <div data-testid="home-under-book" className="mt-3 flex flex-wrap items-center justify-between gap-x-4 text-[13.5px] desk:mt-4 desk:text-[14.5px]">
+              <div data-testid="home-under-book" className="sky-text mt-3 flex flex-wrap items-center justify-between gap-x-4 text-[13.5px] desk:mt-4 desk:text-[14.5px]">
                 {revisit ? (
                   <Link to={revisit.path} data-testid="home-revisit" className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
                     <span className="min-w-0 leading-snug line-clamp-2">

@@ -68,9 +68,9 @@ export default function Program() {
                 key={weekNum} 
                 className={cn(
                   "group relative p-8 transition-all duration-300",
-                  isLocked ? "glass-card opacity-75 grayscale cursor-not-allowed border-white/5 " : "glass-card active:scale-[0.98] ",
+                  isLocked ? "glass-card [&>*]:opacity-75 grayscale cursor-not-allowed border-white/5 " : "glass-card active:scale-[0.98] ",
                   isCurrent && "border-teal-400/40 shadow-[0_0_30px_rgba(127,169,228,0.1)] bg-white/[0.03]",
-                  isCompleted && "opacity-60 grayscale hover:grayscale-0 hover:opacity-100",
+                  isCompleted && "[&>*]:opacity-60 grayscale hover:grayscale-0 hover:[&>*]:opacity-100",
                   `shape-cloud-${(weekNum % 5) + 1}`
                 )}
               >
