@@ -1,5 +1,5 @@
 {
-  "_about": "The spoken guidance of the chapter animations (voice off unless the person turns it on). Made into audio by tools/audiobook/synth_anim.py (Audiobook workflow, target anim). Each scene is a list of steps: say (speak), pause (ms of silence), breath (speak the cue, then wait so that the phase lasts ms in all; the app moves the breath's light with it), rest (silence at the end of the scene). A say step may carry a mark (a name): the map then gives where that line starts, so the picture can meet the words.",
+  "_about": "The spoken guidance of the chapter animations and of the whole practices (four-stages, winds, like-a-friend: one scene per step of practiceTexts.ts), voice off unless the person turns it on. Made into audio by tools/audiobook/synth_anim.py (Audiobook workflow, target anim). Each scene is a list of steps: say (speak), pause (ms of silence), breath (speak the cue, then wait so that the phase lasts ms in all; the app moves the breath's light with it), rest (silence at the end of the scene). A say step may carry a mark (a name): the map then gives where that line starts, so the picture can meet the words.",
   "gravity": {
     "el": [
       [
@@ -721,6 +721,384 @@
         { "pause": 1000 },
         { "say": "Notice something near you. You know where you are." },
         { "rest": 4000 }
+      ]
+    ]
+  },
+  "four-stages": {
+    "el": [
+      [
+        { "say": "Διάλεξε μια θέση που σου ταιριάζει: καθιστή, ξαπλωτή, όρθια με στήριξη, ή με απαλή κίνηση." },
+        { "pause": 4100 },
+        { "say": "Τα μάτια μπορούν να μείνουν ανοιχτά." },
+        { "rest": 6100 }
+      ],
+      [
+        { "say": "Νιώσε τη βαρύτητα: άφησε το βάρος σου να πέσει στα πέλματα ή στο κάθισμα." },
+        { "pause": 5000 },
+        { "say": "Νιώσε το βάρος σου να στηρίζεται από το κάθισμα ή το έδαφος." },
+        { "rest": 14700 }
+      ],
+      [
+        { "say": "Σώμα." },
+        { "pause": 5000 },
+        { "say": "Βρες ένα σημείο όπου συναντάς στήριξη: την πλάτη στην καρέκλα, το σώμα στο κρεβάτι, τα πέλματα στο πάτωμα." },
+        { "pause": 5000 },
+        { "say": "Πρόσεξε την επαφή, χωρίς να προσπαθείς να τη δυναμώσεις." },
+        { "rest": 37000 }
+      ],
+      [
+        { "say": "Αναπνοή." },
+        { "pause": 5000 },
+        { "say": "Άφησέ την να συνεχίζει μόνη της." },
+        { "pause": 5000 },
+        { "say": "Πρόσεξε τον αέρα στα ρουθούνια, ή την κοιλιά που κινείται." },
+        { "pause": 5000 },
+        { "say": "Μία συνηθισμένη ανάσα αρκεί." },
+        { "rest": 35100 }
+      ],
+      [
+        { "say": "Αν σε βολεύει, ρύθμισέ την απαλά: εισπνοή 5, εκπνοή 5." },
+        { "pause": 5000 },
+        { "say": "Αν το μέτρημα σε πιέζει, άφησέ το." },
+        { "rest": 48200 }
+      ],
+      [
+        { "say": "Προσοχή." },
+        { "pause": 5000 },
+        { "say": "Διάλεξε κάτι που δεν σου ζητά πολλά: ένα αντικείμενο, έναν ήχο, ή ένα σημείο επαφής." },
+        { "pause": 5000 },
+        { "say": "Άφησε την προσοχή να ακουμπήσει εκεί." },
+        { "rest": 34900 }
+      ],
+      [
+        { "say": "Όταν την πιάσεις αλλού, γύρνα απαλά." },
+        { "pause": 5000 },
+        { "say": "Η επιστροφή είναι η άσκηση." },
+        { "rest": 50100 }
+      ],
+      [
+        { "say": "Χώρος, αν σε βολεύει." },
+        { "pause": 5000 },
+        { "say": "Κράτα το σημείο που διάλεξες, και πρόσεξε λίγο δίπλα του: τον χώρο γύρω από ένα αντικείμενο, ή έναν κοντινό ήχο." },
+        { "rest": 39700 }
+      ],
+      [
+        { "say": "Άφησε τις σκέψεις να είναι εδώ, χωρίς να ακολουθείς την καθεμία." },
+        { "pause": 5000 },
+        { "say": "Εδώ δεν κάνεις πια." },
+        { "pause": 5000 },
+        { "say": "Αφήνεσαι." },
+        { "rest": 42800 }
+      ],
+      [
+        { "say": "Πρόσεξε κάτι κοντά σου και θύμισε στον εαυτό σου πού βρίσκεσαι." },
+        { "pause": 4000 },
+        { "say": "Διάλεξε τι έρχεται μετά: ξεκούραση, κίνηση, ή μια πρακτική δουλειά." },
+        { "rest": 6000 }
+      ]
+    ],
+    "en": [
+      [
+        { "say": "Choose a position that suits you: seated, lying down, standing with support, or moving gently." },
+        { "pause": 4300 },
+        { "say": "Your eyes may stay open." },
+        { "rest": 6500 }
+      ],
+      [
+        { "say": "Feel gravity: let your weight drop into your feet or the seat." },
+        { "pause": 5000 },
+        { "say": "Feel your weight being held by the seat or the ground." },
+        { "rest": 16000 }
+      ],
+      [
+        { "say": "Body." },
+        { "pause": 5000 },
+        { "say": "Find one place where you meet support: your back against the chair, your body on the bed, your feet on the floor." },
+        { "pause": 5000 },
+        { "say": "Notice the contact, without trying to make it stronger." },
+        { "rest": 36500 }
+      ],
+      [
+        { "say": "Breath." },
+        { "pause": 5000 },
+        { "say": "Let it continue on its own." },
+        { "pause": 5000 },
+        { "say": "Notice the air at the nostrils, or the belly moving." },
+        { "pause": 5000 },
+        { "say": "One ordinary breath is enough." },
+        { "rest": 35800 }
+      ],
+      [
+        { "say": "If it is comfortable, regulate it gently: breathe in for 5, breathe out for 5." },
+        { "pause": 5000 },
+        { "say": "If counting adds pressure, let it go." },
+        { "rest": 46100 }
+      ],
+      [
+        { "say": "Attention." },
+        { "pause": 5000 },
+        { "say": "Choose something undemanding: an object, a sound, or a point of contact." },
+        { "pause": 5000 },
+        { "say": "Let your attention rest there." },
+        { "rest": 36200 }
+      ],
+      [
+        { "say": "When you notice it elsewhere, come back gently." },
+        { "pause": 5000 },
+        { "say": "The return is the practice." },
+        { "rest": 49200 }
+      ],
+      [
+        { "say": "Space, if it is comfortable." },
+        { "pause": 5000 },
+        { "say": "Keep the point you chose, and notice a little beside it: the space around an object, or one nearby sound." },
+        { "rest": 39700 }
+      ],
+      [
+        { "say": "Let thoughts be here, without following each one." },
+        { "pause": 5000 },
+        { "say": "Here you no longer do." },
+        { "pause": 5000 },
+        { "say": "You let go." },
+        { "rest": 43500 }
+      ],
+      [
+        { "say": "Notice something near you and remind yourself where you are." },
+        { "pause": 4300 },
+        { "say": "Choose what comes next: rest, movement, or a practical task." },
+        { "rest": 6400 }
+      ]
+    ]
+  },
+  "winds": {
+    "el": [
+      [
+        { "say": "Κάθισε ή στάσου όπως σε βολεύει." },
+        { "pause": 3900 },
+        { "say": "Τα μάτια μπορούν να μείνουν ανοιχτά." },
+        { "rest": 5800 }
+      ],
+      [
+        { "say": "Νιώσε τη βαρύτητα: άφησε το βάρος σου να πέσει στα πέλματα ή στο κάθισμα." },
+        { "pause": 5000 },
+        { "say": "Νιώσε το βάρος σου να στηρίζεται από το κάθισμα ή το έδαφος." },
+        { "rest": 14700 }
+      ],
+      [
+        { "say": "Πρόσεξε την αναπνοή σου όπως είναι τώρα." },
+        { "pause": 5000 },
+        { "say": "Μην την αλλάξεις." },
+        { "rest": 30500 }
+      ],
+      [
+        { "say": "Τι άνεμος είναι;" },
+        { "pause": 2800 },
+        { "say": "Δυνατός, που ανεβαίνει;" },
+        { "pause": 2800 },
+        { "say": "Άστατος, που αλλάζει κατεύθυνση;" },
+        { "pause": 2800 },
+        { "say": "Βαριά άπνοια;" },
+        { "pause": 2800 },
+        { "say": "Πυκνή ομίχλη;" },
+        { "pause": 2800 },
+        { "say": "Ελαφρύ αεράκι;" },
+        { "pause": 2800 },
+        { "say": "Αν η ερώτηση σού φέρνει κενό, δεν σου λείπει κάτι." },
+        { "rest": 25300 }
+      ],
+      [
+        { "say": "Πού τον νιώθεις στο σώμα;" },
+        { "pause": 5000 },
+        { "say": "Στο στήθος, στο σαγόνι, στην κοιλιά;" },
+        { "pause": 5000 },
+        { "say": "Χωρίς «γιατί», χωρίς ιστορίες." },
+        { "pause": 5000 },
+        { "say": "Μόνο ο καιρός, τώρα." },
+        { "rest": 26200 }
+      ],
+      [
+        { "say": "Άφησέ τον να φυσά για λίγο, όσο η γη σε κρατά." },
+        { "pause": 5000 },
+        { "say": "Δεν χρειάζεται να τον σταματήσεις." },
+        { "rest": 33800 }
+      ],
+      [
+        { "say": "Τώρα διάλεξε πώς θα τον συνοδεύσεις: μια μακρύτερη εκπνοή, ένα απαλό βουητό, ή πίσω στα πέλματα." },
+        { "rest": 37600 }
+      ],
+      [
+        { "say": "Πρόσεξε κάτι κοντά σου." },
+        { "pause": 2500 },
+        { "say": "Ο καιρός μπορεί να έμεινε ίδιος." },
+        { "pause": 2500 },
+        { "say": "Εσύ τον είδες, και αυτό είναι ήδη ρύθμιση." },
+        { "rest": 7400 }
+      ]
+    ],
+    "en": [
+      [
+        { "say": "Sit or stand as is comfortable." },
+        { "pause": 4300 },
+        { "say": "Your eyes may stay open." },
+        { "rest": 6400 }
+      ],
+      [
+        { "say": "Feel gravity: let your weight drop into your feet or the seat." },
+        { "pause": 5000 },
+        { "say": "Feel your weight being held by the seat or the ground." },
+        { "rest": 16000 }
+      ],
+      [
+        { "say": "Notice your breath as it is now." },
+        { "pause": 5000 },
+        { "say": "Do not change it." },
+        { "rest": 31200 }
+      ],
+      [
+        { "say": "What wind is it?" },
+        { "pause": 2800 },
+        { "say": "Strong and rising?" },
+        { "pause": 2800 },
+        { "say": "Unsteady, changing direction?" },
+        { "pause": 2800 },
+        { "say": "Heavy, still air?" },
+        { "pause": 2800 },
+        { "say": "Thick fog?" },
+        { "pause": 2800 },
+        { "say": "A light breeze?" },
+        { "pause": 2800 },
+        { "say": "If the question brings you a blank, nothing is missing in you." },
+        { "rest": 25000 }
+      ],
+      [
+        { "say": "Where do you feel it in the body?" },
+        { "pause": 5000 },
+        { "say": "In the chest, the jaw, the belly?" },
+        { "pause": 5000 },
+        { "say": "No \"why\", no stories." },
+        { "pause": 5000 },
+        { "say": "Just the weather, now." },
+        { "rest": 26400 }
+      ],
+      [
+        { "say": "Let it blow for a while, as the earth holds you." },
+        { "pause": 5000 },
+        { "say": "You do not need to stop it." },
+        { "rest": 34200 }
+      ],
+      [
+        { "say": "Now choose how to accompany it: a longer exhale, a soft hum, or back to your feet." },
+        { "rest": 38700 }
+      ],
+      [
+        { "say": "Notice something near you." },
+        { "pause": 2400 },
+        { "say": "The weather may be the same." },
+        { "pause": 2400 },
+        { "say": "You have seen it, and that is already regulation." },
+        { "rest": 7200 }
+      ]
+    ]
+  },
+  "like-a-friend": {
+    "el": [
+      [
+        { "say": "Κάθισε όπως σε βολεύει." },
+        { "pause": 5000 },
+        { "say": "Αν θέλεις, ακούμπησε μια παλάμη στο στήθος." },
+        { "rest": 9800 }
+      ],
+      [
+        { "say": "Νιώσε τη βαρύτητα: άφησε το βάρος σου να πέσει στα πέλματα ή στο κάθισμα." },
+        { "pause": 5000 },
+        { "say": "Νιώσε το βάρος σου να στηρίζεται από το κάθισμα ή το έδαφος." },
+        { "rest": 14700 }
+      ],
+      [
+        { "say": "Φέρε στον νου κάτι μικρό που σε δυσκόλεψε σήμερα." },
+        { "pause": 5000 },
+        { "say": "Κάτι μικρό, όχι το πιο βαρύ." },
+        { "rest": 24000 }
+      ],
+      [
+        { "say": "Πρόσεξε τι λες στον εαυτό σου γι’ αυτό." },
+        { "pause": 5000 },
+        { "say": "Αν ακούσεις αυτοκριτική, δώσε της μια ταμπέλα: «απόηχος»." },
+        { "rest": 27500 }
+      ],
+      [
+        { "say": "Σκέψου έναν φίλο με την ίδια δυσκολία." },
+        { "pause": 5000 },
+        { "say": "Τι θα του έλεγες;" },
+        { "pause": 5000 },
+        { "say": "Με ποιον τόνο;" },
+        { "rest": 29500 }
+      ],
+      [
+        { "say": "Πες το ίδιο, με τον ίδιο τόνο, σε σένα." },
+        { "pause": 5000 },
+        { "say": "Από μέσα σου ή δυνατά." },
+        { "pause": 5000 },
+        { "say": "Αν τα λόγια δεν έρχονται, μια μακριά εκπνοή αρκεί." },
+        { "rest": 26300 }
+      ],
+      [
+        { "say": "Άφησε τα λόγια και γύρνα στο βάρος σου." },
+        { "pause": 3400 },
+        { "say": "Πρόσεξε κάτι κοντά σου." },
+        { "pause": 3400 },
+        { "say": "Δεν χρειάζεται να νιώσεις κάτι ιδιαίτερο." },
+        { "rest": 10200 }
+      ]
+    ],
+    "en": [
+      [
+        { "say": "Sit as is comfortable." },
+        { "pause": 5000 },
+        { "say": "If you like, rest a palm on your chest." },
+        { "rest": 10200 }
+      ],
+      [
+        { "say": "Feel gravity: let your weight drop into your feet or the seat." },
+        { "pause": 5000 },
+        { "say": "Feel your weight being held by the seat or the ground." },
+        { "rest": 16000 }
+      ],
+      [
+        { "say": "Bring to mind something small that was hard for you today." },
+        { "pause": 5000 },
+        { "say": "Something small, not the heaviest." },
+        { "rest": 22800 }
+      ],
+      [
+        { "say": "Notice what you say to yourself about it." },
+        { "pause": 5000 },
+        { "say": "If you hear self-criticism, give it a label: \"echo\"." },
+        { "rest": 27800 }
+      ],
+      [
+        { "say": "Think of a friend with the same difficulty." },
+        { "pause": 5000 },
+        { "say": "What would you say to them?" },
+        { "pause": 5000 },
+        { "say": "In what tone?" },
+        { "rest": 28500 }
+      ],
+      [
+        { "say": "Say the same, in the same tone, to yourself." },
+        { "pause": 5000 },
+        { "say": "Silently or out loud." },
+        { "pause": 5000 },
+        { "say": "If words do not come, one long exhale is enough." },
+        { "rest": 26200 }
+      ],
+      [
+        { "say": "Let the words go and come back to your weight." },
+        { "pause": 3100 },
+        { "say": "Notice something near you." },
+        { "pause": 3100 },
+        { "say": "You do not need to feel anything in particular." },
+        { "rest": 9400 }
       ]
     ]
   }

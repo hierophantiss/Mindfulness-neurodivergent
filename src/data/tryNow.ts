@@ -42,3 +42,10 @@ export function tryNow(chapter: number, lang: 'el' | 'en'): { to: string; sub: s
   }
   return null;
 }
+
+/** At the end of a chapter: the whole practice made from it (22/12/2026). */
+export const CHAPTER_PRACTICE: Record<number, { to: string; title: T }> = {
+  2: { to: '/practice/breath/winds', title: { el: 'Οι Άνεμοι του Συναισθήματος', en: 'The Winds of Emotion' } },
+  5: { to: '/practice/focus/like-a-friend', title: { el: 'Όπως σε Έναν Φίλο', en: 'As You Would a Friend' } },
+  10: { to: '/practice/space/four-stages', title: { el: 'Τα Τέσσερα Στάδια', en: 'The Four Stages' } },
+};

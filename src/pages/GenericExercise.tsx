@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { keepRhythm } from '../lib/keepRhythm';
 import { useLanguage } from '../hooks/useLanguage';
@@ -9,6 +9,8 @@ import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { prepareSound, ringBell } from '../lib/sound';
 import { useKeepAwake } from '../lib/keepAwake';
+import { setVoicePreferred, voicePreferred } from '../lib/animVoice';
+import { usePracticeVoice, voiceStepAt } from '../lib/practiceVoice';
 import { EvidenceLine } from '../components/EvidenceLine';
 import { ConceptText } from '../components/ConceptInfoOverlay';
 import AfterPractice from '../components/AfterPractice';
@@ -26,6 +28,8 @@ type ShownExercise = Omit<GuidedExercise, 'desc'> & { desc?: Bilingual; dur?: Bi
 
 // A quiet practice: the steps, a timer and a soft bell at the end. The app
 // plays no sound during it, and the page says so, so nobody waits for audio.
+// The whole practices (lib/practiceVoice.ts) can also be guided by a voice, off
+// until the person turns it on; then the recording is the clock, not the timer.
 
 const AXIS_THEME: Record<string, { ring: string; text: string; soft: string; button: string }> = {
   body: { ring: '#7a9e7e', text: 'text-[var(--axis-body-ink)]', soft: 'bg-[var(--color-axis-body)]/15', button: 'bg-[var(--color-axis-body)]' },
@@ -50,6 +54,13 @@ function microdoseAsExercise(m: MicrodoseExercise): ShownExercise {
     instructions: { el: toSteps(m.desc.el), en: toSteps(m.desc.en) },
   };
 }
+
+/** The step at `t` seconds, when each step has its own length. */
+export const stepAtTime = (times: number[], t: number) => {
+  let end = 0;
+  for (let i = 0; i < times.length; i++) { end += times[i]; if (t < end) return i; }
+  return times.length - 1;
+};
 
 const formatTime = (seconds: number) => {
   const m = Math.floor(seconds / 60);
@@ -101,11 +112,21 @@ function Exercise() {
 
   const theme = AXIS_THEME[exercise.axis] || AXIS_THEME.breath;
   const steps: string[] = exercise.instructions?.[lang] || [];
-  const total: number = exercise.duration;
 
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const sessionIdRef = useRef<number>(0);
+  const [voiceOn, setVoiceOn] = useState(voicePreferred);
+  const [voiceTrouble, setVoiceTrouble] = useState(false);
+  const voice = usePracticeVoice(id, lang, {
+    onTime: (t) => setElapsed(Math.floor(t)),
+    onEnd: () => { setRunning(false); setElapsed(total); },
+    onStop: () => setRunning(false),
+    // The voice does not load: the practice waits for "Continue", in silence.
+    onTrouble: () => { setRunning(false); setVoiceOn(false); setVoiceTrouble(true); },
+  });
+  const guided = voiceOn && !!voice.timing;
+  const total: number = guided ? Math.ceil(voice.timing!.duration) : exercise.duration;
   const done = elapsed >= total;
   // The screen stays on while the timer runs, not when paused or done (lib/keepAwake).
   useKeepAwake(running);
@@ -114,10 +135,11 @@ function Exercise() {
     setRunning(false);
     setElapsed(0);
     sessionIdRef.current = 0;
-  }, [id]);
+    setVoiceTrouble(false);
+  }, [id, lang]);
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || guided) return;
     const t = window.setInterval(() => {
       setElapsed(prev => {
         if (prev >= total - 1) {
@@ -128,7 +150,7 @@ function Exercise() {
       });
     }, 1000);
     return () => clearInterval(t);
-  }, [running, total]);
+  }, [running, total, guided]);
 
   // At the end: the soft bell, and the practice goes into the record once.
   useEffect(() => {
@@ -144,9 +166,22 @@ function Exercise() {
     prepareSound();
     if (done) setElapsed(0);
     if (sessionIdRef.current === 0) sessionIdRef.current = Date.now();
+    if (guided) voice.play(done ? 0 : elapsed);
     setRunning(true);
   };
-  const toggle = () => (running ? setRunning(false) : start());
+  const toggle = () => {
+    if (!running) { start(); return; }
+    if (guided) voice.pause();
+    setRunning(false);
+  };
+  // The two ways have different lengths, so the choice is made before starting.
+  const chooseVoice = () => {
+    setVoicePreferred(!voiceOn);
+    setVoiceOn(!voiceOn);
+    setVoiceTrouble(false);
+    setElapsed(0);
+    sessionIdRef.current = 0;
+  };
   const restart = () => {
     setRunning(false);
     setElapsed(0);
@@ -155,8 +190,11 @@ function Exercise() {
 
   useKeyboardShortcuts({ ' ': toggle });
 
-  // Which step the time is on (steps share the time evenly).
-  const stepIndex = steps.length ? Math.min(steps.length - 1, Math.floor((elapsed / Math.max(1, total)) * steps.length)) : 0;
+  // Which step the time is on: the voice's, or by each step's own time, or shared evenly.
+  const stepIndex = !steps.length ? 0 : guided
+    ? Math.min(steps.length - 1, voiceStepAt(voice.timing!, elapsed).scene)
+    : exercise.times ? stepAtTime(exercise.times, elapsed)
+    : Math.min(steps.length - 1, Math.floor((elapsed / Math.max(1, total)) * steps.length));
   const current = done ? (el ? 'Τέλος. Πάρε μια στιγμή πριν συνεχίσεις.' : 'Done. Take a moment before you go on.') : steps[stepIndex];
 
   const R = 84;
@@ -169,7 +207,9 @@ function Exercise() {
     : (el ? 'Στο τέλος δεν χτυπά καμπανάκι (το έκλεισες στις Ρυθμίσεις).' : 'No bell rings at the end (you turned it off in Settings).');
   const note = LISTENING.has(microdose?.id || id || '')
     ? `${el ? 'Η εφαρμογή δεν παίζει ήχο: ο ήχος είναι γύρω σου.' : 'The app plays no sound: the sound is around you.'} ${endNote}`
-    : `${el ? 'Σιωπηλή άσκηση: ακολούθησε τα βήματα.' : 'A silent practice: follow the steps.'} ${endNote}`;
+    : guided
+      ? `${el ? 'Μια φωνή σε οδηγεί, με ησυχία ανάμεσα.' : 'A voice guides you, with quiet in between.'} ${endNote}`
+      : `${el ? 'Σιωπηλή άσκηση: ακολούθησε τα βήματα.' : 'A silent practice: follow the steps.'} ${endNote}`;
 
   return (
     <div className="flex flex-col flex-1 w-full">
@@ -254,6 +294,24 @@ function Exercise() {
             </button>
           )}
         </div>
+
+        {/* The voice, for the practices that have one; chosen before starting. */}
+        {voice.timing && (elapsed === 0 || done) && !running && (
+          <button
+            type="button"
+            onClick={chooseVoice}
+            aria-pressed={voiceOn}
+            className={cn('mt-3 min-h-[44px] px-4 rounded-full border flex items-center gap-2 text-[14px] transition-colors', voiceOn ? 'border-white/25 bg-white/[0.08] text-ink' : 'border-white/10 text-ink/75 hover:text-ink')}
+          >
+            {voiceOn ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
+            {el ? 'Με φωνή' : 'With voice'}
+          </button>
+        )}
+        {voiceTrouble && (
+          <p role="status" className="mt-3 text-[13px] text-ink/70">
+            {el ? 'Η φωνή δεν φορτώνει τώρα. Μπορείς να συνεχίσεις με τα βήματα, σιωπηλά.' : 'The voice is not loading right now. You can go on with the steps, in silence.'}
+          </p>
+        )}
 
         {/* The step to do now */}
         {current && (

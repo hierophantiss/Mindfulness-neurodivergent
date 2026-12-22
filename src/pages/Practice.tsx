@@ -15,7 +15,25 @@ import TaiChiHero from '../components/TaiChiHero';
 import { QuietAxisHint } from '../components/QuietAxisHint';
 import { useAccessibility } from '../hooks/useAccessibility';
 import { CardFoot, MicrodoseCard, axisInk } from '../components/PracticeCard';
+import { PRACTICE_CATALOG, type CatalogItem } from '../data/practiceCatalog';
+import { GUIDED_EXERCISES } from '../data/guidedExercises';
 import type { Axis } from '../data/types';
+
+/** A guided practice of some minutes: its name, what it is, how long. */
+function GuidedCard({ g, language }: { g: CatalogItem; language: 'en' | 'el' }) {
+  const lang = language === 'el' ? 'el' : 'en';
+  const desc = GUIDED_EXERCISES[g.id]?.desc?.[lang];
+  return (
+    <Link to={g.path} className="practice-card group glass-card border border-white/5 flex flex-col p-4 overflow-hidden">
+      <h3 className="text-base font-light text-ink/95 leading-tight">{keepRhythm(g.title[lang])}</h3>
+      {desc && <p className="mt-1.5 text-[13px] text-ink/70 leading-normal font-sans">{desc}</p>}
+      <CardFoot className="pt-3 mt-auto" infoWidth="flex-[1_1_4.5rem]" axis={g.axis} language={language} items={[g.dur[lang]]} />
+    </Link>
+  );
+}
+
+/** The whole practices, in the order they are offered: the method first. */
+const WHOLE_PRACTICES = ['four-stages', 'winds', 'like-a-friend'].map(id => PRACTICE_CATALOG.find(i => i.id === id)!);
 
 /** A long list's names at its top, as buttons in an even grid: a tap goes
  *  straight to that practice further down. Each button is filled and edged in
@@ -272,6 +290,7 @@ const axisInfo = {
     const info = axisInfo[activeAxis];
     const axisBreaths = BREATH_PATTERNS.filter(p => p.axis === activeAxis);
     const axisMicrodoses = MICRODOSES_EXERCISES.filter(m => m.axis === activeAxis);
+    const axisGuided = PRACTICE_CATALOG.filter(i => i.kind === 'guided' && i.axis === activeAxis);
 
     return (
       <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -307,6 +326,17 @@ const axisInfo = {
                     language={language}
                   />
                 ))}
+              </div>
+            </div>
+          )}
+
+          {axisGuided.length > 0 && (
+            <div className="space-y-6">
+              <h2 className="text-2xl font-light text-ink/80 border-b border-white/5 pb-2">
+                {language === 'el' ? 'Καθοδηγούμενες' : 'Guided'}
+              </h2>
+              <div className="grid grid-cols-1 desk:grid-cols-3 gap-4">
+                {axisGuided.map(g => <GuidedCard key={g.id} g={g} language={language} />)}
               </div>
             </div>
           )}
@@ -720,6 +750,19 @@ const axisInfo = {
             <MeditatorFigure showAxisSymbols="none" ninja bare small />
           </div>} />
       </div>
+
+      {/* The whole practices, some minutes long, made from the book's Chapters 10, 2 and 5. */}
+      <section aria-labelledby="practice-whole-title" className="-mt-4 desk:mt-0">
+        <h2 id="practice-whole-title" className="text-[17px] font-medium text-ink/90">
+          {language === 'el' ? 'Για λίγα ήσυχα λεπτά' : 'For a few quiet minutes'}
+        </h2>
+        <p className="text-[14px] text-ink/70 leading-relaxed mt-1 mb-3">
+          {language === 'el' ? 'Ολόκληρες πρακτικές από το βιβλίο, βήμα βήμα.' : 'Whole practices from the book, step by step.'}
+        </p>
+        <div className="grid grid-cols-1 desk:grid-cols-3 gap-3 desk:gap-4">
+          {WHOLE_PRACTICES.map(g => <GuidedCard key={g.id} g={g} language={language} />)}
+        </div>
+      </section>
 
       {/* The four axes of the method, after the kinds of practice: another way in, for whoever knows them. */}
       <section aria-labelledby="practice-axes-title" className="pb-12 -mt-4 desk:mt-0">

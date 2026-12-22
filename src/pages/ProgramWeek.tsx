@@ -1,7 +1,7 @@
 import { PageHeader } from '../components/PageHeader';
 import { useAccessibility } from '../hooks/useAccessibility';
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { useCompanion } from '../hooks/useCompanion';
 import { COURSE_EL as courseDataEl } from '../data/course-el';
@@ -16,6 +16,9 @@ import { ConceptText } from '../components/ConceptInfoOverlay';
 import { DriftNote } from '../components/DriftNote';
 import { ReflectInJournal } from '../components/ReflectInJournal';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
+import { minutesOfDay, practicesOfDay } from '../data/programPractice';
+import { keepRhythm } from '../lib/keepRhythm';
+import { DayTimer } from '../components/DayTimer';
 import NotFound from './NotFound';
 import type { Axis } from '../data/types';
 import { noteDayDone, weekWasQuick } from '../lib/programPace';
@@ -27,9 +30,9 @@ const chapterOfWeek = (week: number) => Math.min(4, Math.max(1, Math.ceil(week /
 const AXIS_OF_CHAPTER: Axis[] = ['body', 'breath', 'attention', 'space'];
 
 /** A plain row that leads somewhere: a small label above, the name below. */
-function BridgeLink({ to, eyebrow, title }: { to: string; eyebrow: string; title: string }) {
+function BridgeLink({ to, eyebrow, title, onClick }: { to: string; eyebrow: string; title: React.ReactNode; onClick?: () => void }) {
   return (
-    <Link to={to} className="glass flex items-center gap-3 min-h-[56px] rounded-[18px] pl-4 pr-3 py-2.5 hover:brightness-110 active:scale-[0.99] transition-[filter,transform]">
+    <Link to={to} onClick={onClick} className="glass flex items-center gap-3 min-h-[56px] rounded-[18px] pl-4 pr-3 py-2.5 hover:brightness-110 active:scale-[0.99] transition-[filter,transform]">
       <span className="flex-1 min-w-0 flex flex-col">
         <span className="text-[12.5px] text-ink/70">{eyebrow}</span>
         <span className="text-[15px] leading-snug text-ink">{title}</span>
@@ -62,8 +65,21 @@ export default function ProgramWeek() {
   const [quickWeek, setQuickWeek] = useState(false);
   useEffect(() => { setQuickWeek(false); }, [weekNum]);
 
+  // Back from a day's practice: the same day and page (kept in this page's own history entry).
+  const location = useLocation();
+  const cameBack = (location.state as { day?: number; step?: number } | null) ?? null;
+  const [returnStep, setReturnStep] = useState<number | null>(typeof cameBack?.step === 'number' ? cameBack.step : null);
+  const keepPlace = () => {
+    const h = window.history.state;
+    try { window.history.replaceState({ ...h, usr: { day: activeDay, step: activeStep } }, ''); } catch { /* then it opens on its first page */ }
+  };
+
   // Default activeDay to what the companion has IF it's on this week
   useEffect(() => {
+    if (typeof cameBack?.day === 'number' && week?.days?.[cameBack.day]) {
+      setActiveDay(cameBack.day);
+      return;
+    }
     if (companionData.programProgress?.week === weekNum) {
       setActiveDay(Math.min(companionData.programProgress?.day || 0, week?.days?.length - 1 || 0));
       setActiveStep(0);
@@ -71,7 +87,12 @@ export default function ProgramWeek() {
   }, [weekNum]);
 
   useEffect(() => {
+    if (returnStep !== null) {
+      if (activeDay === (cameBack?.day ?? 0)) { setActiveStep(returnStep); setReturnStep(null); }
+      return;
+    }
     setActiveStep(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeDay]);
 
   if (!week) {
@@ -92,7 +113,9 @@ export default function ProgramWeek() {
   if (currentDayContent.breathing) daySteps.push({ id: 'breathing', labelEn: 'Breathing', labelEl: 'Αναπνοή', icon: Wind });
   if (currentDayContent.insight || currentDayContent.reflection) daySteps.push({ id: 'insight', labelEn: 'Reflection', labelEl: 'Αναστοχασμός', icon: Lightbulb });
 
-  const currentStepData = daySteps[activeStep];
+  const currentStepData = daySteps[activeStep] ?? daySteps[0];
+  const dayPractices = practicesOfDay(weekNum, activeDay + 1);
+  const dayMinutes = minutesOfDay(currentDayContent.dur ?? '');
 
   const goNextStep = () => {
     if (activeStep < daySteps.length - 1) {
@@ -306,6 +329,21 @@ export default function ProgramWeek() {
                     </ul>
                   </div>
                 )}
+                {/* The day's practice in the app, and a timer when the day names minutes. */}
+                {currentStepData.id === 'exercise' && (dayPractices.length > 0 || dayMinutes > 0) && (
+                  <div className="flex flex-col gap-2.5 mb-6">
+                    {dayMinutes > 0 && <DayTimer key={`${weekNum}-${activeDay}`} minutes={dayMinutes} lang={language === 'el' ? 'el' : 'en'} />}
+                    {dayPractices.map(p => (
+                      <BridgeLink
+                        key={p.to}
+                        to={p.to}
+                        onClick={keepPlace}
+                        eyebrow={language === 'el' ? 'Κάν’ το με οδηγό, στην εφαρμογή' : 'Do it with a guide, in the app'}
+                        title={keepRhythm(p.title[language === 'el' ? 'el' : 'en'])}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 {currentStepData.id === 'breathing' && currentDayContent.breathing && (
  <div className="glass-card rounded-[2rem] p-6 sm:p-8 mb-6 prose prose-invert max-w-none text-ink/80"
@@ -344,6 +382,12 @@ export default function ProgramWeek() {
                     {weekNum === lastWeek && activeDay === week.days.length - 1 && (
                       <nav aria-label={language === 'el' ? 'Μετά το Πρόγραμμα' : 'After the Program'} className="flex flex-col gap-2.5">
                         <h4 className="text-[13px] font-medium text-ink/70 ml-1">{language === 'el' ? 'Μετά το Πρόγραμμα' : 'After the Program'}</h4>
+                        <p className="glass rounded-[18px] px-4 py-3.5 text-[15px] leading-relaxed text-ink/85" data-testid="after-program">
+                          {language === 'el'
+                            ? 'Ένας απλός ρυθμός για μετά: μια μικροδόση όποτε τη θυμηθείς μέσα στη μέρα, και τα Τέσσερα Στάδια όταν έχεις λίγα ήσυχα λεπτά. Αν περάσουν μέρες χωρίς πρακτική, δεν χάθηκε τίποτα. Η επιστροφή είναι η πρακτική.'
+                            : 'A simple rhythm from here: a small dose whenever you remember it during the day, and the Four Stages when you have a few quiet minutes. If days go by without practice, nothing is lost. Coming back is the practice.'}
+                        </p>
+                        <BridgeLink to="/practice/space/four-stages" eyebrow={language === 'el' ? 'Ολόκληρη η μέθοδος · 8 λεπτά' : 'The whole method · 8 min'} title={language === 'el' ? 'Τα Τέσσερα Στάδια' : 'The Four Stages'} />
                         {[6, 9].map(n => (
                           <BridgeLink
                             key={n}

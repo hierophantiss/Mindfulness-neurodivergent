@@ -567,6 +567,18 @@ export const KNOWLEDGE_FAQ: Faq = {
         a: 'Λίγα δευτερόλεπτα αρκούν· μετρά να επαναλαμβάνονται, όχι να κρατούν πολύ. Η συνέπεια σε αόρατες δόσεις είναι πιο σημαντική από τη διάρκεια. 5 δευτερόλεπτα γείωσης πριν ξεκινήσεις τη μέρα. 10 δευτερόλεπτα αναπνοής πριν τον ύπνο. Αρκεί. Η παρουσία δεν χρειάζεται ώρες — ξεκινά με νίκες λίγων δευτερολέπτων.',
         tags: ['daily', 'time', 'invisible-doses', 'encouragement'],
         depth: 1
+      },
+      {
+        q: 'Βαριέμαι όταν κάνω πρακτική. Κάνω κάτι λάθος;',
+        a: 'Όχι. Η βαρεμάρα δεν είναι αποτυχία, είναι κάτι που μπορείς να προσέξεις. Πού τη νιώθεις στο σώμα; Αν δεν φεύγει, άλλαξε πόρτα: κινήσου, περπάτα, βούισε στην εκπνοή. Ή κάνε την πρακτική μικρότερη. Λίγα δευτερόλεπτα με όρεξη αξίζουν περισσότερο από πέντε λεπτά με το ζόρι.',
+        tags: ['daily', 'practical', 'nd-specific', 'encouragement'],
+        depth: 1
+      },
+      {
+        q: 'Νυστάζω όταν κάνω πρακτική. Τι κάνω;',
+        a: '• Άνοιξε τα μάτια και κοίταξε κάτι μακριά.\n• Κάν’ την όρθια ή περπατώντας.\n• Διάλεξε πρακτική με κίνηση ή φωνή αντί για ακίνητη.\nΚαι κάτι απλό: μπορεί να είσαι κουρασμένος/η. Τότε η ξεκούραση είναι η σωστή απάντηση, και η πρακτική περιμένει.',
+        tags: ['daily', 'practical', 'encouragement'],
+        depth: 1
       }
     ],
     en: [
@@ -592,6 +604,18 @@ export const KNOWLEDGE_FAQ: Faq = {
         q: 'How much time does it need daily?',
         a: 'A few seconds are enough; what matters is repeating them, not making them long. Consistency in invisible doses matters more than duration. 5 seconds of grounding before starting the day. 10 seconds of breathing before sleep. That\'s enough. Presence doesn\'t need hours — it starts with victories of a few seconds.',
         tags: ['daily', 'time', 'invisible-doses', 'encouragement'],
+        depth: 1
+      },
+      {
+        q: 'I get bored when I practise. Am I doing something wrong?',
+        a: 'No. Boredom is not failure; it is something you can notice. Where do you feel it in the body? If it stays, try another door: move, walk, hum on the exhale. Or make the practice smaller. A few willing seconds are worth more than five forced minutes.',
+        tags: ['daily', 'practical', 'nd-specific', 'encouragement'],
+        depth: 1
+      },
+      {
+        q: 'I get sleepy when I practise. What do I do?',
+        a: '• Open your eyes and look at something far away.\n• Practise standing or walking.\n• Choose a practice with movement or voice instead of a still one.\nAnd something simple: you may be tired. Then rest is the right answer, and the practice can wait.',
+        tags: ['daily', 'practical', 'encouragement'],
         depth: 1
       }
     ]

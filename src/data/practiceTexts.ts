@@ -17,6 +17,8 @@
 // saying exactly what it found); null removes it; leaving it out keeps the
 // one the practice already had.
 
+import type { Axis } from './types';
+
 type T = { el: string; en: string };
 export interface Evidence { el: string; en: string; ref: string }
 
@@ -29,6 +31,10 @@ export interface PracticeText {
   evidence?: Evidence | null;
   /** The page's own timer, in seconds, when the card's length is only the pause itself. */
   seconds?: number;
+  /** For a practice that is neither a small dose nor in guidedExercises.ts: its axis. */
+  axis?: Axis;
+  /** Seconds for each step shown (position, gravity, then the steps); without it they share the time evenly. */
+  times?: number[];
 }
 
 export const GRAVITY_STEP: T = {
@@ -560,5 +566,97 @@ export const PRACTICE_TEXTS: Record<string, PracticeText> = {
       en: ['Stay for a while with your [[axis|axis]] and the breath.', 'Open your [[peripheral vision|peripheral_vision]]: a soft gaze that reaches the sides.', 'Let thoughts come. You do not hold them.', 'Notice: they come and go, while the space around you and within you stays.', 'Rest in this [[open awareness|open_awareness]].'],
     },
     evidence: BREWER,
+  },
+
+  // ── Whole practices, from the book (22/12/2026) ───────────────────
+  // Chapter 10, "The Four Stages": the whole method in one sitting.
+  'four-stages': {
+    axis: 'space',
+    title: { el: 'Τα Τέσσερα Στάδια', en: 'The Four Stages' },
+    sub: { el: 'Ολόκληρη η μέθοδος. Τελειώνεις όπου θέλεις.', en: 'The whole method. Finish wherever you like.' },
+    setup: { el: 'Διάλεξε μια θέση που σου ταιριάζει: καθιστή, ξαπλωτή, όρθια με στήριξη, ή με απαλή κίνηση. Τα μάτια μπορούν να μείνουν ανοιχτά.', en: 'Choose a position that suits you: seated, lying down, standing with support, or moving gently. Your eyes may stay open.' },
+    steps: {
+      el: [
+        'Σώμα. Βρες ένα σημείο όπου συναντάς στήριξη: την πλάτη στην καρέκλα, το σώμα στο κρεβάτι, τα πέλματα στο πάτωμα. Πρόσεξε την επαφή, χωρίς να προσπαθείς να τη δυναμώσεις.',
+        'Αναπνοή. Άφησέ την να συνεχίζει μόνη της. Πρόσεξε τον αέρα στα ρουθούνια, ή την κοιλιά που κινείται. Μία συνηθισμένη ανάσα αρκεί.',
+        'Αν σε βολεύει, ρύθμισέ την απαλά: εισπνοή 5, εκπνοή 5. Αν το μέτρημα σε πιέζει, άφησέ το.',
+        'Προσοχή. Διάλεξε κάτι που δεν σου ζητά πολλά: ένα αντικείμενο, έναν ήχο, ή ένα σημείο επαφής. Άφησε την προσοχή να ακουμπήσει εκεί.',
+        'Όταν την πιάσεις αλλού, γύρνα απαλά. Η [[επιστροφή|gentle_return]] είναι η άσκηση.',
+        'Χώρος, αν σε βολεύει. Κράτα το σημείο που διάλεξες, και πρόσεξε λίγο δίπλα του: τον χώρο γύρω από ένα αντικείμενο, ή έναν κοντινό ήχο.',
+        'Άφησε τις σκέψεις να είναι εδώ, χωρίς να ακολουθείς την καθεμία. Εδώ δεν κάνεις πια. Αφήνεσαι.',
+        'Πρόσεξε κάτι κοντά σου και θύμισε στον εαυτό σου πού βρίσκεσαι. Διάλεξε τι έρχεται μετά: ξεκούραση, κίνηση, ή μια πρακτική δουλειά.',
+      ],
+      en: [
+        'Body. Find one place where you meet support: your back against the chair, your body on the bed, your feet on the floor. Notice the contact, without trying to make it stronger.',
+        'Breath. Let it continue on its own. Notice the air at the nostrils, or the belly moving. One ordinary breath is enough.',
+        'If it is comfortable, regulate it gently: breathe in for 5, breathe out for 5. If counting adds pressure, let it go.',
+        'Attention. Choose something undemanding: an object, a sound, or a point of contact. Let your attention rest there.',
+        'When you notice it elsewhere, come back gently. The [[return|gentle_return]] is the practice.',
+        'Space, if it is comfortable. Keep the point you chose, and notice a little beside it: the space around an object, or one nearby sound.',
+        'Let thoughts be here, without following each one. Here you no longer do. You let go.',
+        'Notice something near you and remind yourself where you are. Choose what comes next: rest, movement, or a practical task.',
+      ],
+    },
+    seconds: 480,
+    times: [20, 30, 60, 60, 60, 55, 60, 55, 60, 20],
+    evidence: null,
+  },
+  // Chapter 2, "The Winds of Emotion": first you read the weather, then you choose how to accompany it.
+  'winds': {
+    axis: 'breath',
+    title: { el: 'Οι Άνεμοι του Συναισθήματος', en: 'The Winds of Emotion' },
+    sub: { el: 'Διαβάζεις τον καιρό μέσα σου, πριν χρειαστούν λόγια. Για ήσυχη στιγμή.', en: 'You read the weather inside you, before any words are needed. For a quiet moment.' },
+    setup: { el: 'Κάθισε ή στάσου όπως σε βολεύει. Τα μάτια μπορούν να μείνουν ανοιχτά.', en: 'Sit or stand as is comfortable. Your eyes may stay open.' },
+    steps: {
+      el: [
+        'Πρόσεξε την αναπνοή σου όπως είναι τώρα. Μην την αλλάξεις.',
+        'Τι άνεμος είναι; Δυνατός, που ανεβαίνει; Άστατος, που αλλάζει κατεύθυνση; Βαριά άπνοια; Πυκνή ομίχλη; Ελαφρύ αεράκι; Αν η ερώτηση σού φέρνει κενό, δεν σου λείπει κάτι.',
+        'Πού τον νιώθεις στο σώμα; Στο στήθος, στο σαγόνι, στην κοιλιά; Χωρίς «γιατί», χωρίς ιστορίες. Μόνο ο καιρός, τώρα.',
+        'Άφησέ τον να φυσά για λίγο, όσο η γη σε κρατά. Δεν χρειάζεται να τον σταματήσεις.',
+        'Τώρα διάλεξε πώς θα τον συνοδεύσεις: μια [[μακρύτερη εκπνοή|slow_exhale]], ένα απαλό βουητό, ή πίσω στα πέλματα.',
+        'Πρόσεξε κάτι κοντά σου. Ο καιρός μπορεί να έμεινε ίδιος. Εσύ τον είδες, και αυτό είναι ήδη ρύθμιση.',
+      ],
+      en: [
+        'Notice your breath as it is now. Do not change it.',
+        'What wind is it? Strong and rising? Unsteady, changing direction? Heavy, still air? Thick fog? A light breeze? If the question brings you a blank, nothing is missing in you.',
+        'Where do you feel it in the body? In the chest, the jaw, the belly? No "why", no stories. Just the weather, now.',
+        'Let it blow for a while, as the earth holds you. You do not need to stop it.',
+        'Now choose how to accompany it: a [[longer exhale|slow_exhale]], a soft hum, or back to your feet.',
+        'Notice something near you. The weather may be the same. You have seen it, and that is already regulation.',
+      ],
+    },
+    seconds: 300,
+    times: [15, 30, 40, 55, 50, 45, 45, 20],
+    evidence: {
+      el: 'Όταν δίνεις όνομα σε αυτό που νιώθεις, η αμυγδαλή αντιδρά λιγότερο.',
+      en: 'When you put a name to what you feel, the amygdala reacts less.',
+      ref: 'study-lieberman',
+    },
+  },
+  // Chapter 5, "Kindness as an Exit from Autopilot": the way you would treat a friend who is struggling.
+  'like-a-friend': {
+    axis: 'attention',
+    title: { el: 'Όπως σε Έναν Φίλο', en: 'As You Would a Friend' },
+    sub: { el: 'Η καλοσύνη ως έξοδος από την αυτοκριτική. Για ήσυχη στιγμή.', en: 'Kindness as a way out of self-criticism. For a quiet moment.' },
+    setup: { el: 'Κάθισε όπως σε βολεύει. Αν θέλεις, ακούμπησε μια παλάμη στο στήθος.', en: 'Sit as is comfortable. If you like, rest a palm on your chest.' },
+    steps: {
+      el: [
+        'Φέρε στον νου κάτι μικρό που σε δυσκόλεψε σήμερα. Κάτι μικρό, όχι το πιο βαρύ.',
+        'Πρόσεξε τι λες στον εαυτό σου γι’ αυτό. Αν ακούσεις [[αυτοκριτική|self_criticism]], δώσε της μια ταμπέλα: «απόηχος».',
+        'Σκέψου έναν φίλο με την ίδια δυσκολία. Τι θα του έλεγες; Με ποιον τόνο;',
+        'Πες το ίδιο, με τον ίδιο τόνο, σε σένα. Από μέσα σου ή δυνατά. Αν τα λόγια δεν έρχονται, μια μακριά εκπνοή αρκεί.',
+        'Άφησε τα λόγια και γύρνα στο βάρος σου. Πρόσεξε κάτι κοντά σου. Δεν χρειάζεται να νιώσεις κάτι ιδιαίτερο.',
+      ],
+      en: [
+        'Bring to mind something small that was hard for you today. Something small, not the heaviest.',
+        'Notice what you say to yourself about it. If you hear [[self-criticism|self_criticism]], give it a label: "echo".',
+        'Think of a friend with the same difficulty. What would you say to them? In what tone?',
+        'Say the same, in the same tone, to yourself. Silently or out loud. If words do not come, one long exhale is enough.',
+        'Let the words go and come back to your weight. Notice something near you. You do not need to feel anything in particular.',
+      ],
+    },
+    seconds: 240,
+    times: [20, 30, 35, 40, 45, 45, 25],
+    evidence: null,
   },
 };

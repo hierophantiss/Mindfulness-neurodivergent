@@ -3,7 +3,7 @@ import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { CHAPTERS_DATA } from '../data/chapters';
 import { CHAPTER_TAKEAWAYS } from '../data/takeaways';
-import { tryNow } from '../data/tryNow';
+import { CHAPTER_PRACTICE, tryNow } from '../data/tryNow';
 import { CHAPTER_TITLES } from '../data/chapterTitles';
 import NotFound from './NotFound';
 import { DriftNote } from '../components/DriftNote';
@@ -970,6 +970,17 @@ export default function ChapterDetail() {
                   </Link>
                 )}
               </nav>
+            )}
+
+            {/* The whole practice made from this chapter (Chapters 2, 5 and 10). */}
+            {isLastPage && CHAPTER_PRACTICE[chapter.num] && (
+              <Link to={CHAPTER_PRACTICE[chapter.num].to} className="glass mt-2.5 flex items-center gap-3 min-h-[56px] rounded-[18px] pl-4 pr-3 py-2.5 text-left hover:brightness-110 active:scale-[0.99] transition-[filter,transform]">
+                <span className="flex-1 min-w-0 flex flex-col">
+                  <span className="text-[12.5px] text-ink/70">{language === 'el' ? 'Κάνε την πρακτική' : 'Do the practice'}</span>
+                  <span className="text-[15px] leading-snug text-ink">{CHAPTER_PRACTICE[chapter.num].title[language === 'el' ? 'el' : 'en']}</span>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-ink/70" />
+              </Link>
             )}
 
             {/* In-content Navigation Buttons */}

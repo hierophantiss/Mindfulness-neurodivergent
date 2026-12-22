@@ -15,6 +15,8 @@ export interface GuidedExercise {
   desc: Bilingual;
   /** About how long, in seconds. */
   duration: number;
+  /** Seconds for each step; without it the steps share the time evenly. */
+  times?: number[];
   /** The steps, the same number in both languages. */
   instructions: { el: string[]; en: string[] };
   /** What it rests on, and the study (see the Rabbit Hole's sources). */
@@ -547,7 +549,7 @@ for (const [id, t] of Object.entries(PRACTICE_TEXTS)) {
   const dose = MICRODOSES_EXERCISES.find(m => m.id === id);
   const pageId = dose ? dose.link.split('/').pop()! : id;
   const prev = GUIDED_EXERCISES[pageId];
-  const axis = prev?.axis ?? dose?.axis;
+  const axis = prev?.axis ?? dose?.axis ?? t.axis;
   if (!axis) continue;
   const steps = (l: 'el' | 'en') => [...(t.setup ? [t.setup[l]] : []), GRAVITY_STEP[l], ...t.steps[l]];
   const evidence = t.evidence === null ? undefined : t.evidence ?? prev?.evidence ?? dose?.evidence;
@@ -557,6 +559,7 @@ for (const [id, t] of Object.entries(PRACTICE_TEXTS)) {
     title: t.title ?? prev?.title ?? dose?.title,
     desc: t.sub ?? prev?.desc,
     duration: t.seconds ?? prev?.duration ?? Math.max(dose?.maxSeconds ?? 60, 10),
+    ...(t.times ? { times: t.times } : {}),
     instructions: { el: steps('el'), en: steps('en') },
     evidence,
   };

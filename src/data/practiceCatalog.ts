@@ -97,6 +97,8 @@ export const CHECKIN_TAGS: Record<string, CheckinTag[]> = {
   // Alternate-nostril breathing: for calm, not a first step in tension (the author, 12/12).
   'exhale-rhythm': [H], 'nadi-shodhana': [B], 'attention-observation': [B], 'fixed-point': [B],
   'labeling-technique': [B], 'samatha-micro': [B], 'sky-clouds': [B],
+  // Whole practices from the book (22/12): they look inwards for some minutes, so they are for calm.
+  'four-stages': [B], 'winds': [B], 'like-a-friend': [B],
 };
 
 const AXIS_SEGMENT: Record<Axis, string> = { body: 'body', breath: 'breath', attention: 'focus', space: 'space' };
