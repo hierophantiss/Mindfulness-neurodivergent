@@ -15,6 +15,8 @@ import { keepRhythm } from '../lib/keepRhythm';
 import GuideAfterPractice from './GuideAfterPractice';
 import { DriftNote } from './DriftNote';
 import { ReflectInJournal } from './ReflectInJournal';
+import { AfterStep } from './FirstSteps';
+import type { FirstStep } from '../lib/firstSteps';
 
 type Lang = 'el' | 'en';
 
@@ -26,7 +28,7 @@ type Lang = 'el' | 'en';
  * In SOS, a lighter version: «Ακόμα ένταση» or «Πέρασε», no chapters.
  */
 export default function AfterPractice({
-  axis, language, sos = false, onAgain, helplines, onAnswer, className,
+  axis, language, sos = false, onAgain, helplines, onAnswer, after, className,
 }: {
   axis?: Axis | string;
   language: string;
@@ -37,6 +39,8 @@ export default function AfterPractice({
   /** SOS, «Ακόμα ένταση»: the phone numbers, as the SOS page shows them. */
   helplines?: React.ReactNode;
   onAnswer?: (answer: string | null) => void;
+  /** Someone on their first four steps: the next one, or 'all' after the fourth (lib/firstSteps.ts). */
+  after?: FirstStep | 'all' | null;
   className?: string;
 }) {
   const lang: Lang = language === 'en' ? 'en' : 'el';
@@ -62,6 +66,10 @@ export default function AfterPractice({
 
   return (
     <section aria-labelledby={qid} data-testid="after-practice" className={cn('flex flex-col gap-3 text-left', className)}>
+      {/* Someone new: the next of the first four steps, before the question. Not after
+          "Tension" or "Numbness", where what fits is the answer's own suggestion. */}
+      {after && answer !== 'hyper' && answer !== 'hypo' && <AfterStep after={after} el={lang === 'el'} />}
+
       <h2 id={qid} className="font-display text-center text-[19px] desk:text-[21px] leading-snug text-ink/90">{AFTER_QUESTION[lang]}</h2>
 
       <div role="group" aria-labelledby={qid} className={cn('grid gap-2 max-[359px]:gap-1.5', sos ? 'grid-cols-2' : 'grid-cols-4')}>
@@ -109,7 +117,7 @@ export default function AfterPractice({
       </div>
 
       {/* No answer: the guide's card, as it was. */}
-      {!answer && <GuideAfterPractice axis={axis} language={language} className="w-full" />}
+      {!answer && !after && <GuideAfterPractice axis={axis} language={language} className="w-full" />}
     </section>
   );
 }

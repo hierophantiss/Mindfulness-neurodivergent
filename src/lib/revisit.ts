@@ -88,7 +88,7 @@ export function eligibleRevisits({ completed, progress, logs, reading, lastPract
 
 /**
  * The one practice to bring back today, or null. It takes the place of
- * "Continue: <last practice>" under the book: when there is no last practice,
+ * "Again: <last practice>" under the book: when there is no last practice,
  * every day (a different chapter each day); when there is one, every other day
  * (and the chapters still take turns).
  */

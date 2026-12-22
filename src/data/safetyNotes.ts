@@ -30,8 +30,8 @@ export const DRIFT_NOTE: { title: T; body: T; close: T } = {
  * drift note above) and under the steps of the movements (the safety review, 12/12/2026).
  */
 export const STOP_LINE: T = {
-  el: 'Αν κάτι γίνει πολύ (ζάλη, λίγος αέρας, απόσταση), σταμάτα. Άνοιξε τα μάτια, αν βοηθά, και νιώσε πού στηρίζεσαι. Δεν χρειάζεται να τελειώσεις.',
-  en: 'If something becomes too much (dizziness, too little air, feeling distant), stop. Open your eyes if it helps, and feel what is holding you. You do not need to finish.',
+  el: 'Αν κάτι γίνει πολύ (ζάλη, λίγος αέρας, απόσταση), σταμάτα, κοίτα γύρω σου και νιώσε πού στηρίζεσαι. Δεν χρειάζεται να τελειώσεις.',
+  en: 'If something becomes too much (dizziness, too little air, feeling distant), stop, look around you and feel what is holding you. You do not need to finish.',
 };
 
 /**

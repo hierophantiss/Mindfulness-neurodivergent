@@ -20,6 +20,7 @@ import { createTickStore, LiveTick } from '../lib/breathTick';
 import { PlayPauseOverlay } from '../components/PlayPauseOverlay';
 import { EvidenceLine } from '../components/EvidenceLine';
 import AfterPractice from '../components/AfterPractice';
+import { stepAfter } from '../lib/firstSteps';
 import { useReward } from '../contexts/RewardContext';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { useFocusTrap } from '../hooks/useFocusTrap';
@@ -139,7 +140,7 @@ export default function PracticeBreath() {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { triggerReward } = useReward();
-  const { logActivity } = useActivityTracker();
+  const { logs, logActivity } = useActivityTracker();
   
   // "Ascetic Breath" was the Lotus flow at 5-5; old links open that.
   const ALIASES: Record<string, string> = { 'lotus-bloom-5-5': 'lotus-resonant' };
@@ -238,6 +239,8 @@ export default function PracticeBreath() {
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [cycles, setCycles] = useState(0);
   const [finished, setFinished] = useState(false);
+  // Someone on their first four steps: what comes next (never in SOS).
+  const after = finished && currentPatternId !== 'sos-breath' ? stepAfter(logs, basePattern.axis) : null;
   /** SOS, after «Ακόμα ένταση»: the phone numbers move up, next to «Ξανά». */
   const [sosStill, setSosStill] = useState(false);
   /** A session has begun (and is not over): «Συνέχισε» and «Τέλος» instead of «Ξεκίνα». */
@@ -775,6 +778,7 @@ export default function PracticeBreath() {
             onAgain={() => { document.getElementById('main-content')?.scrollTo({ top: 0 }); restartPractice(); startSequence(audioEnabled); }}
             helplines={isSOS ? <p className={helpClass}>{helpText}</p> : undefined}
             onAnswer={a => setSosStill(a === 'still')}
+            after={after}
             className="w-full"
           />
         </div>
@@ -1082,7 +1086,7 @@ export default function PracticeBreath() {
           <>
             <button
               onClick={(e) => { e.stopPropagation(); restartPractice(); startSequence(audioEnabled); }}
-              className="btn-main flex-1 z-20 !text-[14px] focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-teal-400"
+              className={cn(after ? 'btn-soft' : 'btn-main', 'flex-1 z-20 !text-[14px] focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-teal-400')}
             >
               <RotateCcw size={15} aria-hidden="true" />
               <span className="text-[14px] font-medium">{el ? 'Ξανά' : 'Again'}</span>

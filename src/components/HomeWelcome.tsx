@@ -2,23 +2,59 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Anchor, BookOpen, ChevronRight, Map as MapIcon, X } from 'lucide-react';
 import { CatInfinityAvatar } from './CatInfinityAvatar';
+import { StepLink, StepsOver, StepsRow } from './FirstSteps';
+import { FIRST_STEPS } from '../lib/firstSteps';
+import type { Axis } from '../data/types';
 
 // "First time here": the home page's welcome, in the page's own flow (never
 // over it, never by itself). One method in four steps, then three ways to
-// start: something small now, the book, or a short tour. Any of them, or the
-// ×, puts it away for good (the home page keeps that). Asked for again from
-// Menu › Help, it says so and offers the three welcome screens too.
+// start: something small now, the book, or a short tour. Once something is
+// begun, the same card shows the first four steps, one small practice for each
+// axis, with the next one to tap; after the fourth, where to go from here. The
+// × puts it away for good. Asked for again from Menu › Help, it is the whole
+// card, with the three welcome screens too.
 
 export type WelcomeWay = 'small' | 'book' | 'tour';
 
 type Props = {
   el: boolean;
-  /** Asked for again (Menu › Help): the foot offers the three welcome screens instead of saying where to find this. */
+  /** Asked for again (Menu › Help): the foot offers the three welcome screens instead of the line about cost and privacy. */
   again: boolean;
   onWay: (way: WelcomeWay) => void;
   onClose: () => void;
   onIntro: () => void;
 };
+
+/** The card once something has begun: the four axes, the ones practised lit, and the next small practice. */
+export function HomeFirstSteps({ el, done, onClose }: { el: boolean; done: Set<Axis>; onClose: () => void }) {
+  const next = FIRST_STEPS.find(s => !done.has(s.axis));
+  return (
+    <section aria-labelledby="home-steps-title" data-testid="home-first-steps" className="glass glass-gold mt-3 rounded-[24px] px-4 pt-3.5 pb-4 desk:mt-8 desk:px-6 desk:pt-5 desk:pb-5 desk:max-w-[620px]">
+      <div className="flex items-start gap-2">
+        <div className="flex-1 min-w-0 pt-1">
+          <h2 id="home-steps-title" className="font-display text-[21px] leading-tight text-ink desk:text-[24px]">
+            {next ? (el ? 'Τα πρώτα τέσσερα βήματα' : 'The first four steps') : (el ? 'Γνώρισες και τους τέσσερις άξονες' : 'You have met all four axes')}
+          </h2>
+          <p className="mt-1 text-[13.5px] leading-snug text-ink/70 [text-wrap:balance]">
+            {next
+              ? (el ? 'Μία μικρή άσκηση για κάθε άξονα, όποτε θέλεις.' : 'One small practice for each axis, whenever you like.')
+              : (el ? 'Από εδώ συνεχίζεις όπως θέλεις.' : 'From here, go on as you like.')}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={el ? 'Κλείσε τα πρώτα βήματα' : 'Close the first steps'}
+          className="w-11 h-11 -mt-1 -mr-2 shrink-0 flex items-center justify-center rounded-full text-ink/65 hover:text-ink hover:bg-white/[0.06] transition-colors"
+        >
+          <X size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="mt-3.5"><StepsRow done={done} el={el} /></div>
+      <div className="mt-3.5">{next ? <StepLink step={next} el={el} /> : <StepsOver el={el} />}</div>
+    </section>
+  );
+}
 
 const AXES = [
   { el: 'Σώμα', en: 'Body', ink: 'var(--axis-body-ink)' },
@@ -88,7 +124,7 @@ export default function HomeWelcome({ el, again, onWay, onClose, onIntro }: Prop
             className={`${door} bg-[color-mix(in_srgb,var(--axis-body-ink)_11%,transparent)] border-[color-mix(in_srgb,var(--axis-body-ink)_40%,transparent)]`}
           >
             <Anchor size={20} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-[var(--axis-body-ink)]" />
-            {text(el ? 'Κάτι μικρό, τώρα' : 'Something small, now', el ? 'Βύθιση στη Βαρύτητα · 20 δευτ.' : 'Sinking into Gravity · 20 sec')}
+            {text(el ? 'Κάτι μικρό, τώρα' : 'Something small, now', el ? 'Βήμα 1 από 4 · Βύθιση στη Βαρύτητα · 20 δευτ.' : 'Step 1 of 4 · Sinking into Gravity · 20 sec')}
             {chevron}
           </Link>
         </li>
@@ -113,8 +149,8 @@ export default function HomeWelcome({ el, again, onWay, onClose, onIntro }: Prop
           {el ? 'Η εφαρμογή σε 3 κάρτες' : 'The app in 3 cards'}
         </button>
       ) : (
-        <p className="mt-2.5 px-0.5 text-[12.5px] leading-snug text-ink/65">
-          {el ? 'Θα το βρεις ξανά στο Μενού › Βοήθεια.' : 'You can find this again in Menu › Help.'}
+        <p className="mt-2.5 px-0.5 text-[13px] leading-snug text-ink/75" data-testid="home-welcome-trust">
+          {el ? 'Δωρεάν, χωρίς λογαριασμό. Ό,τι γράφεις μένει στη συσκευή σου.' : 'Free, with no account. What you write stays on your device.'}
         </p>
       )}
     </section>

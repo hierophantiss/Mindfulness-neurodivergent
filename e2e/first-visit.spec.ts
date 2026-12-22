@@ -10,7 +10,7 @@ import { asReturningVisitor } from './helpers';
 const T = {
   el: {
     label: 'Πρώτη φορά εδώ', close: 'Όχι τώρα', small: /Κάτι μικρό, τώρα/, book: /Να μάθω τη μέθοδο/, tour: /Να δω πού είναι τι/,
-    foot: 'Θα το βρεις ξανά στο Μενού › Βοήθεια.', ok: 'Εντάξει, κατάλαβα', tourName: 'Ξενάγηση στην αρχική',
+    foot: 'Δωρεάν, χωρίς λογαριασμό. Ό,τι γράφεις μένει στη συσκευή σου.', steps: 'Τα πρώτα τέσσερα βήματα', stepsClose: 'Κλείσε τα πρώτα βήματα', over: 'Γνώρισες και τους τέσσερις άξονες', method: /Μία μέθοδος, τέσσερις άξονες/, start: /^Ξεκίνα ·/, end: 'Τέλος', ok: 'Εντάξει, κατάλαβα', tourName: 'Ξενάγηση στην αρχική',
     feelings: ['Ένταση', 'Ηρεμία', 'Μούδιασμα', 'Δεν ξέρω'], cat: 'Συνοδός: τι κάνω τώρα;',
     notes: {
       chapters: 'Ξεκίνα από το Κεφάλαιο 1, το Σώμα. Οι Κάρτες και η Κουνελότρυπα είναι για αργότερα.',
@@ -21,7 +21,7 @@ const T = {
   },
   en: {
     label: 'First time here', close: 'Not now', small: /Something small, now/, book: /Learn the method/, tour: /See where things are/,
-    foot: 'You can find this again in Menu › Help.', ok: 'OK, got it', tourName: 'A tour of the home page',
+    foot: 'Free, with no account. What you write stays on your device.', steps: 'The first four steps', stepsClose: 'Close the first steps', over: 'You have met all four axes', method: /One method, four axes/, start: /^Start ·/, end: 'Done', ok: 'OK, got it', tourName: 'A tour of the home page',
     feelings: ['Tension', 'Calm', 'Numbness', 'Not sure'], cat: 'Companion: what now?',
     notes: {
       chapters: 'Start with Chapter 1, the Body. The Cards and the Rabbit Hole are for later.',
@@ -69,6 +69,8 @@ for (const lang of ['el', 'en'] as const) {
       await expect(card.getByText(t.label, { exact: true })).toBeVisible();
       await expect(card.getByRole('heading', { level: 2 })).toHaveText(lang === 'el' ? 'Από πού θες να ξεκινήσεις;' : 'Where would you like to start?');
       await expect(card.getByText(t.foot)).toBeVisible();
+      // The method is said once: the line under the greeting waits for the card to go.
+      await expect(page.getByRole('link', { name: t.method })).toHaveCount(0);
       // In the flow, after the greeting and before "How do you feel right now?".
       const cardBox = (await card.boundingBox())!;
       const feel = (await page.locator('#home-checkin-title').boundingBox())!;
@@ -84,22 +86,78 @@ for (const lang of ['el', 'en'] as const) {
       await axe(page, '[data-testid="home-welcome"]');
     });
 
-    test('"Something small, now" starts the 20-second gravity practice, and the card is gone after', async ({ page }) => {
+    test('"Something small, now" opens the 20-second gravity practice; coming back without doing it, the card is still there', async ({ page }) => {
       await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
       await page.getByTestId('home-welcome').getByRole('link', { name: t.small }).click();
       await expect(page).toHaveURL(new RegExp(`/${lang}/practice/body/gravity-sink`));
-      await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
-      await expect(page.locator('#home-checkin-title')).toBeVisible();
-      await expect(page.getByTestId('home-welcome')).toHaveCount(0);
+      await page.goBack();
+      await expect(page.getByTestId('home-welcome')).toBeVisible();
     });
 
-    test('"Learn the method" opens Chapter 1, and the card is gone after', async ({ page }) => {
+    test('the first four steps: each practice leads to the next, the home page lights them, and after the fourth they are over', async ({ page }) => {
+      test.setTimeout(90_000);
+      // (The clock is held, so each page is opened by its address: the taps are checked by their links.)
+      await page.clock.install();
+      await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+      await page.getByTestId('home-welcome').getByRole('link', { name: t.small }).click();
+      await page.getByRole('button', { name: t.start }).click();
+      await page.clock.runFor(22_000);
+      const next = page.getByTestId('after-step').getByTestId('first-steps-next');
+      await expect(next).toHaveAttribute('href', `/${lang}/practice/breath/breath-5-5?dose=rhythm-5-5`);
+      await axe(page, '[data-testid="after-step"]');
+      // After "Tension" what fits is the answer's own suggestion, not the next step.
+      await page.getByRole('button', { name: t.feelings[0], exact: true }).click();
+      await expect(next).toHaveCount(0);
+
+      // The home page: one step lit, the next to tap, and the cat is back.
+      await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+      const steps = page.getByTestId('home-first-steps');
+      await expect(steps.getByRole('heading', { level: 2 })).toHaveText(t.steps);
+      await expect(steps.locator('[data-done="true"]')).toHaveCount(1);
+      await expect(page.getByTestId('home-welcome')).toHaveCount(0);
+      await axe(page, '[data-testid="home-first-steps"]');
+      await expect(steps.getByTestId('first-steps-next')).toHaveAttribute('href', `/${lang}/practice/breath/breath-5-5?dose=rhythm-5-5`);
+      await page.goto(`/${lang}/practice/breath/breath-5-5?dose=rhythm-5-5`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: lang === 'el' ? 'Ξεκίνα' : 'Start', exact: true }).click();
+      for (let i = 0; i < 30 && !(await next.isVisible()); i++) await page.clock.runFor(3_000);
+      await expect(next).toHaveAttribute('href', `/${lang}/practice/focus/triple-anchor`);
+      await page.goto(`/${lang}/practice/focus/triple-anchor`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: t.start }).click();
+      await page.clock.runFor(62_000);
+      await expect(next).toHaveAttribute('href', `/${lang}/practice/space/far-gaze`);
+      await page.goto(`/${lang}/practice/space/far-gaze`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: t.start }).click();
+      await page.clock.runFor(62_000);
+      await expect(page.getByTestId('after-step').getByRole('link')).toHaveCount(2);
+
+      await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+      await expect(steps.getByRole('heading', { level: 2 })).toHaveText(t.over);
+      await expect(steps.locator('[data-done="true"]')).toHaveCount(4);
+      await steps.getByRole('link').last().click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/program`));
+      await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
+      await expect(page.locator('#home-checkin-title')).toBeVisible();
+      await expect(steps).toHaveCount(0);
+    });
+
+    test('"Learn the method" opens Chapter 1; after it the card is the first four steps, and its × ends them', async ({ page }) => {
       await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
       await page.getByTestId('home-welcome').getByRole('link', { name: t.book }).click();
       await expect(page).toHaveURL(new RegExp(`/${lang}/chapters/1`));
+      // (Opened, not only passed by: the page keeps where you are after a moment.)
+      await expect(page.locator('main h1').first()).toBeVisible();
+      await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mindful_companion_v5') || '{}').chapterProgress || {}))).toContain('1');
       await page.goto(`/${lang}`, { waitUntil: 'networkidle' });
       await expect(page.locator('#home-checkin-title')).toBeVisible();
       await expect(page.getByTestId('home-welcome')).toHaveCount(0);
+      const steps = page.getByTestId('home-first-steps');
+      await expect(steps.locator('[data-done="true"]')).toHaveCount(0);
+      await expect(steps.getByTestId('first-steps-next')).toHaveAttribute('href', `/${lang}/practice/body/gravity-sink`);
+      await steps.getByRole('button', { name: t.stepsClose }).click();
+      await expect(steps).toHaveCount(0);
+      await page.reload({ waitUntil: 'networkidle' });
+      await expect(page.locator('#home-checkin-title')).toBeVisible();
+      await expect(steps).toHaveCount(0);
     });
 
     test('"See where things are" starts the 4-stop tour; its first stop frames the four answers', async ({ page }) => {
@@ -109,9 +167,9 @@ for (const lang of ['el', 'en'] as const) {
       await expect(tour.getByText('1 / 4')).toBeVisible();
       await expect(page.getByTestId('home-welcome')).toHaveCount(0);
       await stopOneFramesTheCheckin(page, t.feelings);
-      await page.reload({ waitUntil: 'networkidle' });
-      await expect(page.locator('#home-checkin-title')).toBeVisible();
-      await expect(page.getByTestId('home-welcome')).toHaveCount(0);
+      // After the tour, the card is there again: from where to start.
+      await tour.getByRole('button', { name: lang === 'el' ? 'Παράλειψη' : 'Skip' }).click();
+      await expect(page.getByTestId('home-welcome')).toBeVisible();
     });
 
     test('× ("Not now") puts the card away for good, and the cat comes back', async ({ page }) => {

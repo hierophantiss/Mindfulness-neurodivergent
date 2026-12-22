@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import { asReturningVisitor } from './helpers';
 
-// Under the book card on the home page: "Continue: <the last practice> · today →"
+// Under the book card on the home page: "Again: <the last practice> · today →"
 // and «What you have read». On a 390px phone the practice's name was cut to a
-// few letters («Συνέχισε: Δέν… · σήμερα →»): it must always read whole.
+// few letters («Ξανά: Δέν… · σήμερα →»): it must always read whole.
 
 /** Someone who is reading Chapter 1 and did one practice today. */
 async function seed(page: Page, itemId: string, easyRead = false) {

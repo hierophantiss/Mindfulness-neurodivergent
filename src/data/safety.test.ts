@@ -116,5 +116,8 @@ describe('the safety review (12/12/2026)', () => {
   it('the shared stop line, in both languages', () => {
     expect(STOP_LINE.el).toMatch(/σταμάτα/);
     expect(STOP_LINE.en).toMatch(/stop/);
+    // Shorter since 22/12, with every sign and the way back still in it.
+    for (const w of ['ζάλη', 'αέρας', 'απόσταση', 'κοίτα γύρω σου', 'πού στηρίζεσαι', 'Δεν χρειάζεται να τελειώσεις']) expect(STOP_LINE.el).toContain(w);
+    for (const w of ['dizziness', 'air', 'distant', 'look around you', 'holding you', 'do not need to finish']) expect(STOP_LINE.en).toContain(w);
   });
 });

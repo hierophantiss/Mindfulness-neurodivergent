@@ -1,6 +1,8 @@
 // The first visit: the home page shows a "First time here" card in its own
 // flow (never over the page): one method in four steps, and three ways to
-// start. It goes for good once a way is taken or it is put away. The three
+// start. Once something is begun it becomes "The first four steps"
+// (lib/firstSteps.ts), and it goes for good when those are over or it is put
+// away (the author, 22/12/2026: a tap alone does not lose it). The three
 // short welcome screens (who the app is for, that it is not therapy, no
 // streaks) open from About, the cat's sheet and the card itself when asked again.
 
@@ -66,7 +68,7 @@ export function newHere(storage: Storage = deviceStorage()): boolean {
   try { return storage.getItem(NEW_HERE_KEY) === '1'; } catch { return false; }
 }
 
-/** The home page's "First time here" card: for someone new who has not yet taken a way or put it away. */
+/** The home page's "First time here" card: for someone new until the first steps are over or it is put away. */
 export function showFirstWelcome(): boolean {
   return newHere() && !welcomeSeen();
 }
@@ -77,6 +79,11 @@ export function showFirstWelcome(): boolean {
 // card is closed, so a page that opens twice does not lose it.
 let askedAgain = false;
 export const WELCOME_AGAIN_EVENT = 'welcome-again';
+
+/** The card asked for again has been used: back to what the home page was showing. */
+export function endAskedAgain() {
+  askedAgain = false;
+}
 
 /** Show the "First time here" card again (the home page listens; go there too). */
 export function askWelcomeAgain() {

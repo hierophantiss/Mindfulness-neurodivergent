@@ -42,7 +42,7 @@ describe('who is new here', () => {
     expect(usedBefore()).toBe(false);
   });
 
-  it('the card goes for good once a way is taken or it is put away', () => {
+  it('the card goes for good once the first steps are over or it is put away', () => {
     noteFirstStart();
     expect(showFirstWelcome()).toBe(true);
     markWelcomeSeen();

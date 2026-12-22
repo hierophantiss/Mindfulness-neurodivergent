@@ -14,6 +14,7 @@ import { usePracticeVoice, voiceStepAt } from '../lib/practiceVoice';
 import { EvidenceLine } from '../components/EvidenceLine';
 import { ConceptText } from '../components/ConceptInfoOverlay';
 import AfterPractice from '../components/AfterPractice';
+import { stepAfter } from '../lib/firstSteps';
 import { DriftNote } from '../components/DriftNote';
 import { STOP_LINE } from '../data/safetyNotes';
 import { MICRODOSES_EXERCISES, type MicrodoseExercise } from '../data/microdoses';
@@ -99,7 +100,7 @@ function Exercise() {
   const { language } = useLanguage();
   const el = language !== 'en';
   const lang = el ? 'el' : 'en';
-  const { logActivity } = useActivityTracker();
+  const { logs, logActivity } = useActivityTracker();
   const { bell } = useAccessibility();
 
   // A microdose card links here by its own path; if there is no guided
@@ -128,6 +129,8 @@ function Exercise() {
   const guided = voiceOn && !!voice.timing;
   const total: number = guided ? Math.ceil(voice.timing!.duration) : exercise.duration;
   const done = elapsed >= total;
+  // Someone on their first four steps: what comes next.
+  const after = done ? stepAfter(logs, exercise.axis) : null;
   // The screen stays on while the timer runs, not when paused or done (lib/keepAwake).
   useKeepAwake(running);
 
@@ -209,7 +212,7 @@ function Exercise() {
     ? `${el ? 'Η εφαρμογή δεν παίζει ήχο: ο ήχος είναι γύρω σου.' : 'The app plays no sound: the sound is around you.'} ${endNote}`
     : guided
       ? `${el ? 'Μια φωνή σε οδηγεί, με ησυχία ανάμεσα.' : 'A voice guides you, with quiet in between.'} ${endNote}`
-      : `${el ? 'Σιωπηλή άσκηση: ακολούθησε τα βήματα.' : 'A silent practice: follow the steps.'} ${endNote}`;
+      : `${el ? 'Σιωπηλή άσκηση.' : 'A silent practice.'} ${endNote}`;
 
   return (
     <div className="flex flex-col flex-1 w-full">
@@ -231,10 +234,6 @@ function Exercise() {
           {exercise.desc && <> · {exercise.desc[lang]}</>}
         </p>
         <p className="mt-3 text-[12.5px] leading-snug text-ink/70 max-w-xs">{note}</p>
-        {/* When to stop, before starting (Space has the drift note below instead). */}
-        {exercise.axis !== 'space' && (
-          <p className="mt-2 text-[12.5px] leading-snug text-ink/70 max-w-xs" data-testid="stop-line">{STOP_LINE[lang]}</p>
-        )}
 
         {/* Space practices: the book's way back if opening feels like drifting away
             (Chapter 4), read before starting, above the timer. */}
@@ -274,7 +273,7 @@ function Exercise() {
             onClick={toggle}
             className={cn(
               'min-h-[48px] px-7 rounded-full flex items-center gap-2 text-[15px] font-medium transition-colors active:scale-[0.97]',
-              running ? 'bg-white/[0.06] border border-white/10 text-ink/85' : cn(theme.button, 'text-[#0f1117]')
+              running || after ? 'bg-white/[0.06] border border-white/10 text-ink/85' : cn(theme.button, 'text-[#0f1117]')
             )}
           >
             {running ? <Pause size={18} className="fill-current" /> : <Play size={18} className="fill-current" />}
@@ -313,6 +312,11 @@ function Exercise() {
           </p>
         )}
 
+        {/* When to stop, right under the button (Space has the drift note above instead). */}
+        {exercise.axis !== 'space' && !done && (
+          <p className="mt-4 text-[13px] leading-snug text-ink/70 max-w-xs" data-testid="stop-line">{STOP_LINE[lang]}</p>
+        )}
+
         {/* The step to do now */}
         {current && (
           <p aria-live="polite" className="mt-6 px-3 text-[18px] leading-relaxed text-ink/85 min-h-[3.5em]"><ConceptText text={current} /></p>
@@ -320,7 +324,7 @@ function Exercise() {
 
         {!running && !done && <EvidenceLine evidence={exercise.evidence} language={language} />}
 
-        {done && <AfterPractice axis={exercise.axis} language={language} className="w-full mt-4" />}
+        {done && <AfterPractice axis={exercise.axis} language={language} after={after} className="w-full mt-4" />}
 
         {/* All the steps */}
         {steps.length > 1 && (

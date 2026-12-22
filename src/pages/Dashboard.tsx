@@ -28,8 +28,9 @@ import { readingSpot, chaptersRead } from '../lib/readingSpot';
 import { useActivityTracker } from '../contexts/ActivityTrackerContext';
 import { PRACTICE_CATALOG } from '../data/practiceCatalog';
 import { SITE_NAME } from '../seo/head';
-import { showFirstWelcome, markWelcomeSeen, openWelcome, welcomeAskedAgain, setWelcomeCardUp, WELCOME_AGAIN_EVENT } from '../lib/welcome';
-import HomeWelcome, { type WelcomeWay } from '../components/HomeWelcome';
+import { showFirstWelcome, markWelcomeSeen, endAskedAgain, openWelcome, welcomeAskedAgain, setWelcomeCardUp, WELCOME_AGAIN_EVENT } from '../lib/welcome';
+import HomeWelcome, { HomeFirstSteps, type WelcomeWay } from '../components/HomeWelcome';
+import { stepsDone } from '../lib/firstSteps';
 import { revisitToday } from '../lib/revisit';
 import { localDay } from '../lib/activityLog';
 import { greetingPart } from '../lib/skyClock';
@@ -148,9 +149,10 @@ export default function Dashboard() {
     return () => window.removeEventListener('home-tour', start);
   }, []);
   const [bookOpen, setBookOpen] = useState(false);
-  // "First time here": the welcome card, for someone new until they take a
-  // way or put it away; and again when asked from Menu › Help. While it shows,
-  // it is the only voice on the page (the floating cat steps away).
+  // "First time here": the welcome card, for someone new; and again when asked
+  // from Menu › Help. While it shows, it is the only voice on the page (the
+  // floating cat steps away). Once a practice is done or the book is opened, it
+  // becomes "The first four steps", until those are over or it is put away.
   const [welcome, setWelcome] = useState<'first' | 'again' | null>(() => (showFirstWelcome() ? 'first' : welcomeAskedAgain() ? 'again' : null));
   useEffect(() => {
     const again = () => setWelcome('again');
@@ -159,12 +161,18 @@ export default function Dashboard() {
     window.addEventListener('welcome-seen', seen);
     return () => { window.removeEventListener(WELCOME_AGAIN_EVENT, again); window.removeEventListener('welcome-seen', seen); };
   }, []);
+  const axesDone = useMemo(() => stepsDone(logs), [logs]);
+  const begun = axesDone.size > 0 || spot.kind !== 'start';
+  // During the tour the card steps aside, and is there again after it.
+  const card = touring || !welcome ? null : welcome === 'first' && begun ? 'steps' : 'welcome';
   useEffect(() => {
-    setWelcomeCardUp(welcome !== null);
+    setWelcomeCardUp(card === 'welcome');
     return () => setWelcomeCardUp(false);
-  }, [welcome]);
+  }, [card]);
   const welcomeWay = (way: WelcomeWay) => {
-    markWelcomeSeen();
+    // Taking a way does not lose the card (22/12): only the × does, or the end of the four steps.
+    endAskedAgain();
+    if (welcome === 'again') setWelcome(showFirstWelcome() ? 'first' : null);
     if (way === 'tour') setTouring(true);
   };
   const welcomeAway = () => {
@@ -297,14 +305,17 @@ export default function Dashboard() {
           <GreetingTag className="font-display sky-text text-[38px] short:text-[33px] max-[359px]:text-[34px] leading-[1.05] text-ink desk:text-[60px] desk:leading-none">
             {greeting}
           </GreetingTag>
-          {/* The method in one line: one way, many ways in. */}
-          <Link to="/method" className="sky-text mt-2 inline-flex items-center gap-1.5 min-h-[44px] text-[15px] leading-snug text-ink/75 hover:text-ink transition-colors desk:mt-3 desk:text-[18px]">
-            <span>{el ? 'Μία μέθοδος, τέσσερις άξονες. Δες πώς δουλεύει' : 'One method, four axes. See how it works'}</span>
-            <ArrowRight size={15} aria-hidden="true" className="shrink-0 opacity-70" />
-          </Link>
+          {/* The method in one line: one way, many ways in. (Not beside the first-visit card, which says it.) */}
+          {!card && (
+            <Link to="/method" className="sky-text mt-2 inline-flex items-center gap-1.5 min-h-[44px] text-[15px] leading-snug text-ink/75 hover:text-ink transition-colors desk:mt-3 desk:text-[18px]">
+              <span>{el ? 'Μία μέθοδος, τέσσερις άξονες. Δες πώς δουλεύει' : 'One method, four axes. See how it works'}</span>
+              <ArrowRight size={15} aria-hidden="true" className="shrink-0 opacity-70" />
+            </Link>
+          )}
         </div>
 
-        {welcome && (
+        {card === 'steps' && <HomeFirstSteps el={el} done={axesDone} onClose={welcomeAway} />}
+        {card === 'welcome' && (
           <HomeWelcome el={el} again={welcome === 'again'} onWay={welcomeWay} onClose={welcomeAway} onIntro={openWelcome} />
         )}
 
@@ -382,7 +393,7 @@ export default function Dashboard() {
                 ) : lastPractice && (
                   <Link to={lastPractice.path} className="flex items-center min-w-0 max-w-full min-h-[44px] py-1.5 text-ink/80 hover:text-ink transition-colors">
                     <span className="min-w-0 leading-snug line-clamp-2">
-                      <span className="text-ink/65">{el ? 'Συνέχισε:' : 'Continue:'}</span>{' '}
+                      <span className="text-ink/65">{el ? 'Ξανά:' : 'Again:'}</span>{' '}
                       <span data-testid="home-last-practice-title">{keepRhythm(lastPractice.title)}</span>
                       <span className="whitespace-nowrap text-ink/65">
                         <span className="max-[359px]:hidden"> · {lastPractice.when}</span>
