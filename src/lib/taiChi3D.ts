@@ -16,6 +16,8 @@ import {
   FIGURE_H, UPPER_ARM, FOREARM, SHOULDER_Y, SHOULDER_HALF, HEART_Y, HEM_Y, KNEE_Y, ANKLE_Y, TREE,
 } from './taiChiPose';
 import { readHeroColors, hexRgb, rgba } from './heroColors';
+import { type Cloth, foldPixels } from './heroCloth';
+import { footShape, handShape, type Shape } from './heroHands';
 
 export interface TaiChi3DState {
   bf: number;
@@ -113,10 +115,10 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   }
   fitCamera();
 
-  scene.add(new THREE.HemisphereLight(C.lavender, C.groundLight, 1.35));
-  const keyLight = new THREE.DirectionalLight(C.keyLight, 1.25);
-  keyLight.position.set(1.6, 3.4, 3.0); scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight(C.lavender, 0.7);
+  scene.add(new THREE.HemisphereLight(C.lavender, C.groundLight, 1.7));
+  const keyLight = new THREE.DirectionalLight(C.keyLight, 2.5);
+  keyLight.position.set(2.4, 3.6, 2.6); scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(C.lavender, 0.8);
   fillLight.position.set(-2.2, 2.0, 2.2); scene.add(fillLight);
   const rimLight = new THREE.DirectionalLight(C.gold, 0.95);
   rimLight.position.set(-1.5, 2.8, -2.6); scene.add(rimLight);
@@ -149,11 +151,42 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     return material;
   }
 
+  // The cloth's folds, as height maps: only the light on it changes.
+  function folds(kind: Cloth) {
+    const W = 256, H = 256;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d')!;
+    const img = ctx.createImageData(W, H);
+    img.data.set(foldPixels(kind, W, H));
+    ctx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    // Round the trunk the map meets itself; on a limb it is mirrored, and ends at the sides.
+    tex.wrapS = kind === 'torso' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+    return tex;
+  }
+  // The shader reads a map's slope from pixel to pixel, so the folds are set by
+  // the size of the picture and look the same on every screen (sizeFolds).
+  const folded: { m: THREE.MeshStandardMaterial; k: number }[] = [];
+  const sizeFolds = () => {
+    const px = renderer.domElement.height / 900;
+    for (const f of folded) f.m.bumpScale = f.k * px;
+  };
+
   const hoodieMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
     color: C.hoodie, // the green hoodie, between the 2D one's light and shade
     roughness: 0.76,
     metalness: 0.03
   }), 0.34);
+  // The same cloth, folded as it falls on the trunk and on the arms.
+  const withFolds = (m: THREE.MeshStandardMaterial, kind: Cloth, rim: number, k: number) => {
+    const f = applySoftGoldRim(m.clone(), rim);
+    f.bumpMap = folds(kind);
+    folded.push({ m: f, k });
+    return f;
+  };
+  const torsoMat = withFolds(hoodieMat, 'torso', 0.34, 6);
+  const sleeveMat = withFolds(hoodieMat, 'sleeve', 0.34, 3);
 
   const hoodiePocketMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
     color: C.pocket,
@@ -180,6 +213,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     roughness: 0.82,
     metalness: 0.02
   }), 0.28);
+  const legMat = withFolds(pantsMat, 'leg', 0.28, 3.4);
+  sizeFolds();
 
   const cuffMat = applySoftGoldRim(new THREE.MeshStandardMaterial({
     color: C.cuff,
@@ -190,12 +225,6 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const skinMat = new THREE.MeshStandardMaterial({
     color: C.skin,
     roughness: 0.64,
-    metalness: 0.0
-  });
-
-  const skinShadowMat = new THREE.MeshStandardMaterial({
-    color: C.skinShade,
-    roughness: 0.68,
     metalness: 0.0
   });
 
@@ -286,8 +315,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const torsoPts = torsoProfile.getPoints(24);
   const TORSO_Z = 0.67; // the torso's depth, against its width
   const torsoMesh = new THREE.Mesh(
-    new THREE.LatheGeometry(torsoPts, 22),
-    hoodieMat
+    new THREE.LatheGeometry(torsoPts, 32),
+    torsoMat
   );
   // The torso's radius at a height above the hem (its own profile), for the
   // details that lie on it: the pocket and the drawstrings.
@@ -321,7 +350,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     new THREE.Vector2(torsoR(HEM_TOP) + HEM_LIFT, HEM_TOP),
     new THREE.Vector2(torsoR(HEM_TOP + 0.0025) + 0.0008, HEM_TOP + 0.0025),
   );
-  const hemBand = new THREE.Mesh(new THREE.LatheGeometry(hemProfile, 22), pantsMat);
+  const hemBand = new THREE.Mesh(new THREE.LatheGeometry(hemProfile, 32), pantsMat);
   hemBand.position.set(0, torsoBaseY, 0);
   hemBand.scale.set(1.0, 1.0, TORSO_Z);
   upperGroup.add(hemBand);
@@ -398,17 +427,17 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
   // Rainbow Infinity Symbol on Heart (from TaiChiHero.tsx)
   const infinityGroup = new THREE.Group();
-  infinityGroup.position.set(0, to3DY(HEART_Y), 0.132);
   upperGroup.add(infinityGroup);
 
   const infinityCurve = (() => {
     const pts: THREE.Vector3[] = [];
     const s = 0.056;
-    for (let i = 0; i <= 40; i++) {
+    for (let i = 0; i < 40; i++) { // (closed: the last point is not the first again)
       const u = (i / 40) * Math.PI * 2;
       const sn = Math.sin(u), cs = Math.cos(u);
       const d = 1 + sn * sn;
-      pts.push(new THREE.Vector3((s * Math.SQRT2 * cs) / d, (s * Math.SQRT2 * sn * cs) / d, 0));
+      // It lies on the chest and follows its curve.
+      pts.push(onTorso((s * Math.SQRT2 * cs) / d, to3DY(HEART_Y) - torsoBaseY + (s * Math.SQRT2 * sn * cs) / d, 0.004, new THREE.Vector3()));
     }
     return new THREE.CatmullRomCurve3(pts, true);
   })();
@@ -440,13 +469,39 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
 
   const infinityMesh = new THREE.Mesh(
     infinityGeo,
-    new THREE.MeshBasicMaterial({ vertexColors: true })
+    // As the app's sign, never through the scene's light (which paled it).
+    new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
   );
   infinityGroup.add(infinityMesh);
 
+  // Its glow: a soft band on the cloth under the sign, fading out to both
+  // sides, so it never lies over the sign's colours.
+  const auraGeo = (() => {
+    const N = 72, HALF = 0.021;
+    const pos: number[] = [], col: number[] = [], idx: number[] = [];
+    const gold = new THREE.Color(C.gold);
+    const p = new THREE.Vector3(), t = new THREE.Vector3(), q = new THREE.Vector3();
+    for (let i = 0; i <= N; i++) {
+      infinityCurve.getPointAt((i % N) / N, p); infinityCurve.getTangentAt((i % N) / N, t);
+      const l = Math.hypot(t.x, t.y) || 1;
+      for (const k of [-1, 0, 1]) {
+        onTorso(p.x - (t.y / l) * HALF * k, p.y - torsoBaseY + (t.x / l) * HALF * k, 0.0016, q);
+        pos.push(q.x, q.y, q.z); col.push(gold.r, gold.g, gold.b, k === 0 ? 1 : 0);
+      }
+    }
+    for (let i = 0; i < N; i++) for (const k of [0, 1]) {
+      const a = i * 3 + k, b = a + 1, c = a + 3, d = c + 1;
+      idx.push(a, b, c, b, d, c);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+    g.setIndex(idx);
+    return g;
+  })();
   const infinityAura = new THREE.Mesh(
-    new THREE.TubeGeometry(infinityCurve, 28, 0.013, 6, true),
-    new THREE.MeshBasicMaterial({ color: C.gold, transparent: true, opacity: 0.25 })
+    auraGeo,
+    new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })
   );
   infinityGroup.add(infinityAura);
 
@@ -460,6 +515,12 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   hoodCollar.rotation.z = Math.PI * 0.72; // open V-neck toward +Z front
   hoodCollar.position.set(0, collarY, -0.004);
   hoodCollar.scale.set(1.06, 0.94, 0.84);
+  // Its two ends are rounded.
+  for (const end of [0, Math.PI * 1.56]) {
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 10), hoodOuterMat);
+    tip.position.set(0.104 * Math.cos(end), 0.104 * Math.sin(end), 0);
+    hoodCollar.add(tip);
+  }
   upperGroup.add(hoodCollar);
 
   const neckMesh = new THREE.Mesh(
@@ -483,11 +544,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   headSphere.position.set(0, -0.004, -0.004);
   headGroup.add(headSphere);
 
-  // Deep draped green hood framing the face cleanly toward +Z
-  const hoodOuter = new THREE.Mesh(
-    new THREE.SphereGeometry(0.146, 24, 18, Math.PI * 0.78, Math.PI * 1.44, 0, Math.PI * 0.92),
-    hoodOuterMat
-  );
+  // The hood: one shell from the back of the head to the opening, its edge
+  // turning in under the rolled rim, so there is no gap round the face (nor
+  // above it, when the bow shows the hood from the top).
+  const hoodProfile: THREE.Vector2[] = [];
+  for (let i = 0; i <= 16; i++) {
+    const a = Math.PI * (1 - (i / 16) * 0.64); // from the back (π) to the opening
+    hoodProfile.push(new THREE.Vector2(Math.max(0.0001, 0.146 * Math.sin(a)), 0.146 * Math.cos(a)));
+  }
+  hoodProfile.push(new THREE.Vector2(0.130, 0.068), new THREE.Vector2(0.116, 0.072));
+  const hoodOuter = new THREE.Mesh(new THREE.LatheGeometry(hoodProfile, 32).rotateX(Math.PI / 2), hoodOuterMat);
   hoodOuter.rotation.x = 0.08;
   hoodOuter.scale.set(1.04, 1.16, 1.12);
   hoodOuter.position.set(0, 0.006, -0.004);
@@ -556,6 +622,17 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
     geo.setIndex(indices);
+    // For the folds: along the limb, and across it from side to side (front and
+    // back alike), so the map meets itself all the way round.
+    const uv = new Float32Array(vertCount * 2);
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < radSegs; j++) {
+        const k = (i * radSegs + j) * 2;
+        uv[k] = Math.acos(Math.cos((j / radSegs) * Math.PI * 2)) / Math.PI;
+        uv[k + 1] = i / (rings - 1);
+      }
+    }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 
     const cosTable = new Float32Array(radSegs);
     const sinTable = new Float32Array(radSegs);
@@ -673,6 +750,15 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     legRadii[i] = t === 0 ? 0.068 : (0.090 * (1 - t) + 0.046 * t);
   }
 
+  /** Hands and feet (heroHands.ts), ready to draw. */
+  function toGeometry(shape: Shape) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(shape.pos, 3));
+    g.setIndex(shape.index);
+    g.computeVertexNormals();
+    return g;
+  }
+
   // Each foot hangs from its ankle (`ankleRoot`, at the end of the trouser
   // leg), so a foot can lift (the Tree); standing, the ankle is still and the
   // foot flat on the earth, exactly as before.
@@ -694,32 +780,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     footGroup.rotation.y = side * 0.13;
     footPivot.add(footGroup);
 
-    const heel = new THREE.Mesh(new THREE.SphereGeometry(0.031, 10, 10), skinMat);
-    heel.scale.set(0.96, 0.87, 1.05);
-    heel.position.set(0, 0.027, 0);
-    footGroup.add(heel);
-
-    const midfoot = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.082, 6, 10), skinMat);
-    midfoot.rotation.x = Math.PI / 2;
-    midfoot.scale.set(1.18, 1.0, 0.60);
-    midfoot.position.set(0, 0.019, 0.056);
-    footGroup.add(midfoot);
-
-    const forefoot = new THREE.Mesh(new THREE.CapsuleGeometry(0.031, 0.042, 6, 10), skinMat);
-    forefoot.rotation.x = Math.PI / 2;
-    forefoot.scale.set(1.25, 1.0, 0.42);
-    forefoot.position.set(0, 0.014, 0.114);
-    footGroup.add(forefoot);
-
-    const instep = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.034, 0.078, 10), skinMat);
-    instep.rotation.x = 0.96;
-    instep.scale.set(0.95, 1.0, 0.72);
-    instep.position.set(0, 0.042, 0.042);
-    footGroup.add(instep);
-
-    const ankleJoint = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), skinShadowMat);
-    ankleJoint.position.set(0, 0.064 - ANKLE_3Y, 0);
-    ankleRoot.add(ankleJoint);
+    footGroup.add(new THREE.Mesh(toGeometry(footShape(-side)), skinMat));
 
     const ankleShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.030, 0.082, 12), skinMat);
     ankleShaft.position.set(0, 0.095 - ANKLE_3Y, 0);
@@ -729,9 +790,15 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     cuff.position.set(0, 0.132 - ANKLE_3Y, 0);
     ankleRoot.add(cuff);
 
-    const legLimb = createSweptLimbMesh(LEG_RINGS, 12, legRadii, pantsMat);
+    const legLimb = createSweptLimbMesh(LEG_RINGS, 14, legRadii, legMat);
     return { legLimb, xFoot, footZ, ankleRoot, footPivot };
   }
+
+  // The seat of the trousers: it joins the two legs under the hoodie and
+  // follows the hips, so no light shows between them when the body rises.
+  const pelvis = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), pantsMat);
+  pelvis.scale.set(0.160, 0.084, 0.100);
+  figureGroup.add(pelvis);
 
   const leftLeg = createLegObjects(-1);
   const rightLeg = createLegObjects(1);
@@ -742,8 +809,9 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const armRadii = new Float32Array(ARM_RINGS);
   for (let i = 0; i < ARM_RINGS; i++) {
     const t = i / (ARM_RINGS - 1);
-    if (i === 0) armRadii[i] = 0.042; // rounded shoulder cap tucked cleanly inside hoodie
-    else armRadii[i] = 0.068 * (1 - t) + 0.045 * t;
+    // A rounded shoulder, sunk into the hoodie, then the sleeve narrowing to the cuff.
+    const round = i === 0 ? 0.62 : i === 1 ? 0.9 : 1;
+    armRadii[i] = (0.070 * (1 - t) + 0.045 * t) * round;
   }
 
   // The wrist's ribbed cuff, its edges rounded (along +y, towards the hand).
@@ -761,42 +829,29 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   })();
 
   function createArmObjects(side: number) {
-    const armLimb = createSweptLimbMesh(ARM_RINGS, 12, armRadii, hoodieMat);
+    const armLimb = createSweptLimbMesh(ARM_RINGS, 14, armRadii, sleeveMat);
     const cuff = new THREE.Mesh(new THREE.LatheGeometry(cuffProfile, 16), pantsMat);
 
     const handGroup = new THREE.Group();
-    const wristBridge = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.020, 0.026, 0.040, 12),
-      skinShadowMat
-    );
-    wristBridge.scale.set(1.05, 1.0, 0.68);
-    wristBridge.position.set(0, -0.004, 0);
-    handGroup.add(wristBridge);
-
-    const wristJoint = new THREE.Mesh(new THREE.SphereGeometry(0.021, 10, 10), skinMat);
-    wristJoint.scale.set(1.05, 0.85, 0.68);
-    wristJoint.position.set(0, 0.011, 0);
-    handGroup.add(wristJoint);
-
-    const palmCore = new THREE.Mesh(new THREE.CapsuleGeometry(0.023, 0.056, 6, 12), skinMat);
-    palmCore.scale.set(1.18, 1.0, 0.42);
-    palmCore.position.set(0, 0.054, 0);
-    handGroup.add(palmCore);
-
-    const fingersTip = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.040, 6, 10), skinMat);
-    fingersTip.scale.set(1.12, 1.0, 0.34);
-    fingersTip.position.set(0, 0.106, 0);
-    handGroup.add(fingersTip);
-
-    // A small, rounded thumb on the inner side (mirrored on the left hand).
-    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0105, 0.020, 4, 10), skinMat);
-    thumb.scale.set(0.95, 1.0, 0.80);
-    thumb.position.set(-side * 0.0235, 0.043, 0.006);
-    thumb.rotation.z = side * 0.42;
-    handGroup.add(thumb);
+    // Open and at rest, the same points: `setRest` mixes the two (only when it changes).
+    const open = toGeometry(handShape(-side, 0)), rest = toGeometry(handShape(-side, 1));
+    const geo = open.clone();
+    handGroup.add(new THREE.Mesh(geo, skinMat));
+    let shown = 0;
+    handGroup.scale.setScalar(1.1);
+    const setRest = (k: number) => {
+      if (Math.abs(k - shown) < 0.004) return;
+      shown = k;
+      for (const name of ['position', 'normal'] as const) {
+        const a = open.attributes[name].array, b = rest.attributes[name].array;
+        const to = geo.attributes[name] as THREE.BufferAttribute;
+        for (let n = 0; n < a.length; n++) to.array[n] = a[n] + (b[n] - a[n]) * k;
+        to.needsUpdate = true;
+      }
+    };
 
     figureGroup.add(cuff, handGroup);
-    return { armLimb, cuff, handGroup };
+    return { armLimb, cuff, handGroup, setRest };
   }
 
   const leftArm = createArmObjects(-1);
@@ -870,6 +925,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const z = (shoulder3.z + hand3.z) * 0.45 + 0.03;
     outVec.set(x, y, z);
   }
+
+  const SHOULDER_IN = 0.03;
 
   // The upper body turns about the hips (the bow folds there).
   const HIP_Y = to3DY(HEM_Y);
@@ -960,7 +1017,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const maxL = L1 + L2 - 0.004;
     if (L > maxL) { _ikD.multiplyScalar(maxL / L); h.copy(s).add(_ikD); L = maxL; }
     _ikD.divideScalar(Math.max(1e-6, L));
-    const a = (L1 * L1 + L * L - L2 * L2) / (2 * L1 * Math.max(1e-6, L));
+    const a = (L1 * L1 + L * L - L2 * L2) / (2 * Math.max(1e-6, L)); // along the line shoulder–hand
     const r = Math.sqrt(Math.max(0, L1 * L1 - a * a));
     _ikP.copy(pole).addScaledVector(_ikD, -pole.dot(_ikD)).normalize();
     outE.copy(s).addScaledVector(_ikD, a).addScaledVector(_ikP, r);
@@ -974,6 +1031,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const memo: PoseMemo = {};
   const startMs = performance.now();
   let prevMs = 0;
+  let fingerRest = 0.85;
   function update(nowMs: number) {
     const { bf, isRising, idle } = state;
     const type = state.movementType === 'taichi' ? '5-5' : state.movementType;
@@ -1048,14 +1106,19 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       _qFoot2.identity().slerp(_qFoot, smc(u / 0.7));
       up.footPivot.quaternion.copy(up.ankleRoot.quaternion).invert().multiply(_qFoot2);
     } else {
-      _hipL3.set(shift3X - 0.095, to3DY(HEM_Y - 3 + sinkY), 0);
-      _hipR3.set(shift3X + 0.095, to3DY(HEM_Y - 3 + sinkY), 0);
+      // (leanBackY: Lifting the Sky draws the whole body up; the hips go with it.)
+      const hipY = to3DY(HEM_Y - 3 + sinkY + leanBackY);
+      _hipL3.set(shift3X - 0.095, hipY, 0);
+      _hipR3.set(shift3X + 0.095, hipY, 0);
       const kneeZ = 0.022 + sinkY * 0.012 + bowBend * 0.03;
       _kneeL3.set(leftLeg.xFoot + shift3X * 0.55, to3DY(KNEE_Y + sinkY * 0.5 + bowBend * 1.5), kneeZ);
       _kneeR3.set(rightLeg.xFoot + shift3X * 0.55, to3DY(KNEE_Y + sinkY * 0.5 + bowBend * 1.5), kneeZ);
       _ankL3.set(leftLeg.xFoot, ANKLE_3Y, leftLeg.footZ);
       _ankR3.set(rightLeg.xFoot, ANKLE_3Y, rightLeg.footZ);
     }
+    pelvis.position.addVectors(_hipL3, _hipR3).multiplyScalar(0.5);
+    pelvis.position.y += 0.012 - 0.02 * bowBend;
+    pelvis.position.z = 0.012 * bowBend;
     updateSweptLimb(leftLeg.legLimb, _hipL3, _kneeL3, _ankL3, null);
     updateSweptLimb(rightLeg.legLimb, _hipR3, _kneeR3, _ankR3, null);
 
@@ -1076,8 +1139,10 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     } else {
       const yaw = isCloud ? turnK * 0.14 : 0;
       const shOffsetZ = Math.sin(yaw) * (SHOULDER_HALF - shInset) * SCALE;
-      _sL3.set(to3DX(pose.sL.x + shInset), to3DY(pose.sL.y + sinkY + 3), shOffsetZ);
-      _sR3.set(to3DX(pose.sR.x - shInset), to3DY(pose.sR.y + sinkY + 3), -shOffsetZ);
+      // (The arm grows from inside the shoulder: lower and further in as it hangs,
+      // so the sleeve runs into the hoodie without a corner.)
+      _sL3.set(to3DX(pose.sL.x + shInset) + SHOULDER_IN, to3DY(pose.sL.y + sinkY + 3), shOffsetZ);
+      _sR3.set(to3DX(pose.sR.x - shInset) - SHOULDER_IN, to3DY(pose.sR.y + sinkY + 3), -shOffsetZ);
       const hL = { x: pose.hL.x, y: pose.hL.y + sinkY }, hR = { x: pose.hR.x, y: pose.hR.y + sinkY };
       mapHand3D(hL, _hL3);
       mapHand3D(hR, _hR3);
@@ -1159,6 +1224,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       orientHand(arm, fingers, _hint);
     }
 
+    // The fingers: open where the palms push or meet, soft where they float or hang.
+    const restTo = natural || idle ? 0.85
+      : isBow ? 0.45
+      : isSky ? 0.55 - 0.45 * smc((bf - 0.45) / 0.4)
+      : isCloud ? 0.5
+      : type === TREE ? 0.45
+      : Math.max(0.05, 0.6 * (1 - meetW) * (1 - 0.6 * smc((bf - 0.3) / 0.5)));
+    fingerRest += (restTo - fingerRest) * Math.min(1, dtSec * 4);
+    leftArm.setRest(fingerRest); rightArm.setRest(fingerRest);
+
     // The light at the feet breathes.
     floorGlowLight.intensity = 0.26 + 0.14 * bf;
 
@@ -1224,7 +1299,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; lastFrame = 0; if (visible) wake(); });
   io.observe(mount);
-  const ro = new ResizeObserver(() => { fitCamera(); renderer.render(scene, camera); });
+  const ro = new ResizeObserver(() => { fitCamera(); sizeFolds(); renderer.render(scene, camera); });
   ro.observe(mount);
   const onVis = () => { lastFrame = 0; wake(); };
   document.addEventListener('visibilitychange', onVis);

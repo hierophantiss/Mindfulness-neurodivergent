@@ -18,7 +18,6 @@ export const HERO_3D_COLORS = {
   cuff: ['--tc-line', '#1b241d'],
   // Skin, and the dark of the hood
   skin: ['--tc3d-skin', '#e0a96f'],
-  skinShade: ['--tc3d-skin-shade', '#c88e58'],
   hoodVoid: ['--tc3d-void', '#05060a'],
   // Light: the app's soft gold and lavender, and the studio round the figure
   gold: ['--gold-top', '#f0d397'],

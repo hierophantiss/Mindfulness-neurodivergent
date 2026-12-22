@@ -177,7 +177,7 @@
        as its fallbacks): cloth, skin, the dark of the hood and the universe
        in it, and the lights of its small studio. */
     --tc3d-hoodie: #3b4d3f;  --tc3d-hood: #3f5243;  --tc3d-hood-inner: #1d261f;
-    --tc3d-skin: #e0a96f;  --tc3d-skin-shade: #c88e58;  --tc3d-void: #05060a;  --tc3d-gold-deep: #453615;
+    --tc3d-skin: #e0a96f;  --tc3d-void: #05060a;  --tc3d-gold-deep: #453615;
     --tc3d-studio: #0b1020;  --tc3d-ground-light: #161426;  --tc3d-key-light: #fff1d6;
     --tc3d-cosmos: #070816;  --tc3d-nebula: #8270cd;  --tc3d-starlight: #e6e2ff;  --tc3d-star-core: #fff6e1;
   }
