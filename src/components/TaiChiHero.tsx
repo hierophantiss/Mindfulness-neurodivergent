@@ -239,7 +239,7 @@ interface TaiChiHeroProps {
 
 // ── Light trails: each palm leaves a soft trail that fades in under a
 // second, so the path of the movement can be seen (the arc of the 5-5, the
-// Lotus's V, the circles of Cloud Hands). Kept as the last moments' palms.
+// Lotus's V, the arcs of 5-5). Kept as the last moments' palms.
 const TRAIL_MS = 900;
 // Lines kept ready for the trail (a point every 16 ms or more, for 900 ms: at most 57).
 const TRAIL_MAX = 64;

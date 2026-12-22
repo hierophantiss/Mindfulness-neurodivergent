@@ -462,40 +462,6 @@ export const BREATH_PATTERNS: BreathPattern[] = [
     ],
   },
   {
-    id: "tai-chi-cloud-hands",
-    stance: 'standing',
-    axis: 'body',
-    category: "movement",
-    hasBinaural: true,
-    title: { el: "Χέρια στα Σύννεφα (Τάι Τσι)", en: "Cloud Hands (Tai Chi)" },
-    subtitle: { el: "Ροή & Αρμονία", en: "Flow & Harmony" },
-    desc: {
-      el: "Η κλασική κίνηση Yun Shou. Γόνατα λίγο λυγισμένα. Με την εισπνοή στρίβεις από τη μέση προς τη μία πλευρά, με την εκπνοή προς την άλλη, και το βάρος πηγαίνει από το ένα πόδι στο άλλο. Το πάνω χέρι περνά μπροστά από το πρόσωπο, το κάτω μπροστά από την κοιλιά· στο τέλος κάθε στροφής αλλάζουν θέση, σαν να γυρίζεις μια μπάλα.",
-      en: "The classic Yun Shou movement. Knees slightly bent. With the inhale, turn from the waist to one side; with the exhale, to the other, as your weight moves from one foot to the other. The upper hand passes in front of the face, the lower one in front of the belly; at the end of each turn they change places, as if turning a ball.",
-    },
-    totalCycleDurationMs: 12000,
-    audioConfig: {
-      base: 200,
-      beat: 10,
-      pulse: 0,
-      ambientLayers: ['ocean', 'wind'],
-    },
-    phases: [
-      { dur: 6000, armFrom: 0, armTo: 1 },
-      { dur: 6000, armFrom: 1, armTo: 0 },
-    ],
-    labels: [
-      {
-        label: { el: "Εισπνοή", en: "Inhale" },
-        sub: { el: "στρίψε στη μία πλευρά (6s)", en: "turn to one side (6s)" },
-      },
-      {
-        label: { el: "Εκπνοή", en: "Exhale" },
-        sub: { el: "στρίψε στην άλλη (6s)", en: "turn to the other (6s)" },
-      },
-    ],
-  },
-  {
     id: "qigong-lifting-sky",
     stance: 'either',
     axis: 'body',

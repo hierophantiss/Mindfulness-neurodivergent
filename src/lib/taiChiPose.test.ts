@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { taiChiPose, type PoseMemo, UPPER_ARM } from './taiChiPose';
 
-const MOVES = ['5-5', 'deep-bow-5-5', 'lotus-bloom-5-5', 'be-like-a-flower-5-5', 'tai-chi-cloud-hands', 'qigong-lifting-sky'];
+const MOVES = ['5-5', 'deep-bow-5-5', 'lotus-bloom-5-5', 'be-like-a-flower-5-5', 'qigong-lifting-sky'];
 
 /** One breath, in small steps: the inhale (rising) then the exhale. */
 function* breath() {
@@ -25,8 +25,8 @@ describe('taiChiPose', () => {
     }
   });
 
-  it('keeps the two sides mirror images (all but Cloud Hands)', () => {
-    for (const movementType of MOVES.filter(m => m !== 'tai-chi-cloud-hands')) {
+  it('keeps the two sides mirror images', () => {
+    for (const movementType of MOVES) {
       const memo: PoseMemo = { type: movementType };
       for (const { bf, isRising } of breath()) {
         const p = taiChiPose({ bf, isRising, movementType, idle: false, natural: false, seated: false, sway: 0 }, memo);

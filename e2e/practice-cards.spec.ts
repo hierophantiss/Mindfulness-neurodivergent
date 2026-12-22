@@ -9,7 +9,7 @@ import { asReturningVisitor } from './helpers';
 test.beforeEach(async ({ page }) => asReturningVisitor(page));
 
 const LISTS: [string, string, string][] = [
-  ['/el/practice?category=movement', 'pattern-tai-chi-cloud-hands', 'Χέρια στα Σύννεφα (Τάι Τσι)'],
+  ['/el/practice?category=movement', 'pattern-qigong-lifting-sky', 'Σηκώνοντας τον Ουρανό (Qigong)'],
   ['/el/practice?category=breath', 'pattern-breath-5-5', '5-5'],
   ['/el/practice?category=vocal', 'pattern-bhramari-humming', 'Βουητό (Bhramari)'],
   ['/el/practice?axis=body', 'pattern-tai-chi-tree', 'Δέντρο'],
@@ -40,7 +40,7 @@ for (const [path, id, name] of LISTS) {
 
 test('the information on a card is a line of text, not pills', async ({ page }) => {
   await page.goto('/el/practice?category=movement', { waitUntil: 'networkidle' });
-  const info = page.locator('#pattern-tai-chi-cloud-hands-info');
+  const info = page.locator('#pattern-tai-chi-tree-info');
   await expect(info).toHaveText(/Όρθια\s·\s12″\sκύκλος\s·\sBinaural/);
   const pill = await info.locator('span').evaluateAll(els => els.some(e => {
     const s = getComputedStyle(e);
@@ -92,4 +92,9 @@ test('a practice opened from far down the list opens at its top', async ({ page 
   await expect(page.getByRole('button', { name: 'Ξεκίνα', exact: true }).first()).toBeVisible();
   await page.waitForTimeout(1200);
   expect(await main.evaluate(m => m.scrollTop)).toBe(0);
+});
+
+test('an old link to Cloud Hands (removed) opens Greeting the Infinite', async ({ page }) => {
+  await page.goto('/el/practice/breath/tai-chi-cloud-hands', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/el\/practice\/breath\/be-like-a-flower-5-5$/);
 });

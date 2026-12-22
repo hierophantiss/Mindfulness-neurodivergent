@@ -934,8 +934,6 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   }
 
   const SHOULDER_IN = 0.03;
-  /** How far the waist turns to each side in Cloud Hands. */
-  const WAIST = 0.22;
 
   // The upper body turns about the hips (the bow folds there).
   const HIP_Y = to3DY(HEM_Y);
@@ -1063,27 +1061,23 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const { leanBackY, bodyShift, bowBend, palmVis, meetW } = pose;
     const isBow = type === 'deep-bow-5-5' || type === 'bow';
     const isSky = type === 'qigong-lifting-sky';
-    const isCloud = type === 'tai-chi-cloud-hands';
     const isLotus = type === 'lotus-bloom-5-5' || type === 'lotus';
-    const turnK = bodyShift / 6;
     // The weight in the knees: the 2D sink, a little deeper here where the knees
-    // can be seen to bend; in Cloud Hands the body stays low, lowest as the
-    // weight passes from one foot to the other.
-    const sinkY = isCloud ? 2.6 + 1.1 * (1 - turnK * turnK) : pose.sinkY * 1.35;
+    // can be seen to bend.
+    const sinkY = pose.sinkY * 1.35;
     const shift3X = bodyShift * SCALE;
     const tSec = (nowMs - startMs) / 1000;
     const dtSec = prevMs ? Math.min(0.1, (nowMs - prevMs) / 1000) : 0;
     prevMs = nowMs;
 
-    // Upper body: the weight shift and waist turn (Cloud Hands), the bow from
+    // Upper body: the weight shift (the Tree), the bow from
     // the hips, the lift of the shoulders (Lifting the Sky) and the sink.
     const bowPitch = isBow ? Math.acos(Math.max(0.1, (38 - 34 * bowBend) / 38)) : 0;
     // (In the bow the hips go back as the head goes forward, so the weight stays over the feet.)
     const hipBack = -0.07 * bowBend;
     upperPivot.position.set(shift3X, HIP_Y - (leanBackY + sinkY) * SCALE, hipBack);
-    upperPivot.rotation.set(isBow ? bowPitch : isSky ? -0.05 * bf : 0, isCloud ? turnK * WAIST : 0, 0);
-    // In Cloud Hands the head turns on a little past the waist, after the upper hand.
-    headGroup.rotation.set(isSky ? -0.16 * bf : 0, isCloud ? turnK * 0.16 : 0, 0);
+    upperPivot.rotation.set(isBow ? bowPitch : isSky ? -0.05 * bf : 0, 0, 0);
+    headGroup.rotation.set(isSky ? -0.16 * bf : 0, 0, 0);
     // The chest opens a little with the inhale (the head keeps its shape).
     const breathe = natural || idle ? 0 : bf;
     upperGroup.scale.set(1 + 0.010 * breathe, 1, 1 + 0.045 * breathe);
@@ -1139,14 +1133,11 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       _qFoot2.identity().slerp(_qFoot, smc(u / 0.7));
       up.footPivot.quaternion.copy(up.ankleRoot.quaternion).invert().multiply(_qFoot2);
     } else {
-      // The hips: they sink and shift with the weight, turn a little with the
-      // waist, and stand a touch higher over the foot that carries it.
+      // The hips sink with the weight.
       // (leanBackY: Lifting the Sky draws the whole body up; the hips go with it.)
       const hipY = to3DY(HEM_Y - 3 + sinkY + leanBackY);
-      const roll = isCloud ? turnK * 0.012 : 0, yaw = isCloud ? turnK * WAIST * 0.55 : 0;
-      const hx = 0.095 * Math.cos(yaw), hz = 0.095 * Math.sin(yaw);
-      _hipL3.set(shift3X - hx, hipY - roll, hipBack + hz);
-      _hipR3.set(shift3X + hx, hipY + roll, hipBack - hz);
+      _hipL3.set(shift3X - 0.095, hipY, hipBack);
+      _hipR3.set(shift3X + 0.095, hipY, hipBack);
       _ankL3.set(leftLeg.xFoot, ANKLE_3Y, leftLeg.footZ);
       _ankR3.set(rightLeg.xFoot, ANKLE_3Y, rightLeg.footZ);
       // The knees: thigh and shin keep their length, so as the hips come down
@@ -1176,12 +1167,10 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       solveArm3D(_sL3, _hL3, _pole.set(-1, 0, -0.3), _eL3);
       solveArm3D(_sR3, _hR3, _pole.set(1, 0, -0.3), _eR3);
     } else {
-      const yaw = isCloud ? turnK * WAIST : 0;
-      const shOffsetZ = Math.sin(yaw) * (SHOULDER_HALF - shInset) * SCALE;
       // (The arm grows from inside the shoulder: lower and further in as it hangs,
       // so the sleeve runs into the hoodie without a corner.)
-      _sL3.set(to3DX(pose.sL.x + shInset) + SHOULDER_IN, to3DY(pose.sL.y + sinkY + 3), shOffsetZ);
-      _sR3.set(to3DX(pose.sR.x - shInset) - SHOULDER_IN, to3DY(pose.sR.y + sinkY + 3), -shOffsetZ);
+      _sL3.set(to3DX(pose.sL.x + shInset) + SHOULDER_IN, to3DY(pose.sL.y + sinkY + 3), 0);
+      _sR3.set(to3DX(pose.sR.x - shInset) - SHOULDER_IN, to3DY(pose.sR.y + sinkY + 3), 0);
       const hL = { x: pose.hL.x, y: pose.hL.y + sinkY }, hR = { x: pose.hR.x, y: pose.hR.y + sinkY };
       mapHand3D(hL, _hL3);
       mapHand3D(hR, _hR3);
@@ -1201,9 +1190,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       }
       // Fingers pointing to each other: the hands stay far enough apart that
       // the fingertips never cross (palms that meet point up instead).
-      // (Not in Cloud Hands, where each hand crosses the middle on its loop.)
-      const inL = isCloud ? 0 : Math.max(0, -Math.sin((pose.leftRot * Math.PI) / 180));
-      const inR = isCloud ? 0 : Math.max(0, Math.sin((pose.rightRot * Math.PI) / 180));
+      const inL = Math.max(0, -Math.sin((pose.leftRot * Math.PI) / 180));
+      const inR = Math.max(0, Math.sin((pose.rightRot * Math.PI) / 180));
       _hL3.x = Math.min(_hL3.x, -0.13 * smc((inL - 0.45) / 0.35));
       _hR3.x = Math.max(_hR3.x, 0.13 * smc((inR - 0.45) / 0.35));
       if (type === TREE) {
@@ -1246,10 +1234,6 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       } else if (isLotus) {
         // Joined and rising, the palms face each other; open, they turn to the sky.
         lerpDir(_x3.set(sx, 0, 0), frontalPalm(rot, left, _rule), smc(palmVis / 0.3), _hint);
-      } else if (isCloud) {
-        // The upper hand's palm towards the body, the lower one's down.
-        const lift = smc((238 - h2.y) / 40);
-        lerpDir(DOWN, BACK, lift, _hint);
       } else {
         if (natural) _hint.copy(IN_L); // at ease: the palms to the thighs
         else palmHint(type, bf, isRising, _hint);
@@ -1267,7 +1251,6 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const restTo = natural || idle ? 0.85
       : isBow ? 0.45
       : isSky ? 0.55 - 0.45 * smc((bf - 0.45) / 0.4)
-      : isCloud ? 0.5
       : type === TREE ? 0.45
       : Math.max(0.05, 0.6 * (1 - meetW) * (1 - 0.6 * smc((bf - 0.3) / 0.5)));
     fingerRest += (restTo - fingerRest) * Math.min(1, dtSec * 4);

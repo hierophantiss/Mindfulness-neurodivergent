@@ -319,7 +319,7 @@ export const CHECKIN_DETAILS: Partial<Record<CheckinState, CheckinDetail[]>> = {
       label: { el: 'Αποσύνδεση', en: 'Disconnection' },
       msg: { el: 'Μερικές φορές το σύστημα χαμηλώνει για να προστατευτεί. Δεν φταις εσύ.', en: 'Sometimes the system turns down to protect itself. It is not your fault.' },
       step: { el: 'Ακούμπησε κάτι με υφή ή θερμοκρασία, όσο σου είναι άνετο. Νιώσε τη βαρύτητα.', en: 'Touch something with texture or temperature, as much as is comfortable. Feel gravity.' },
-      actions: [CONTACT, { title: { el: 'Tai Chi · απαλή ροή', en: 'Tai Chi · gentle flow' }, path: '/practice/breath/tai-chi-cloud-hands' }],
+      actions: [CONTACT, { title: { el: 'Χαιρετισμός στο Άπειρο · απαλή ροή', en: 'Greeting the Infinite · gentle flow' }, path: '/practice/breath/be-like-a-flower-5-5' }],
     },
   ],
 };

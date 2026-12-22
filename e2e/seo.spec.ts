@@ -121,7 +121,7 @@ test('llms.txt and llms-full.txt are served; robots.txt shuts no crawler out', a
 test('every practice and every week has a real link on its list page', async ({ request }) => {
   const practice = await (await request.get('/en/practice')).text();
   expect(practice).toContain('href="/en/practice/breath/breath-5-5"');
-  expect(practice).toContain('href="/en/practice/breath/tai-chi-cloud-hands"');
+  expect(practice).toContain('href="/en/practice/breath/be-like-a-flower-5-5"');
   const program = await (await request.get('/el/program')).text();
   for (let w = 1; w <= 8; w++) expect(program).toContain(`href="/el/program/week/${w}"`);
 });

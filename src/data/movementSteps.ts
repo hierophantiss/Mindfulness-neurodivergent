@@ -53,24 +53,6 @@ const STEPS: Record<string, Partial<Record<Kind, L>>> = {
       en: 'The shoulders stay loose, and the movement follows the breath, not the other way round.',
     },
   },
-  'tai-chi-cloud-hands': {
-    stance: {
-      el: 'Όρθια στάση, πόδια λίγο πιο ανοιχτά από τους ώμους, γόνατα λίγο λυγισμένα. Το ένα χέρι ψηλά μπροστά από το πρόσωπο, το άλλο χαμηλά μπροστά από την κοιλιά, με την παλάμη προς τα κάτω.',
-      en: 'Standing, feet a little wider than the shoulders, knees slightly bent. One hand high in front of the face, the other low in front of the belly, palm down.',
-    },
-    in: {
-      el: 'Στρίβεις από τη μέση προς τη μία πλευρά και το βάρος πηγαίνει στο πόδι εκείνης της πλευράς. Το πάνω χέρι περνά μπροστά από το πρόσωπο και ανοίγει στο πλάι, το κάτω περνά μπροστά από την κοιλιά. Στο τέλος της στροφής αλλάζουν θέση: όποιο ήταν κάτω ανεβαίνει.',
-      en: 'Turn from the waist to one side and the weight goes to that foot. The upper hand passes in front of the face and opens out to the side, the lower one passes in front of the belly. At the end of the turn they change places: the one that was low rises.',
-    },
-    out: {
-      el: 'Το ίδιο προς την άλλη πλευρά: το βάρος περνά στο άλλο πόδι, τα χέρια ξαναγράφουν τον κύκλο τους και στο τέλος αλλάζουν πάλι θέση, σαν να γυρίζεις μια μπάλα.',
-      en: 'The same to the other side: the weight passes to the other foot, the hands draw their circle again and at the end change places once more, as if turning a ball.',
-    },
-    care: {
-      el: 'Τα γόνατα μένουν μαλακά και κοιτάζουν μπροστά· στρίβει η μέση, όχι τα γόνατα.',
-      en: 'The knees stay soft and face forward; the waist turns, not the knees.',
-    },
-  },
   'qigong-lifting-sky': {
     stance: {
       el: 'Στέκεσαι με τα πόδια στο άνοιγμα των ώμων και τα γόνατα μαλακά· τα χέρια κρέμονται στο πλάι. Γίνεται και σε καρέκλα.',

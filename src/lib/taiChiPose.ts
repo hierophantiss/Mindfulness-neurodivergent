@@ -17,43 +17,6 @@ export const FIGURE_H = 108;
 export const UPPER_ARM = 0.19 * FIGURE_H;   // ≈ 20.5
 export const FOREARM = 0.145 * FIGURE_H;    // ≈ 15.7
 export const REACH = UPPER_ARM + FOREARM - 0.5;
-// Cloud Hands: the loop of the screen-right hand over one breath cycle
-// (theta 0 → 2π), as an offset across from the body's centre and a height;
-// theta = π is the turn to its own side. A smooth closed curve through
-// points read from Theodoros's video.
-export const CLOUD_LOOP: Pt[] = [
-  { x: -12, y: 235 }, // end of the turn away: low, across in front of the belly
-  { x: -12, y: 222 }, // rising up the middle
-  { x: 2, y: 206 },   // across in front of the chest
-  { x: 28, y: 202 },  // on, out towards its side
-  { x: 48, y: 199 },  // out at shoulder height, the arm long
-  { x: 40, y: 224 },  // sinking at the side
-  { x: 14, y: 238 },  // back across, low
-  { x: -4, y: 240 },
-];
-// Where the elbow of that hand is, at the same moments: out to its own side
-// and down, below the hand.
-export const CLOUD_ELBOW: Pt[] = [
-  { x: 8, y: 222 },
-  { x: 16, y: 222 },
-  { x: 24, y: 219 },  // the forearm across the chest
-  { x: 30, y: 214 },
-  { x: 34, y: 205 },  // the arm long, out at the side
-  { x: 30, y: 214 },
-  { x: 22, y: 222 },
-  { x: 14, y: 223 },
-];
-export function cloudLoop(theta: number, pts: Pt[] = CLOUD_LOOP): Pt {
-  const CLOUD = pts;
-  const n = CLOUD.length;
-  const t = ((((theta / (2 * Math.PI)) % 1) + 1) % 1) * n;
-  const i = Math.floor(t), u = t - i;
-  const p = (k: number) => CLOUD[(i + k + n) % n];
-  const cr = (a: number, b: number, c: number, d: number) =>
-    0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
-  return { x: cr(p(-1).x, p(0).x, p(1).x, p(2).x), y: cr(p(-1).y, p(0).y, p(1).y, p(2).y) };
-}
-
 // Greeting the Infinite: the hands gathered in front of the belly, palms up.
 export const FLOWER_BELLY = { x: 190, y: 232 };
 // Lifting the Sky, the inhale, as Theodoros does it (from his video), for the
@@ -306,7 +269,7 @@ export function taiChiPose(input: TaiChiPoseInput, memo: PoseMemo): TaiChiPose {
   const leanBackY = movementType === "qigong-lifting-sky" ? (bf * -4) : 0;
   // Rooted: with each exhale the body sinks a little (the knees soften, the
   // hips drop) and rises again with the inhale; the feet stay where they are.
-  // Not in the bow (it folds) nor in Cloud Hands (the weight goes side to side).
+  // Not in the bow (it folds).
   const SINK = 3;
   const sinkY = natural ? 0 : (movementType === "5-5" || movementType === "be-like-a-flower-5-5" || movementType === "qigong-lifting-sky"
     || movementType === "lotus-bloom-5-5" || movementType === "lotus") ? SINK * (1 - bf) : 0;
@@ -825,51 +788,7 @@ export function taiChiPose(input: TaiChiPoseInput, memo: PoseMemo): TaiChiPose {
   let rightHandRotation = -leftHandRotation;
   let eLf = eL, hLf = hL, leftRot = leftHandRotation;
 
-  // ── CLOUD HANDS (Yun Shou), as Theodoros does it (from his video) ──
-  // One breath cycle is one full turn: the inhale turns the body to one side,
-  // the exhale to the other. Each hand draws its own loop: across in front of
-  // the face, out to its side at shoulder height (the arm long), down that
-  // side, back across in front of the belly and up the middle again. The two
-  // loops are mirror images, half a turn apart, so the hands always travel
-  // the same way, one high and one low, and change places at the sides.
-  const cloudHands = movementType === 'tai-chi-cloud-hands';
   let bodyShift = 0;
-  if (cloudHands) {
-    const theta = idle ? Math.PI / 2 : (isRising ? Math.PI * bf : Math.PI + Math.PI * (1 - bf));
-    const turn = -Math.cos(theta);          // -1 = turned to screen-left, +1 = screen-right
-    bodyShift = turn * 6;                   // weight moves from one foot to the other
-    const cx = 200 + bodyShift;
-    const handR = { ...cloudLoop(theta) };
-    handR.x += cx;
-    const m = cloudLoop(theta + Math.PI);
-    const handL = { x: cx - m.x, y: m.y };
-    const lift = Math.min(1, Math.max(0, (238 - handR.y) / 40)); // 1 = screen-right hand high
-
-    // The elbow goes where the video shows it (its own loop, below), as near
-    // as the arm allows: no farther from the shoulder than the upper arm, nor
-    // from the hand than the forearm (shorter where the arm points forward,
-    // as it does across the chest). That nearest place moves smoothly.
-    const shL = { x: sL.x + bodyShift, y: sL.y };
-    const shR = { x: sR.x + bodyShift, y: sR.y };
-    const wantR = cloudLoop(theta, CLOUD_ELBOW);
-    const wm = cloudLoop(theta + Math.PI, CLOUD_ELBOW);
-    const armR = solveArm(shR, handR, { x: cx + wantR.x, y: wantR.y });
-    const armL = solveArm(shL, handL, { x: cx - wm.x, y: wm.y });
-    eR = armR.elbow; hR = armR.hand;
-    eLf = armL.elbow; hLf = armL.hand;
-    // Upper hand: relaxed, in the line of the forearm (across the chest, then
-    // out at the side); lower hand: palm down, fingers across.
-    const sm = (x: number) => x * x * (3 - 2 * x);
-    const upL = Math.min(1, Math.max(0, (238 - handL.y) / 40));
-    const along = (e: Pt, h: Pt) => (Math.atan2(-(h.x - e.x), h.y - e.y) * 180) / Math.PI;
-    // Rising, the fingers turn up and over (never the short way back down):
-    // the screen-right hand turns on from 90°, the screen-left one back from −90°.
-    const wrap = (a: number) => ((a % 360) + 360) % 360;
-    rightHandRotation = 90 + (wrap(along(eR, hR) - 90 + 60) - 60) * sm(lift);
-    leftRot = -90 - (wrap(-(along(eLf, hLf) + 90) + 60) - 60) * sm(upL);
-    sL.x = shL.x; sR.x = shR.x;
-  }
-
   // The Tree: the whole body goes over the standing foot, upright.
   let legs: TreeLegs | undefined;
   if (movementType === TREE && !natural && !seated) {
