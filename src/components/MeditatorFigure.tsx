@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { useAccessibility } from '../hooks/useAccessibility';
-import { chestGlow, circleLook, type MeditatorBreath } from '../lib/meditatorLook';
+import { circleLook, type MeditatorBreath } from '../lib/meditatorLook';
 
 export interface MeditatorFigureProps {
   showAxisSymbols?: 'all' | 'breath-focus' | 'none';
   animationMode?: 'idle' | 'breathing-exercise';
-  dimmed?: boolean;
   withEarth?: boolean;
   breathPhase?: MeditatorBreath;
   durationMs?: number;
@@ -31,7 +30,20 @@ export interface MeditatorFigureProps {
   /** Without the forearms and the hands resting in the lap: the breathing guide draws
    *  them itself, one hand on the belly and one on the chest (BreathingHero `hands`). */
   handsFree?: boolean;
+  /** The body breathes: the trunk widens and the shoulders and the head rise a little, as far as
+   *  the breath is full. The page says how full with the CSS variable --breath-full (0..1), so
+   *  the figure moves with every frame without being drawn anew by React. */
+  breathes?: boolean;
 }
+
+/** How far the body goes with a full breath: the trunk's width and height, and the head's rise
+ *  (in the cover's units; the sign, on the chest, rises with the cloth under it). */
+const BODY_BREATH = { wide: 0.055, tall: 0.022, head: 15, sign: 1.5 };
+const full = (k: number) => `calc(var(--breath-full, 0) * ${k})`;
+const TRUNK: React.CSSProperties = { transformOrigin: '670px 1392px', transform: `scale(calc(1 + ${full(BODY_BREATH.wide)}), calc(1 + ${full(BODY_BREATH.tall)}))` };
+const ARMS: React.CSSProperties = { transformOrigin: '670px 1392px', transform: `scaleX(calc(1 + ${full(BODY_BREATH.wide)}))` };
+const HEAD: React.CSSProperties = { transform: `translateY(calc(var(--breath-full, 0) * -${BODY_BREATH.head}px))` };
+const SIGN: React.CSSProperties = { transform: `translateY(calc(var(--breath-full, 0) * -${BODY_BREATH.sign}px))` };
 
 /** The four axes' colours (index.css, --med-axis-*). */
 const AXIS = {
@@ -73,7 +85,6 @@ const SPACE_RAYS = Array.from({ length: 12 }, (_, i) => {
 export const MeditatorFigure = React.memo(function MeditatorFigure({
   showAxisSymbols = 'all',
   animationMode = 'idle',
-  dimmed = false,
   withEarth = true,
   breathPhase = 'idle',
   durationMs = 4000,
@@ -86,7 +97,8 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
   voice = false,
   ninja = false,
   small = false,
-  handsFree = false
+  handsFree = false,
+  breathes = false
 }: MeditatorFigureProps) {
   const { reduceMotion } = useAccessibility();
   // This figure's own ids (useId gives e.g. «r1» or _r_1_: only letters, digits, - and _ stay, for url(#…)).
@@ -117,9 +129,8 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
   };
 
   // In an exercise: the circle widens with a full breath and narrows with an empty
-  // one (with less motion it only brightens and dims); the sign glows with it.
+  // one (with less motion it only brightens and dims).
   const circle = circleLook(breathPhase, reduceMotion);
-  const targetChestGlow = chestGlow(breathPhase);
 
   const transitionConfig = {
     duration: durationMs / 1000,
@@ -129,7 +140,7 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
   const isExercise = animationMode === 'breathing-exercise';
   
   return (
-    <div className={`relative inline-block w-full ${className} ${dimmed ? 'brightness-[0.82] grayscale-[25%] transition-all duration-1000' : 'transition-all duration-1000'}`}>
+    <div className={`relative inline-block w-full ${className} transition-all duration-1000`}>
       <svg 
         viewBox={crop ? "0 72 340 348" : "0 0 340 420"}
         width="100%" 
@@ -247,12 +258,14 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 81,1615 C 233,1585 442,1570 642,1600" fill="none" />
 
               {/* Hoodie: shoulders and upper arms */}
+              <g style={breathes ? TRUNK : undefined}>
               <path d="M 556,702 C 461,708 361,742 315,792 C 273,842 260,942 260,1072 C 260,1212 271,1332 322,1392 L 1018,1392 C 1069,1332 1080,1212 1080,1072 C 1080,942 1067,842 1025,792 C 979,742 879,708 784,702 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} stroke="none" />
               <path d="M 322,1392 C 271,1332 260,1212 260,1072 C 260,942 273,842 315,792 C 361,742 461,708 556,702" fill="none" />
               <path d="M 1018,1392 C 1069,1332 1080,1212 1080,1072 C 1080,942 1067,842 1025,792 C 979,742 879,708 784,702" fill="none" />
               <path d="M 404,860 C 388,970 384,1120 404,1260" fill="none" />
               {/* (handsFree: the left forearm comes up over this side, so its seam is not drawn) */}
               {!handsFree && <path d="M 936,860 C 952,970 956,1120 936,1260" fill="none" />}
+              </g>
 
               {/* The foot resting on the other leg (handsFree: the feet stay tucked in, so that
                   nothing in the lap reads as a third hand) */}
@@ -264,10 +277,10 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               </>}
 
               {/* Forearms, from the elbows down to the hands resting on the legs */}
-              {!handsFree && <>
+              {!handsFree && <g style={breathes ? ARMS : undefined}>
               <path d="M 404,1260 C 428,1318 458,1378 496,1418 L 518,1496 C 436,1490 350,1462 300,1420 C 280,1380 268,1330 268,1290 C 320,1290 370,1276 404,1260 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} />
               <path d="M 936,1260 C 912,1318 882,1378 844,1418 L 822,1496 C 904,1490 990,1462 1040,1420 C 1060,1380 1072,1330 1072,1290 C 1020,1290 970,1276 936,1260 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} />
-              </>}
+              </g>}
 
               {/* The body axis, in front of the hoodie, as on the cover */}
               <line x1="670" y1="718" x2="670" y2="1420" stroke="var(--med-gravity-line)" strokeWidth={focus === 'body' ? 22 : 9} style={{ opacity: Math.min(1, getOpacity('body') * 1.5) }} className="axis-layer" />
@@ -292,6 +305,7 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
                 </g>
               )}
               {/* Hood, draped onto the shoulders */}
+              <g style={breathes ? HEAD : undefined}>
               <path d="M 670,183 C 538,183 448,275 436,424 C 425,554 443,660 490,716 L 850,716 C 897,660 915,554 904,424 C 892,275 802,183 670,183 Z" fill={ninja ? url('hoodie-ninja') : url('hoodie')} />
               {/* Inside of the hood */}
               <path d="M 670,287 C 570,287 498,359 490,459 C 483,577 520,655 580,693 L 760,693 C 820,655 857,577 850,459 C 842,359 770,287 670,287 Z" fill={ninja ? "var(--med-ninja-hood-inner)" : "var(--med-hood-inner)"} />
@@ -301,12 +315,14 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 545,704 C 600,724 740,724 795,704" fill="none" />
               {/* Light from the beam on the hood */}
               <path d="M 468,414 C 490,283 570,211 670,211 C 770,211 850,283 872,414" fill="none" stroke="var(--med-gold)" strokeWidth="10" opacity="0.18" />
+              </g>
             </g>
           </g>
 
           {/* 4.b FACE */}
           <g transform="translate(0, 52)">
             <g transform="translate(66.8 61) scale(0.154)" stroke="var(--med-line)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+              <g style={breathes ? HEAD : undefined}>
               <path d="M 670,340 C 584,340 527,384 527,479 C 527,583 591,644 670,644 C 749,644 813,583 813,479 C 813,384 756,340 670,340 Z" fill="var(--med-skin)" />
               {/* Shade of the hood on the forehead */}
               <path d="M 533,435 C 549,366 605,345 670,345 C 735,345 791,366 807,435 C 767,400 719,391 670,391 C 621,391 573,400 533,435 Z" fill="var(--med-skin-shade)" stroke="none" opacity="0.8" />
@@ -332,6 +348,7 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
               <path d="M 619,577 Q 670,609 721,577" fill="none" strokeWidth="13" />
                 </>
               )}
+              </g>
             </g>
           </g>
 
@@ -353,14 +370,14 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
                 </g>
               )}</g>
               
-              {/* Infinity Core - glow animates if in breathing exercise */}
-              <g style={{ transformOrigin: '170px 205px', opacity: focus ? (focus === 'space' ? 1 : small ? 0 : 0.18) : 1 }}>
+              {/* The infinity: always with all its colours, in an exercise too (a rule of the sign). */}
+              <g style={{ ...(breathes ? SIGN : {}), transformOrigin: '170px 205px', opacity: focus ? (focus === 'space' ? 1 : small ? 0 : 0.18) : 1 }}>
                 {/* Dark outline, as on the cover */}
                 <path
                   d="M144,205 C144,189 162,189 170,205 C178,221 196,221 196,205 C196,189 178,189 170,205 C162,221 144,221 144,205 Z"
                   fill="none" stroke="var(--med-line)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.85"
                 />
-                <motion.path 
+                <path
                   d="M144,205 C144,189 162,189 170,205 C178,221 196,221 196,205 C196,189 178,189 170,205 C162,221 144,221 144,205 Z" 
                   fill="none" 
                   stroke={url('rainbow-grad')} 
@@ -368,8 +385,6 @@ export const MeditatorFigure = React.memo(function MeditatorFigure({
                   strokeLinecap="round" 
                   strokeLinejoin="round" 
                   filter={glow}
-                  animate={isExercise ? { opacity: 0.3 + targetChestGlow * 0.7 } : { opacity: 1 }}
-                  transition={isExercise ? transitionConfig : { duration: 0.5 }}
                 />
               </g>
 

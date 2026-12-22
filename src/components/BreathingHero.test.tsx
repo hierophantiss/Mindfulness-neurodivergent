@@ -414,3 +414,25 @@ describe('hand on belly, hand on chest', () => {
     expect(handsRise(0)).toEqual({ belly: 0, chest: 0 });
   });
 });
+
+describe('the body breathes with the breath (22/12/2026)', () => {
+  const hero = (armPos: number, over: Partial<React.ComponentProps<typeof BreathingHero>> = {}) => render(
+    <AccessibilityProvider><BreathingHero phaseIdx={0} isInhale isExhale={false} isHold={false} durationMs={4000} armPos={armPos} {...over} /></AccessibilityProvider>);
+  const fullness = () => document.querySelector<HTMLElement>('[data-testid="breath-body"]')!.style.getPropertyValue('--breath-full');
+
+  it('as far as the breath is full; empty before the start; where it was in a pause', () => {
+    hero(0.5); expect(fullness()).toBe('0.500'); cleanup();
+    hero(1, { phaseIdx: -1, isInhale: false }); expect(fullness()).toBe('0.000'); cleanup();
+    hero(0.7, { phaseIdx: -1, isInhale: false, paused: true }); expect(fullness()).toBe('0.700');
+  });
+
+  it('the sign never fades: no opacity of its own in any phase', () => {
+    for (const p of [{ isInhale: true }, { isInhale: false, isExhale: true }, { isInhale: false, isHold: true }, { phaseIdx: -1, isInhale: false }]) {
+      hero(0.1, p);
+      const sign = [...document.querySelectorAll('path')].find(e => /rainbow-grad/.test(e.getAttribute('stroke') ?? ''))!;
+      expect(sign.getAttribute('opacity') ?? '1').toBe('1');
+      expect(sign.style.opacity).toBe('');
+      cleanup();
+    }
+  });
+});

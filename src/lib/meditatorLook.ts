@@ -1,5 +1,6 @@
 // How the meditator (components/MeditatorFigure) follows the breath in an
-// exercise: its own breath circle, and the glow of the sign on its chest.
+// exercise: its own breath circle. (The sign on its chest does not: it always
+// keeps all its colours.)
 
 export type MeditatorBreath = 'inhale' | 'hold' | 'exhale' | 'rest' | 'idle';
 
@@ -14,9 +15,4 @@ const isFull = (phase: MeditatorBreath) => phase === 'inhale' || phase === 'hold
 export function circleLook(phase: MeditatorBreath, reduceMotion: boolean): { scale: number; opacity: number } {
   if (reduceMotion) return { scale: 1, opacity: isFull(phase) ? 0.9 : 0.5 };
   return { scale: phase === 'idle' ? 1 : isFull(phase) ? 1.08 : 0.92, opacity: 1 };
-}
-
-/** How brightly the sign on the chest glows, 0..1: full with a full breath, faint with an empty one. */
-export function chestGlow(phase: MeditatorBreath): number {
-  return isFull(phase) ? 1 : 0.2;
 }

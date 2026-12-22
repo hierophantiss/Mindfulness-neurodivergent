@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chestGlow, circleLook, type MeditatorBreath } from './meditatorLook';
+import { circleLook, type MeditatorBreath } from './meditatorLook';
 
 const PHASES: MeditatorBreath[] = ['inhale', 'hold', 'exhale', 'rest', 'idle'];
 
@@ -9,9 +9,8 @@ function before(breathPhase: MeditatorBreath, reduceMotion: boolean) {
   const isExhale = breathPhase === 'exhale';
   const targetCircleScale = isInhale ? 1.08 : isExhale ? 0.92 : (breathPhase === 'hold' ? 1.08 : (breathPhase === 'rest' ? 0.92 : 1.0));
   const targetCircleOpacity = reduceMotion ? (isInhale ? 0.9 : isExhale ? 0.5 : (breathPhase === 'hold' ? 0.9 : 0.5)) : 1;
-  const targetChestGlow = isInhale ? 1 : isExhale ? 0.2 : (breathPhase === 'hold' ? 1 : 0.2);
   const circle = !reduceMotion ? { scale: targetCircleScale, opacity: 1 } : { scale: 1, opacity: targetCircleOpacity };
-  return { circle, glow: targetChestGlow };
+  return { circle };
 }
 
 describe('the meditator with the breath', () => {
@@ -30,11 +29,5 @@ describe('the meditator with the breath', () => {
     expect(circleLook('hold', true)).toEqual({ scale: 1, opacity: 0.9 });
     expect(circleLook('exhale', true)).toEqual({ scale: 1, opacity: 0.5 });
     expect(circleLook('idle', true)).toEqual({ scale: 1, opacity: 0.5 });
-  });
-
-  it('the sign on the chest glows with a full breath, as before', () => {
-    for (const phase of PHASES) expect(chestGlow(phase), phase).toBe(before(phase, false).glow);
-    expect(chestGlow('inhale')).toBe(1);
-    expect(chestGlow('exhale')).toBe(0.2);
   });
 });

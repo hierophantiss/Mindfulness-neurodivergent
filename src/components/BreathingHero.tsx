@@ -509,10 +509,10 @@ function HandBack({ transform }: { transform: string }) {
  * little as the vase fills, the belly hand first; with less motion they stay still. Drawn
  * over the figure, under the vase's light.
  */
-const Hands = React.memo(function Hands({ belly, chest, quiet }: { belly: number; chest: number; quiet: boolean }) {
+const Hands = React.memo(function Hands({ belly, chest }: { belly: number; chest: number }) {
   const line = { stroke: 'var(--med-line)', strokeWidth: 12, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
   return (
-    <div className={`absolute pointer-events-none transition-[filter] duration-1000 ${quiet ? 'brightness-[0.82] grayscale-[25%]' : ''}`}
+    <div className="absolute pointer-events-none"
       style={{ left: '17%', top: '14.2%', width: '66%' }} data-testid="breath-hands">
       <svg viewBox="0 0 340 420" width="100%" className="block h-auto overflow-visible" aria-hidden="true">
         <defs>
@@ -762,12 +762,14 @@ export function BreathingHero({
           the water, its blur was drawn again on every frame. */}
       <GlassRim quiet={quiet} />
 
-      {/* The figure, still, sitting on the floor of the glass, in front of the water */}
-      <div className="absolute" style={{ left: '17%', top: '14.2%', width: '66%' }}>
+      {/* The figure, sitting on the floor of the glass, in front of the water: the trunk opens and
+          the shoulders rise with the breath (still with less motion). Not dimmed before the start or
+          in a pause: the empty glass says it, and the sign keeps its colours. */}
+      <div className="absolute" data-testid="breath-body" style={{ left: '17%', top: '14.2%', width: '66%', '--breath-full': (reduceMotion ? 0 : level).toFixed(3) } as React.CSSProperties}>
         <MeditatorFigure
           showAxisSymbols="breath-focus"
           animationMode="breathing-exercise"
-          dimmed={quiet}
+          breathes
           withEarth={false}
           breathPhase={breathPhase}
           durationMs={durationMs}
@@ -780,7 +782,7 @@ export function BreathingHero({
       {/* One hand on the belly, one on the chest: they rise with the vase (still with less motion) */}
       {hands && (() => {
         const rise = reduceMotion || idle ? { belly: 0, chest: 0 } : handsRise(level);
-        return <Hands belly={rise.belly} chest={rise.chest} quiet={quiet} />;
+        return <Hands belly={rise.belly} chest={rise.chest} />;
       })()}
 
       {/* The vase inside the figure: over it, under the air */}
