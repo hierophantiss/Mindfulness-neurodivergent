@@ -42,6 +42,7 @@ const FOOT_X = 6.5;
 const SCALE = 1.8 / FIGURE_H;
 const to3DX = (x2: number) => (x2 - 200) * SCALE;
 const to3DY = (y2: number) => (290 - y2) * SCALE;
+const bump = (x: number, at: number, w: number) => Math.exp(-(((x - at) / w) ** 2));
 const smc = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
 
 /**
@@ -747,7 +748,9 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const legRadii = new Float32Array(LEG_RINGS);
   for (let i = 0; i < LEG_RINGS; i++) {
     const t = i / (LEG_RINGS - 1);
-    legRadii[i] = t === 0 ? 0.068 : (0.090 * (1 - t) + 0.046 * t);
+    // Joggers: full at the thigh, closer at the knee, a little calf, narrow over the ankle;
+    // rounded at the top, inside the hoodie.
+    legRadii[i] = ((0.094 * (1 - t) + 0.049 * t) - 0.007 * bump(t, 0.5, 0.1) + 0.005 * bump(t, 0.68, 0.12)) * (i === 0 ? 0.55 : i === 1 ? 0.86 : 1);
   }
 
   /** Hands and feet (heroHands.ts), ready to draw. */
@@ -811,7 +814,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     const t = i / (ARM_RINGS - 1);
     // A rounded shoulder, sunk into the hoodie, then the sleeve narrowing to the cuff.
     const round = i === 0 ? 0.62 : i === 1 ? 0.9 : 1;
-    armRadii[i] = (0.070 * (1 - t) + 0.045 * t) * round;
+    armRadii[i] = ((0.071 * (1 - t) + 0.045 * t) - 0.003 * bump(t, 0.33, 0.12) + 0.004 * bump(t, 0.66, 0.12)) * round;
   }
 
   // The wrist's ribbed cuff, its edges rounded (along +y, towards the hand).
@@ -857,35 +860,39 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   const leftArm = createArmObjects(-1);
   const rightArm = createArmObjects(1);
 
-  // ── Soft Gold Palm Light Trails (Pre-allocated Float32Arrays, 0 GC) ──
+  // ── The light the palms leave behind them: a soft band of gold that thins
+  // and fades ──
   const MAX_TRAIL_PTS = 48;
-  const TRAIL_MS = 900;
-  const trailPoints: { t: number; lx: number; ly: number; lz: number; rx: number; ry: number; rz: number }[] = [];
+  const TRAIL_MS = 1250;
+  const TRAIL_HALF = 0.034;
+  const trailPoints: { t: number; p: [THREE.Vector3, THREE.Vector3] }[] = [];
+  // (A warmer gold than the light's, so it stays gold over the blue sky.)
+  const TRAIL_GOLD = new THREE.Color(C.gold).lerp(new THREE.Color(C.rainbow5), 0.28);
 
-  function createTrailLine() {
+  function createTrail() {
     const geo = new THREE.BufferGeometry();
-    const posArr = new Float32Array(MAX_TRAIL_PTS * 3);
-    const colArr = new Float32Array(MAX_TRAIL_PTS * 3);
+    const posArr = new Float32Array(MAX_TRAIL_PTS * 9);
+    const colArr = new Float32Array(MAX_TRAIL_PTS * 12);
+    for (let i = 0; i < MAX_TRAIL_PTS * 3; i++) colArr.set([TRAIL_GOLD.r, TRAIL_GOLD.g, TRAIL_GOLD.b, 0], i * 4);
+    const idx: number[] = [];
+    for (let i = 0; i < MAX_TRAIL_PTS - 1; i++) {
+      for (const k of [0, 1]) {
+        const a = i * 3 + k;
+        idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3);
+      }
+    }
     geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colArr, 4));
+    geo.setIndex(idx);
     geo.setDrawRange(0, 0);
-    const mat = new THREE.LineBasicMaterial({
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.72
-    });
-    const line = new THREE.Line(geo, mat);
-    line.frustumCulled = false;
-    scene.add(line);
-    return { geo, posArr, colArr, line };
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false,
+    }));
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    return { geo, posArr, colArr };
   }
-
-  const trailLeft = createTrailLine();
-  const trailRight = createTrailLine();
-  const TRAILS = [trailLeft, trailRight] as const;
-  // A trail point fades from the gold into the picture's night (as 0–1 channels).
-  const TRAIL_NIGHT = hexRgb(C.night).map(c => c / 255);
-  const TRAIL_SPAN = hexRgb(C.gold).map((c, i) => c / 255 - TRAIL_NIGHT[i]);
+  const TRAILS = [createTrail(), createTrail()] as const;
 
   // ── Pre-allocated Math Helpers (Zero GC inside render loop) ──
   const _vDir = new THREE.Vector3();
@@ -927,6 +934,8 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
   }
 
   const SHOULDER_IN = 0.03;
+  /** How far the waist turns to each side in Cloud Hands. */
+  const WAIST = 0.22;
 
   // The upper body turns about the hips (the bow folds there).
   const HIP_Y = to3DY(HEM_Y);
@@ -1022,6 +1031,19 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     _ikP.copy(pole).addScaledVector(_ikD, -pole.dot(_ikD)).normalize();
     outE.copy(s).addScaledVector(_ikD, a).addScaledVector(_ikP, r);
   }
+  const THIGH = to3DY(HEM_Y - 3) - to3DY(KNEE_Y), SHIN = to3DY(KNEE_Y) - ANKLE_3Y;
+  /** Where the knee is between hip and ankle; `extra` lengthens both bones a little (up on the breath). */
+  function solveKnee(h: THREE.Vector3, a: THREE.Vector3, side: number, extra: number, out: THREE.Vector3) {
+    // (A hair longer than the straight leg: standing, the knees are soft, not locked.)
+    const L1 = THIGH + extra + 0.002, L2 = SHIN + extra + 0.002;
+    _ikD.subVectors(a, h);
+    const L = Math.min(_ikD.length(), L1 + L2 - 0.0005);
+    _ikD.normalize();
+    const d = (L1 * L1 + L * L - L2 * L2) / (2 * L);
+    const f = Math.sqrt(Math.max(0, L1 * L1 - d * d));
+    _ikP.set(side * 0.22, 0, 1).addScaledVector(_ikD, -(side * 0.22 * _ikD.x + _ikD.z)).normalize();
+    out.copy(h).addScaledVector(_ikD, d).addScaledVector(_ikP, f);
+  }
   const _pole = new THREE.Vector3();
   const _qFoot = new THREE.Quaternion();
   const _qFoot2 = new THREE.Quaternion();
@@ -1038,12 +1060,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     if (memo.type !== type || idle) { memo.type = type; memo.eL = undefined; memo.cL = undefined; memo.cR = undefined; memo.diff = undefined; }
     const natural = !!state.natural;
     const pose = taiChiPose({ bf: natural ? 0 : bf, isRising: natural ? true : isRising, movementType: type, idle: idle || natural, natural, seated: false, sway: 0, treeLeg: state.treeLeg }, memo);
-    const { sinkY, leanBackY, bodyShift, bowBend, palmVis, meetW } = pose;
+    const { leanBackY, bodyShift, bowBend, palmVis, meetW } = pose;
     const isBow = type === 'deep-bow-5-5' || type === 'bow';
     const isSky = type === 'qigong-lifting-sky';
     const isCloud = type === 'tai-chi-cloud-hands';
     const isLotus = type === 'lotus-bloom-5-5' || type === 'lotus';
     const turnK = bodyShift / 6;
+    // The weight in the knees: the 2D sink, a little deeper here where the knees
+    // can be seen to bend; in Cloud Hands the body stays low, lowest as the
+    // weight passes from one foot to the other.
+    const sinkY = isCloud ? 2.6 + 1.1 * (1 - turnK * turnK) : pose.sinkY * 1.35;
     const shift3X = bodyShift * SCALE;
     const tSec = (nowMs - startMs) / 1000;
     const dtSec = prevMs ? Math.min(0.1, (nowMs - prevMs) / 1000) : 0;
@@ -1052,9 +1078,16 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     // Upper body: the weight shift and waist turn (Cloud Hands), the bow from
     // the hips, the lift of the shoulders (Lifting the Sky) and the sink.
     const bowPitch = isBow ? Math.acos(Math.max(0.1, (38 - 34 * bowBend) / 38)) : 0;
-    upperPivot.position.set(shift3X, HIP_Y - (leanBackY + sinkY) * SCALE, 0);
-    upperPivot.rotation.set(isBow ? bowPitch : isSky ? -0.05 * bf : 0, isCloud ? turnK * 0.14 : 0, 0);
-    headGroup.rotation.set(isSky ? -0.16 * bf : 0, isCloud ? turnK * 0.08 : 0, 0);
+    // (In the bow the hips go back as the head goes forward, so the weight stays over the feet.)
+    const hipBack = -0.07 * bowBend;
+    upperPivot.position.set(shift3X, HIP_Y - (leanBackY + sinkY) * SCALE, hipBack);
+    upperPivot.rotation.set(isBow ? bowPitch : isSky ? -0.05 * bf : 0, isCloud ? turnK * WAIST : 0, 0);
+    // In Cloud Hands the head turns on a little past the waist, after the upper hand.
+    headGroup.rotation.set(isSky ? -0.16 * bf : 0, isCloud ? turnK * 0.16 : 0, 0);
+    // The chest opens a little with the inhale (the head keeps its shape).
+    const breathe = natural || idle ? 0 : bf;
+    upperGroup.scale.set(1 + 0.010 * breathe, 1, 1 + 0.045 * breathe);
+    headGroup.scale.set(1 / upperGroup.scale.x, 1, 1 / upperGroup.scale.z);
     const yawTarget = isBow ? 0.62 : 0;
     if (Math.abs(camYaw - yawTarget) > 1e-4) {
       camYaw += (yawTarget - camYaw) * Math.min(1, dtSec * 2.5);
@@ -1106,19 +1139,25 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       _qFoot2.identity().slerp(_qFoot, smc(u / 0.7));
       up.footPivot.quaternion.copy(up.ankleRoot.quaternion).invert().multiply(_qFoot2);
     } else {
+      // The hips: they sink and shift with the weight, turn a little with the
+      // waist, and stand a touch higher over the foot that carries it.
       // (leanBackY: Lifting the Sky draws the whole body up; the hips go with it.)
       const hipY = to3DY(HEM_Y - 3 + sinkY + leanBackY);
-      _hipL3.set(shift3X - 0.095, hipY, 0);
-      _hipR3.set(shift3X + 0.095, hipY, 0);
-      const kneeZ = 0.022 + sinkY * 0.012 + bowBend * 0.03;
-      _kneeL3.set(leftLeg.xFoot + shift3X * 0.55, to3DY(KNEE_Y + sinkY * 0.5 + bowBend * 1.5), kneeZ);
-      _kneeR3.set(rightLeg.xFoot + shift3X * 0.55, to3DY(KNEE_Y + sinkY * 0.5 + bowBend * 1.5), kneeZ);
+      const roll = isCloud ? turnK * 0.012 : 0, yaw = isCloud ? turnK * WAIST * 0.55 : 0;
+      const hx = 0.095 * Math.cos(yaw), hz = 0.095 * Math.sin(yaw);
+      _hipL3.set(shift3X - hx, hipY - roll, hipBack + hz);
+      _hipR3.set(shift3X + hx, hipY + roll, hipBack - hz);
       _ankL3.set(leftLeg.xFoot, ANKLE_3Y, leftLeg.footZ);
       _ankR3.set(rightLeg.xFoot, ANKLE_3Y, rightLeg.footZ);
+      // The knees: thigh and shin keep their length, so as the hips come down
+      // the knees go forward, over the toes and a little out.
+      const tall = Math.max(0, -leanBackY * SCALE) / 2;
+      solveKnee(_hipL3, _ankL3, -1, tall, _kneeL3);
+      solveKnee(_hipR3, _ankR3, 1, tall, _kneeR3);
     }
     pelvis.position.addVectors(_hipL3, _hipR3).multiplyScalar(0.5);
     pelvis.position.y += 0.012 - 0.02 * bowBend;
-    pelvis.position.z = 0.012 * bowBend;
+    pelvis.position.z += 0.012 * bowBend;
     updateSweptLimb(leftLeg.legLimb, _hipL3, _kneeL3, _ankL3, null);
     updateSweptLimb(rightLeg.legLimb, _hipR3, _kneeR3, _ankR3, null);
 
@@ -1137,7 +1176,7 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
       solveArm3D(_sL3, _hL3, _pole.set(-1, 0, -0.3), _eL3);
       solveArm3D(_sR3, _hR3, _pole.set(1, 0, -0.3), _eR3);
     } else {
-      const yaw = isCloud ? turnK * 0.14 : 0;
+      const yaw = isCloud ? turnK * WAIST : 0;
       const shOffsetZ = Math.sin(yaw) * (SHOULDER_HALF - shInset) * SCALE;
       // (The arm grows from inside the shoulder: lower and further in as it hangs,
       // so the sleeve runs into the hoodie without a corner.)
@@ -1237,37 +1276,44 @@ export function createTaiChi3D(mount: HTMLElement, onTrouble: () => void): TaiCh
     // The light at the feet breathes.
     floorGlowLight.intensity = 0.26 + 0.14 * bf;
 
-    // Soft gold trails behind the palms.
+    // The light behind the palms.
     if (idle || natural) trailPoints.length = 0;
     const lastT = trailPoints[trailPoints.length - 1];
-    if (!idle && !natural && (!lastT || nowMs - lastT.t > 20)) {
-      const tip = (arm: typeof leftArm, h: THREE.Vector3, e: THREE.Vector3) => {
-        _x3.subVectors(h, e).normalize();
-        return _n3.copy(arm.handGroup.position).addScaledVector(_x3, 0.06);
-      };
-      const l = tip(leftArm, _hL3, _eL3); const lx = l.x, ly = l.y, lz = l.z;
-      const r = tip(rightArm, _hR3, _eR3);
+    if (!idle && !natural && (!lastT || nowMs - lastT.t > 24)) {
+      // The oldest point is used again once the band is full.
+      const pt = trailPoints.length >= MAX_TRAIL_PTS ? trailPoints.shift()! : { t: 0, p: [new THREE.Vector3(), new THREE.Vector3()] as [THREE.Vector3, THREE.Vector3] };
+      pt.t = nowMs;
+      // From the middle of each palm.
+      pt.p[0].set(0, 0.055, 0).applyQuaternion(leftArm.handGroup.quaternion).add(leftArm.handGroup.position);
+      pt.p[1].set(0, 0.055, 0).applyQuaternion(rightArm.handGroup.quaternion).add(rightArm.handGroup.position);
       // A jump (a new practice, a phase that starts elsewhere) starts afresh.
-      if (lastT && Math.hypot(lastT.lx - lx, lastT.ly - ly, lastT.lz - lz) > 0.25) trailPoints.length = 0;
-      trailPoints.push({ t: nowMs, lx, ly, lz, rx: r.x, ry: r.y, rz: r.z });
-      if (trailPoints.length > MAX_TRAIL_PTS) trailPoints.shift();
+      if (lastT && lastT.p[0].distanceTo(pt.p[0]) > 0.25) trailPoints.length = 0;
+      trailPoints.push(pt);
     }
     while (trailPoints.length && nowMs - trailPoints[0].t > TRAIL_MS) trailPoints.shift();
     const nPts = trailPoints.length;
-    for (let i = 0; i < nPts; i++) {
-      const pt = trailPoints[i];
-      const fresh = 1 - Math.min(1, (nowMs - pt.t) / TRAIL_MS);
-      const fade = fresh * fresh;
-      const cr = TRAIL_NIGHT[0] + TRAIL_SPAN[0] * fade, cg = TRAIL_NIGHT[1] + TRAIL_SPAN[1] * fade, cb = TRAIL_NIGHT[2] + TRAIL_SPAN[2] * fade;
-      const L = trailLeft, R = trailRight, j = i * 3;
-      L.posArr[j] = pt.lx; L.posArr[j + 1] = pt.ly; L.posArr[j + 2] = pt.lz;
-      R.posArr[j] = pt.rx; R.posArr[j + 1] = pt.ry; R.posArr[j + 2] = pt.rz;
-      L.colArr[j] = R.colArr[j] = cr; L.colArr[j + 1] = R.colArr[j + 1] = cg; L.colArr[j + 2] = R.colArr[j + 2] = cb;
-    }
-    for (const tr of TRAILS) {
-      tr.geo.attributes.position.needsUpdate = true;
-      tr.geo.attributes.color.needsUpdate = true;
-      tr.geo.setDrawRange(0, nPts);
+    for (let k = 0; k < 2; k++) {
+      const { geo, posArr, colArr } = TRAILS[k];
+      for (let i = 0; i < nPts; i++) {
+        const at = trailPoints[i].p[k];
+        const a = trailPoints[Math.max(0, i - 1)].p[k], b = trailPoints[Math.min(nPts - 1, i + 1)].p[k];
+        // Across the path, as we see it; thinner where it is older and where the hand rests.
+        let dx = b.x - a.x, dy = b.y - a.y;
+        const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+        const fresh = 1 - Math.min(1, (nowMs - trailPoints[i].t) / TRAIL_MS);
+        const moving = smc(l / 0.02);
+        const w = TRAIL_HALF * (0.25 + 0.75 * fresh) * moving;
+        for (let c = 0; c < 3; c++) {
+          const o = (i * 3 + c) * 3;
+          posArr[o] = at.x - dy * w * (c - 1);
+          posArr[o + 1] = at.y + dx * w * (c - 1);
+          posArr[o + 2] = at.z - 0.012;
+        }
+        colArr[(i * 3 + 1) * 4 + 3] = 0.62 * fresh ** 1.6 * moving;
+      }
+      geo.attributes.position.needsUpdate = true;
+      geo.attributes.color.needsUpdate = true;
+      geo.setDrawRange(0, Math.max(0, nPts - 1) * 12);
     }
   }
 

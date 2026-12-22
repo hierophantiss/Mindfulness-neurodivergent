@@ -31,8 +31,6 @@ export const HERO_3D_COLORS = {
   nebula: ['--tc3d-nebula', '#8270cd'],
   starlight: ['--tc3d-starlight', '#e6e2ff'],
   starCore: ['--tc3d-star-core', '#fff6e1'],
-  // The trails fade from gold into the picture's night
-  night: ['--tc-stage', '#070b14'],
   // The sign on the chest, left to right (exactly as the 2D one)
   rainbow1: ['--sign-rainbow-1', '#ec4899'],
   rainbow2: ['--sign-rainbow-2', '#8b5cf6'],
