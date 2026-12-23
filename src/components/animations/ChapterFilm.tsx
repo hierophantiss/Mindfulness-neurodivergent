@@ -49,6 +49,7 @@ function Player({ film, label, scenes, lang, onBegin, onFail }: Props & { lang: 
   const [near, setNear] = useState(false);
   const [still, setStill] = useState(false);
   const [started, setStarted] = useState(false);
+  const [rolling, setRolling] = useState(false); // the film's own first picture is there: the still one goes
   const [playing, setPlaying] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [scene, setScene] = useState(0);
@@ -162,13 +163,13 @@ function Player({ film, label, scenes, lang, onBegin, onFail }: Props & { lang: 
         <img
           src={filmStillUrl(film, lang, box.shape)} alt="" aria-hidden="true" draggable={false}
           onLoad={() => setStill(true)} onError={onFail}
-          className={`absolute inset-x-0 top-0 w-full object-cover transition-opacity duration-700 ${still ? 'opacity-100' : 'opacity-0'}`} style={picture}
+          className={`absolute inset-x-0 top-0 w-full object-cover transition-opacity duration-700 ${still && !rolling ? 'opacity-100' : 'opacity-0'}`} style={picture}
         />
       )}
       <video
         ref={videoRef} playsInline muted preload="none" disablePictureInPicture disableRemotePlayback aria-hidden="true" tabIndex={-1}
         onPlay={() => setPlaying(true)}
-        onPlaying={() => setWaiting(false)}
+        onPlaying={() => { setWaiting(false); setRolling(true); }}
         onWaiting={() => setWaiting(true)}
         onPause={() => { setPlaying(false); setWaiting(false); show(); }}
         onSeeked={show}
