@@ -1,7 +1,9 @@
 import MotionGate from './MotionGate';
 import { useAccessibility } from '../hooks/useAccessibility';
 import React, { useEffect, useRef, useState } from 'react';
-import GravityThoughts from './animations/GravityThoughts';
+import GravityThoughts, { SCENES as GRAVITY_SCENES } from './animations/GravityThoughts';
+import ChapterFilm from './animations/ChapterFilm';
+import { GRAVITY_FILM } from '../lib/film';
 import InnerTouch from './animations/InnerTouch';
 import AttentionBeam from './animations/AttentionBeam';
 import OpenAwareness from './animations/OpenAwareness';
@@ -37,7 +39,11 @@ export default function InteractiveRenderer({ id, asModal }: InteractiveRenderer
   };
 
   const renderContent = () => {
-    if (id === 'gravity_thoughts') return <GravityThoughts />;
+    if (id === 'gravity_thoughts') return (
+      <ChapterFilm film={GRAVITY_FILM} scenes={GRAVITY_SCENES} label={{ el: 'Βαρύτητα και σκέψεις', en: 'Gravity and thoughts' }}>
+        <GravityThoughts />
+      </ChapterFilm>
+    );
     if (id === 'eswterikhafh' || id === 'inner_touch') return <InnerTouch />;
     if (id === 'three_attention') return <AttentionBeam />;
     if (id === 'openawareness' || id === 'open_awareness') return <OpenAwareness />;

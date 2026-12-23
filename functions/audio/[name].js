@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: /audio/<file>
 //
 // The audio lives in this repository's GitHub Releases ("audiobook" for the
-// book, "app-audio" for the reader's chapters and the animations' voice). GitHub serves those
+// book, "app-audio" for the reader's chapters and the animations' voice,
+// "app-video" for the chapter films and their still pictures). GitHub serves those
 // files as downloads (application/octet-stream, attachment) and without CORS,
 // so phones, iPhones above all, may not play them in place. This bridge fetches
 // the file and passes it on as audio, from the site's own address, with range
@@ -9,7 +10,7 @@
 //
 // GitHub's download address (github.com/…/releases/download/…) is at times slow
 // or answers 504 for this repository. So:
-// - each of the reader's files (app-audio, a few MB each), once fetched, is
+// - each of the reader's files and the films (a few MB each), once fetched, is
 //   kept in Cloudflare's cache (the MP3s for a
 //   month, keyed with the app's ?v=, which changes when a recording is made
 //   again; the timing maps for five minutes), and later requests, seeking
@@ -24,11 +25,14 @@ const FILES = [
   { re: /^mindfulness-guide-(?:el|en)\.(?:mp3|m4b)$/, tag: 'audiobook' },
   { re: /^app-(?:el|en)-\d{2}\.(?:mp3|json)$/, tag: 'app-audio' },
   { re: /^anim-[a-z0-9-]+-(?:el|en)\.(?:mp3|json)$/, tag: 'app-audio' },
+  { re: /^film-[a-z0-9-]+-(?:el|en)-(?:tall|wide)\.(?:mp4|webp)$/, tag: 'app-video' },
 ];
 
 const TYPES = {
   mp3: 'audio/mpeg',
   m4b: 'audio/mp4',
+  mp4: 'video/mp4',
+  webp: 'image/webp',
   json: 'application/json; charset=utf-8',
 };
 
@@ -48,7 +52,7 @@ export async function onRequest({ request, params, waitUntil }) {
   const ext = name.split('.').pop();
   const isMap = ext === 'json';
   // The book's files are large (up to ~70 MB): passed through as they come.
-  if (file.tag !== 'app-audio') return passThrough(request, file.tag, name, ext);
+  if (file.tag === 'audiobook') return passThrough(request, file.tag, name, ext);
   // The version is the recording's length in seconds (chapterAudio.ts); any
   // other value is ignored, so made-up values cannot bypass the cache.
   const vRaw = new URL(request.url).searchParams.get('v');

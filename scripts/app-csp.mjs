@@ -6,8 +6,8 @@
 // after the build, before the app and its update zip are made.
 //
 // The differences from the website: the app's own origin is https://localhost,
-// so the site's address is named for what comes from it (the chapters' audio
-// and its timing maps, src/lib/native.ts `remote`). Capacitor's bridge script
+// so the site's address is named for what comes from it (the chapters' audio,
+// its timing maps, the films and their stills, src/lib/native.ts `remote`). Capacitor's bridge script
 // is added by the WebView before the page (or, on old WebViews, right after
 // <head>, before this tag), so it is not affected. frame-ancestors has no effect
 // in a <meta> tag and is left out.
@@ -31,7 +31,7 @@ const APP_CSP = [
   ["script-src 'self'", ...inlineHashes].join(' '),
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${SITE}`,
   `media-src 'self' blob: data: ${SITE}`,
   `connect-src 'self' ${SITE}`,
   "frame-src 'self'",

@@ -32,7 +32,8 @@ import { type Drive, LIFT_MAX, OWN_OUTS, clamp01, driveAt, groundAt, pullOf, smo
 
 type Lang = 'el' | 'en';
 
-const SCENES: Record<Lang, { title: string; caption: string }[]> = {
+/** Also the words under the film of this animation (ChapterFilm). */
+export const SCENES: Record<Lang, { title: string; caption: string }[]> = {
   el: [
     { title: 'Οι σκέψεις πληθαίνουν', caption: 'Το μυαλό γεμίζει ερωτήσεις και φόβους. Το κέντρο βάρους ανεβαίνει, και αρχίζεις να χάνεις την επαφή με το έδαφος.' },
     { title: 'Το τούνελ', caption: 'Οι σκέψεις γίνονται τούνελ: βλέπεις μόνο αυτές. Η γη είναι ακόμα εκεί, αλλά δεν τη νιώθεις.' },
